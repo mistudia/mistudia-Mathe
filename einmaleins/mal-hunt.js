@@ -1,0 +1,108 @@
+// ============================================================
+// 🆕 01.12.2026 – Matrix-Jagd fürs Einmaleins (Wunsch Markus)
+// Spielmodus wie Multiple Choice in VocabBoss (Punkte, Herzen, Countdown, Serie) – Motor: /matrix-hunt.js
+// (dieselbe Datei wie in VocabBoss). Matrix 1–10 × 1–10, jede Aufgabe einmal, solange die Herzen reichen.
+// Keine eigenen Listen, keine Statistik, keine Fehler-Matrix (Wunsch Markus).
+// Bestenliste: Global (nur mit VocabBoss-Konto angemeldet eintragbar, SQL vocabboss/matrix_hunt.sql) + „Ich“ (dieses Gerät).
+// Richtige Antworten zählen wie andere Aufgaben (window.msRichtig → Dogdex-Tag in VocabBoss).
+// ============================================================
+(function(){
+  if(typeof MatrixHunt === "undefined") return;
+  var MT = {
+    de: { play: "Matrix-Jagd spielen", sub: "Einmaleins als Spiel: Punkte, Herzen, Countdown – wie schnell bist du?", title: "Einmaleins", lab: "Einmaleins 1–10", name: "1 × 1 bis 10 × 10" },
+    en: { play: "Play Matrix Hunt", sub: "Times tables as a game: points, hearts, countdown – how fast are you?", title: "Times tables", lab: "Times tables 1–10", name: "1 × 1 to 10 × 10" },
+    es: { play: "Jugar a la caza de la matriz", sub: "Las tablas como juego: puntos, corazones, cuenta atrás – ¿qué tan rápido eres?", title: "Tablas", lab: "Tablas 1–10", name: "1 × 1 a 10 × 10" },
+    zh: { play: "玩矩阵追击", sub: "乘法表游戏：分数、红心、倒计时——你有多快？", title: "乘法表", lab: "乘法表 1–10", name: "1 × 1 到 10 × 10" },
+    fr: { play: "Jouer à la chasse à la matrice", sub: "Les tables en jeu : points, cœurs, compte à rebours – tu vas vite ?", title: "Tables", lab: "Tables 1–10", name: "1 × 1 à 10 × 10" },
+    ru: { play: "Играть в охоту по матрице", sub: "Таблица умножения как игра: очки, сердца, отсчёт – насколько ты быстр?", title: "Таблица умножения", lab: "Таблица умножения 1–10", name: "от 1 × 1 до 10 × 10" },
+    ar: { play: "العب مطاردة المصفوفة", sub: "جدول الضرب كلعبة: نقاط وقلوب وعد تنازلي – ما مدى سرعتك؟", title: "جدول الضرب", lab: "جدول الضرب 1–10", name: "من 1 × 1 إلى 10 × 10" },
+    ja: { play: "マトリックス・ハントで遊ぶ", sub: "九九をゲームで：ポイント・ハート・カウントダウン – どれだけ速い？", title: "九九", lab: "九九 1–10", name: "1 × 1 〜 10 × 10" },
+    pt: { play: "Jogar caça à matriz", sub: "A tabuada como jogo: pontos, corações, contagem regressiva – você é rápido?", title: "Tabuada", lab: "Tabuada 1–10", name: "1 × 1 a 10 × 10" }
+  };
+  var LS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"];
+  function ui(){ var l = "de"; try { l = (typeof aktivSprache !== "undefined" && aktivSprache) || localStorage.getItem("msMathLang") || document.documentElement.lang || "de"; } catch(e){} l = String(l).slice(0, 2); return LS.indexOf(l) >= 0 ? l : "de"; }
+  function mt(k){ return (MT[ui()] || MT.de)[k]; }
+
+  function source(){
+    var given = false;
+    return { next: function(){
+      if(given) return null; given = true;
+      var rows = [], cols = [], cells = [];
+      for(var i = 1; i <= 10; i++){ rows.push(String(i)); cols.push(String(i)); }
+      for(var a = 1; a <= 10; a++) for(var b = 1; b <= 10; b++){
+        var r = a * b, pool = [], add = function(x){ if(x > 0 && x !== r && pool.indexOf(x) < 0) pool.push(x); };
+        add((a + 1) * b); add((a - 1) * b); add(a * (b + 1)); add(a * (b - 1)); add(r + 10); add(r - 10); add(r + 1); add(r - 1); add(r + 2);
+        cells.push({ r: a - 1, c: b - 1, ask: a + " × " + b + " = ?", answer: String(r), pool: pool.map(String) });
+      }
+      return { name: mt("name"), rows: rows, cols: cols, cells: cells };
+    } };
+  }
+  var HKEY = "mhHist:mal";
+  function hist(){ try { return JSON.parse(localStorage.getItem(HKEY) || "[]") || []; } catch(e){ return []; } }
+  function sitzung(){ try { var v = window.MS_KONTO && MS_KONTO.verbindung(); return !!(v && v.sitzung); } catch(e){ return false; } }
+  var myName = null;
+  function nameOf(cl){
+    if(myName) return Promise.resolve(myName);
+    return cl.auth.getUser().then(function(r){
+      var u = r && r.data && r.data.user; if(!u) return "?";
+      return cl.from("profiles").select("username").eq("id", u.id).maybeSingle().then(function(p){
+        myName = (p && p.data && p.data.username) || (u.email ? u.email.split("@")[0] : "?"); return myName;
+      }, function(){ myName = u.email ? u.email.split("@")[0] : "?"; return myName; });
+    });
+  }
+  var board = {
+    scopes: ["global", "me"],
+    submit: function(o){
+      var h = hist(); h.push({ v: o.variant, m: o.mode, s: o.score, d: Date.now() });
+      try { localStorage.setItem(HKEY, JSON.stringify(h.slice(-200))); } catch(e){}
+      if(!sitzung() || !window.MS_KONTO) return null;
+      return MS_KONTO.client().then(function(cl){
+        return nameOf(cl).then(function(n){ return cl.rpc("submit_matrix_hunt", { p_app: "mal", p_variant: o.variant, p_mode: o.mode, p_grp: "", p_name: n, p_score: o.score, p_correct: o.correct }); });
+      });
+    },
+    top: function(scope, o){
+      if(scope === "me"){
+        return hist().filter(function(x){ return x.v === o.variant && x.m === o.mode; }).sort(function(a, b){ return b.s - a.s; }).slice(0, 10)
+          .map(function(x){ return { name: new Date(x.d).toLocaleDateString(ui()), score: x.s, me: true }; });
+      }
+      if(!window.MS_KONTO) return "login";
+      return MS_KONTO.client().then(function(cl){
+        return cl.rpc("get_matrix_hunt_top", { p_app: "mal", p_variant: o.variant, p_mode: o.mode, p_grp: "" });
+      }).then(function(r){
+        if(r.error) throw r.error;
+        return (r.data || []).map(function(x){ return { name: x.name, score: x.score, me: !!x.is_me, rank: x.rank }; });
+      });
+    }
+  };
+  var cfg = {
+    app: "mal", ui: ui, title: "", compact: true, askBig: true, numeric: true,
+    variant: function(){ return { key: "1-10", label: mt("lab") }; },
+    newRound: source,
+    check: function(i, a){ return String(i).replace(/\s+/g, "") === String(a); },
+    onCorrect: function(){ try { if(window.msRichtig) window.msRichtig(); } catch(e){} },
+    board: board,
+    night: function(){ return document.body.classList.contains("nacht") || document.documentElement.classList.contains("nacht"); }
+  };
+  function open(){ cfg.title = mt("title"); MatrixHunt.open(cfg); }
+  window.malHuntOpen = open;
+  function texts(){ var b = document.getElementById("mhMalEntry"); if(!b) return; b.querySelector("span").textContent = mt("play"); b.querySelector(".mh-entry-sub").textContent = mt("sub"); }
+  function mount(){
+    if(document.getElementById("mhMalEntry")) return;
+    var tb = document.querySelector(".toolbar"); if(!tb) return;
+    var box = document.createElement("div"); box.id = "mhMalEntry"; box.className = "mh-entry";
+    box.innerHTML = '<button type="button" class="mh-entry-btn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span></span></button><p class="mh-entry-sub"></p>';
+    box.querySelector("button").addEventListener("click", open);
+    tb.parentNode.insertBefore(box, tb.nextSibling);
+    texts();
+    // Sprache wechselt ohne Neuladen (sprache(s) in index.html)
+    if(typeof window.sprache === "function" && !window.sprache.mhWrapped){
+      var o = window.sprache; window.sprache = function(){ var r = o.apply(this, arguments); setTimeout(texts, 0); return r; }; window.sprache.mhWrapped = true;
+    }
+  }
+  var st = document.createElement("style");
+  st.textContent = ".mh-entry{max-width:460px;margin:14px auto 4px;padding:12px;border:2px solid #F5A623;border-radius:16px;background:#FFF8EA;text-align:center;box-sizing:border-box}" +
+    ".mh-entry-btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;border:2px solid #0B1E3F;background:#0B1E3F;color:#fff;font-size:18px;font-weight:700;cursor:pointer;margin:0}" +
+    ".mh-entry-btn svg{color:#F5A623}.mh-entry-sub{margin:8px 0 0;font-size:14px;color:#4A5568}";
+  document.head.appendChild(st);
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+})();
