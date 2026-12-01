@@ -22,6 +22,8 @@
 //   onCorrect(n)   richtige Antworten melden (Spiele-Freischaltung / Tagesziel)
 //   board          { scopes: ["grp","global","me"], grpLabel(), submit(o) → Promise, top(scope, o) → Promise<[{name, score, me}]> } (optional)
 //   night()        true = Nachtmodus
+//   sync           { pull() → Promise<bundle|null>, push(bundle) → Promise } (optional, 01.12.: Rekorde, „Ich“-Verlauf
+//                  und Fehler-Matrix mit dem Konto abgleichen – SQL matrix_hunt.sql: get/save_matrix_hunt_sync)
 // ============================================================
 (function(){
   var TX = {
@@ -167,13 +169,18 @@
       "@media (prefers-reduced-motion:no-preference){.mh-gain{animation:mhPop .9s ease-out forwards}@keyframes mhPop{0%{transform:translateY(6px);opacity:0}20%{transform:none;opacity:1}80%{opacity:1}100%{opacity:0}}}";
     document.head.appendChild(s);
   }
+  // auch im Fenster darüber (Konjugation läuft in VocabBoss in einem iframe – dort liegt die Zoomleiste der Hauptseite)
+  function openFlag(on){
+    document.documentElement.classList.toggle("mh-open", on);
+    try { if(window.parent !== window && window.parent.document) window.parent.document.documentElement.classList.toggle("mh-open", on); } catch(e){}
+  }
   function shell(){
     css();
     if(!el){
       el = document.createElement("div"); el.className = "mh-ov"; el.id = "mhOv";
       el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
       document.body.appendChild(el);
-      document.documentElement.classList.add("mh-open");   // Zoomleiste/Haus-Knopf ausblenden, solange offen
+      openFlag(true);   // Zoomleiste/Haus-Knopf ausblenden, solange offen
       el.addEventListener("click", onClick);
       el.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target.classList.contains("mh-in")){ e.preventDefault(); submitType(); } if(e.key === "Escape") close(); });
     }
@@ -295,7 +302,7 @@
   function answer(val, timeout){
     if(!G || G.lock) return;
     G.lock = true;
-    var c = G.cell, ok = !timeout && (G.mode === "choice" ? String(val) === String(c.answer) : cfg.check(val, c.answer));
+    var c = G.cell, ok = !timeout && (G.mode === "choice" ? String(val) === String(c.answer) : cfg.check(val, c.answer, c));
     var left = G.max - (now() - G.t0) / 1000;
     if(ok){
       var bonus = left > 7 ? 3 : left > 4 ? 2 : left > 2 ? 1 : 0;
@@ -345,6 +352,8 @@
     h += "</div></div>";
     var e = shell(); e.innerHTML = h; e.scrollTop = 0;
     var a = e.querySelector('[data-a="again"]'); if(a) a.focus();
+    // Abgleich erst nach dem Eintragen in den Verlauf (board.submit schreibt mhHist)
+    setTimeout(syncPush, 1500);
     if(cfg.board && !G.weak){
       var o = { score: G.pts, correct: G.right, mode: G.mode, variant: v.key };
       var p = null;
@@ -392,11 +401,67 @@
     var wasPlaying = G && G.playing;
     G = null;
     if(el){ el.remove(); el = null; }
-    document.documentElement.classList.remove("mh-open");
+    openFlag(false);
     if(cfg && cfg.onClose) try { cfg.onClose(wasPlaying); } catch(e){}
   }
+  // ---------- Abgleich mit dem Konto (01.12.2026) ----------
+  // Bündel = alles, was zu einem Spiel (app) auf diesem Gerät liegt: Rekorde (mhRec:app:…), Verlauf (mhHist:app),
+  // Fehler-Matrix (mhErr:app:<sprache>). Zusammenführen: Rekord = Maximum, Verlauf = Vereinigung (neueste 200),
+  // Fehler-Matrix = je Feld das Maximum von falsch/richtig.
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function lsKeys(pre){ var out = []; try { for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k && k.indexOf(pre) === 0) out.push(k); } } catch(e){} return out; }
+  function bundle(app){
+    var b = { v: 1, rec: {}, hist: [], err: {} };
+    lsKeys("mhRec:" + app + ":").forEach(function(k){ b.rec[k.slice(("mhRec:" + app + ":").length)] = parseInt(lsGet(k), 10) || 0; });
+    try { b.hist = JSON.parse(lsGet("mhHist:" + app) || "[]") || []; } catch(e){}
+    lsKeys("mhErr:" + app + ":").forEach(function(k){ try { b.err[k.slice(("mhErr:" + app + ":").length)] = JSON.parse(lsGet(k) || "{}"); } catch(e){} });
+    return b;
+  }
+  function mergeBundle(app, s){
+    if(!s || typeof s !== "object") return false;
+    var changed = false;
+    Object.keys(s.rec || {}).forEach(function(k){
+      var key = "mhRec:" + app + ":" + k, a = parseInt(lsGet(key), 10) || 0, v = parseInt(s.rec[k], 10) || 0;
+      if(v > a){ lsSet(key, String(v)); changed = true; }
+    });
+    if(Array.isArray(s.hist) && s.hist.length){
+      var mine = []; try { mine = JSON.parse(lsGet("mhHist:" + app) || "[]") || []; } catch(e){}
+      var seen = {}; mine.forEach(function(x){ seen[x.d + "|" + x.v + "|" + x.m + "|" + x.s] = 1; });
+      s.hist.forEach(function(x){ if(x && x.d && !seen[x.d + "|" + x.v + "|" + x.m + "|" + x.s]){ mine.push(x); changed = true; } });
+      mine.sort(function(a, b){ return a.d - b.d; });
+      lsSet("mhHist:" + app, JSON.stringify(mine.slice(-200)));
+    }
+    Object.keys(s.err || {}).forEach(function(lang){
+      var key = "mhErr:" + app + ":" + lang, d = {}; try { d = JSON.parse(lsGet(key) || "{}") || {}; } catch(e){}
+      var src = s.err[lang] || {};
+      Object.keys(src).forEach(function(v){ Object.keys(src[v] || {}).forEach(function(t){
+        var x = src[v][t], c = (d[v] = d[v] || {})[t] = d[v] && d[v][t] || { w: [0, 0, 0, 0, 0, 0], o: [0, 0, 0, 0, 0, 0] };
+        for(var p = 0; p < 6; p++){
+          var w = (x.w && x.w[p]) || 0, o = (x.o && x.o[p]) || 0;
+          if(w > c.w[p]){ c.w[p] = w; changed = true; }
+          if(o > c.o[p]){ c.o[p] = o; changed = true; }
+        }
+      }); });
+      lsSet(key, JSON.stringify(d));
+    });
+    return changed;
+  }
+  function syncPull(){
+    if(!cfg || !cfg.sync) return Promise.resolve(false);
+    var app = cfg.app;
+    return Promise.resolve().then(function(){ return cfg.sync.pull(); }).then(function(s){ return mergeBundle(app, s); }).catch(function(){ return false; });
+  }
+  function syncPush(){
+    if(!cfg || !cfg.sync) return;
+    var app = cfg.app;
+    // erst holen und zusammenführen (anderes Gerät könnte inzwischen gespielt haben), dann speichern
+    syncPull().then(function(){ return cfg.sync.push(bundle(app)); }).catch(function(){});
+  }
+
   window.MatrixHunt = {
-    open: function(c){ cfg = c; startScreen(); },
+    open: function(c){ cfg = c; startScreen(); syncPull().then(function(ch){ if(ch && el && !G) startScreen(); }); },
+    bundle: bundle, mergeBundle: mergeBundle,
     close: close,
     isOpen: function(){ return !!el; },
     t: function(k, v){ return t(k, v); },
