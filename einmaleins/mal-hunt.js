@@ -22,6 +22,17 @@
   };
   var LS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"];
   function ui(){ var l = "de"; try { l = (typeof aktivSprache !== "undefined" && aktivSprache) || localStorage.getItem("msMathLang") || document.documentElement.lang || "de"; } catch(e){} l = String(l).slice(0, 2); return LS.indexOf(l) >= 0 ? l : "de"; }
+  // 🆕 01.12.2026: richtige Lösung vorlesen („7 mal 8 ist 56“) in der Menüsprache
+  var SAY = { de: ["mal", "ist", "de-DE"], en: ["times", "is", "en-US"], es: ["por", "son", "es-ES"], zh: ["乘", "等于", "zh-CN"], fr: ["fois", "font", "fr-FR"],
+    ru: ["умножить на", "будет", "ru-RU"], ar: ["ضرب", "يساوي", "ar-SA"], ja: ["かける", "は", "ja-JP"], pt: ["vezes", "são", "pt-BR"] };
+  function say(text){
+    try {
+      if(!window.speechSynthesis) return;
+      var L = ui(), u = new SpeechSynthesisUtterance(String(text)); u.lang = SAY[L][2];
+      var v = speechSynthesis.getVoices().filter(function(x){ return x.lang && x.lang.toLowerCase().indexOf(L) === 0; })[0]; if(v) u.voice = v;
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }
   function mt(k){ return (MT[ui()] || MT.de)[k]; }
 
   function source(){
@@ -33,7 +44,8 @@
       for(var a = 1; a <= 10; a++) for(var b = 1; b <= 10; b++){
         var r = a * b, pool = [], add = function(x){ if(x > 0 && x !== r && pool.indexOf(x) < 0) pool.push(x); };
         add((a + 1) * b); add((a - 1) * b); add(a * (b + 1)); add(a * (b - 1)); add(r + 10); add(r - 10); add(r + 1); add(r - 1); add(r + 2);
-        cells.push({ r: a - 1, c: b - 1, ask: a + " × " + b + " = ?", answer: String(r), pool: pool.map(String) });
+        var w = SAY[ui()] || SAY.de;
+        cells.push({ r: a - 1, c: b - 1, ask: a + " × " + b + " = ?", answer: String(r), pool: pool.map(String), say: a + " " + w[0] + " " + b + " " + w[1] + " " + r });
       }
       return { name: mt("name"), rows: rows, cols: cols, cells: cells };
     } };
@@ -86,7 +98,7 @@
     newRound: source,
     check: function(i, a){ return String(i).replace(/\s+/g, "") === String(a); },
     onCorrect: function(){ try { if(window.msRichtig) window.msRichtig(); } catch(e){} },
-    board: board, sync: sync,
+    board: board, sync: sync, say: say,
     night: function(){ return document.body.classList.contains("nacht") || document.documentElement.classList.contains("nacht"); }
   };
   function open(){ cfg.title = mt("title"); MatrixHunt.open(cfg); }

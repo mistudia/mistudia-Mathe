@@ -23,6 +23,7 @@
 //   onCorrect(n)   richtige Antworten melden (Spiele-Freischaltung / Tagesziel)
 //   board          { scopes: ["grp","global","me"], grpLabel(), submit(o) → Promise, top(scope, o) → Promise<[{name, score, me}]> } (optional)
 //   night()        true = Nachtmodus
+//   say(text, cell) richtige Lösung vorlesen (01.12.: nach jeder Antwort, abschaltbar über den Lautsprecher-Knopf)
 //   sync           { pull() → Promise<bundle|null>, push(bundle) → Promise } (optional, 01.12.: Rekorde, „Ich“-Verlauf
 //                  und Fehler-Matrix mit dem Konto abgleichen – SQL matrix_hunt.sql: get/save_matrix_hunt_sync)
 // ============================================================
@@ -101,8 +102,19 @@
       rules: "3 corações · {s} s por pergunta · responder rápido dá pontos extra, sequências longas ainda mais.", legend: "Verde = certo · dourado = pergunta atual · vermelho = errado",
       hearts: "{n} de 3 corações", recIs: "Seu recorde: {n}", weakTitle: "Casas fracas", none: "Nada selecionado." }
   };
+  Object.assign(TX.de, {"spkOn": "Vorlesen ist an – antippen zum Ausschalten", "spkOff": "Vorlesen ist aus – antippen zum Einschalten", "best": "Bestenliste"});
+  Object.assign(TX.en, {"spkOn": "Read-aloud is on – tap to turn off", "spkOff": "Read-aloud is off – tap to turn on", "best": "Leaderboard"});
+  Object.assign(TX.es, {"spkOn": "Lectura en voz alta activada – toca para desactivar", "spkOff": "Lectura en voz alta desactivada – toca para activar", "best": "Clasificación"});
+  Object.assign(TX.zh, {"spkOn": "朗读已开启 – 点击关闭", "spkOff": "朗读已关闭 – 点击开启", "best": "排行榜"});
+  Object.assign(TX.fr, {"spkOn": "Lecture à voix haute activée – touche pour désactiver", "spkOff": "Lecture à voix haute désactivée – touche pour activer", "best": "Classement"});
+  Object.assign(TX.ru, {"spkOn": "Озвучка включена – нажми, чтобы выключить", "spkOff": "Озвучка выключена – нажми, чтобы включить", "best": "Таблица рекордов"});
+  Object.assign(TX.ar, {"spkOn": "القراءة بصوت عالٍ مفعّلة – اضغط للإيقاف", "spkOff": "القراءة بصوت عالٍ متوقفة – اضغط للتشغيل", "best": "قائمة المتصدرين"});
+  Object.assign(TX.ja, {"spkOn": "読み上げオン – タップでオフ", "spkOff": "読み上げオフ – タップでオン", "best": "ランキング"});
+  Object.assign(TX.pt, {"spkOn": "Leitura em voz alta ligada – toque para desligar", "spkOff": "Leitura em voz alta desligada – toque para ligar", "best": "Ranking"});
   var HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg>';
   var FLAME = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>';
+  var SPK_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var SPK_OFF = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6"/></svg>';
   var X = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   var cfg = null, G = null, el = null, tick = 0;
@@ -114,6 +126,28 @@
   function now(){ return performance.now(); }
   function mode(){ try { return localStorage.getItem("mhMode:" + cfg.app) === "type" ? "type" : "choice"; } catch(e){ return "choice"; } }
   function setMode(m){ try { localStorage.setItem("mhMode:" + cfg.app, m); } catch(e){} }
+  // 🆕 01.12.2026: Vorlesen der richtigen Lösung (an/aus je Spiel auf diesem Gerät) und Fehlerton
+  function spkOn(){ try { return localStorage.getItem("mhSpeak:" + cfg.app) !== "0"; } catch(e){ return true; } }
+  function spkBtn(){ var on = spkOn(), tl = esc(t(on ? "spkOn" : "spkOff")); return '<button type="button" class="mh-x mh-spk' + (on ? "" : " off") + '" data-a="spk" aria-pressed="' + on + '" title="' + tl + '" aria-label="' + tl + '">' + (on ? SPK_ON : SPK_OFF) + "</button>"; }
+  function sayRight(c){
+    if(!spkOn() || !cfg.say) return;
+    try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+    try { cfg.say(c.say || c.answer, c); } catch(e){}
+  }
+  var actx = null;
+  function errSound(){
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if(actx.state === "suspended") actx.resume();
+      var t0 = actx.currentTime;
+      [[330, 0], [220, 0.13]].forEach(function(n){
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = "square"; o.frequency.setValueAtTime(n[0], t0 + n[1]);
+        g.gain.setValueAtTime(0.0001, t0 + n[1]); g.gain.exponentialRampToValueAtTime(0.12, t0 + n[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + 0.2);
+        o.connect(g); g.connect(actx.destination); o.start(t0 + n[1]); o.stop(t0 + n[1] + 0.22);
+      });
+    } catch(e){}
+  }
   function recKey(){ return "mhRec:" + cfg.app + ":" + cfg.variant().key + ":" + mode(); }
   function rec(){ try { return parseInt(localStorage.getItem(recKey()), 10) || 0; } catch(e){ return 0; } }
 
@@ -127,6 +161,7 @@
       ".mh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
       ".mh-title{font-family:Fredoka,Inter,sans-serif;font-size:19px;font-weight:600}.mh-title span{color:#F5A623}" +
       ".mh-x{width:44px;height:44px;border-radius:12px;border:2px solid #5B6F93;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;box-shadow:none}" +
+      ".mh-btns{display:flex;gap:6px}.mh-spk.off{color:#9AA8C2;border-color:#3B5683}.mh-x:focus-visible{outline:3px solid #F5A623;outline-offset:2px}" +
       ".mh-hearts{display:flex;gap:3px}.mh-hearts svg{fill:#E5484D}.mh-hearts .lost svg{fill:none;stroke:#7F93B5;stroke-width:2}" +
       ".mh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}" +
       ".mh-stat{background:#142B55;border-radius:12px;padding:6px 8px;text-align:center}.mh-stat small{display:block;font-size:11px;color:#C3D0E6;font-weight:600}" +
@@ -196,8 +231,8 @@
     return h + "</div>";
   }
   function head(){
-    return '<div class="mh-head"><div class="mh-top"><button type="button" class="mh-x" data-a="close" aria-label="' + esc(t("close")) + '">' + X + '</button>' +
-      '<div class="mh-title">' + esc(t("name")) + ' · <span>' + esc(cfg.title) + "</span></div>" + (G && G.playing ? hearts() : '<span style="width:44px"></span>') + "</div>" +
+    return '<div class="mh-head"><div class="mh-top"><span class="mh-btns"><button type="button" class="mh-x" data-a="close" aria-label="' + esc(t("close")) + '">' + X + '</button>' + (cfg.say ? spkBtn() : "") + '</span>' +
+      '<div class="mh-title">' + esc(t("name")) + ' · <span>' + esc(cfg.title) + "</span></div>" + (G && G.playing ? hearts() : '<span></span>') + "</div>" +
       (G && G.playing ? '<div class="mh-stats"><div class="mh-stat"><small>' + esc(t("pts")) + '</small><b id="mhPts">' + num(G.pts) + '</b></div>' +
         '<div class="mh-stat mh-st-s"><small>' + esc(t("streak")) + "</small><b>" + FLAME + num(G.combo) + '</b></div>' +
         '<div class="mh-stat mh-st-r"><small>' + esc(t("rec")) + "</small><b>" + num(Math.max(rec(), G.pts)) + "</b></div></div>" : "") + "</div>";
@@ -214,8 +249,11 @@
       '<div class="mh-chips" role="group"><button type="button" class="mh-chip' + (m === "choice" ? " on" : "") + '" data-a="mode" data-m="choice" aria-pressed="' + (m === "choice") + '">' + esc(t("choice")) + "</button>" +
       '<button type="button" class="mh-chip' + (m === "type" ? " on" : "") + '" data-a="mode" data-m="type" aria-pressed="' + (m === "type") + '">' + esc(t("type")) + "</button></div>" +
       '<button type="button" class="mh-btn" data-a="go" style="min-height:56px;font-size:19px">' + esc(t("go")) + " ▶</button>" +
-      '<p class="mh-note">' + esc(t("legend")) + "</p></div></div>";
+      '<p class="mh-note">' + esc(t("legend")) + "</p>" +
+      // 🆕 01.12.2026: Bestenliste schon vor dem Spiel
+      (cfg.board ? '<div class="mh-box" id="mhBoard"></div>' : "") + "</div></div>";
     var b = e.querySelector('[data-a="go"]'); if(b) b.focus();
+    if(cfg.board) loadBoard(boardScope());
   }
   function begin(weak){
     var src = cfg.newRound(!!weak);
@@ -319,6 +357,8 @@
       G.fb = t(timeout ? "timeUp" : "wrong", { a: c.answer });
     }
     if(cfg.onAnswer) try { cfg.onAnswer(c, ok, G.mx); } catch(e){}
+    if(!ok) errSound();
+    sayRight(c);
     G.pos++;
     // Rückmeldung zeigen: Knöpfe einfärben, kurz warten
     if(G.mode === "choice"){
@@ -364,21 +404,22 @@
     }
   }
   function boardScopes(){ var s = (cfg.board.scopes || ["global", "me"]).slice(); if(s.indexOf("grp") >= 0 && !(cfg.board.grpLabel && cfg.board.grpLabel())) s.splice(s.indexOf("grp"), 1); return s; }
-  function boardScope(){ var s = boardScopes(); return G && G.scope && s.indexOf(G.scope) >= 0 ? G.scope : s[0]; }
+  var curScope = null;
+  function boardScope(){ var s = boardScopes(); return curScope && s.indexOf(curScope) >= 0 ? curScope : s[0]; }
+  function boardMode(){ return G ? G.mode : mode(); }
   function boardTabs(){
     var cur = boardScope();
     return '<div class="mh-chips" style="justify-content:flex-start;margin-bottom:6px" role="group">' + boardScopes().map(function(s){
       var lab = s === "grp" ? (cfg.board.grpLabel() || t("tabGrp")) : s === "global" ? t("tabGlobal") : t("tabMe");
       return '<button type="button" class="mh-chip' + (s === cur ? " on" : "") + '" data-a="scope" data-s="' + s + '" aria-pressed="' + (s === cur) + '">' + esc(lab) + "</button>";
-    }).join("") + '</div><p class="mh-note" style="text-align:start">' + esc(cfg.variant().label + " · " + t(G.mode === "type" ? "type" : "choice")) + "</p>";
+    }).join("") + '</div><p class="mh-note" style="text-align:start">' + esc(cfg.variant().label + " · " + t(boardMode() === "type" ? "type" : "choice")) + "</p>";
   }
   function loadBoard(scope){
-    if(!G) return;
-    G.scope = scope;
+    curScope = scope;
     var box = document.getElementById("mhBoard"); if(!box) return;
     box.innerHTML = boardTabs() + '<div class="mh-lb" id="mhLb"><p class="mh-note">' + esc(t("load")) + "</p></div>";
     var lb = document.getElementById("mhLb");
-    Promise.resolve().then(function(){ return cfg.board.top(scope, { mode: G.mode, variant: cfg.variant().key }); }).then(function(rows){
+    Promise.resolve().then(function(){ return cfg.board.top(scope, { mode: boardMode(), variant: cfg.variant().key }); }).then(function(rows){
       if(!lb.isConnected) return;
       if(rows === "login"){ lb.innerHTML = '<p class="mh-note">' + esc(t("login")) + "</p>"; return; }
       if(!rows || !rows.length){ lb.innerHTML = '<p class="mh-note">' + esc(t("empty")) + "</p>"; return; }
@@ -391,6 +432,11 @@
     var a = b.dataset.a;
     if(a === "close") return close();
     if(a === "mode"){ setMode(b.dataset.m); return startScreen(); }
+    if(a === "spk"){
+      var on = !spkOn(); try { localStorage.setItem("mhSpeak:" + cfg.app, on ? "1" : "0"); } catch(e){}
+      if(!on) try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+      b.outerHTML = spkBtn(); return;
+    }
     if(a === "go") return begin(false);
     if(a === "again") return begin(G && G.weak);
     if(a === "weak") return begin(true);
