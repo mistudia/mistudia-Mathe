@@ -34,12 +34,14 @@ function slug(s){
   const pg = await b.newPage({ viewport: { width: 1000, height: 800 }, deviceScaleFactor: 2 });
   await pg.addInitScript(() => { try { localStorage.setItem("msMathLang", "de"); } catch(e){} });
   const liste = {};
-  async function zeichnung(svgHtml, datei){
-    await pg.evaluate(h => {
+  // 🆕 01.12.2026: Lösungszahlen wie im Alltag-Fenster durch „?“ ersetzen (MS_ALLTAG.verdeckeIn), Aufgabentext = aufgabe
+  async function zeichnung(svgHtml, datei, aufgabe){
+    await pg.evaluate(([h, aufgabe]) => {
       let d = document.getElementById("exportBox");
       if(!d){ d = document.createElement("div"); d.id = "exportBox"; d.style.cssText = "position:fixed;left:0;top:0;width:640px;background:#fff;z-index:2147483647;padding:0"; document.body.appendChild(d); }
       d.innerHTML = h; const s = d.querySelector("svg"); if(s){ s.style.maxWidth = "640px"; s.style.width = "640px"; s.style.border = "0"; s.style.borderRadius = "0"; }
-    }, svgHtml);
+      if(aufgabe && window.MS_ALLTAG && MS_ALLTAG.verdeckeIn) MS_ALLTAG.verdeckeIn(d, aufgabe);
+    }, [svgHtml, aufgabe]);
     const el = await pg.$("#exportBox svg"); await el.screenshot({ path: path.join(ZIEL, datei) });
   }
   for(const k of FA_KACHELN){
@@ -51,9 +53,9 @@ function slug(s){
   for(const k of MSA_KACHELN){
     await pg.goto(BASIS + "/" + k + "/"); await pg.waitForTimeout(500);
     await pg.waitForFunction(() => window.MS_ALLTAG_BILD, null, { timeout: 5000 }).catch(() => {});
-    const daten = await pg.evaluate(k => { const B = MS_ALLTAG.boxen()[0]; return B.daten.de.map((e, i) => ({ t: e[0], svg: (window.MS_ALLTAG_BILD && MS_ALLTAG_BILD[k] && MS_ALLTAG_BILD[k][i]) ? MS_ALLTAG_BILD[k][i]() : null })); }, k);
+    const daten = await pg.evaluate(k => { const B = MS_ALLTAG.boxen()[0]; return B.daten.de.map((e, i) => ({ t: e[0], q: e[0] + " " + e[1], svg: (window.MS_ALLTAG_BILD && MS_ALLTAG_BILD[k] && MS_ALLTAG_BILD[k][i]) ? MS_ALLTAG_BILD[k][i]() : null })); }, k);
     liste[k] = liste[k] || { bsp: [] };
-    for(let i = 0; i < daten.length; i++){ if(!daten[i].svg) continue; const f = k + "-" + (i + 1) + "-" + slug(daten[i].t) + ".png"; await zeichnung(daten[i].svg, f); liste[k].bsp.push({ i: i, f: f.replace(/\.png$/, ".webp") }); }
+    for(let i = 0; i < daten.length; i++){ if(!daten[i].svg) continue; const f = k + "-" + (i + 1) + "-" + slug(daten[i].t) + ".png"; await zeichnung(daten[i].svg, f, daten[i].q); liste[k].bsp.push({ i: i, f: f.replace(/\.png$/, ".webp") }); }
   }
   await pg.setViewportSize({ width: 1400, height: 900 });
   for(const k of Object.keys(GRAPH)){

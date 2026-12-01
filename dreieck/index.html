@@ -79,7 +79,9 @@
   .zoomknoepfe button, .aktionen button { width: 42px; height: 42px; border-radius: 10px; border: 2px solid var(--line); background: rgba(255,255,255,0.92); color: var(--text); font: 700 20px system-ui; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
   .aktionen { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
   .aktionen button { width: auto; padding: 0 12px; gap: 6px; font-size: 15px; }
-  .aktionen label { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+  .aktionen label { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; min-height: 44px; padding: 0 10px; border: 2px solid #b0b0b8; border-radius: 12px; background: #ffffff; cursor: pointer; user-select: none; }
+  /* 01.12.2026: Kästchen größer (Wunsch Markus) */
+  .aktionen label input[type=checkbox] { width: 24px; height: 24px; margin: 0; accent-color: var(--blue); cursor: pointer; flex: none; }
   .aktionen label.links { margin-inline-start: auto; cursor: help; }
   .optionen { display: inline-flex; flex-wrap: wrap; gap: 6px; }
   .optionen .knopf { padding: 7px 12px; font-size: 14px; }
@@ -128,6 +130,12 @@
   .selp { fill: rgba(245, 158, 11, 0.25); stroke: #d97706; stroke-width: 2; }
   .selbox { fill: rgba(245, 158, 11, 0.18); stroke: #d97706; stroke-width: 1.5; }
   .rahmen { fill: rgba(21, 101, 192, 0.08); stroke: var(--blue); stroke-width: 1.5; }
+  /* 01.12.2026: Drehgriff der Auswahl, Radierer-Spur */
+  .drehstiel { stroke: #d97706; stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .drehgriff { fill: #ffffff; stroke: #d97706; stroke-width: 2.5; cursor: grab; }
+  .drehpfeil { fill: none; stroke: #d97706; stroke-width: 2; stroke-linecap: round; }
+  .drehmitte { fill: #d97706; }
+  .radspur { fill: none; stroke: #f87171; stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; opacity: 0.35; }
   .rahmen.kreuz { fill: rgba(22, 163, 74, 0.08); stroke: #16a34a; stroke-dasharray: 6 4; }
   .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; } .footer a { color: var(--blue); }
   @media (max-width: 600px) {

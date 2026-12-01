@@ -770,3 +770,19 @@ pt: {
 };
   for(var l in X) for(var k in X[l]) DT[l][k] = X[l][k];
 })();
+
+// Ergänzung 01.12.2026 (Wunsch Markus): Radierer zum Darüberwischen, Auswahl drehen
+(function(){
+  var X = {
+  de: { hRad: "Tippe auf einen Punkt, eine Linie oder einen Bogen – oder wische darüber, um mehrere auf einmal zu löschen.", drehL: "Gegen den Uhrzeigersinn drehen", drehR: "Im Uhrzeigersinn drehen", hDrehGriff: "Am runden Griff ziehen = frei drehen (rastet in 5°-Schritten).", hAuswahlKurz: "Tipp: Ein Fenster aufziehen markiert alles darin – dann „Löschen“ oder drehen." },
+  en: { hRad: "Tap a point, a line or an arc – or swipe over several to delete them at once.", drehL: "Rotate anticlockwise", drehR: "Rotate clockwise", hDrehGriff: "Drag the round handle to rotate freely (snaps in 5° steps).", hAuswahlKurz: "Tip: drag a box to mark everything inside – then “Delete” or rotate." },
+  es: { hRad: "Toca un punto, una línea o un arco, o pasa el dedo por encima para borrar varios a la vez.", drehL: "Girar en sentido antihorario", drehR: "Girar en sentido horario", hDrehGriff: "Arrastra el tirador redondo para girar libremente (salta de 5° en 5°).", hAuswahlKurz: "Consejo: dibuja un recuadro para marcar todo lo de dentro; luego «Borrar» o girar." },
+  zh: { hRad: "点击点、线或弧——或者划过多个对象一次删除。", drehL: "逆时针旋转", drehR: "顺时针旋转", hDrehGriff: "拖动圆形手柄可自由旋转（每 5° 吸附）。", hAuswahlKurz: "提示：拖出一个框可选中框内全部对象，然后“删除”或旋转。" },
+  fr: { hRad: "Touche un point, une ligne ou un arc – ou glisse dessus pour en effacer plusieurs d’un coup.", drehL: "Tourner dans le sens antihoraire", drehR: "Tourner dans le sens horaire", hDrehGriff: "Tire la poignée ronde pour tourner librement (crans de 5°).", hAuswahlKurz: "Astuce : trace un cadre pour marquer tout ce qu’il contient – puis « Effacer » ou tourner." },
+  ru: { hRad: "Нажми на точку, линию или дугу – или проведи по ним, чтобы удалить сразу несколько.", drehL: "Повернуть против часовой стрелки", drehR: "Повернуть по часовой стрелке", hDrehGriff: "Тяни за круглую ручку, чтобы свободно поворачивать (шаг 5°).", hAuswahlKurz: "Совет: растяни рамку, чтобы выделить всё внутри, – затем «Удалить» или поверни." },
+  ar: { hRad: "اضغط على نقطة أو خط أو قوس – أو مرّر إصبعك فوق عدة عناصر لحذفها معًا.", drehL: "تدوير عكس عقارب الساعة", drehR: "تدوير مع عقارب الساعة", hDrehGriff: "اسحب المقبض الدائري للتدوير بحرية (بخطوات 5°).", hAuswahlKurz: "نصيحة: اسحب إطارًا لتحديد كل ما بداخله – ثم «حذف» أو تدوير." },
+  ja: { hRad: "点・線・弧をタップ――またはなぞると、まとめて消せます。", drehL: "左回りに回転", drehR: "右回りに回転", hDrehGriff: "丸いハンドルを引くと自由に回転（5°ごとに止まる）。", hAuswahlKurz: "ヒント：わくを引くと中のものをすべて選べます。そのあと「削除」か回転。" },
+  pt: { hRad: "Toque num ponto, numa linha ou num arco – ou passe o dedo por cima para apagar vários de uma vez.", drehL: "Rodar no sentido anti-horário", drehR: "Rodar no sentido horário", hDrehGriff: "Arraste a pega redonda para rodar livremente (passos de 5°).", hAuswahlKurz: "Dica: arraste uma moldura para marcar tudo o que está dentro – depois «Apagar» ou rodar." }
+  };
+  for(var l in X) for(var k in X[l]) DT[l][k] = X[l][k];
+})();

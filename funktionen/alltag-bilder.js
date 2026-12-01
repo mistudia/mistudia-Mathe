@@ -25,7 +25,7 @@ var FA_BILD = (function(){
     linear: [
       function(){ // Milch im Supermarkt: f(x) = 1,15·x
         var tueten = ""; for(var i = 0; i < 3; i++) tueten += '<g transform="translate(' + (24 + i * 34) + ' 52)"><path d="M0 18 L6 6 L22 6 L28 18 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/><rect x="0" y="18" width="28" height="52" fill="#ffffff" stroke="#0369a1" stroke-width="2"/><rect x="0" y="34" width="28" height="16" fill="#38bdf8"/></g>';
-        return svg(himmel() + tueten + txt(66, 140, "1 l = 1,15 €", ' text-anchor="middle"') + miniGraph(150, 14, 156, 108, function(x){ return 1.15 * x; }, 0, 6, 0, 7.5, "#2563eb") + txt(228, 140, "f(x) = 1,15·x", ' text-anchor="middle"'));
+        return svg(himmel() + tueten + txt(66, 140, "1 l = 1,15 €", ' text-anchor="middle"') + miniGraph(150, 14, 156, 108, function(x){ return 1.15 * x; }, 0, 6, 0, 7.5, "#2563eb") + txt(228, 140, "f(x) = ?", ' text-anchor="middle"'));
       },
       function(){ // Handytarif
         var stufen = ""; for(var i = 0; i < 5; i++) stufen += '<rect x="' + (128 + i * 32) + '" y="' + (120 - 30 - i * 14) + '" width="22" height="' + (30 + i * 14) + '" rx="3" fill="' + (i ? "#60a5fa" : "#93c5fd") + '"/>' + txt(139 + i * 32, 136, i + " GB", ' text-anchor="middle" style="font-size:10px"');

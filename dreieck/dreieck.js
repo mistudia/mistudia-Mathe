@@ -378,6 +378,54 @@
     });
     schnitteAlt = true;
   }
+  // 🆕 01.12.2026: Auswahl drehen (Knöpfe ↺/↻ 15° und runder Griff über der Auswahl, rastet in 5°-Schritten)
+  function auswahlPunkte(){ // alle Punkte, die zur Auswahl gehören (für Mitte und Griff)
+    var A = auswahl, P = [];
+    if(!A) return P;
+    A.pts.forEach(function(id){ var q = punkt(id); if(q) P.push(q); });
+    A.lines.forEach(function(i){ var l = S.lines[i]; if(l){ P.push({ x: l.x1, y: l.y1 }); P.push({ x: l.x2, y: l.y2 }); } });
+    A.arcs.forEach(function(i){ var a = S.arcs[i]; if(a) P = P.concat(bogenProben(a)); });
+    A.texte.forEach(function(i){ var n = S.texte[i]; if(n) P = P.concat(textBox(n)); });
+    A.dims.forEach(function(i){ var d = S.dims[i]; if(d){ P.push({ x: d.x1, y: d.y1 }); P.push({ x: d.x2, y: d.y2 }); } });
+    return P;
+  }
+  function auswahlRahmen(){ var P = auswahlPunkte(); if(!P.length) return null; var R = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity }; P.forEach(function(q){ R.x0 = Math.min(R.x0, q.x); R.x1 = Math.max(R.x1, q.x); R.y0 = Math.min(R.y0, q.y); R.y1 = Math.max(R.y1, q.y); }); return R; }
+  function drehGriff(){ var R = auswahlRahmen(); if(!R || Math.max(R.x1 - R.x0, R.y1 - R.y0) < 1) return null; return { c: { x: (R.x0 + R.x1) / 2, y: (R.y0 + R.y1) / 2 }, g: { x: (R.x0 + R.x1) / 2, y: R.y0 - 26 / ppm() } }; }
+  function drehGriffTreffer(p){ var G = drehGriff(); return G && dist(p, G.g) < 16 / ppm(); }
+  function dreheAuswahl(orig, c, w){
+    S = JSON.parse(orig);
+    var A = auswahl, co = Math.cos(w), si = Math.sin(w), alt = [];
+    var rot = function(x, y){ return { x: c.x + (x - c.x) * co - (y - c.y) * si, y: c.y + (x - c.x) * si + (y - c.y) * co }; };
+    A.pts.forEach(function(id){ var q = punkt(id); if(q){ alt.push({ x: q.x, y: q.y }); var r = rot(q.x, q.y); q.x = r.x; q.y = r.y; } });
+    var haengt = function(x, y){ return alt.some(function(o){ return Math.abs(o.x - x) < 0.01 && Math.abs(o.y - y) < 0.01; }); };
+    S.lines.forEach(function(l, i){ var g = A.lines.indexOf(i) >= 0, r;
+      if(g || haengt(l.x1, l.y1)){ r = rot(l.x1, l.y1); l.x1 = r.x; l.y1 = r.y; }
+      if(g || haengt(l.x2, l.y2)){ r = rot(l.x2, l.y2); l.x2 = r.x; l.y2 = r.y; } });
+    S.arcs.forEach(function(a, i){ if(A.arcs.indexOf(i) >= 0 || haengt(a.cx, a.cy)){ var r = rot(a.cx, a.cy); a.cx = r.x; a.cy = r.y; a.a0 += w; a.a1 += w; } });
+    S.texte.forEach(function(n, i){ if(A.texte.indexOf(i) >= 0){ var r = rot(n.x, n.y); n.x = r.x; n.y = r.y; } });
+    S.dims.forEach(function(d, i){ var g = A.dims.indexOf(i) >= 0, r;
+      if(g || haengt(d.x1, d.y1)){ r = rot(d.x1, d.y1); d.x1 = r.x; d.y1 = r.y; }
+      if(g || haengt(d.x2, d.y2)){ r = rot(d.x2, d.y2); d.x2 = r.x; d.y2 = r.y; }
+      if(d.t === "w" && (g || haengt(d.sx, d.sy))){ r = rot(d.sx, d.sy); d.sx = r.x; d.sy = r.y; } });
+    schnitteAlt = true;
+  }
+  function auswahlDrehen(grad){
+    var G = drehGriff(); if(!G) return;
+    var aw = auswahl; merke(); auswahl = aw;
+    dreheAuswahl(JSON.stringify(S), G.c, grad * Math.PI / 180); fertig();
+  }
+  function auswahlDrehenStart(p){
+    var G = drehGriff();
+    tmp = { dreh: { c: G.c, w0: Math.atan2(p.y - G.c.y, p.x - G.c.x), orig: JSON.stringify(S), moved: false } };
+  }
+  function auswahlDrehenZiehen(p){
+    var D = tmp.dreh, w = Math.atan2(p.y - D.c.y, p.x - D.c.x) - D.w0;
+    w = Math.round(w * 180 / Math.PI / 5) * 5;
+    if(!D.moved){ if(!w) return; var aw = auswahl; merke(); auswahl = aw; D.moved = true; }
+    dreheAuswahl(D.orig, D.c, w * Math.PI / 180);
+    tmp.info = null; meldeMessung(t("drehen") + ": " + (w > 0 ? "+" : "") + w + "°");
+    zeichne();
+  }
   function auswahlLoeschen(){
     if(!auswahlZahl()) return;
     var A = auswahl; merke();
@@ -640,6 +688,19 @@
       auswahl.texte.forEach(function(i){ var n = S.texte[i]; if(!n) return; var B = textBox(n); svg.appendChild(el("rect", { x: B[0].x - 1, y: B[0].y - 1, width: B[1].x - B[0].x + 2, height: B[1].y - B[0].y + 2, "class": "selbox", "vector-effect": "non-scaling-stroke" })); });
       auswahl.dims.forEach(function(i){ if(S.dims[i]){ var m = bemMitte(S.dims[i]); svg.appendChild(el("circle", { cx: m.x, cy: m.y, r: 9 * k, "class": "selp", "vector-effect": "non-scaling-stroke" })); } });
       auswahl.pts.forEach(function(id){ var q = punkt(id); if(q) svg.appendChild(el("circle", { cx: q.x, cy: q.y, r: 10 * k, "class": "selp", "vector-effect": "non-scaling-stroke" })); });
+      // 🆕 Drehgriff über der Auswahl
+      var DG = tool === "auswahl" && auswahlZahl() ? drehGriff() : null;
+      if(DG){
+        var R0 = auswahlRahmen();
+        svg.appendChild(el("line", { x1: DG.c.x, y1: R0.y0, x2: DG.g.x, y2: DG.g.y, "class": "drehstiel", "vector-effect": "non-scaling-stroke" }));
+        svg.appendChild(el("circle", { cx: DG.g.x, cy: DG.g.y, r: 11 * k, "class": "drehgriff", "vector-effect": "non-scaling-stroke" }));
+        svg.appendChild(el("path", { d: "M" + (DG.g.x - 5 * k) + " " + (DG.g.y + 1 * k) + " A" + 5 * k + " " + 5 * k + " 0 1 1 " + (DG.g.x + 1 * k) + " " + (DG.g.y + 5 * k), "class": "drehpfeil", "vector-effect": "non-scaling-stroke" }));
+        svg.appendChild(el("circle", { cx: DG.c.x, cy: DG.c.y, r: 3 * k, "class": "drehmitte" }));
+      }
+    }
+    // Radierer-Spur
+    if(tool === "radieren" && tmp.radSpur && tmp.radSpur.length > 1){
+      svg.appendChild(el("polyline", { points: tmp.radSpur.map(function(q){ return q.x + "," + q.y; }).join(" "), "class": "radspur", "vector-effect": "non-scaling-stroke" }));
     }
     // Punkte
     var dz = D.length ? D[D.length - 1] : null;
@@ -836,6 +897,8 @@
 
   function runter(p){
     var f = fang(p);
+    if(tool === "radieren"){ tmp = { rad: p, radSpur: [p] }; radiere(p, true); return; }
+    if(tool === "auswahl" && auswahlZahl() && drehGriffTreffer(p)){ auswahlDrehenStart(p); return; }
     if((tool === "auswahl" || tool === "bemassung" || tool === "messen") && !(tmp.m && tmp.m.length)){
       var mz = massTreffer(p); if(mz){ tmp = { massTap: mz }; return; }
     }
@@ -887,6 +950,10 @@
   function bewegt(p){
     var f;
     if(tmp.massTap) return;
+    if(tool === "radieren" && tmp.rad){ var sp = tmp.rad, schritte = Math.max(1, Math.ceil(dist(sp, p) * ppm() / 6));
+      for(var si = 1; si <= schritte; si++) radiere({ x: sp.x + (p.x - sp.x) * si / schritte, y: sp.y + (p.y - sp.y) * si / schritte }, true);
+      tmp.rad = p; tmp.radSpur = (tmp.radSpur || []).concat([p]).slice(-30); tmp.radBewegt = true; zeichne(); return; }
+    if(tool === "auswahl" && tmp.dreh){ auswahlDrehenZiehen(p); return; }
     if(tool === "lineal" && tmp.a){
       var L = feldWert(), r;
       tmp.info = null;
@@ -1014,7 +1081,8 @@
       if(tmp.m.length === 3){ meldeMessung(t("messW", { p: tmp.m[0].n + tmp.m[1].n + tmp.m[2].n, v: zahl(winkelBei(tmp.m[0], tmp.m[1], tmp.m[2]) * 180 / Math.PI, 1) })); tmp.m = []; }
       zeichne(); return;
     }
-    if(tool === "radieren"){ radiere(p); return; }
+    if(tool === "radieren"){ var gem = tmp.radGemerkt; tmp = {}; if(gem) fertig(); else zeichne(); return; }
+    if(tool === "auswahl" && tmp.dreh){ var dm = tmp.dreh.moved; tmp = {}; if(dm) fertig(); else zeichne(); hinweis(); return; }
     if(tool === "trimmen"){ trimme(p); return; }
     if(KONSTR.indexOf(tool) >= 0){ tmp.fang = null; tmp.cur = null; konstruiere(p); return; }
     if(tool === "auswahl"){
@@ -1102,10 +1170,13 @@
     return w > 0 && h > 0 ? [w, h] : null;
   }
   function fertig(){ schnitteAlt = true; meldung = null; speichern(); zeichne(); hinweis(); aufgabeAnzeigen(); }
-  function radiere(p){
+  // 🆕 01.12.2026: Radierer auch zum Darüberwischen – ein Wisch = ein Rückgängig-Schritt
+  function radiere(p, wisch){
     var best = treffer(p);
     if(!best) return;
-    merke(); S[best[0]].splice(best[1], 1); letzteKopie = null; fertig();
+    if(!wisch || !tmp.radGemerkt){ merke(); if(wisch) tmp.radGemerkt = true; }
+    S[best[0]].splice(best[1], 1); letzteKopie = null;
+    if(wisch){ schnitteAlt = true; zeichne(); } else fertig();
   }
   function meldeMessung(s){ document.getElementById("messung").textContent = s; }
 
@@ -1146,6 +1217,7 @@
     }
     var h = document.getElementById("hinweis");
     h.textContent = t(k) + (!key && !massEdit && (tool === "auswahl" || tool === "bemassung" || tool === "messen") && (S.dims.length || dreiecke().length) ? " " + t("hMassTipp") + (tool === "auswahl" ? " " + t("hAuswahlDreieck") : "") : "");
+    if(!key && !massEdit && tool === "auswahl" && auswahlZahl()) h.textContent += " " + t("hDrehGriff");
     h.classList.toggle("warn", !!key);
     optionen();
   }
@@ -1167,7 +1239,12 @@
     }
     if(tool === "auswahl"){
       B.push(["alle", t("alle"), allesWaehlen]);
-      if(auswahlZahl()){ B.push(["loeschen", t("loeschen", { n: auswahlZahl() }), auswahlLoeschen]); B.push(["aufheben", t("aufheben"), function(){ auswahl = null; zeichne(); hinweis(); }]); }
+      if(auswahlZahl()){
+        B.push(["loeschen", t("loeschen", { n: auswahlZahl() }), auswahlLoeschen]);
+        B.push(["selDrehL", "↺ 15°", function(){ auswahlDrehen(-15); }, null, t("drehL")]);
+        B.push(["selDrehR", "↻ 15°", function(){ auswahlDrehen(15); }, null, t("drehR")]);
+        B.push(["aufheben", t("aufheben"), function(){ auswahl = null; zeichne(); hinweis(); }]);
+      }
     }
     if(tool === "kopieren" && letzteKopie){
       B.push(["drehL", "↺ 15°", function(){ kopieDrehen(-15); }, null, t("drehen")]);

@@ -65,25 +65,28 @@ var MS_ALLTAG = (function(){
     return out;
   }
   function gegeben(z, Q){ if(Q.d[z.replace(/[.,  ]/g, "").replace(/^0+(?=\d)/, "")]) return true; var v = parseFloat(z.replace(/[  ]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return !isNaN(v) && !!Q.v[+v.toFixed(6)]; }
+  // Bild-Texte mit Lösungszahlen durch „?“ ersetzen; liefert die verdeckten <text>-Elemente (alter Inhalt in data-msa-loes)
+  function verdeckeIn(wurzel, aufgabe){
+    var Q = zahlen(aufgabe), tx = wurzel.querySelectorAll("svg text"), versteckt = [];
+    // Achsen/Skalen bleiben sichtbar: Bereiche „0 … 10“ und Reihen aus ≥ 3 nackten Zahlen (Messbecher, Podest, Zahlenschloss)
+    var nackt = Array.prototype.filter.call(tx, function(t){ return /^\s*\d+\s*[a-zA-Zμ²³]*\s*$/.test(t.textContent || ""); });
+    var skala = nackt.length >= 3;
+    Array.prototype.forEach.call(tx, function(t){
+      var s = t.textContent || "", m = s.match(/\d[\d.,  ]*\d|\d/g);
+      if(!m) return;
+      if(/…/.test(s) || /^\s*1\s*[a-zA-Zμ²³]+\s*$/.test(s) || /^\s*(\d\s+){3,}\d\s*$/.test(s)) return;
+      if(skala && nackt.indexOf(t) >= 0) return;
+      if(m.some(function(z){ return !gegeben(z, Q); })){ t.setAttribute("data-msa-loes", s); t.textContent = "?"; t.classList.add("msa-verdeckt"); t.style.fill = "#94a3b8"; versteckt.push(t); }
+    });
+    return versteckt;
+  }
   function verdecken(ov, L){
     ov.querySelectorAll(".msa-bsp").forEach(function(box, i){
-      var e = L[i]; if(!e) return;
-      var Q = zahlen(e[0] + " " + e[1]);
-      var tx = box.querySelectorAll(".msa-bild text");
-      var versteckt = [];
-      // Achsen/Skalen bleiben sichtbar: Bereiche „0 … 10“ und Reihen aus ≥ 3 nackten Zahlen (Messbecher, Podest, Zahlenschloss)
-      var nackt = Array.prototype.filter.call(tx, function(t){ return /^\s*\d+\s*[a-zA-Zμ²³]*\s*$/.test(t.textContent || ""); });
-      var skala = nackt.length >= 3;
-      Array.prototype.forEach.call(tx, function(t){
-        var s = t.textContent || "", m = s.match(/\d[\d.,  ]*\d|\d/g);
-        if(!m) return;
-        if(/…/.test(s) || /^\s*1\s*[a-zA-Zμ²³]+\s*$/.test(s) || /^\s*(\d\s+){3,}\d\s*$/.test(s)) return;
-        if(skala && nackt.indexOf(t) >= 0) return;
-        if(m.some(function(z){ return !gegeben(z, Q); })){ t.setAttribute("data-msa-loes", s); t.textContent = "?"; t.classList.add("msa-verdeckt"); versteckt.push(t); }
-      });
+      var e = L[i], bild = box.querySelector(".msa-bild"); if(!e || !bild) return;
+      var versteckt = verdeckeIn(bild, e[0] + " " + e[1]);
       var det = box.querySelector("details");
       if(versteckt.length && det) det.addEventListener("toggle", function(){
-        versteckt.forEach(function(t){ var o = det.open; t.textContent = o ? t.getAttribute("data-msa-loes") : "?"; t.classList.toggle("msa-verdeckt", !o); });
+        versteckt.forEach(function(t){ var o = det.open; t.textContent = o ? t.getAttribute("data-msa-loes") : "?"; t.classList.toggle("msa-verdeckt", !o); t.style.fill = o ? "" : "#94a3b8"; });
       });
     });
   }
@@ -123,8 +126,7 @@ var MS_ALLTAG = (function(){
     ".msa-bsp summary{cursor:pointer;color:#1565c0;font-weight:700;font-size:15px;margin-top:4px}" +
     ".msa-bsp details p{background:#f4f8ff;border-radius:8px;padding:6px 8px;font-size:15px}" +
     ".msa-lbild{margin:6px 0;text-align:center}.msa-lbild svg{max-width:100%;height:auto}" +
-    ".msa-bild text.msa-verdeckt{fill:#94a3b8 !important}" +
     ".msa-los{margin-top:6px;font:700 14px system-ui,sans-serif;padding:7px 14px;border-radius:999px;border:0;background:#1565c0;color:#ffffff;cursor:pointer}";
   document.head.appendChild(css);
-  return { einbauen: einbauen, sprache: sprache, schliessen: schliessen, lang: function(){ return lang; }, boxen: function(){ return boxen; }, zeigen: zeigen };
+  return { verdeckeIn: verdeckeIn, einbauen: einbauen, sprache: sprache, schliessen: schliessen, lang: function(){ return lang; }, boxen: function(){ return boxen; }, zeigen: zeigen };
 })();
