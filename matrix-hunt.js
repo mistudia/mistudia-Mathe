@@ -23,7 +23,9 @@
 //   onCorrect(n)   richtige Antworten melden (Spiele-Freischaltung / Tagesziel)
 //   board          { scopes: ["grp","global","me"], grpLabel(), submit(o) → Promise, top(scope, o) → Promise<[{name, score, me}]> } (optional)
 //   night()        true = Nachtmodus
-//   say(text, cell) richtige Lösung vorlesen (01.12.: nach jeder Antwort, abschaltbar über den Lautsprecher-Knopf)
+//   say(text, cell) richtige Lösung vorlesen (01.12.: nach jeder Antwort, abschaltbar über den Lautsprecher-Knopf);
+//                  cell.sayQ = Aufgabe, die beim Erscheinen vorgelesen wird; cell.say = vorgelesene Lösung (sonst answer)
+//   errSound()     eigener Fehlerton (sonst ein kurzer erzeugter Doppelton)
 //   sync           { pull() → Promise<bundle|null>, push(bundle) → Promise } (optional, 01.12.: Rekorde, „Ich“-Verlauf
 //                  und Fehler-Matrix mit dem Konto abgleichen – SQL matrix_hunt.sql: get/save_matrix_hunt_sync)
 // ============================================================
@@ -136,6 +138,7 @@
   }
   var actx = null;
   function errSound(){
+    if(cfg && cfg.errSound){ try { cfg.errSound(); return; } catch(e){} }   // z. B. Konjugation: derselbe Ton wie Multiple Choice
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if(actx.state === "suspended") actx.resume();
@@ -287,6 +290,8 @@
     G.opts = opts;
     render();
     startTick();
+    // 🆕 01.12.2026: Aufgabe vorlesen, falls das Spiel eine Vorlese-Fassung liefert (Einmaleins: „7 mal 8“)
+    if(c.sayQ && spkOn() && cfg.say){ try { if(window.speechSynthesis) speechSynthesis.cancel(); cfg.say(c.sayQ, c); } catch(e){} }
   }
   function cellHtml(c){
     var txt = c.st === "ok" || c.st === "bad" ? c.answer : (c.st === "cur" ? "?" : "·");

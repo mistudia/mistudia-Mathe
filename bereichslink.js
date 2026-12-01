@@ -46,13 +46,15 @@
   }
   // Aufgabe aus dem Link übernehmen (einmal, nachdem die Kachel ihre eigene Startaufgabe gebaut hat)
   var aufgRoh = null; try { aufgRoh = new URLSearchParams(location.search).get("aufg"); } catch(e){}
+  function linkFertig(){ setTimeout(function(){ if(typeof window.msLinkLoadDone === "function") window.msLinkLoadDone(); }, 150); }   // Lade-Abdeckung (sprache-url.js) weg
   function aufgAnwenden(){
     if(!aufgRoh) return;
-    var H = aufgHandler(); if(!H) return;
+    var H = aufgHandler(); if(!H){ aufgRoh = null; linkFertig(); return; }
     var o = null; try { o = unb64(aufgRoh); } catch(e){}
     aufgRoh = null;
     try { var sp = new URLSearchParams(location.search); sp.delete("aufg"); history.replaceState(history.state, "", location.pathname + (sp.toString() ? "?" + sp.toString() : "") + location.hash); } catch(e){}
     if(o) try { H.set(o); } catch(e){}
+    linkFertig();
   }
   function start(){ vonAdresse(); setTimeout(vonAdresse, 400); setTimeout(aufgAnwenden, 700); }
   if(document.readyState === "complete") start(); else window.addEventListener("load", start);
