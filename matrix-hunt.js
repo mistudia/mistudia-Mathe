@@ -12,7 +12,8 @@
 //   ui()           Menüsprache (de en es zh fr ru ar ja pt)
 //   title          Untertitel, z. B. "Konjugation"
 //   variant()      { key, label }        (Bestenliste getrennt nach key; label z. B. "Spanisch · Indefinido")
-//   newRound(weak) → Quelle mit next() → Matrix { name, rows[], cols[], cells[{ r, c, ask, answer, pool[] }] } oder null
+//   newRound(weak) → Quelle mit next() → Matrix { name, rows[], cols[], cells[{ r, c, ask, answer, pool[], pool2[] }] } oder null
+//                  (pool = Vorschläge; pool2 = nur zum Auffüllen, falls pool keine 3 verschiedenen falschen liefert)
 //   check(input, answer)  → true/false (Tippen)
 //   compact        true = Matrix nur als Farbfelder (Einmaleins 10×10)
 //   askBig         true = Frage groß ("7 · 8 = ?")
@@ -241,7 +242,8 @@
     var opts = [];
     if(G.mode === "choice"){
       var seen = {}; seen[String(c.answer).toLowerCase()] = 1; opts = [c.answer];
-      shuffle((c.pool || []).slice()).forEach(function(p){ var k = String(p).toLowerCase(); if(opts.length < 4 && !seen[k] && p){ seen[k] = 1; opts.push(p); } });
+      // zuerst pool, erst wenn das nicht für 4 reicht pool2 (z. B. Konjugation: andere als die gewählten Zeitformen)
+      [c.pool, c.pool2].forEach(function(pl){ shuffle((pl || []).slice()).forEach(function(p){ var k = String(p).toLowerCase(); if(opts.length < 4 && !seen[k] && p){ seen[k] = 1; opts.push(p); } }); });
       shuffle(opts);
     }
     G.opts = opts;
