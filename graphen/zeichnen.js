@@ -45,9 +45,12 @@
       while(xs.length > 5) xs.splice(zuf(0, xs.length - 1), 1);
       var r0 = Bz.div(B(-tt), m), nst = r0.d === 1 && Math.abs(r0.n) <= 6 ? [r0.n] : [];
       if(Math.random() < 0.6 && !nst.length) continue;   // meist eine Aufgabe mit ganzzahliger Nullstelle
-      return { typ: "lin", p: FK.trim([B(tt), m]), xs: xs, nst: nst, m: m, t: tt,
-        rech: function(x){ return bt(m) + " · (" + zt(x) + ")" + (tt === 0 ? "" : tt > 0 ? " + " + tt : " " + M + " " + (-tt)); } };
+      return machLin(m, tt, xs, nst);
     }
+  }
+  function machLin(m, tt, xs, nst){
+    return { typ: "lin", p: FK.trim([B(tt), m]), xs: xs, nst: nst, m: m, t: tt,
+      rech: function(x){ return bt(m) + " · (" + zt(x) + ")" + (tt === 0 ? "" : tt > 0 ? " + " + tt : " " + M + " " + (-tt)); } };
   }
   function parabel(){
     for(var n = 0; n < 300; n++){
@@ -55,25 +58,33 @@
       var d = zuf(-2, 2), e = a.n > 0 ? zuf(-5, 1) : zuf(-1, 5), sch = a.d === 2 ? 2 : 1, xs = [];
       for(var k = -2; k <= 2; k++){ var x = d + k * sch, y = Bz.add(Bz.mul(a, B((x - d) * (x - d))), B(e)); if(Math.abs(x) <= 6 && y.d === 1 && Math.abs(y.n) <= 6) xs.push(x); }
       if(xs.length < 5) continue;
-      // a·(x − d)² + e  =  a·x² − 2ad·x + (a·d² + e)
-      var p = FK.trim([Bz.add(Bz.mul(a, B(d * d)), B(e)), Bz.mul(a, B(-2 * d)), a]);
-      var q = Bz.div(B(-e), a), nst = [], wq = q.d === 1 && q.n >= 0 ? Math.round(Math.sqrt(q.n)) : -1;
-      if(wq >= 0 && wq * wq === q.n){ nst = wq === 0 ? [d] : [d - wq, d + wq]; if(nst.some(function(r){ return Math.abs(r) > 6; })) nst = []; }
-      if(Math.random() < 0.6 && !nst.length) continue;
-      return { typ: "par", p: p, xs: xs, nst: nst, a: a, d: d, e: e, q: q, wq: wq,
-        rech: function(x){ var at = bt(a); return (at === "1" ? "" : at === M + "1" ? M : at + " · ") + "(" + zt(x) + (d === 0 ? "" : d > 0 ? " " + M + " " + d : " + " + (-d)) + ")²" + (e === 0 ? "" : e > 0 ? " + " + e : " " + M + " " + (-e)); } };
+      var P = machPar(a, d, e, xs);
+      if(Math.random() < 0.6 && !P.nst.length) continue;
+      return P;
     }
+  }
+  function machPar(a, d, e, xs){
+    // a·(x − d)² + e  =  a·x² − 2ad·x + (a·d² + e)
+    var p = FK.trim([Bz.add(Bz.mul(a, B(d * d)), B(e)), Bz.mul(a, B(-2 * d)), a]);
+    var q = Bz.div(B(-e), a), nst = [], wq = q.d === 1 && q.n >= 0 ? Math.round(Math.sqrt(q.n)) : -1;
+    if(wq >= 0 && wq * wq === q.n){ nst = wq === 0 ? [d] : [d - wq, d + wq]; if(nst.some(function(r){ return Math.abs(r) > 6; })) nst = []; }
+    return { typ: "par", p: p, xs: xs, nst: nst, a: a, d: d, e: e, q: q, wq: wq,
+      rech: function(x){ var at = bt(a); return (at === "1" ? "" : at === M + "1" ? M : at + " · ") + "(" + zt(x) + (d === 0 ? "" : d > 0 ? " " + M + " " + d : " + " + (-d)) + ")²" + (e === 0 ? "" : e > 0 ? " + " + e : " " + M + " " + (-e)); } };
   }
   var art = "mix", A = null, punkte = 0, anzahl = 0, xVor = false;
   try { xVor = localStorage.getItem("msGzXvor") === "1"; } catch(e){}
   window.MS_GZ_TEST = function(){ return A; };
-  function neu(){
+  // 🆕 01.12.2026 (Wunsch Markus): geteilte Links enthalten die Aufgabe (bereichslink.js, ?aufg=…) – Schüler bekommen dieselbe Funktion
+  function neu(fix){
+    if(!fix || !fix.typ) fix = null;
+    if(fix){ xVor = !!fix.vor; var cbV = $("zXvor"); if(cbV) cbV.checked = xVor; }
     var zi = $("zIntro"); if(zi) zi.textContent = t(xVor ? "intro" : "introS");
-    A = art === "lin" ? gerade() : art === "par" ? parabel() : (Math.random() < 0.5 ? gerade() : parabel());
+    if(fix) A = fix.typ === "lin" ? machLin(B(fix.m[0], fix.m[1]), fix.t, fix.xs, fix.nst || []) : machPar(B(fix.a[0], fix.a[1]), fix.d, fix.e, fix.xs);
+    else A = art === "lin" ? gerade() : art === "par" ? parabel() : (Math.random() < 0.5 ? gerade() : parabel());
     A.ys = A.xs.map(function(x){ return Math.round(FK.wertN(A.p, x)); });
     A.vor = xVor;   // x-Werte vorgegeben?
     // Spalten: frei/vorgegeben (x gegeben oder selbst gewählt) + Nullstellen-Spalten (y = 0 gegeben, x gesucht)
-    A.nullS = A.nst.length && (A.vor ? Math.random() < 0.7 : Math.random() < 0.6);
+    A.nullS = fix ? !!(fix.nullS && A.nst.length) : A.nst.length && (A.vor ? Math.random() < 0.7 : Math.random() < 0.6);
     var nFrei = A.typ === "lin" ? 4 : 5;
     A.sp = [];
     if(A.vor){ A.xs.forEach(function(x, i){ if(A.nullS && A.nst.indexOf(x) >= 0) return; A.sp.push({ gx: true, x: x, y: A.ys[i] }); }); }
@@ -229,6 +240,20 @@
     $("zH").textContent = t("h"); $("zIntro").textContent = t(xVor ? "intro" : "introS"); if($("zLoes")) $("zLoes").textContent = t("loes"); $("zPr").textContent = t("pruef"); $("zNeu").textContent = t("neu");
     wahlKnoepfe(); if(A) bauen();
   }
+  (window.MS_AUFG = window.MS_AUFG || {}).zeichnen = {
+    get: function(){ if(!A) return null;
+      return A.typ === "lin" ? { typ: "lin", m: [A.m.n, A.m.d], t: A.t, xs: A.xs, nst: A.nst, nullS: !!A.nullS, vor: !!A.vor }
+                             : { typ: "par", a: [A.a.n, A.a.d], d: A.d, e: A.e, xs: A.xs, nullS: !!A.nullS, vor: !!A.vor }; },
+    set: function(o){
+      // Daten kommen aus dem Link: nur kleine ganze Zahlen zulassen
+      var gz = function(v, m){ return typeof v === "number" && Math.round(v) === v && Math.abs(v) <= m; };
+      var liste = function(L){ return Array.isArray(L) && L.length <= 8 && L.every(function(v){ return gz(v, 6); }); };
+      if(!o || !/^(lin|par)$/.test(o.typ) || !liste(o.xs) || o.xs.length < 2) return;
+      if(o.typ === "lin" && !(Array.isArray(o.m) && gz(o.m[0], 12) && gz(o.m[1], 12) && o.m[0] !== 0 && o.m[1] > 0 && gz(o.t, 12) && liste(o.nst || []))) return;
+      if(o.typ === "par" && !(Array.isArray(o.a) && gz(o.a[0], 12) && gz(o.a[1], 12) && o.a[0] !== 0 && o.a[1] > 0 && gz(o.d, 6) && gz(o.e, 12))) return;
+      zeigeTab("zeichnen"); neu(o);
+    }
+  };
   function start(){
     document.querySelectorAll("#gTabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
     $("zSvg").addEventListener("click", tippen);
@@ -236,7 +261,7 @@
     var lk = document.createElement("button"); lk.type = "button"; lk.id = "zLoes"; lk.className = "knopf hell"; lk.style.marginInlineStart = "8px";
     $("zPr").insertAdjacentElement("afterend", lk); lk.addEventListener("click", loesungZeigen);
     $("zPr").parentElement.setAttribute("data-noloes", ""); $("zPr").parentElement.setAttribute("data-noleer", "");
-    $("zNeu").addEventListener("click", neu);
+    $("zNeu").addEventListener("click", function(){ neu(); });
     new MutationObserver(texte).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     texte();
     zeigeTab(/^#zeichnen/.test(location.hash) ? "zeichnen" : "ablesen");

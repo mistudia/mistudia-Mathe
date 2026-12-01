@@ -44,14 +44,42 @@
     var el = document.getElementById(h);
     if(el && el.getBoundingClientRect().top > window.innerHeight) el.scrollIntoView({ block: "start" });
   }
-  function start(){ vonAdresse(); setTimeout(vonAdresse, 400); }
+  // Aufgabe aus dem Link übernehmen (einmal, nachdem die Kachel ihre eigene Startaufgabe gebaut hat)
+  var aufgRoh = null; try { aufgRoh = new URLSearchParams(location.search).get("aufg"); } catch(e){}
+  function aufgAnwenden(){
+    if(!aufgRoh) return;
+    var H = aufgHandler(); if(!H) return;
+    var o = null; try { o = unb64(aufgRoh); } catch(e){}
+    aufgRoh = null;
+    try { var sp = new URLSearchParams(location.search); sp.delete("aufg"); history.replaceState(history.state, "", location.pathname + (sp.toString() ? "?" + sp.toString() : "") + location.hash); } catch(e){}
+    if(o) try { H.set(o); } catch(e){}
+  }
+  function start(){ vonAdresse(); setTimeout(vonAdresse, 400); setTimeout(aufgAnwenden, 700); }
   if(document.readyState === "complete") start(); else window.addEventListener("load", start);
   window.addEventListener("hashchange", vonAdresse);
 
   // ---------- 2) Link-Knopf ----------
+  // 🆕 01.12.2026 (Wunsch Markus): die aktuelle Aufgabe mit in den Link nehmen, damit Schüler genau dieselbe bekommen.
+  // Kacheln melden sich mit window.MS_AUFG[reitername] = { get(): Objekt, set(Objekt) } an ("" = ganze Seite).
+  function aufgHandler(){
+    var A = window.MS_AUFG || {}, h = "";
+    try { h = decodeURIComponent((location.hash || "").slice(1)); } catch(e){}
+    if(A[h] || A[""]) return A[h] || A[""];
+    // Seiten mit einem Funktions-Eingabefeld (#form/#eingabe: linear, quadratisch, polynom …): die eingegebene Funktion mitnehmen
+    var f = document.getElementById("form"), e = document.getElementById("eingabe");
+    if(f && e && e.tagName === "INPUT") return {
+      get: function(){ var v = e.value.trim(); return v ? { eingabe: v.slice(0, 200) } : null; },
+      set: function(o){ if(!o || typeof o.eingabe !== "string") return; e.value = o.eingabe.slice(0, 200); e.dispatchEvent(new Event("input", { bubbles: true }));
+        if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true })); }
+    };
+    return null;
+  }
+  function b64(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function unb64(s){ s = s.replace(/-/g, "+").replace(/_/g, "/"); while(s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
   function linkJetzt(){
     var l = sprache(), sp = new URLSearchParams(location.search);
-    sp.set("lang", l);
+    sp.set("lang", l); sp.delete("aufg");
+    var H = aufgHandler(); if(H){ try { var o = H.get(); if(o) sp.set("aufg", b64(o)); } catch(e){} }
     return location.origin + location.pathname + "?" + sp.toString() + (location.hash || "");
   }
   function hinweis(text){

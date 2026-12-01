@@ -413,9 +413,14 @@ var FK = (function(){
     var ylo = Math.min.apply(null, yWicht.concat([0])), yhi = Math.max.apply(null, yWicht.concat([0]));
     var hgt = Math.max(yhi - ylo, 4), ypad = hgt * 0.3 + 1;
     var y0 = ylo - ypad, y1 = yhi + ypad;
-    // Seitenverhältnis grob angleichen, damit nichts extrem verzerrt
-    var r = this.svg.getBoundingClientRect(), asp = (r.height || 400) / (r.width || 600);
-    if((y1 - y0) < (x1 - x0) * asp * 0.5){ var m = (y0 + y1) / 2, hh = (x1 - x0) * asp * 0.5; y0 = m - hh / 2; y1 = m + hh / 2; }
+    // 🆕 01.12.2026 (Wunsch Markus): x und y gleich skalieren (1 Kästchen = 1 Kästchen), solange das ohne Not geht –
+    // nur wenn die beiden Bereiche sehr verschieden sind (Faktor > 4), bleibt die Achse mit dem großen Bereich gestaucht.
+    var r = this.svg.getBoundingClientRect(), pw = r.width || 600, ph = r.height || 400;
+    var ux = (x1 - x0) / pw, uy = (y1 - y0) / ph;
+    if(Math.max(ux, uy) / Math.min(ux, uy) <= 4){
+      var u = Math.max(ux, uy), mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+      x0 = mx - u * pw / 2; x1 = mx + u * pw / 2; y0 = my - u * ph / 2; y1 = my + u * ph / 2;
+    } else if((y1 - y0) < (x1 - x0) * (ph / pw) * 0.5){ var m = (y0 + y1) / 2, hh = (x1 - x0) * (ph / pw) * 0.5; y0 = m - hh / 2; y1 = m + hh / 2; }
     this.v = { x0: x0, x1: x1, y0: y0, y1: y1 };
   };
   function schoen(spanne, ziel){
@@ -434,6 +439,9 @@ var FK = (function(){
     var defs = E("defs", {}), cp = E("clipPath", { id: "fkClip" }); cp.appendChild(E("rect", { x: 0, y: 0, width: W, height: H })); defs.appendChild(cp); svg.appendChild(defs);
     // Gitter
     var gx = schoen(v.x1 - v.x0, W / 70), gy = schoen(v.y1 - v.y0, H / 55);
+    // 🆕 01.12.2026: bei gleicher Skalierung auch gleiche Gitterweite (sonst wirken die Achsen verschieden)
+    var ux0 = (v.x1 - v.x0) / W, uy0 = (v.y1 - v.y0) / H;
+    if(Math.abs(ux0 - uy0) <= 0.02 * ux0) gy = gx;
     var g = E("g", { "font-size": 12, fill: "#333", "font-family": "system-ui, sans-serif" });
     for(var x = Math.ceil(v.x0 / gx) * gx; x <= v.x1; x += gx){
       var px = X(x); g.appendChild(E("line", { x1: px, y1: 0, x2: px, y2: H, stroke: "#e2e8f0" }));
