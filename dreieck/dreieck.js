@@ -516,13 +516,86 @@
     var feld = document.getElementById("feldbox"), fe = document.getElementById("feld");
     feld.hidden = false; feld.classList.remove("breit"); fe.setAttribute("inputmode", "decimal");
     var v = massWertJetzt(m); fe.value = zahl(v, m.art === "l" ? 1 : 0);
+    feld.hidden = true; // Eingabe jetzt direkt am Maß (massPop)
     feldTexte(); zeichne(); hinweis();
-    try{ fe.focus(); fe.select(); }catch(e){}
+    massPopOeffnen(massEdit);
   }
   function feldZurueck(){
     var feld = document.getElementById("feldbox"), fe = document.getElementById("feld");
     feld.hidden = !FELD[tool]; fe.setAttribute("inputmode", tool === "text" ? "text" : "decimal");
     feld.classList.toggle("breit", tool === "text" || tool === "rechteck"); fe.value = ""; feldTexte();
+  }
+  // 🆕 01.12.2026 (Wunsch Markus): Bemaßung benutzerfreundlicher – statt orangem Kreis wird die Strecke bzw. der Winkel
+  // selbst markiert, das Maß bekommt ein farbiges Schild, und direkt daneben öffnet sich ein kleines Eingabefeld mit − / +.
+  function gleichesMass(a, b){
+    if(!a || !b || a.art !== b.art) return false;
+    if(a.art === "l") return (gleichP(a.P, b.P) && gleichP(a.Q, b.Q)) || (gleichP(a.P, b.Q) && gleichP(a.Q, b.P));
+    return gleichP(a.V, b.V) && ((gleichP(a.P1, b.P1) && gleichP(a.P2, b.P2)) || (gleichP(a.P1, b.P2) && gleichP(a.P2, b.P1)));
+  }
+  function massHervorheben(k){
+    var klickbar = tool === "auswahl" || tool === "bemassung" || tool === "messen";
+    massLabels.forEach(function(m){ if(m.el && klickbar) m.el.classList.add("massklick"); });
+    var m = massEdit && massLabels.filter(function(x){ return gleichesMass(x, massEdit); })[0];
+    if(!massEdit){ massPopZu(); return; }
+    if(m) massEdit.el = m.el, massEdit.x = m.x, massEdit.y = m.y;
+    var vorn = svg.firstChild;
+    if(massEdit.art === "l"){
+      svg.insertBefore(el("line", { x1: massEdit.P.x, y1: massEdit.P.y, x2: massEdit.Q.x, y2: massEdit.Q.y, "class": "massmark", "vector-effect": "non-scaling-stroke" }), vorn);
+    } else {
+      var V = massEdit.V, a1 = Math.atan2(massEdit.P1.y - V.y, massEdit.P1.x - V.x), a2 = Math.atan2(massEdit.P2.y - V.y, massEdit.P2.x - V.x), w = a2 - a1, R = 30 * k;
+      while(w > Math.PI) w -= 2 * Math.PI; while(w <= -Math.PI) w += 2 * Math.PI;
+      svg.insertBefore(el("path", { d: "M" + V.x + " " + V.y + "L" + (V.x + R * Math.cos(a1)) + " " + (V.y + R * Math.sin(a1)) + "A" + R + " " + R + " 0 0 " + (w > 0 ? 1 : 0) + " " + (V.x + R * Math.cos(a2)) + " " + (V.y + R * Math.sin(a2)) + "Z", "class": "masssektor" }), vorn);
+    }
+    if(m && m.el){
+      try{ var bb = m.el.getBBox(), pd = 4 * k;
+        m.el.parentNode.insertBefore(el("rect", { x: bb.x - pd, y: bb.y - pd * 0.6, width: bb.width + 2 * pd, height: bb.height + 1.2 * pd, rx: 5 * k, "class": "massschild" }), m.el);
+        m.el.classList.add("massaktiv");
+      }catch(e){}
+    }
+    massPopSetzen();
+  }
+  var massPop = null;
+  function massPopBauen(){
+    if(massPop) return massPop;
+    massPop = document.createElement("div"); massPop.className = "masspop"; massPop.hidden = true;
+    massPop.innerHTML = '<div class="mp-kopf"></div><div class="mp-zeile"><button type="button" class="mp-minus" aria-label="−">−</button><input class="mp-feld" type="text" inputmode="decimal" autocomplete="off"><span class="mp-einheit"></span><button type="button" class="mp-plus" aria-label="+">+</button></div><div class="mp-zeile"><button type="button" class="mp-ok"></button><button type="button" class="mp-zu" aria-label="✕">✕</button></div>';
+    document.body.appendChild(massPop);
+    var fe = massPop.querySelector(".mp-feld");
+    var schritt = function(r){ var v = parseFloat(String(fe.value).replace(",", ".")) || 0, st = massEdit && massEdit.art === "w" ? 1 : 0.1; v = Math.max(st, Math.round((v + r * st) / st) * st); fe.value = zahl(v, st < 1 ? 1 : 0); fe.focus(); };
+    massPop.querySelector(".mp-minus").addEventListener("click", function(){ schritt(-1); });
+    massPop.querySelector(".mp-plus").addEventListener("click", function(){ schritt(1); });
+    massPop.querySelector(".mp-ok").addEventListener("click", function(){ document.getElementById("feld").value = fe.value; massUebernehmen(); });
+    massPop.querySelector(".mp-zu").addEventListener("click", massSchliessen);
+    fe.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); document.getElementById("feld").value = fe.value; massUebernehmen(); }
+      else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); massSchliessen(); }
+      else if(e.key === "ArrowUp"){ e.preventDefault(); schritt(1); } else if(e.key === "ArrowDown"){ e.preventDefault(); schritt(-1); }
+    });
+    window.addEventListener("scroll", function(){ if(massEdit) massPopSetzen(); }, true);
+    window.addEventListener("resize", function(){ if(massEdit) massPopSetzen(); });
+    return massPop;
+  }
+  function massPopZu(){ if(massPop) massPop.hidden = true; }
+  function massPopSetzen(){
+    var P = massPopBauen(); if(!massEdit) return;
+    var m = massEdit, ctm = svg.getScreenCTM(); if(!ctm) return;
+    var pt = svg.createSVGPoint(); pt.x = m.x; pt.y = m.y; pt = pt.matrixTransform(ctm);
+    var rs = svg.getBoundingClientRect();
+    P.hidden = !(pt.x >= rs.left - 20 && pt.x <= rs.right + 20 && pt.y >= rs.top - 20 && pt.y <= rs.bottom + 20);
+    var w = P.offsetWidth || 220, h = P.offsetHeight || 110;
+    var x = Math.max(8, Math.min(window.innerWidth - w - 8, pt.x - w / 2));
+    var y = pt.y + 22; if(y + h > window.innerHeight - 8) y = pt.y - h - 22;
+    P.style.left = x + "px"; P.style.top = Math.max(8, y) + "px";
+  }
+  function massPopOeffnen(m){
+    var P = massPopBauen(), fe = P.querySelector(".mp-feld");
+    var name = m.el ? String(m.el.textContent).split("=")[0].trim() : "";
+    P.querySelector(".mp-kopf").textContent = (name && /=/.test(m.el.textContent) ? name + " – " : "") + t("massWert");
+    P.querySelector(".mp-einheit").textContent = m.art === "w" ? "°" : "cm";
+    P.querySelector(".mp-ok").textContent = "✓ " + t("uebernehmen");
+    fe.value = document.getElementById("feld").value;
+    P.hidden = false; massPopSetzen();
+    setTimeout(function(){ try{ fe.focus(); fe.select(); }catch(e){} }, 30);
   }
   function massSchliessen(){ massEdit = null; feldZurueck(); zeichne(); hinweis(); }
   function massUebernehmen(){
@@ -657,13 +730,13 @@
         [[1, 2, "a"], [0, 2, "b"], [0, 1, "c"]].forEach(function(s){
           var p = d0.P[s[0]], q = d0.P[s[1]], cx = (p.x + q.x) / 2, cy = (p.y + q.y) / 2, ox = cx - mx, oy = cy - my, o = Math.hypot(ox, oy) || 1;
           svg.appendChild(text(cx + ox / o * 16 * k, cy + oy / o * 16 * k + 5 * k, s[2] + " = " + cm(d0[s[2]]) + " cm", "mass", 13));
-          massLabels.push({ x: cx + ox / o * 16 * k, y: cy + oy / o * 16 * k, art: "l", P: { x: p.x, y: p.y }, Q: { x: q.x, y: q.y } });
+          massLabels.push({ el: svg.lastChild, x: cx + ox / o * 16 * k, y: cy + oy / o * 16 * k, art: "l", P: { x: p.x, y: p.y }, Q: { x: q.x, y: q.y } });
         });
         [["al", 0, "α"], ["be", 1, "β"], ["ga", 2, "γ"]].forEach(function(w){
           var p = d0.P[w[1]], ox = mx - p.x, oy = my - p.y, o = Math.hypot(ox, oy) || 1;
           svg.appendChild(text(p.x + ox / o * 38 * k, p.y + oy / o * 38 * k + 5 * k, w[2] + " = " + grad(d0[w[0]]) + "°", "mass winkel", 13));
           var q1w = d0.P[(w[1] + 1) % 3], q2w = d0.P[(w[1] + 2) % 3];
-          massLabels.push({ x: p.x + ox / o * 38 * k, y: p.y + oy / o * 38 * k, art: "w", V: { x: p.x, y: p.y }, P1: { x: q1w.x, y: q1w.y }, P2: { x: q2w.x, y: q2w.y } });
+          massLabels.push({ el: svg.lastChild, x: p.x + ox / o * 38 * k, y: p.y + oy / o * 38 * k, art: "w", V: { x: p.x, y: p.y }, P1: { x: q1w.x, y: q1w.y }, P2: { x: q2w.x, y: q2w.y } });
         });
       }
     }
@@ -715,7 +788,7 @@
       g.appendChild(text(nx, ny, p.n, "pname", 17));
       svg.appendChild(g);
     });
-    if(massEdit) svg.appendChild(el("circle", { cx: massEdit.x, cy: massEdit.y, r: 20 * k, "class": "selp", "vector-effect": "non-scaling-stroke" }));
+    massHervorheben(k);
     zeichneGeo();
     vorschau();
     document.getElementById("rueck").disabled = !hist.length; document.getElementById("vor").disabled = !zukunft.length;
@@ -731,7 +804,7 @@
       p += "M" + (bx - ux * pf + nx * pf * 0.4) + " " + (by - uy * pf + ny * pf * 0.4) + "L" + bx + " " + by + "L" + (bx - ux * pf - nx * pf * 0.4) + " " + (by - uy * pf - ny * pf * 0.4);
       svg.appendChild(el("path", { d: p, "class": "bem", "vector-effect": "non-scaling-stroke" }));
       svg.appendChild(text((ax + bx) / 2 + nx * 9 * k, (ay + by) / 2 + ny * 9 * k + 5 * k, cm(L) + " cm", "bemtext", 13));
-      massLabels.push({ x: (ax + bx) / 2 + nx * 9 * k, y: (ay + by) / 2 + ny * 9 * k, art: "l", P: { x: d.x1, y: d.y1 }, Q: { x: d.x2, y: d.y2 } });
+      massLabels.push({ el: svg.lastChild, x: (ax + bx) / 2 + nx * 9 * k, y: (ay + by) / 2 + ny * 9 * k, art: "l", P: { x: d.x1, y: d.y1 }, Q: { x: d.x2, y: d.y2 } });
     } else {
       var a1 = Math.atan2(d.y1 - d.sy, d.x1 - d.sx), a2 = Math.atan2(d.y2 - d.sy, d.x2 - d.sx), w = a2 - a1, R = 26 * k;
       while(w > Math.PI) w -= 2 * Math.PI; while(w <= -Math.PI) w += 2 * Math.PI;
@@ -739,7 +812,7 @@
       svg.appendChild(el("path", { d: p, "class": "bem", "vector-effect": "non-scaling-stroke" }));
       var m = a1 + w / 2;
       svg.appendChild(text(d.sx + (R + 16 * k) * Math.cos(m), d.sy + (R + 16 * k) * Math.sin(m) + 5 * k, grad(Math.abs(w)) + "°", "bemtext", 13));
-      massLabels.push({ x: d.sx + (R + 16 * k) * Math.cos(m), y: d.sy + (R + 16 * k) * Math.sin(m), art: "w", V: { x: d.sx, y: d.sy }, P1: { x: d.x1, y: d.y1 }, P2: { x: d.x2, y: d.y2 } });
+      massLabels.push({ el: svg.lastChild, x: d.sx + (R + 16 * k) * Math.cos(m), y: d.sy + (R + 16 * k) * Math.sin(m), art: "w", V: { x: d.sx, y: d.sy }, P1: { x: d.x1, y: d.y1 }, P2: { x: d.x2, y: d.y2 } });
     }
   }
   function bemMitte(d){
@@ -749,6 +822,35 @@
     var R = 30 / ppm(); return { x: d.sx + R * Math.cos(a1 + w / 2), y: d.sy + R * Math.sin(a1 + w / 2) };
   }
   // Werkzeug-Vorschau (Zirkel, Lineal-Linie, Geodreieck, neue Werkzeuge)
+  // Zirkel als Bild: c = Einstich (Nadel), m = Mine, h = Gelenk, n = Richtung „oben“ (Einheitsvektor), k = 1 Bildschirm-Pixel
+  function zirkelBild(c, m, h, n, k){
+    var g = el("g", { "class": "zirkelbild" });
+    var keil = function(a, b, w1, w2, cls){ // Trapez von a (Breite w1) nach b (Breite w2)
+      var dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, px = -dy / L, py = dx / L;
+      return el("path", { d: "M" + (a.x + px * w1 / 2) + " " + (a.y + py * w1 / 2) + "L" + (b.x + px * w2 / 2) + " " + (b.y + py * w2 / 2) + "L" + (b.x - px * w2 / 2) + " " + (b.y - py * w2 / 2) + "L" + (a.x - px * w1 / 2) + " " + (a.y - py * w1 / 2) + "Z", "class": cls });
+    };
+    var auf = function(a, b, f){ return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; };
+    // Nadel-Schenkel: Metall, unten feine Nadel
+    var n1 = auf(h, c, 0.86);
+    g.appendChild(keil(h, n1, 9 * k, 6 * k, "zk-metall"));
+    g.appendChild(keil(n1, auf(h, c, 0.9), 6 * k, 4.5 * k, "zk-dunkel"));
+    g.appendChild(keil(auf(h, c, 0.9), c, 2 * k, 0.6 * k, "zk-nadel"));
+    // Bleistift-Schenkel: Metall, Halteklammer, gelber Stift, Holzkegel, Mine
+    var p1 = auf(h, m, 0.55), p2 = auf(h, m, 0.62), p3 = auf(h, m, 0.86), p4 = auf(h, m, 0.96);
+    g.appendChild(keil(h, p1, 9 * k, 7 * k, "zk-metall"));
+    g.appendChild(keil(auf(h, m, 0.45), p3, 10 * k, 10 * k, "zk-stift"));
+    g.appendChild(keil(p1, p2, 12 * k, 12 * k, "zk-dunkel"));
+    g.appendChild(keil(p3, p4, 10 * k, 3 * k, "zk-holz"));
+    g.appendChild(keil(p4, m, 3 * k, 0.8 * k, "zk-mine"));
+    // Griff oben und Gelenk
+    var gr = { x: h.x + n.x * 22 * k, y: h.y + n.y * 22 * k };
+    g.appendChild(keil(h, gr, 9 * k, 7 * k, "zk-griff"));
+    for(var i = 1; i <= 3; i++){ var a = auf(h, gr, 0.3 + i * 0.17), qx = -n.y * 3.2 * k, qy = n.x * 3.2 * k;
+      g.appendChild(el("line", { x1: a.x - qx, y1: a.y - qy, x2: a.x + qx, y2: a.y + qy, "class": "zk-rille", "stroke-width": 1.2 * k })); }
+    g.appendChild(el("circle", { cx: h.x, cy: h.y, r: 7.5 * k, "class": "zk-gelenk" }));
+    g.appendChild(el("circle", { cx: h.x, cy: h.y, r: 2.6 * k, "class": "zk-schraube" }));
+    return g;
+  }
   function vorschau(){
     var k = 1 / ppm();
     if(tmp.info){
@@ -812,12 +914,13 @@
         if(tmp.bogen) svg.appendChild(bogenEl({ cx: c.x, cy: c.y, r: r, a0: tmp.bogen.a0, a1: tmp.bogen.a1 }, "bogen vor"));
         // Zirkel: zwei Schenkel mit Gelenk
         var w = tmp.bogen ? tmp.bogen.a1 : (tmp.stift ? Math.atan2(tmp.stift.y - c.y, tmp.stift.x - c.x) : -Math.PI / 4);
-        var sx = c.x + r * Math.cos(w), sy = c.y + r * Math.sin(w), hx = (c.x + sx) / 2 + Math.sin(w) * r * 0.55, hy = (c.y + sy) / 2 - Math.cos(w) * r * 0.55;
-        if(hy > (c.y + sy) / 2){ hx = (c.x + sx) / 2 - Math.sin(w) * r * 0.55; hy = (c.y + sy) / 2 + Math.cos(w) * r * 0.55; }
-        svg.appendChild(el("path", { d: "M" + c.x + " " + c.y + "L" + hx + " " + hy + "L" + sx + " " + sy, "class": "zirkel", "vector-effect": "non-scaling-stroke" }));
-        svg.appendChild(el("circle", { cx: hx, cy: hy, r: 4 * k, "class": "gelenk" }));
-        svg.appendChild(el("circle", { cx: sx, cy: sy, r: 3 * k, "class": "mine" }));
-        svg.appendChild(text(hx + 8 * k, hy - 6 * k, "r = " + cm(r) + " cm", "live", 15));
+        var sx = c.x + r * Math.cos(w), sy = c.y + r * Math.sin(w);
+        // 🆕 01.12.2026: echter Zirkel (Griff, Gelenk, Nadel-Schenkel, Bleistift-Schenkel) statt zweier Striche
+        var Lg = Math.max(r * 0.8, 95 * k), hoehe = Math.sqrt(Math.max(Lg * Lg - r * r / 4, (30 * k) * (30 * k)));
+        var nxz = -Math.sin(w), nyz = Math.cos(w); if(nyz > 0 || (nyz === 0 && nxz > 0)){ nxz = -nxz; nyz = -nyz; } // Gelenk nach oben
+        var hx = (c.x + sx) / 2 + nxz * hoehe, hy = (c.y + sy) / 2 + nyz * hoehe;
+        svg.appendChild(zirkelBild(c, { x: sx, y: sy }, { x: hx, y: hy }, { x: nxz, y: nyz }, k));
+        svg.appendChild(text(hx + 14 * k, hy - 10 * k, "r = " + cm(r) + " cm", "live", 15));
       }
       svg.appendChild(el("circle", { cx: c.x, cy: c.y, r: 3 * k, "class": "einstich" }));
     }
@@ -1225,7 +1328,7 @@
   function optionen(){
     var o = document.getElementById("optionen"), B = [];
     if(tool === "zirkel" && step === 2) B.push(["neuEinstich", t("neuEinstich"), function(){ reset(); zeichne(); hinweis(); }]);
-    if(massEdit){ B.push(["massOk", t("uebernehmen"), massUebernehmen]); B.push(["massAbbr", "✕", massSchliessen]); }
+    // Übernehmen/✕ stehen jetzt im Eingabefeld direkt am Maß
     if(!massEdit && tool === "lineal" && tmp.kette) B.push(["linieEnde", t("linieEnde"), function(){ reset(); zeichne(); hinweis(); }]);
     if(!massEdit && tool === "auswahl" && auswahl && auswahl.lines.length){
       FARBEN.forEach(function(c, i){ B.push(["farbe" + i, "●", function(){ stilSetzen({ c: c }); }, null, t("farbe"), c]); });
@@ -1260,7 +1363,7 @@
       e.addEventListener("click", b[2]); o.appendChild(e);
     });
   }
-  document.getElementById("feld").addEventListener("keydown", function(e){ if(e.key === "Enter" && massEdit){ e.preventDefault(); massUebernehmen(); } else if(e.key === "Escape" && massEdit){ e.preventDefault(); massSchliessen(); } });
+  document.getElementById("feld").addEventListener("keydown", function(e){ if(e.key === "Enter" && massEdit){ e.preventDefault(); massUebernehmen(); } else if(e.key === "Escape" && massEdit){ e.preventDefault(); massSchliessen(); } else if(e.key === "Escape"){ e.preventDefault(); this.blur(); abbrechen(); reset(); if(tool !== "auswahl" && tool !== "hand") waehle("auswahl"); else { zeichne(); hinweis(); } } });
   document.getElementById("feld").addEventListener("input", function(){ if(tool === "zirkel" && step === 2 && feldWert()){ tmp.r = feldWert() * 10; zeichne(); } });
   document.getElementById("rueck").addEventListener("click", rueck);
   document.getElementById("vor").addEventListener("click", vor);
@@ -1287,7 +1390,8 @@
     if(imFeld) return;
     if((e.ctrlKey || e.metaKey) && k === "a"){ e.preventDefault(); if(tool !== "auswahl") waehle("auswahl"); allesWaehlen(); return; }
     if((e.key === "Delete" || e.key === "Backspace") && auswahlZahl()){ e.preventDefault(); auswahlLoeschen(); return; }
-    if(e.key === "Escape"){ massEdit = null; feldZurueck(); abbrechen(); reset(); if(tool === "auswahl") auswahl = null; zeichne(); hinweis(); }
+    // 🆕 01.12.2026: Esc bricht ab UND legt das Zeichenwerkzeug weg (wechselt zu „Auswählen“) – sonst begann der nächste Klick wieder eine Linie
+    if(e.key === "Escape"){ var warMass = !!massEdit; massEdit = null; feldZurueck(); abbrechen(); reset(); if(tool === "auswahl") auswahl = null; if(!warMass && tool !== "auswahl" && tool !== "hand") waehle("auswahl"); else { zeichne(); hinweis(); } }
   });
   window.addEventListener("resize", function(){ zeichne(); });
 

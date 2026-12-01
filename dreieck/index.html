@@ -99,6 +99,34 @@
   .hilfskreis { fill: none; stroke: var(--zirkel); stroke-width: 1; stroke-dasharray: 3 5; opacity: 0.6; }
   .zirkel { fill: none; stroke: var(--zirkel); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
   .gelenk { fill: var(--zirkel); } .mine { fill: #1a2233; } .einstich { fill: var(--zirkel); }
+  /* 01.12.2026: Zirkel als echtes Werkzeug */
+  .zirkelbild { pointer-events: none; }
+  .zk-metall { fill: #cbd5e1; stroke: #475569; stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+  .zk-dunkel { fill: #475569; }
+  .zk-nadel { fill: #1f2937; }
+  .zk-stift { fill: #facc15; stroke: #a16207; stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+  .zk-holz { fill: #f5d0a9; stroke: #a16207; stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+  .zk-mine { fill: #1a2233; }
+  .zk-griff { fill: #334155; }
+  .zk-rille { stroke: #94a3b8; }
+  .zk-gelenk { fill: #1e293b; stroke: #94a3b8; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .zk-schraube { fill: #e2e8f0; }
+  /* 01.12.2026: Bemaßung – klickbare Maße, markierte Strecke/Winkel, Schild, Eingabe am Maß */
+  .massklick { cursor: pointer; }
+  .massklick:hover { text-decoration: underline; }
+  .massmark { stroke: #f59e0b; stroke-width: 10; stroke-linecap: round; opacity: 0.45; }
+  .masssektor { fill: #f59e0b; opacity: 0.35; }
+  .massschild { fill: #fef3c7; stroke: #d97706; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  .massaktiv { fill: #92400e !important; }
+  .masspop { position: fixed; z-index: 50; background: #ffffff; color: #1a2233; border: 2px solid #d97706; border-radius: 14px; padding: 8px 10px; box-shadow: 0 8px 24px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 6px; font-family: system-ui, sans-serif; }
+  .masspop[hidden] { display: none; }
+  .masspop .mp-kopf { font-weight: 800; font-size: 15px; color: #92400e; }
+  .masspop .mp-zeile { display: flex; align-items: center; gap: 6px; }
+  .masspop .mp-feld { width: 84px; font-size: 20px; font-weight: 700; padding: 6px 8px; border: 2px solid #b0b0b8; border-radius: 10px; text-align: center; color: #1a2233; background: #ffffff; }
+  .masspop .mp-einheit { font-weight: 700; font-size: 16px; min-width: 22px; }
+  .masspop button { min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid #b0b0b8; background: #f8fafc; color: #1a2233; font-size: 20px; font-weight: 800; cursor: pointer; }
+  .masspop .mp-ok { flex: 1; background: #16a34a; border-color: #15803d; color: #ffffff; font-size: 16px; }
+  .masspop .mp-zu { background: #ffffff; }
   .punkt path { stroke: #1a2233; stroke-width: 2.4; stroke-linecap: round; fill: none; }
   .pname, .mass, .live { paint-order: stroke; stroke: #ffffff; stroke-linejoin: round; font-family: system-ui, sans-serif; }
   .pname { fill: #1a2233; font-weight: 800; }
