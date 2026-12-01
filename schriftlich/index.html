@@ -76,8 +76,11 @@
     .doppelstrich { height:8px; margin:2px 0; background:linear-gradient(#0000c8 0 2px, transparent 2px 6px, #0000c8 6px 8px); }
     .loesungsweg .doppelstrich { background:linear-gradient(#16a34a 0 2px, transparent 2px 6px, #16a34a 6px 8px); }
     .loesungsweg { display:none; margin-top:7px; padding:7px; border-radius:7px; background:#ecfdf5; }.loesungsweg.sichtbar { display:block; }.loesungsweg .gitterzelle { color:#166534; border-color:#86efac; background:#f0fdf4; }.loesungsweg .strich { background:#16a34a; }
-    .haupt.richtig { background:#dcfce7; } .haupt.falsch { background:#fee2e2; }
-    .merk-mini.richtig { border-color:#16a34a; border-style:solid; background:#dcfce7; } .merk-mini.falsch { border-color:#dc2626; border-style:solid; background:#fee2e2; }
+    /* 01.12.2026: kräftigere Rückmeldung (Wunsch Markus) – vorher #dcfce7/#fee2e2 kaum sichtbar */
+    .haupt.richtig { background:#4ade80 !important; color:#052e16 !important; } .haupt.falsch { background:#f87171 !important; color:#450a0a !important; }
+    .gitterzelle:has(.haupt.richtig) { border:2px solid #15803d !important; background:#4ade80; }
+    .gitterzelle:has(.haupt.falsch) { border:2px solid #b91c1c !important; background:#f87171; }
+    .merk-mini.richtig { border:2px solid #15803d; background:#4ade80; color:#052e16; } .merk-mini.falsch { border:2px solid #b91c1c; background:#f87171; color:#450a0a; }
     [data-pinyin] { position:relative; }
     [data-pinyin]::after { content:attr(data-pinyin); position:absolute; left:50%; bottom:100%; transform:translateX(-50%); margin-bottom:8px; padding:5px 9px; border-radius:6px; background:#1f2937; color:#fff; font-size:12px; font-weight:normal; line-height:1.3; white-space:normal; width:max-content; max-width:240px; text-align:center; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .15s; z-index:50; }
     [data-pinyin]:hover::after, [data-pinyin].zeige-pinyin::after { opacity:1; visibility:visible; }

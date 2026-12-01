@@ -45,10 +45,47 @@ var MS_ALLTAG = (function(){
     });
     ov.innerHTML = h + "</div></div>";
     document.body.appendChild(ov);
+    verdecken(ov, liste(B));
     ov.addEventListener("click", function(ev){ if(ev.target === ov) schliessen(); });
     ov.querySelector(".msa-zu").addEventListener("click", schliessen);
     ov.querySelectorAll(".msa-los").forEach(function(b){ b.addEventListener("click", function(){ var w = B.werte[+b.dataset.i]; schliessen(); B.laden(w); }); });
     ov.querySelector(".msa-zu").focus();
+  }
+  // 🆕 01.12.2026 (Wunsch Markus): In manchen Zeichnungen stand schon das Ergebnis (z. B. Verkehrsschild „3 · 60° = 180°“).
+  // Jede Zahl im Bild, die NICHT in der Aufgabe vorkommt, gilt als Teil der Lösung und wird bis „Lösung zeigen“ durch „?“ ersetzt.
+  function zahlen(s){
+    var out = { d: {}, v: {} };
+    String(s || "").replace(/\d[\d.,  ]*\d|\d/g, function(m){
+      var roh = m.replace(/[  ]/g, ""), dig = roh.replace(/[.,]/g, "").replace(/^0+(?=\d)/, "");
+      out.d[dig] = 1;
+      var v = parseFloat(roh.replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
+      if(!isNaN(v)){ out.v[+v.toFixed(6)] = 1; out.v[+(v / 100).toFixed(6)] = 1; out.v[+(v * 100).toFixed(6)] = 1; }
+      return m;
+    });
+    return out;
+  }
+  function gegeben(z, Q){ if(Q.d[z.replace(/[.,  ]/g, "").replace(/^0+(?=\d)/, "")]) return true; var v = parseFloat(z.replace(/[  ]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return !isNaN(v) && !!Q.v[+v.toFixed(6)]; }
+  function verdecken(ov, L){
+    ov.querySelectorAll(".msa-bsp").forEach(function(box, i){
+      var e = L[i]; if(!e) return;
+      var Q = zahlen(e[0] + " " + e[1]);
+      var tx = box.querySelectorAll(".msa-bild text");
+      var versteckt = [];
+      // Achsen/Skalen bleiben sichtbar: Bereiche „0 … 10“ und Reihen aus ≥ 3 nackten Zahlen (Messbecher, Podest, Zahlenschloss)
+      var nackt = Array.prototype.filter.call(tx, function(t){ return /^\s*\d+\s*[a-zA-Zμ²³]*\s*$/.test(t.textContent || ""); });
+      var skala = nackt.length >= 3;
+      Array.prototype.forEach.call(tx, function(t){
+        var s = t.textContent || "", m = s.match(/\d[\d.,  ]*\d|\d/g);
+        if(!m) return;
+        if(/…/.test(s) || /^\s*1\s*[a-zA-Zμ²³]+\s*$/.test(s) || /^\s*(\d\s+){3,}\d\s*$/.test(s)) return;
+        if(skala && nackt.indexOf(t) >= 0) return;
+        if(m.some(function(z){ return !gegeben(z, Q); })){ t.setAttribute("data-msa-loes", s); t.textContent = "?"; t.classList.add("msa-verdeckt"); versteckt.push(t); }
+      });
+      var det = box.querySelector("details");
+      if(versteckt.length && det) det.addEventListener("toggle", function(){
+        versteckt.forEach(function(t){ var o = det.open; t.textContent = o ? t.getAttribute("data-msa-loes") : "?"; t.classList.toggle("msa-verdeckt", !o); });
+      });
+    });
   }
   // Zeichnungen aus /alltag-bilder.js (Schlüssel = B.bild oder Ordnername der Kachel)
   function bilder(B){ var M = window.MS_ALLTAG_BILD; if(!M) return null; var k = B.bild || (location.pathname.split("/").filter(Boolean)[0] || ""); return M[k] || null; }
@@ -86,6 +123,7 @@ var MS_ALLTAG = (function(){
     ".msa-bsp summary{cursor:pointer;color:#1565c0;font-weight:700;font-size:15px;margin-top:4px}" +
     ".msa-bsp details p{background:#f4f8ff;border-radius:8px;padding:6px 8px;font-size:15px}" +
     ".msa-lbild{margin:6px 0;text-align:center}.msa-lbild svg{max-width:100%;height:auto}" +
+    ".msa-bild text.msa-verdeckt{fill:#94a3b8 !important}" +
     ".msa-los{margin-top:6px;font:700 14px system-ui,sans-serif;padding:7px 14px;border-radius:999px;border:0;background:#1565c0;color:#ffffff;cursor:pointer}";
   document.head.appendChild(css);
   return { einbauen: einbauen, sprache: sprache, schliessen: schliessen, lang: function(){ return lang; }, boxen: function(){ return boxen; }, zeigen: zeigen };
