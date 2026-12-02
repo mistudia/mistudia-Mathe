@@ -421,6 +421,8 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     if(!G) return;
     G.playing = false;
     var old = rec(), isRec = !G.weak && G.pts > old;
+    // 02.12.2026: längste Serie über alle Runden (VocabBoss: Sammel-Elefant „Matrix-Jäger“ ab 25)
+    try { if(G.best > (parseInt(localStorage.getItem("mhBestStreak"), 10) || 0)) localStorage.setItem("mhBestStreak", String(G.best)); } catch(e){}
     if(isRec) try { localStorage.setItem(recKey(), String(G.pts)); } catch(e){}
     var v = cfg.variant(), wk = cfg.weakCount ? cfg.weakCount() : 0;
     var h = '<div class="mh-card"><div class="mh-end-h"><small>' + esc(t("over") + " · " + v.label) + "</small>" +
