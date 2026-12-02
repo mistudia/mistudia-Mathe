@@ -152,6 +152,23 @@ var BA11 = {
     gs_mit: "com ar", gs_ohne: "sem ar (como na Lua)", gs_los: "Largar", gs_unten: "{o}: no chão após {t} s",
     gs_ohneErg: "Sem ar os dois chegam ao mesmo tempo após {t} s – seja qual for o peso.",
     gs_g: "Já agora: porque é que a aceleração da queda se chama g? O g vem da palavra latina gravitas (peso) – em inglês, gravity."
+  },
+  it: {
+    gs_h: "Le cose pesanti cadono più in fretta di quelle leggere?",
+    gs_intro: "Per quasi 2000 anni le persone credettero al greco Aristotele: una pietra due volte più pesante cade due volte più veloce. Galileo ne dubitava. Se abbia davvero lasciato cadere delle sfere dalla Torre pendente di Pisa non è sicuro – sicuro è però il suo ragionamento intelligente.",
+    gs_ged_h: "L’esperimento mentale di Galileo",
+    gs_ged: "Immagina una pietra pesante e una leggera legate insieme con una corda. Se Aristotele avesse ragione, la pietra leggera e lenta frenerebbe quella pesante – insieme sarebbero più lente della pesante da sola. Ma insieme sono ancora più pesanti, quindi dovrebbero cadere più veloci. Le due cose insieme non possono essere vere! La contraddizione sparisce solo se tutte le pietre cadono alla stessa velocità.",
+    gs_warum_h: "Perché cadono alla stessa velocità?",
+    gs_warum: "La Terra tira una sfera pesante più forte di una leggera – doppia massa, doppia forza. Ma una sfera pesante è anche due volte più difficile da mettere in movimento (è «inerte»). Immagina: un adulto tira un carretto pieno con il doppio della forza con cui un bambino tira un carretto vuoto – i due carretti partono esattamente allo stesso modo. Doppia forza per doppia massa significa: stessa accelerazione. Per questo senz’aria tutte le cose ogni secondo diventano più veloci di circa 9,81 m/s.",
+    gs_luft_h: "E perché una piuma cade comunque più lentamente?",
+    gs_luft: "La colpa è dell’aria. Cadendo tutto deve spingere via l’aria davanti a sé – e questo frena. Più grande è la superficie e più leggero l’oggetto, più forte agisce il freno rispetto al suo peso. Un oggetto accelera solo finché freno e peso sono uguali; poi continua a cadere a velocità costante. Un paracadutista senza paracadute arriva a circa 200 km/h, con il paracadute aperto solo a circa 20 km/h, una piuma a pochi km/h.",
+    gs_mond: "Sulla Luna non c’è aria. Nel 1971 l’astronauta David Scott vi lasciò cadere insieme un martello e una piuma di falco – arrivarono a terra esattamente insieme. Galileo aveva ragione!",
+    gs_versuch: "Prova tu: lascia cadere insieme un libro e un foglio di carta piatto – vince il libro. Appallottola la carta – ora sono quasi alla pari. E se metti il foglio piatto sopra il libro, cade insieme al libro, perché il libro gli sposta l’aria.",
+    gs_sim: "Lascia cadere due cose da 10 m d’altezza – con o senza aria:",
+    gs_obj: ["Sfera di ferro (5 kg)", "Pallina da tennis", "Carta appallottolata", "Foglio di carta piatto", "Piuma"],
+    gs_mit: "con aria", gs_ohne: "senz’aria (come sulla Luna)", gs_los: "Lascia cadere", gs_unten: "{o}: a terra dopo {t} s",
+    gs_ohneErg: "Senz’aria entrambi atterrano insieme dopo {t} s – non importa quanto pesano.",
+    gs_g: "A proposito: perché l’accelerazione di gravità si chiama g? La g viene dalla parola latina gravitas (pesantezza). In italiano si dice gravità."
   }
 };
 for(var _l11 in BA11) if(BA[_l11]) for(var _k11 in BA11[_l11]) BA[_l11][_k11] = BA11[_l11][_k11];

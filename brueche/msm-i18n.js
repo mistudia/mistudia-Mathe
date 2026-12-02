@@ -1,4 +1,4 @@
-// Zusätzliche Sprachen fürs Bruchrechnen in der Mathe-App (ru, ar, ja, pt).
+// Zusätzliche Sprachen fürs Bruchrechnen in der Mathe-App (ru, ar, ja, pt, it).
 texte.ru = {
 titel:"Дроби", pruefen:"✓ Проверить", loesung:"💡 Решения", neu:"🔄 Новые дроби",
 leicht:"😊 Легко", mittel:"🧠 Средне", kuerzen:"✂️ Сокращать", gemischt:"🔗 Смешанные", eigene:"✏️ Свои",
@@ -46,6 +46,52 @@ pizzaBtn:"🍕 Pizza", pizzaTitel:"🍕 Frações na pizza", pizzaSchliessen:"�
 pz:{ mul:"Multiplicação", div:"Divisão", add:"Adição", sub:"Subtração", bruch1:"1ª fração", bruch2:"2ª fração", bruch3:"3ª fração",
 gekuerzt1:"1ª simplificada", gekuerzt2:"2ª simplificada", produkt:"Produto", gekuerzt:"simplificada", kehrwert:"Inverso",
 quotient:"Quociente", gleich1:"1ª com mesmo denominador", gleich2:"2ª com mesmo denominador", gleich3:"3ª com mesmo denominador", summe:"Soma", differenz:"Diferença" }
+};
+texte.it = {
+titel:"Frazioni",
+pruefen:"✓ Controlla",
+loesung:"💡 Soluzioni",
+neu:"🔄 Nuove frazioni",
+leicht:"😊 Facile",
+mittel:"🧠 Medio",
+kuerzen:"✂️ Semplificare",
+gemischt:"🔗 Misto",
+eigene:"✏️ Tuoi",
+eigeneRechnen:"▶ Calcola",
+eigeneFehler:"Inserisci numeri interi (denominatore ≥ 1, numeri fino a 999).",
+eigeneNull:"La seconda frazione non può essere 0 (per via della divisione).",
+eigeneHinweis:"Esempio: −1 ½ &amp; ¾ &amp; 2/5",
+drei:"➕ 3ª frazione",
+zuviel:"Troppi pezzi da disegnare",
+
+addition:"Addizione",
+subtraktion:"Sottrazione",
+multiplikation:"Moltiplicazione",
+division:"Divisione",
+
+pizzaBtn:"🍕 Pizza",
+pizzaTitel:"🍕 Rappresentazione a pizza",
+pizzaSchliessen:"Chiudi",
+pz:{
+mul:"Moltiplicazione",
+div:"Divisione",
+add:"Addizione",
+sub:"Sottrazione",
+bruch1:"1ª frazione",
+bruch2:"2ª frazione",
+bruch3:"3ª frazione",
+gekuerzt1:"1ª semplificata",
+gekuerzt2:"2ª semplificata",
+produkt:"Prodotto",
+gekuerzt:"semplificato",
+kehrwert:"Reciproco",
+quotient:"Quoziente",
+gleich1:"1ª con stesso denominatore",
+gleich2:"2ª con stesso denominatore",
+gleich3:"3ª con stesso denominatore",
+summe:"somma",
+differenz:"Differenza"
+}
 };
 window.MS_LANG = {
   hide: ".toolbar:has(> .lang-btn)",

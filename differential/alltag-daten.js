@@ -53,5 +53,11 @@ pt: [
   ["Estrada íngreme", "Uma estrada sobe segundo o perfil h(x) = 0,0005x² (x e h em metros). Qual é a inclinação após 100 m?", "A inclinação é a derivada:\n$h′(x) = 0,001x$\n$h′(100) = 0,001 · 100$\n$= 0,1$\nOu seja, 10 % de inclinação."],
   ["Cercado com 40 m de cerca", "Com 40 m de cerca quer-se um cercado retangular o maior possível. Quanto devem medir os lados?", "Lados x e 20 − x (meio perímetro = 20 m):\n$A(x) = x · (20 − x)$\n$= 20x − x²$\n$A′(x) = 20 − 2x$\nMáximo onde $A′(x) = 0$:\n$x = 10$\nUm quadrado de 10 m de lado, $A = 100$ m²."],
   ["Jogar uma bola para cima", "Uma bola voa segundo h(t) = 20t − 5t² (h em metros, t em segundos). Quando ela está mais alta, e a que altura?", "No ponto mais alto a inclinação é 0:\n$h′(t) = 20 − 10t$\n$20 − 10t = 0$\n$t = 2$ s\n$h(2) = 20 · 2 − 5 · 4$\n$= 20$ m"]
+],
+it: [
+  ["Il tachimetro", "Un’auto parte. Dopo t secondi ha percorso la strada s(t) = 2t² (in metri). Quanto va veloce dopo 5 secondi?", "La velocità è la derivata dello spazio:\n$s′(t) = 4t$\n$s′(5) = 4 · 5$\n$= 20$ m/s\nCioè $20 · 3,6 = 72$ km/h."],
+  ["Strada ripida", "Una strada sale secondo il profilo h(x) = 0,0005x² (x e h in metri). Quanto è ripida dopo 100 m?", "La pendenza è la derivata:\n$h′(x) = 0,001x$\n$h′(100) = 0,001 · 100$\n$= 0,1$\nQuindi pendenza del 10 %."],
+  ["Recinto con 40 m di rete", "Con 40 m di rete si vuole fare un recinto rettangolare il più grande possibile. Quanto devono essere lunghi i lati?", "Lati x e 20 − x (metà perimetro 20 m):\n$A(x) = x · (20 − x)$\n$= 20x − x²$\n$A′(x) = 20 − 2x$\nMassimo per $A′(x) = 0$:\n$x = 10$\nQuindi un quadrato di lato 10 m, $A = 100$ m²."],
+  ["Lanciare una palla in alto", "Una palla vola secondo h(t) = 20t − 5t² (h in metri, t in secondi). Quando è più in alto, e a che altezza?", "Nel punto più alto la pendenza è 0:\n$h′(t) = 20 − 10t$\n$20 − 10t = 0$\n$t = 2$ s\n$h(2) = 20 · 2 − 5 · 4$\n$= 20$ m"]
 ]
 }});

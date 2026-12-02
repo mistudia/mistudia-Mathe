@@ -53,5 +53,11 @@ pt: [
   ["Pintores", "4 pintores pintam uma escola em 6 dias. Quanto tempo levam 3 pintores?", "Proporção inversa: menos pintores levam mais tempo.\n1 pintor: $6 · 4 = 24$ dias\n3 pintores: $24 : 3 = 8$ dias"],
   ["De bicicleta", "De bicicleta você percorre 15 km em 60 minutos. Quanto percorre em 20 minutos?", "1 minuto: $15 km : 60 = 0,25 km$\n20 minutos: $0,25 km · 20 = 5 km$"],
   ["Excursão", "O ônibus custa 600 reais no total. Quanto paga cada criança se forem 20? E se forem 25?", "Proporção inversa: mais crianças, menos para cada uma.\n20 crianças: $600 : 20 = 30$ reais\n25 crianças: $600 : 25 = 24$ reais"]
+],
+it: [
+  ["Comprare panini", "3 panini costano 1,20 €. Quanto costano 7 panini?", "1 panino: $1,20 € : 3 = 0,40 €$\n7 panini: $0,40 € · 7 = 2,80 €$"],
+  ["Imbianchini", "4 imbianchini dipingono una scuola in 6 giorni. Quanto impiegano 3 imbianchini?", "Inversamente proporzionale – meno imbianchini impiegano di più.\n1 imbianchino: $6 · 4 = 24$ giorni\n3 imbianchini: $24 : 3 = 8$ giorni"],
+  ["Giro in bici", "In bici fai 15 km in 60 minuti. Quanta strada fai in 20 minuti?", "1 minuto: $15 km : 60 = 0,25 km$\n20 minuti: $0,25 km · 20 = 5 km$"],
+  ["Gita di classe", "L’autobus costa in tutto 600 €. Quanto paga ogni bambino se sono 20, quanto se sono 25?", "Inversamente proporzionale – più bambini, meno a testa.\n20 bambini: $600 € : 20 = 30 €$\n25 bambini: $600 € : 25 = 24 €$"]
 ]
 }});

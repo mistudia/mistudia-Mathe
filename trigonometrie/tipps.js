@@ -37,7 +37,11 @@
   pt: { sin: "sen α (seno): no círculo trigonométrico, a coordenada y de P; no triângulo retângulo, cateto oposto : hipotenusa.", cos: "cos α (cosseno): no círculo trigonométrico, a coordenada x de P; no triângulo retângulo, cateto adjacente : hipotenusa.", tan: "tg α (tangente) = sen α : cos α; no triângulo retângulo, cateto oposto : cateto adjacente.",
     alpha: "α = o ângulo em A (no círculo: ângulo entre o eixo x e o raio até P).", beta: "β = o outro ângulo agudo (em B). No triângulo retângulo α + β = 90°.",
     a: "a = cateto oposto a α: o lado em frente de α.", b: "b = cateto adjacente a α: o lado junto de α (não a hipotenusa).", c: "c = hipotenusa: em frente do ângulo reto, o lado mais comprido.",
-    inv: "sen⁻¹, cos⁻¹, tg⁻¹ (arco-seno, arco-cosseno, arco-tangente): calculam ao contrário – do valor para o ângulo. Calculadora: SHIFT + sin/cos/tan.", pyth: "Relação fundamental: sen²α + cos²α = 1 – porque P está no círculo de raio 1." }
+    inv: "sen⁻¹, cos⁻¹, tg⁻¹ (arco-seno, arco-cosseno, arco-tangente): calculam ao contrário – do valor para o ângulo. Calculadora: SHIFT + sin/cos/tan.", pyth: "Relação fundamental: sen²α + cos²α = 1 – porque P está no círculo de raio 1." },
+  it: { sin: "sin α (seno): nella circonferenza goniometrica la coordinata y di P; nel triangolo rettangolo cateto opposto : ipotenusa.", cos: "cos α (coseno): nella circonferenza goniometrica la coordinata x di P; nel triangolo rettangolo cateto adiacente : ipotenusa.", tan: "tan α (tangente) = sin α : cos α; nel triangolo rettangolo cateto opposto : cateto adiacente.",
+    alpha: "α = l’angolo in A (nella circonferenza goniometrica: angolo tra l’asse x e il raggio verso P).", beta: "β = l’altro angolo acuto (in B). Nel triangolo rettangolo vale α + β = 90°.",
+    a: "a = cateto opposto ad α: il lato che sta di fronte ad α.", b: "b = cateto adiacente ad α: il lato che tocca α (non l’ipotenusa).", c: "c = ipotenusa: sta di fronte all’angolo retto, è il lato più lungo.",
+    inv: "sin⁻¹, cos⁻¹, tan⁻¹ (arcsin, arccos, arctan): calcolano all’indietro – dal valore l’angolo. Calcolatrice: SHIFT + sin/cos/tan.", pyth: "Pitagora trigonometrico: sin²α + cos²α = 1 – perché P sta sulla circonferenza di raggio 1." }
   };
   if(!window.MS_TIPP) return;
   var W = "#werte, #rLauf, #pyth, #uLauf, #fSin, #fCos, #fTan";

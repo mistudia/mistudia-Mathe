@@ -1,4 +1,4 @@
-// Zusätzliche Sprachen für "Größen umwandeln" in der Mathe-App (fr, ru, ar, ja, pt).
+// Zusätzliche Sprachen für "Größen umwandeln" in der Mathe-App (fr, ru, ar, ja, pt, it).
 TR.fr = {
   pageTitle: 'Conversions d’unités', heading: 'miStudia – Conversions d’unités',
   infoHtml: 'Convertis les sept exercices, puis compare tes résultats.<br><b>Bleu = donné</b>',
@@ -74,6 +74,23 @@ TR.pt = {
   merktippText: 'Cada categoria tem passos de conversão diferentes – em “Misturado” e “Várias unidades” fica bem difícil. É só escolher uma categoria – o miStudia cria novas tarefas automaticamente!',
   locale: 'pt-BR'
 };
+TR.it = {
+        pageTitle: 'Conversione di grandezze',
+        heading: 'miStudia – Conversione di grandezze',
+        infoHtml: 'Converti i sette esercizi e poi confronta i tuoi risultati.<br><b>Blu = dato</b>',
+        kategorieAriaLabel: 'Scegli il tipo di grandezza',
+        kategorien: { laenge: '📏 Lunghezza', flaeche: '⬜ Area', volumen: '💧 Volume', masse: '⚖️ Pesi', zeit: '⏱️ Tempo', gemischt: '🔀 Misto', mehrfach: '🧩 Più unità' },
+        rechnerAriaLabel: 'Sette esercizi di conversione',
+        kopfNr: 'N.', kopfGegeben: 'Dato', kopfErgebnis: 'Il tuo risultato',
+        antwortAriaLabel: i => `Risposta all’esercizio${i}`,
+        antwortAriaLabelTeil: (i, einheit) => `Risposta all’esercizio${i}, parte in${einheit}`,
+        pruefenBtn: '✓ Controlla', loesungBtn: '💡 Soluzioni', neuBtn: '🔄 Nuovi esercizi',
+        ergebnisText: n => `Hai risolto${n} esercizi su 7 risolti correttamente.`,
+        loesungenText: '💡 Vengono mostrate le soluzioni.',
+        merktippLabel: 'Consiglio:',
+        merktippText: 'Ogni categoria ha passaggi di conversione diversi – con «Misto» e «Più unità» diventa davvero difficile. Scegli semplicemente una categoria – miStudia crea automaticamente nuovi esercizi!',
+        locale: 'it-IT'
+      };
 window.MS_LANG = {
   hide: ".sprachleiste",
   apply: function(l){ if(TR[l]) setLang(l); }

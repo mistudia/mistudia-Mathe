@@ -11,7 +11,8 @@
     ru: { knopf: "Своё задание", formel: "Формула:", ok: "Взять это задание", hilfe: "Введи a и b, например 3x, 0,5x, x^2, 2xy или 5 (без минуса – знак уже в формуле).", fehler: "Не понимаю. Введи a и b, например 3x, 0,5x, x^2, 2xy или 5." },
     ar: { knopf: "تمرين خاص", formel: "الصيغة:", ok: "اعتمد هذا التمرين", hilfe: "أدخل a و b مثلًا 3x أو 0.5x أو x^2 أو 2xy أو 5 (دون إشارة ناقص – الإشارة موجودة في الصيغة).", fehler: "لم أفهم ذلك. أدخل a و b مثلًا 3x أو 0.5x أو x^2 أو 2xy أو 5." },
     ja: { knopf: "自分で問題", formel: "公式：", ok: "この問題にする", hilfe: "a と b は 3x、0.5x、x^2、2xy、5 のように入れてね（マイナスはつけない――符号は公式に入っている）。", fehler: "読みとれませんでした。a と b を 3x、0.5x、x^2、2xy、5 のように入れてね。" },
-    pt: { knopf: "Exercício próprio", formel: "Fórmula:", ok: "Usar este exercício", hilfe: "Digite a e b, por ex. 3x, 0,5x, x^2, 2xy ou 5 (sem menos – o sinal está na fórmula).", fehler: "Não entendi. Digite a e b, por ex. 3x, 0,5x, x^2, 2xy ou 5." }
+    pt: { knopf: "Exercício próprio", formel: "Fórmula:", ok: "Usar este exercício", hilfe: "Digite a e b, por ex. 3x, 0,5x, x^2, 2xy ou 5 (sem menos – o sinal está na fórmula).", fehler: "Não entendi. Digite a e b, por ex. 3x, 0,5x, x^2, 2xy ou 5." },
+    it: { knopf: "Esercizio tuo", formel: "Formula:", ok: "Usa l’esercizio", hilfe: "Inserisci a e b ad es. come 3x, 0,5x, x^2, 2xy o 5 (senza meno – il segno è nella formula).", fehler: "Non capisco. Inserisci a e b ad es. come 3x, 0,5x, x^2, 2xy o 5." }
   };
   var FORMELN = [["quadPlus", "(a + b)²"], ["quadMinus", "(a − b)²"], ["diff", "(a + b)(a − b)"]];
   function $(id){ return document.getElementById(id); }

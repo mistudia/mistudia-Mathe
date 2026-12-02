@@ -62,5 +62,12 @@ pt: [
   ["Desconto", "Uma blusa custa 40 reais. A etiqueta diz «−25 %». Quanto você economiza e quanto paga?", "$25 % = 0,25 = 1/4$: tira-se um quarto do preço.\n$40 : 4 = 10$, você economiza 10 reais e paga 30 reais (ou seja, 75 %)."],
   ["Caminho para a escola", "18 dos 24 alunos de uma turma vêm de bicicleta. Que porcentagem é essa?", "$18/24 = 3/4 = 0,75 = 75 %$ (simplificado por 6)."],
   ["Download", "A barra de progresso está em 0,6. Que porcentagem já foi baixada, e que fração é?", "$0,6 = 60 % = 60/100 = 3/5$"]
+],
+it: [
+  ["Batteria del telefono", "La tua batteria indica 75 %. Quale frazione è ancora carica?", "$75 % = 75/100 = 0,75 = 3/4$\nLa batteria è ancora piena per tre quarti."],
+  ["Pizza", "Una pizza ha 8 fette, ne mangi 3. Che percentuale della pizza è?", "$3/8 = 3 : 8 = 0,375 = 37,5 %$"],
+  ["Sconto", "Un maglione costa 40 €. Sul cartellino c’è «−25 %». Quanto risparmi, quanto paghi?", "$25 % = 0,25 = 1/4$ – un quarto del prezzo sparisce.\n$40 € : 4 = 10 €$ risparmiati, paghi $30 €$ (cioè il 75 %)."],
+  ["Tragitto per la scuola", "18 bambini su 24 di una classe vengono in bici. Che percentuale è?", "$18/24 = 3/4 = 0,75 = 75 %$ (semplificato per 6)."],
+  ["Download", "La barra di caricamento è a 0,6. Che percentuale è già scaricata – e quale frazione?", "$0,6 = 60 % = 60/100 = 3/5$"]
 ]
 }});

@@ -80,7 +80,17 @@ var MSW_T = {
     noX:"Aqui não dá para determinar x (o x some dos dois lados).",
     insertSol:"Substituir a solução", original:"Equação original", insert:"Substituir", result:"Resultado",
     probeOk:"✅ A prova real confere", probeBad:"❌ A prova real não confere",
-    allX:"Qualquer número é solução (0 = 0).", noSol:"Não há solução (contradição)." }
+    allX:"Qualquer número é solução (0 = 0).", noSol:"Não há solução (contradição)." },
+  it: { title:"miStudia - Bilancia delle equazioni", subtitle:"Vedere le equazioni",
+    hint:"Consiglio: scrivi ad es. <b>+3</b>, <b>-2x</b>, <b>·4</b> o <b>÷2</b> e premi Invio. Funzionano anche le frazioni: <b>1/2x + 3/4</b>.",
+    swap:"⇄ Scambia i lati", probe:"🔍 Verifica", solution:"💡 Soluzione", simplify:"🧹 Semplifica", undo:"↩️ Passo indietro", reset:"🔄 Equazione originale",
+    history:"📜 Passaggi", info:"Inserisci un’equazione e trasformala in modo interattivo.",
+    leftAria:"Lato sinistro dell’equazione", rightAria:"Lato destro dell’equazione", cmd:"ad es. +3x, -2",
+    invalid:"Inserisci un’equazione valida, ad es. 2x-4x+7", div0:"Non si può dividere per 0.",
+    noX:"Qui non si può determinare x (la x si elimina da entrambi i lati).",
+    insertSol:"Sostituisci la soluzione", original:"Equazione originale", insert:"Sostituire", result:"Risultato",
+    probeOk:"✅ La verifica torna", probeBad:"❌ La verifica non torna",
+    allX:"Ogni numero è una soluzione (0 = 0).", noSol:"Nessuna soluzione possibile (contraddizione)." }
 };
 function msW(key, de){
   var t = MSW_T[window.MS_MATH_LANG];

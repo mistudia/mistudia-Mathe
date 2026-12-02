@@ -188,6 +188,27 @@ var BA10 = {
     tv_mensch_k: ["Uma pessoa a calcular …", "… e a máquina de Turing"],
     tv_mensch: [["olha para um quadrado do caderno", "lê uma casa da fita"], ["escreve um algarismo ou apaga-o", "escreve um símbolo"], ["passa ao quadrado ao lado", "anda uma casa para a esquerda ou para a direita"], ["lembra-se de onde está («vai um»)", "tem um estado"], ["segue as regras do cálculo", "segue o livro de regras"]],
     tv_uni: "O genial: o próprio livro de regras também se pode escrever como símbolos numa fita. Uma única máquina de Turing «universal» pode então executar qualquer programa – é exatamente assim que o teu telemóvel guarda as apps na memória e as executa. Em 1950 Turing pensou também em como testar se uma máquina «pensa» (o teste de Turing)."
+  },
+  it: {
+    v_orig_h: "L’originale di Leonardo da Vinci",
+    v_orig: "Ecco com’è il disegno di Leonardo (penna e inchiostro su carta, verso il 1490, 34 × 25 cm). Si trova alle Gallerie dell’Accademia di Venezia e viene esposto solo di rado, perché la luce lo danneggia. Sopra e sotto la figura Leonardo ha ricopiato le regole di misura di Vitruvio – nella sua famosa scrittura speculare da destra a sinistra. Guarda i trattini sulle braccia e sulle gambe: lì ha segnato le divisioni, per esempio un ottavo dell’altezza del corpo per la testa.",
+    v_orig_q: "Immagine: Leonardo da Vinci, «L’uomo vitruviano», verso il 1490 (particolare). Foto: Luc Viatour, pubblico dominio (Wikimedia Commons).",
+    e_bema_h: "Chi ha misurato i 5000 stadi?",
+    e_bema: "Per il suo calcolo Eratostene aveva bisogno della distanza da Siene ad Alessandria. Da dove la prendesse esattamente non lo sappiamo. All’epoca però esisteva un mestiere apposta per misurare le strade: i bematisti, in italiano circa «misuratori di passi». Avevano imparato a fare passi sempre della stessa lunghezza e a contarli con precisione. Già Alessandro Magno portava i bematisti nelle sue campagne; dai loro elenchi nacquero mappe e indicazioni di distanza. Anche i re d’Egitto facevano misurare con precisione il loro paese, soprattutto per le tasse sui campi. Alcuni studiosi pensano anche che si contassero le carovane di cammelli: circa 50 giorni di viaggio da 100 stadi ciascuno.",
+    e_bema_r: "Da stupirsi: 5000 stadi, a 157 m per stadio, sono circa 785 km. Con passi di circa 75 cm sono più di un milione di passi – e ognuno è stato contato!",
+    tv_h: "La macchina di Turing da guardare",
+    tv_anl: "Scegli un programma e guarda: la testina legge la casella sotto di sé, consulta il libro delle regole, scrive, si sposta di una casella e si ricorda il suo stato. La macchina non sa fare di più – eppure può calcolare tutto quello che sa calcolare un computer.",
+    tv_prog: ["calcolare +1", "calcolare per 2", "scambiare 0 e 1"],
+    tv_info: ["La macchina comincia da destra. Un 1 diventa 0 e «si sposta» come riporto verso sinistra – proprio come nell’addizione in colonna.", "La macchina va a destra fino alla prima casella vuota e lì scrive uno 0. Nel sistema binario «per 2» significa: aggiungere uno 0 in fondo – come nel sistema decimale «per 10».", "La macchina va da sinistra a destra e inverte ogni cifra. Un computer fa cose così di continuo, per esempio nei calcoli con numeri negativi."],
+    tv_tab: ["Stato", "legge", "scrive", "va", "dopo"],
+    tv_L: "sinistra", tv_R: "destra", tv_N: "resta", tv_stop: "Stop", tv_leer: "vuoto",
+    tv_zA: "A",
+    tv_vorher: "Prima:", tv_nachher: "Dopo:", tv_schritte: "Passi: {n}",
+    tv_tempo: "lento", tv_tempo2: "veloce",
+    tv_mensch_h: "L’idea di Turing: una persona con la matita",
+    tv_mensch_k: ["Una persona che calcola …", "… e la macchina di Turing"],
+    tv_mensch: [["guarda una casella sul quaderno", "legge una casella sul nastro"], ["scrive una cifra o cancella", "scrive un simbolo"], ["va alla casella vicina", "si sposta di una casella a sinistra o a destra"], ["si ricorda dove si trova («riporto 1»)", "ha uno stato"], ["segue le regole di calcolo", "segue il libro delle regole"]],
+    tv_uni: "La genialità: anche il libro delle regole si può scrivere come simboli su un nastro. Una sola macchina di Turing «universale» può allora eseguire qualsiasi programma – proprio così il tuo telefono salva le app in memoria e le esegue. Nel 1950 Turing pensò anche a come si potrebbe verificare se una macchina «pensa» (test di Turing)."
   }
 };
 for(var _l10 in BA10) if(BA[_l10]) for(var _k10 in BA10[_l10]) BA[_l10][_k10] = BA10[_l10][_k10];

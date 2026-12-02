@@ -1,4 +1,4 @@
-// Zusätzliche Sprachen fürs Einmaleins-Diplom in der Mathe-App (fr, ru, ar, ja, pt).
+// Zusätzliche Sprachen fürs Einmaleins-Diplom in der Mathe-App (fr, ru, ar, ja, pt, it).
 // Die Sprache kommt aus dem Startmenü (home-button.js → MS_LANG.apply).
 texte.fr = {
 titel:"Diplôme des tables",
@@ -139,6 +139,56 @@ fehlerLabel:function(n){ return n === 0 ? "Nenhum erro até agora" : "Erros: " +
 sprachCode:"pt-BR", badgeZeitLabel:"Tempo usado", badgeStatusLabel:"Resultado", badgeStatusWert:"Aprovado",
 levelLabel:"NÍVEL GERAL", levelGold:"OURO", levelSilber:"PRATA", levelBronze:"BRONZE",
 zertifikatIdLabel:"Nº do certificado", ausgestelltLabel:"Emitido em", datumLabel:""
+};
+texte.it = {
+titel:"Diploma delle tabelline",
+anleitungMal:"Risolvi senza errori tutti i 45 esercizi delle tabelline dal 2 al 10 in 5 minuti per ottenere il tuo diploma!",
+anleitungGeteilt:"Risolvi senza errori tutte le 45 divisioni delle tabelline dal 2 al 10 in 5 minuti per ottenere il tuo diploma!",
+anleitungPlus:"Risolvi senza errori tutte le 45 addizioni (difficili) con riporto entro il 100 in 10 minuti per ottenere il tuo diploma!",
+anleitungMinus:"Risolvi senza errori tutte le 45 sottrazioni (difficili) con prestito entro il 100 in 10 minuti per ottenere il tuo diploma!",
+modusMalLabel:"Moltiplicazione",
+modusGeteiltLabel:"Diviso",
+modusPlusLabel:"Più",
+modusMinusLabel:"Meno",
+weiter:"Avanti ➜",
+neu:"🔄 Ricomincia",
+aufgabeLabel:function(n,g){ return "Esercizio"+n+" di"+g; },
+alleRichtig:"🎉 Bravissimo! Hai risolto tutti gli esercizi correttamente!",
+nichtBestanden:function(r,g){ return "Hai risolto"+r+" di"+g+" esercizi correttamente. Per il diploma devono essere giusti tutti i"+g+" esercizi. Riprova!"; },
+zeitAbgelaufen:function(r,g){ return "⏰ Il tempo è scaduto! Hai risolto in tempo"+r+" di"+g+" esercizi correttamente. Riprova!"; },
+drucken:"🖨️ Stampa il diploma",
+diplomTitel:"CERTIFICATO",
+diplomText1:"Si certifica che",
+diplomText2Vor:"ha superato con successo il",
+diplomText2Marke:"miStudia",
+diplomText2NachMal:"diploma delle tabelline.",
+diplomText2NachGeteilt:"diploma di divisione.",
+diplomText2NachPlus:"diploma di addizione.",
+diplomText2NachMinus:"diploma di sottrazione.",
+namePlatzhalter:"Il tuo nome",
+badgePunkteLabel:"Punti",
+badgeAufgabenLabel:"Esercizi giusti",
+badgeReihenLabel:"Tabelline",
+badgeZahlenraumLabel:"Numeri fino a",
+loesungLabel:"Risposta giusta:",
+wiederholungTitel:"Questi esercizi li hai sbagliati:",
+mikroTitel:"Di’ la risposta",
+pauseLabel:"Pausa",
+fortsetzenLabel:"Continua",
+pauseHinweisText:"Con una pausa questo tentativo non dà diritto al diploma.",
+diplomGesperrtNachricht:"Ottimo, tutto giusto! Ma dato che hai fatto una pausa, questa volta non c’è il diploma.",
+fehlerLabel:function(n){ return n === 0 ? "Finora nessun errore" : "Errori finora:" + n; },
+sprachCode:"it-IT",
+badgeZeitLabel:"Tempo impiegato",
+badgeStatusLabel:"Risultato",
+badgeStatusWert:"Superato",
+levelLabel:"LIVELLO GENERALE",
+levelGold:"ORO",
+levelSilber:"ARGENTO",
+levelBronze:"BRONZO",
+zertifikatIdLabel:"ID certificato",
+ausgestelltLabel:"Rilasciato il",
+datumLabel:""
 };
 window.MS_LANG = {
   hide: ".toolbar:has(> .lang-btn)",

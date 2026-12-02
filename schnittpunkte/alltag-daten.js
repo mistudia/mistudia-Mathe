@@ -53,6 +53,12 @@ pt: [
   ["Bola na encosta", "Uma bola voa segundo f(x) = −0,1x² + 2x, a encosta sobe segundo g(x) = 0,5x. Onde a bola cai?", "$−0,1x² + 2x = 0,5x$\n$−0,1x² + 1,5x = 0$\n$x·(−0,1x + 1,5) = 0$\n$x = 0$ | $x = 15$\n$y = 0,5 · 15$\n$y = 7,5$"],
   ["Dois jatos d’água", "Dois jatos de fonte: f(x) = −x² + 4x e g(x) = −x² + 8x − 12. Onde se encontram?", "$−x² + 4x = −x² + 8x − 12$\n$4x = 8x − 12$\n$−4x = −12$\n$x = 3$\n$y = −3² + 4 · 3$\n$y = 3$"],
   ["Rua sob o arco", "Um arco de ponte tem a forma f(x) = −0,02x² + 8. Uma pista está a 6 m de altura. Qual é a largura dela sob o arco?", "$−0,02x² + 8 = 6$\n$−0,02x² = −2$\n$x² = 100$\n$x = −10$ | $x = 10$\n$10 − (−10) = 20$"]
+],
+it: [
+  ["Confrontare tariffe telefoniche", "Tariffa A: 10 € di canone e 0,05 € al minuto. Tariffa B: 0,15 € al minuto. Da quando conviene A?", "$0,05x + 10 = 0,15x$\n$10 = 0,1x$\n$x = 100$\n$y = 0,15 · 100$\n$y = 15$\nS(100 | 15)"],
+  ["Palla sul pendio", "Una palla vola sulla traiettoria f(x) = −0,1x² + 2x, il pendio sale secondo g(x) = 0,5x. Dove atterra la palla?", "$−0,1x² + 2x = 0,5x$\n$−0,1x² + 1,5x = 0$\n$x·(−0,1x + 1,5) = 0$\n$x = 0$ | $x = 15$\n$y = 0,5 · 15$\n$y = 7,5$"],
+  ["Due getti d’acqua", "Due getti di una fontana: f(x) = −x² + 4x e g(x) = −x² + 8x − 12. Dove si incontrano?", "$−x² + 4x = −x² + 8x − 12$\n$4x = 8x − 12$\n$−4x = −12$\n$x = 3$\n$y = −3² + 4 · 3$\n$y = 3$"],
+  ["Strada sotto l’arco", "L’arco di un ponte ha la forma f(x) = −0,02x² + 8. Una carreggiata si trova a 6 m di altezza. Quanto è larga sotto l’arco?", "$−0,02x² + 8 = 6$\n$−0,02x² = −2$\n$x² = 100$\n$x = −10$ | $x = 10$\n$10 − (−10) = 20$"]
 ]
 }, werte: [
   { art: "gg", f: "0.05x + 10", g: "0.15x" }, { art: "pg", f: "-0.1x^2 + 2x", g: "0.5x" }, { art: "pp", f: "-x^2 + 4x", g: "-x^2 + 8x - 12" }, { art: "pg", f: "-0.02x^2 + 8", g: "6" }

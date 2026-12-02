@@ -12,7 +12,8 @@
     ru: "Подсказка: нажми на символ с пунктирным подчёркиванием – появится объяснение.",
     ar: "تلميح: اضغط على رمز تحته خط منقّط لتظهر شرحه.",
     ja: "ヒント：点線の下線がある記号をタップすると説明が出ます。",
-    pt: "Dica: toque num símbolo sublinhado com pontos para ver uma explicação."
+    pt: "Dica: toque num símbolo sublinhado com pontos para ver uma explicação.",
+    it: "Consiglio: tocca i simboli sottolineati a puntini – appare una spiegazione."
   };
   var css = document.createElement("style");
   css.textContent =

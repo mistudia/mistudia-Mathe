@@ -95,7 +95,17 @@
     asx: "x = …: assíntota vertical (polo) – o gráfico aproxima-se o quanto quiser desta reta, mas nunca a toca.", asy: "y = …: assíntota para x → ±∞ – o gráfico aproxima-se desta reta lá longe.",
     lin_m: "m = inclinação: 1 para a direita, m para cima.", lin_t: "Coeficiente linear: aqui a reta corta o eixo y (ponto (0 | coeficiente)).",
     q_a: "a = fator de abertura: a > 0 abre para cima, a < 0 para baixo. |a| > 1 mais estreita, |a| < 1 mais larga que a parábola padrão.", q_b: "b desloca a parábola na diagonal; o vértice fica em x = −b : (2a).", q_c: "c = interseção com o eixo y: f(0) = c.",
-    q_d: "d = deslocamento para a direita (esquerda se d < 0): vértice em x = d. Atenção: em a(x − d)² + e há um menos!", q_e: "e = deslocamento para cima (baixo se e < 0): vértice em y = e." }
+    q_d: "d = deslocamento para a direita (esquerda se d < 0): vértice em x = d. Atenção: em a(x − d)² + e há um menos!", q_e: "e = deslocamento para cima (baixo se e < 0): vértice em y = e." },
+  it: { xS: "xₛ = coordinata x del vertice: lì si trova l’asse di simmetria della parabola.", yS: "yₛ = coordinata y del vertice: il valore minimo (o massimo) della funzione.", S: "S = vertice: il punto più basso (apertura verso l’alto) o più alto (apertura verso il basso) della parabola.",
+    Sy: "Sy = intersezione con l’asse y: si pone x = 0, quindi Sy(0 | f(0)).", N: "N = zero: lì il grafico taglia o tocca l’asse x, cioè f(x) = 0.",
+    Ddiskr: "D = discriminante b² − 4ac: decide quanti zeri ci sono (D > 0: due, D = 0: uno, D < 0: nessuno).", Ddef: "D = dominio: tutti i valori x che si possono inserire.", W: "W = codominio: tutti i valori y che la funzione può assumere.",
+    WP: "W = punto di flesso: lì il grafico passa da concavità verso l’alto a verso il basso (o viceversa).", H: "H = punto di massimo: il punto più alto nel suo intorno (massimo locale).", T: "T = punto di minimo: il punto più basso nel suo intorno (minimo locale).",
+    x12: "x₁,₂ = le due soluzioni (zeri): una con +, una con − davanti alla radice.", f1: "f′ = derivata prima: la pendenza del grafico in ogni punto. f′(x) = 0 con tangente orizzontale.", f2: "f″ = derivata seconda: la curvatura. f″ > 0 concavità verso l’alto (minimo), f″ < 0 concavità verso il basso (massimo).", f3: "f‴ = derivata terza: se è ≠ 0, un punto con f″ = 0 è davvero un flesso.",
+    m: "m = pendenza: di tanto sale il grafico (con m negativo scende) andando di 1 verso destra.", alpha: "α = angolo di pendenza: l’angolo tra il grafico e l’asse x, tan α = m.",
+    asx: "x = …: asintoto verticale (polo) – il grafico si avvicina quanto vuole a questa retta, ma non la tocca mai.", asy: "y = …: asintoto per x → ±∞ – a questa linea il grafico si avvicina all’estremo.",
+    lin_m: "m = pendenza: 1 a destra, m in alto.", lin_t: "Intercetta y: qui la retta taglia l’asse y (punto (0 | intercetta)).",
+    q_a: "a = fattore di dilatazione: a > 0 aperta verso l’alto, a < 0 verso il basso. |a| > 1 più stretta, |a| < 1 più larga della parabola normale.", q_b: "b sposta la parabola in obliquo; il vertice è in x = −b : (2a).", q_c: "c = intercetta y: f(0) = c.",
+    q_d: "d = traslazione verso destra (con d negativo verso sinistra): vertice in x = d. Attenzione: in a(x − d)² + e c’è un meno!", q_e: "e = traslazione verso l’alto (con e negativo verso il basso): vertice in y = e." }
   };
   function tx(k){ var l = document.documentElement.lang || "de"; return (TX[l] && TX[l][k]) || TX.de[k]; }
   var seite = (location.pathname.match(/\/(\w+)\/?/) || [])[1] || "";

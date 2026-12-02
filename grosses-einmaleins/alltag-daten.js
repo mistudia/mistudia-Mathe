@@ -53,5 +53,11 @@ pt: [
   ["Embalar ovos", "Uma granja enche 13 caixas com 12 ovos cada. Quantos ovos são?", "$13 · 12 = 13 · 10 + 13 · 2$\n$= 130 + 26$\n$= 156$ ovos"],
   ["Semanas do semestre", "Um semestre escolar tem cerca de 17 semanas. Quantos dias são?", "$17 · 7 = 10 · 7 + 7 · 7$\n$= 70 + 49$\n$= 119$ dias"],
   ["Terraço com lajotas", "Um terraço quadrado é coberto com 15 fileiras de 15 lajotas. Quantas lajotas são necessárias?", "$15 · 15 = 15 · 10 + 15 · 5$\n$= 150 + 75$\n$= 225$ lajotas"]
+],
+it: [
+  ["Posti nella sala del cinema", "Una sala del cinema ha 14 file con 16 posti ciascuna. Quanti posti ci sono?", "Scomporre in decine e unità:\n$14 · 16 = 14 · 10 + 14 · 6$\n$= 140 + 84$\n$= 224$ posti"],
+  ["Imballare le uova", "Una fattoria riempie 13 cartoni con 12 uova ciascuno. Quante uova sono?", "$13 · 12 = 13 · 10 + 13 · 2$\n$= 130 + 26$\n$= 156$ uova"],
+  ["Settimane nel quadrimestre", "Un quadrimestre scolastico ha circa 17 settimane. Quanti giorni sono?", "$17 · 7 = 10 · 7 + 7 · 7$\n$= 70 + 49$\n$= 119$ giorni"],
+  ["Terrazza con le piastrelle", "Una terrazza quadrata viene coperta con 15 file di 15 piastrelle ciascuna. Quante piastrelle servono?", "$15 · 15 = 15 · 10 + 15 · 5$\n$= 150 + 75$\n$= 225$ piastrelle"]
 ]
 }});

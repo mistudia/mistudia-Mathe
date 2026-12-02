@@ -91,7 +91,16 @@
       w_volumen: "1 dm³ é um cubo de 10 cm de aresta. Cabem 10 camadas de 10 · 10 = 100 cubinhos de um centímetro: 10 · 10 · 10 = 1000. Por isso o fator para volumes é 1000.",
       liter: "Lembre: 1 dm³ = 1 l (litro) e 1 cm³ = 1 ml (mililitro).",
       tafelH: "Tabela de unidades – a vírgula anda", tafelT: "Digite uma grandeza. Na tabela, cada unidade de comprimento tem 1 casa (km e m, 3 cada), as de área 2 casas e as de volume 3 casas. Mova o controle: os algarismos ficam no lugar, só a vírgula vai para outra unidade.",
-      wertL: "Grandeza:", kommaL: "Vírgula depois de:", zuGross: "Este número não cabe na tabela – escolha uma grandeza menor.", keineZahl: "Digite um número, por ex. 3,5." }
+      wertL: "Grandeza:", kommaL: "Vírgula depois de:", zuGross: "Este número não cabe na tabela – escolha uma grandeza menor.", keineZahl: "Digite um número, por ex. 3,5." },
+    it: { titel: "Ecco come funziona la conversione", laenge: "Lunghezza", flaeche: "Area", volumen: "Volume",
+      treppeH: "Fattori di conversione", treppeT: "Verso destra (all’unità più piccola): per. Verso sinistra (all’unità più grande): diviso.",
+      bildH: "Perché 10, 100 o 1000?", fuellen: "Riempire:",
+      w_laenge: "Una striscia lunga 1 dm è formata da 10 pezzi di 1 cm ciascuno. Per questo il fattore di conversione per le lunghezze è 10 (solo tra km e m è 1000).",
+      w_flaeche: "1 dm² è un quadrato di lato 10 cm. Ci stanno 10 file di 10 quadratini da un centimetro: 10 · 10 = 100. Per questo il fattore di conversione per le aree è 100.",
+      w_volumen: "1 dm³ è un cubo di spigolo 10 cm. Ci stanno 10 strati di 10 · 10 = 100 cubetti da un centimetro ciascuno: 10 · 10 · 10 = 1000. Per questo il fattore di conversione per i volumi è 1000.",
+      liter: "Ricorda: 1 dm³ = 1 l (litro) e 1 cm³ = 1 ml (millilitro).",
+      tafelH: "Tabella delle unità – la virgola si sposta", tafelT: "Inserisci una grandezza. Nella tabella ogni unità ha 1 cifra per le lunghezze (km e m 3 ciascuno), 2 cifre per le aree e 3 cifre per i volumi. Sposta il cursore: le cifre restano ferme, solo la virgola passa a un’altra unità.",
+      wertL: "Dimensione:", kommaL: "Virgola dopo:", zuGross: "Questo numero non entra nella tabella – scegli una grandezza più piccola.", keineZahl: "Inserisci un numero, es. 3,5." }
   };
   function $(id){ return document.getElementById(id); }
   function tx(k){ return (TX[lang] || TX.de)[k]; }

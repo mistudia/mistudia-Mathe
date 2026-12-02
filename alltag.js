@@ -20,7 +20,8 @@ var MS_ALLTAG = (function(){
     ru: { titel: "Примеры из жизни", loesung: "Показать решение", probieren: "Попробовать", zu: "Закрыть" },
     ar: { titel: "أمثلة من الحياة اليومية", loesung: "عرض الحل", probieren: "جرّب", zu: "إغلاق" },
     ja: { titel: "身近な例", loesung: "解答を見る", probieren: "ためしてみる", zu: "閉じる" },
-    pt: { titel: "Exemplos do dia a dia", loesung: "Ver solução", probieren: "Experimentar", zu: "Fechar" }
+    pt: { titel: "Exemplos do dia a dia", loesung: "Ver solução", probieren: "Experimentar", zu: "Fechar" },
+    it: { titel: "Dalla vita di tutti i giorni", loesung: "Mostra la soluzione", probieren: "Prova", zu: "Chiudi" }
   };
   var lang = "de"; try { lang = localStorage.getItem("msMathLang") || "de"; } catch(e){}
   var boxen = [], offen = null;

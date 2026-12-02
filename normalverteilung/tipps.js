@@ -117,6 +117,19 @@ pt: { legH: "Os símbolos aqui:",
   tip_z: "Valor z: (x − μ) : σ indica a quantos σ o valor x está de μ. Assim toda normal vira a normal padrão (μ = 0, σ = 1).",
   tip_x: "x = o valor que se converte, aqui o limite a ou b.",
   tip_zwert: "z = {z}: o valor está a {z} desvios padrão de μ (negativo = à esquerda de μ).",
-  tip_Phi: "Φ(z) = área sob o sino padrão à esquerda de z, ou seja, a probabilidade de «no máximo z». Está na tabela Φ ou na calculadora (normalcdf). Aqui: Φ({z}) ≈ {phi}." }
+  tip_Phi: "Φ(z) = área sob o sino padrão à esquerda de z, ou seja, a probabilidade de «no máximo z». Está na tabela Φ ou na calculadora (normalcdf). Aqui: Φ({z}) ≈ {phi}." },
+it: { legH: "I simboli qui:",
+  g_koerper: "l’altezza", g_iq: "il QI", g_abfuell: "la quantità di riempimento", g_pruefung: "il punteggio", g_lampe: "la durata", g_eigen: "una grandezza normale standard",
+  tip_X: "X = variabile casuale, qui {g}. È continua: può assumere qualsiasi valore, non solo numeri interi.",
+  tip_mu: "μ = valore atteso (media): lì c’è il picco della campana. Qui: μ = {mu}.",
+  tip_sigma: "σ = deviazione standard: indica quanto è larga la campana. Circa il 68 % di tutti i valori sta tra μ − σ e μ + σ. Qui: σ = {s}.",
+  tip_a: "a = limite inferiore dell’intervallo cercato. Qui: a = {a}.", tip_b: "b = limite superiore dell’intervallo cercato. Qui: b = {b}.",
+  tipP_hoechstens: "Probabilità che X sia al massimo {b} = area sotto la campana a sinistra di {b}.",
+  tipP_mindestens: "Probabilità che X sia almeno {a} = area sotto la campana a destra di {a}.",
+  tipP_zwischen: "Probabilità che X stia tra {a} e {b} = area sotto la campana tra {a} e {b}.",
+  tip_z: "Valore z: (x − μ) : σ indica di quante σ il valore x dista da μ. Così ogni distribuzione normale diventa la normale standard (μ = 0, σ = 1).",
+  tip_x: "x = il valore che si converte – qui il limite a o b.",
+  tip_zwert: "z = {z}: il valore dista {z} deviazioni standard da μ (negativo = a sinistra di μ).",
+  tip_Phi: "Φ(z) = area sotto la campana standard a sinistra di z, cioè la probabilità di «al massimo z». Si trova nella tabella di Φ o sulla calcolatrice (normalcdf). Qui: Φ({z}) ≈ {phi}." }
 };
 for(var l in NV_TIPP) if(NV[l]) for(var k in NV_TIPP[l]) NV[l][k] = NV_TIPP[l][k];

@@ -113,7 +113,8 @@
     ru: { tip: "{r} верно из {n} ответов ({q} %) · лучшая серия {b}", knopf: "Мой прогресс", heute: "сегодня {n} ✓", folge: "{n} дн. подряд", folge1: "1 день" },
     ar: { tip: "{r} صحيحة من {n} إجابة ({q} %) · أفضل سلسلة {b}", knopf: "تقدّمي", heute: "اليوم {n} ✓", folge: "{n} أيام متتالية", folge1: "يوم واحد" },
     ja: { tip: "{n} 回中 {r} 回正解（{q} %）・最高連続正解 {b}", knopf: "わたしの記録", heute: "今日 {n} ✓", folge: "{n} 日連続", folge1: "1 日" },
-    pt: { tip: "{r} certas de {n} respostas ({q} %) · melhor sequência {b}", knopf: "Meu progresso", heute: "hoje {n} ✓", folge: "{n} dias seguidos", folge1: "1 dia" }
+    pt: { tip: "{r} certas de {n} respostas ({q} %) · melhor sequência {b}", knopf: "Meu progresso", heute: "hoje {n} ✓", folge: "{n} dias seguidos", folge1: "1 dia" },
+    it: { tip: "{r} giuste su {n} risposte ({q} %) · serie migliore {b}", knopf: "I miei progressi", heute: "oggi {n} ✓", folge: "{n} giorni di fila", folge1: "1 giorno" }
   };
   function sprache(){ var l = window.MS_MATH_LANG; if(!l) try { l = localStorage.getItem("msMathLang"); } catch(e){} return T[l] ? l : "de"; }
   function tx(k, v){ var s = T[sprache()][k] || T.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }

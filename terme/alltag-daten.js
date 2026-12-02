@@ -81,5 +81,13 @@ pt: [
   ["Aumentar o jardim", "Um jardim tem x m de largura e (x + 5) m de comprimento. É aumentado 2 m em cada direção. Qual é a nova área?", "$(x + 2)(x + 7) = x² + 7x + 2x + 14 = x² + 9x + 14$\nTodos com todos: 4 retângulos. Para $x = 10$: $100 + 90 + 14 = 204 m²$."],
   ["Sacos de fruta", "Tens 12 maçãs e 18 peras e fazes o maior número possível de sacos iguais. Quantos sacos, e o que leva cada um?", "Pôr em evidência com o mdc 6: $12a + 18b = 6(2a + 3b)$\n6 sacos, cada um com 2 maçãs e 3 peras."],
   ["Truque de cálculo mental", "Como se calcula depressa 7 · 98 de cabeça?", "$7 · 98 = 7(100 − 2) = 700 − 14 = 686$\nÉ a propriedade distributiva com números."]
+],
+it: [
+  ["La spesa", "Un quaderno costa a €, una penna b €. Compri 3 quaderni e 2 penne, poi altri 2 quaderni e 1 penna. Quanto costa tutto insieme?", "$3a + 2b + 2a + b = 5a + 3b$\nRaggruppare i termini simili: quaderni con quaderni, penne con penne. Se un quaderno costa 2 € e una penna 1 €: $5 · 2 + 3 · 1 = 13 €$."],
+  ["Recinto intorno all’aiuola", "Un’aiuola rettangolare è larga x m e 3 m più lunga che larga. Quanta recinzione serve?", "Perimetro $= 2 · x + 2 · (x + 3) = 2x + 2x + 6 = 4x + 6$\nCon $x = 4$: $4 · 4 + 6 = 22 m$ di recinzione."],
+  ["Biglietti del cinema", "Un biglietto per adulti costa x €, per bambini y €. Quattro famiglie con 2 adulti e 3 bambini ciascuna vanno al cinema. Quanto pagano in tutto?", "$4 · (2x + 3y) = 8x + 12y$\nMoltiplicare: ogni addendo nella parentesi viene moltiplicato per 4 – 8 adulti e 12 bambini."],
+  ["Ingrandire il giardino", "Un giardino è largo x m e lungo (x + 5) m. Viene ingrandito di 2 m in entrambe le direzioni. Quanto è grande la nuova area?", "$(x + 2)(x + 7) = x² + 7x + 2x + 14 = x² + 9x + 14$\nOgnuno con ognuno: 4 rettangoli parziali. Con $x = 10$: $100 + 90 + 14 = 204 m²$."],
+  ["Fare sacchetti di frutta", "Hai 12 mele e 18 pere e prepari più sacchetti uguali possibile. Quanti sacchetti, cosa c’è in ognuno?", "Raccogliere con l’MCD 6: $12a + 18b = 6(2a + 3b)$\n6 sacchetti con 2 mele e 3 pere ciascuno."],
+  ["Trucco di calcolo a mente", "Come si calcola in fretta a mente 7 · 98?", "$7 · 98 = 7(100 − 2) = 700 − 14 = 686$\nÈ la moltiplicazione (proprietà distributiva) con i numeri."]
 ]
 }});

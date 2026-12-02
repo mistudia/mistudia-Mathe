@@ -11,10 +11,10 @@ const APPS = eval(idx.slice(a + "var APPS = ".length, e + 2));
 const BB = (function(){ const s = fs.readFileSync(path.join(W, "beispiel-bilder.js"), "utf8"); return JSON.parse(s.slice(s.indexOf("{"), s.lastIndexOf("}") + 1)); })();
 function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 const heute = new Date().toISOString().slice(0, 10);
-const SPR = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"];
-const ZUSATZ = { de: "Kostenlos üben mit miStudia, in 9 Sprachen.", en: "Free practice with miStudia, in 9 languages.", es: "Practica gratis con miStudia, en 9 idiomas.",
-  zh: "用 miStudia 免费练习，支持 9 种语言。", fr: "S’entraîner gratuitement avec miStudia, en 9 langues.", ru: "Бесплатные упражнения с miStudia на 9 языках.",
-  ar: "تدرّب مجانًا مع miStudia بتسع لغات.", ja: "miStudia で無料練習（9か国語）。", pt: "Pratique grátis com o miStudia, em 9 idiomas." };
+const SPR = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
+const ZUSATZ = { de: "Kostenlos üben mit miStudia, in 10 Sprachen.", en: "Free practice with miStudia, in 10 languages.", es: "Practica gratis con miStudia, en 10 idiomas.",
+  zh: "用 miStudia 免费练习，支持 10 种语言。", fr: "S’entraîner gratuitement avec miStudia, en 10 langues.", ru: "Бесплатные упражнения с miStudia на 10 языках.",
+  ar: "تدرّب مجانًا مع miStudia بعشر لغات.", ja: "miStudia で無料練習（10か国語）。", pt: "Pratique grátis com o miStudia, em 10 idiomas.", it: "Esercizi gratis con miStudia, in 10 lingue." };
 function seoTexte(A){ const o = {}; SPR.forEach(l => { o[l] = [(A.name[l] || A.name.de) + " – miStudia Mathe", (A.desc[l] || A.desc.de) + " – " + (A.grade[l] || A.grade.de) + ". " + ZUSATZ[l]]; }); return o; }
 function alternativ(pfad){ return SPR.map(l => '<link rel="alternate" hreflang="' + l + '" href="' + URL0 + pfad + "?lang=" + l + '">\n').join("") + '<link rel="alternate" hreflang="x-default" href="' + URL0 + pfad + '">\n'; }
 function smUrl(pfad, bilder){
@@ -32,7 +32,7 @@ APPS.forEach(function(A){
   // Kopfzeilen der Kachel
   let h = fs.readFileSync(f, "utf8");
   h = h.replace(/\n?<!-- SEO -->[\s\S]*?<!-- \/SEO -->/, "");
-  const name = A.name.de, desc = A.desc.de + " – " + A.grade.de + ". Kostenlos üben mit miStudia, in 9 Sprachen.";
+  const name = A.name.de, desc = A.desc.de + " – " + A.grade.de + ". " + ZUSATZ.de;
   const bild = bilder[0] ? URL0 + "/img/beispiele/" + bilder[0] : URL0 + "/icons/icon-512.png";
   const kopf = "\n<!-- SEO -->\n" +
     '<meta name="description" content="' + esc(desc) + '">\n' +

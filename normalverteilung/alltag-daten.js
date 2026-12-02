@@ -53,5 +53,11 @@ pt: [
   ["Garrafas de suco", "Uma máquina enche garrafas com μ = 1000 ml e σ = 5 ml. Que porcentagem tem menos de 990 ml?", "$990 = μ − 2σ$\nAbaixo de $μ − 2σ$ ficam cerca de 2,3 %."],
   ["Pontos na prova", "Numa prova μ = 60 pontos e σ = 10. A partir de quantos pontos você está entre os 16 % melhores?", "Acima de $μ + σ$ ficam cerca de 16 %.\n$60 + 10 = 70$ pontos"],
   ["Pesar maçãs", "Maçãs pesam em média μ = 180 g com σ = 20 g. Que porcentagem pesa entre 140 g e 220 g?", "De 140 a 220 g é $μ ± 2σ$.\nCerca de 95 %."]
+],
+it: [
+  ["Altezza", "L’altezza dei dodicenni è circa normale con μ = 150 cm e σ = 8 cm. Che percentuale è alta tra 142 e 158 cm?", "Da 142 a 158 cm è $μ ± σ$.\nLì c’è circa il 68 %."],
+  ["Bottiglie di succo", "Una macchina riempie bottiglie con μ = 1000 ml e σ = 5 ml. Che percentuale di bottiglie ha meno di 990 ml?", "$990 = μ − 2σ$\nSotto $μ − 2σ$ c’è circa il 2,3 %."],
+  ["Punti del test", "In un test vale μ = 60 punti e σ = 10. Da quanti punti si è nel migliore 16 %?", "Sopra $μ + σ$ c’è circa il 16 %.\n$60 + 10 = 70$ punti"],
+  ["Pesare le mele", "Le mele pesano in media μ = 180 g con σ = 20 g. Che percentuale pesa tra 140 g e 220 g?", "Da 140 a 220 g è $μ ± 2σ$.\nLì c’è circa il 95 %."]
 ]
 }});

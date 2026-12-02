@@ -197,5 +197,27 @@ pt: {
   u_hinweis: "Escreve p. ex. 5a − 3b + 2 ou 4x(2x − 3); x² como x^2 ou x².",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!",
   h_nichtGanz: "É equivalente, mas não puseste em evidência o maior fator comum ({f}).", h_weiter: "É equivalente, mas ainda não está totalmente simplificado.", h_falsch: "Não está certo.", loesung: "Solução: {l}"
+},
+it: {
+  titel: "Semplificare espressioni", tab_einfach: "Semplificare", tab_mult: "Moltiplicare", tab_klammer: "Raccogliere", tab_ueben: "Allena",
+  termL: "Espressione:", termL2: "Prodotto:", termL3: "Somma:", hinweis: "Scrivi ad es. 3a + 5b − a, 2(x − 4), x^2 o x², 2a·3b. Il segno di moltiplicazione tra numero e variabile si può omettere.",
+  err_leer: "Inserisci un’espressione.", err_zeichen: "Non capisco questa espressione – controlla la scrittura.", err_division: "Qui si può dividere solo per numeri.", err_potenz: "Esponenti come numero intero da 0 a 9.", err_ende: "L’espressione è incompleta.", err_klammer: "Una parentesi non viene chiusa.",
+  err_produkt: "Inserisci un prodotto, ad es. 3(2x − 5) o (a + 2)(a − 3).",
+  s_klammer: "Togliere le parentesi", s_klammerMinus: "Meno davanti alla parentesi: togliendola, tutti i segni nella parentesi si invertono.", s_klammerInfo: "Numero davanti alla parentesi: ogni termine nella parentesi viene moltiplicato per esso.",
+  s_produkt: "Calcolare i prodotti", s_produktInfo: "Moltiplicare i numeri con i numeri, riunire le variabili uguali in potenze (a · a = a²).",
+  s_ordnen: "Ordinare i termini simili (stesso colore = stesse variabili)", s_keine: "Nessun termine simile – qui non si può riunire più nulla.", s_zusammen: "Riunire:",
+  probeRegler: "Inserisci tu i valori – trascina i cursori: le due espressioni danno sempre lo stesso risultato.",
+  probe: "Verifica con {w}: l’espressione originale dà {a}, quella semplificata {b}.",
+  merk1: "Si possono sommare solo termini simili – stesse variabili con stessi esponenti: 3a + 2a = 5a, ma 3a + 2b e 3a + 2a² restano così. Moltiplicando invece va tutto: 3a · 2b = 6ab.",
+  mText: "Ognuno dei {a} termini del primo fattore viene moltiplicato per ognuno dei {b} termini del secondo – sono {n} prodotti:",
+  m_alle: "Sommare tutti i prodotti", merk2: "Moltiplicare: «ognuno con ognuno». I segni appartengono ai termini e vengono moltiplicati anche loro: (−) · (−) = (+).",
+  k_erst: "Prima semplificare:", k_einGlied: "È un solo termine – per raccogliere serve una somma.", k_nichts: "I termini non hanno un fattore comune tranne 1 – qui non si può raccogliere nulla.",
+  k_zahl: "Massimo comune divisore dei numeri", ggtL: "MCD", k_var: "Variabili comuni (ciascuna con l’esponente più piccolo)", k_varInfo: "compare in ogni termine.",
+  k_zerlegen: "Scrivere ogni termine come {f} · …", k_probe: "Verifica moltiplicando:",
+  merk3: "Raccogliere è l’operazione inversa del moltiplicare: si scrive davanti alla parentesi il massimo fattore comune di tutti i termini, nella parentesi resta il resto.",
+  u_einfach: "Semplifica il più possibile:", u_binom: "Moltiplica e riunisci:", u_aus: "Raccogli il massimo fattore comune:",
+  u_hinweis: "Inserimento ad es. 5a − 3b + 2 o 4x(2x − 3); x² come x^2 o x².",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!",
+  h_nichtGanz: "Equivalente, ma non è stato raccolto il massimo fattore comune ({f}).", h_weiter: "Equivalente, ma non ancora del tutto semplificato.", h_falsch: "Purtroppo no.", loesung: "Soluzione: {l}"
 }
 };

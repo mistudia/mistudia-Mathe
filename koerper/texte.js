@@ -144,5 +144,21 @@ pt: {
   fehler: "Digite números positivos.", fehlerPasst: "Assim o furo não cabe no cubo.",
   u_vol: "Calcule o volume do sólido.", u_ofl: "Calcule a área total do sólido.", runden: "com 2 casas decimais",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", nochmal: "Ainda não – tente mais uma vez.", falsch: "Não. A resposta é: {l}", masse: "Medidas em {e}", einheit: "Unidade"
+},
+it: {
+  titel: "Solidi: volume e superficie", tab_grund: "Solidi di base", tab_zus: "Composte", tab_ueben: "Allena",
+  drehen: "Trascina nell’immagine per ruotare.",
+  k_wuerfel: "Cubo", k_quader: "Parallelepipedo", k_prisma: "Prisma triangolare", k_zylinder: "Cilindro", k_pyramide: "Piramide", k_kegel: "Cono", k_kugel: "Sfera", k_halbkugel: "Semisfera",
+  e_a: "Spigolo a", e_l: "Lunghezza a", e_b: "Larghezza b", e_h: "Altezza h", e_r: "Raggio r", e_g: "Base g", e_hd: "Altezza del triangolo h_d", e_h1: "Altezza in basso h₁", e_h2: "Altezza in alto h₂", e_t: "Profondità t", e_d: "Altezza del tetto d", e_rl: "Raggio del foro r",
+  vol: "Volume", ofl: "Superficie", pyth: "Lunghezza mancante con il teorema di Pitagora:",
+  f_boden: "Fondo", f_deckel: "Coperchio", f_mantel: "Superficie laterale", f_grund: "Base", f_seiten: "Facce laterali", f_kugel: "Superficie della sfera", f_halbk: "superficie curva", f_waende: "Pareti", f_giebel: "Frontoni", f_dach: "Falde del tetto", f_innen: "Superfici interne", f_loch: "Parete del foro", f_oeffnung: "Aperture (si tolgono)", f_aussen: "Superfici esterne",
+  z_silo: "Cilindro + semisfera (silo)", z_haus: "Parallelepipedo + piramide (torre)", z_rakete: "Cilindro + cono (matita)", z_eis: "Cono + semisfera (cono gelato)", z_dach: "Parallelepipedo + prisma (casa)", z_wpyr: "Cubo − piramide", z_wzyl: "Cubo − cilindro (foro)", z_wkeg: "Cubo − cono", z_dpyr: "Doppia piramide", z_qhz: "Parallelepipedo + semicilindro", z_kwue: "Cono − cubo", z_pzyl: "Piramide (vertice in basso) − cilindro", e_k: "Spigolo del cubo k", f_lochboden: "Fondo del foro", f_halbkreis: "2 semicerchi", f_klebe: "Superficie di contatto", k_halbzyl: "Semicilindro", f_sOben: "Facce laterali in alto", f_sUnten: "Facce laterali in basso",
+  teile: "Solidi componenti: {t}", weg: "Si toglie: {f}",
+  merkeAdd: "Sovrapposti: i volumi si sommano. Nella superficie si tolgono le facce dove le parti si toccano.",
+  merkeSub: "Ritagliato: il volume del foro si sottrae. Alla superficie si aggiungono le superfici interne del foro, le aperture si tolgono.",
+  merkeGrund: "Prismi e cilindri: V = G · h. Solidi a punta (piramide, cono): V = ⅓ · G · h.",
+  fehler: "Inserisci numeri positivi.", fehlerPasst: "Il foro così non entra nel cubo.",
+  u_vol: "Calcola il volume del solido.", u_ofl: "Calcola l’area della superficie del solido.", runden: "con 2 decimali",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", nochmal: "Non ancora giusto – riprova.", falsch: "Purtroppo no. Giusto è: {l}", masse: "Misure in {e}", einheit: "Unità"
 }
 };

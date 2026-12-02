@@ -91,5 +91,14 @@ pt: [
   ["Caminhão", "Um caminhão pode pesar 7,5 t. Quantos quilogramas são?", "$1 t = 1000 kg$ ⇒ $7,5 · 1000 = 7500 kg$"],
   ["Aquário", "Um aquário comporta 0,06 m³. Quantos litros de água cabem?", "$1 m³ = 1000 dm³ = 1000 l$ ⇒ $0,06 · 1000 = 60 l$"],
   ["Comprimido", "Um comprimido contém 500 mg de princípio ativo. Quantos gramas são?", "$1 g = 1000 mg$ ⇒ $500 : 1000 = 0,5 g$"]
+],
+it: [
+  ["Ricetta", "Nella ricetta ci sono 0,25 l di latte, ma il tuo misurino mostra solo i ml. Quanto devi misurare?", "$1 l = 1000 ml$ ⇒ $0,25 · 1000 = 250 ml$"],
+  ["Giro di corsa", "Il tuo giro nel parco è lungo 3,5 km. Quanti metri sono?", "$1 km = 1000 m$ ⇒ $3,5 · 1000 = 3500 m$"],
+  ["Terreno edificabile", "Un terreno è grande 2500 m². Quanti ettari sono?", "$1 ha = 10 000 m²$ ⇒ $2500 : 10 000 = 0,25 ha$ (o 25 a)"],
+  ["Film al cinema", "Un film dura 135 minuti. Quante ore sono?", "$1 h = 60 min$ ⇒ $135 : 60 = 2,25 h$, cioè 2 h 15 min."],
+  ["Camion", "Un camion può pesare 7,5 t. Quanti chilogrammi sono?", "$1 t = 1000 kg$ ⇒ $7,5 · 1000 = 7500 kg$"],
+  ["Acquario", "Un acquario contiene 0,06 m³. Quanti litri d’acqua ci stanno?", "$1 m³ = 1000 dm³ = 1000 l$ ⇒ $0,06 · 1000 = 60 l$"],
+  ["Compressa", "Una compressa contiene 500 mg di principio attivo. Quanti grammi sono?", "$1 g = 1000 mg$ ⇒ $500 : 1000 = 0,5 g$"]
 ]
 }});

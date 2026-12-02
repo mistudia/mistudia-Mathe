@@ -1,6 +1,6 @@
 // ============================================================
 // werkzeuge/suchindex.js – baut /suchindex.js für die Suche im Hauptmenü.
-// Lädt jede Kachel (aus APPS in /index.html) in allen 9 Sprachen und sammelt
+// Lädt jede Kachel (aus APPS in /index.html) in allen 10 Sprachen und sammelt
 // Reiter, Überschriften, Auswahlknöpfe, Beispiele und Alltagsbeispiele.
 // Aufruf (Server auf 8771): node werkzeuge/suchindex.js
 // ============================================================
@@ -9,7 +9,7 @@ const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), BASIS = "http://localhost:8771";
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const SLUGS = [...html.matchAll(/slug: "([a-z0-9-]+)"/g)].map(m => m[1]);
-const ALLE = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"];
+const ALLE = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
 // Aufruf ohne Argument: alle Sprachen nacheinander. Mit Sprache (z. B. "de") nur diese → werkzeuge/.such-<l>.json;
 // mit "zusammen" werden die Teildateien zu /suchindex.js vereinigt (so lassen sich die Sprachen parallel erzeugen).
 const ARG = process.argv[2];

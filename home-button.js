@@ -8,10 +8,10 @@
 //    Sprachauswahl ausgeblendet werden soll.
 // ============================================================
 (function(){
-  var LANGS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"];
+  var LANGS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
   var T = { de: "Alle Mathe-Apps", en: "All math apps", es: "Todas las apps de mate", zh: "全部数学应用",
             fr: "Toutes les applis de maths", ru: "Все приложения по математике", ar: "كل تطبيقات الرياضيات",
-            ja: "すべての算数アプリ", pt: "Todos os apps de matemática" };
+            ja: "すべての算数アプリ", pt: "Todos os apps de matemática", it: "Tutte le app di matematica" };
   var lang = null;
   try { lang = localStorage.getItem("msMathLang"); } catch(e){}
   if(LANGS.indexOf(lang) < 0){
@@ -31,7 +31,7 @@
   // msNochmal(meldungEl): zeigt „Noch nicht richtig …“ und setzt den Cursor ins Feld.
   var NOCH = { de: "Noch nicht richtig – versuch es noch einmal.", en: "Not quite – try once more.", es: "Todavía no – inténtalo otra vez.",
     zh: "还不对——再试一次。", fr: "Pas encore – essaie encore une fois.", ru: "Пока неверно – попробуй ещё раз.",
-    ar: "ليست صحيحة بعد – حاول مرة أخرى.", ja: "まだちがいます。もう一度やってみよう。", pt: "Ainda não – tente mais uma vez." };
+    ar: "ليست صحيحة بعد – حاول مرة أخرى.", ja: "まだちがいます。もう一度やってみよう。", pt: "Ainda não – tente mais uma vez.", it: "Non ancora giusto – riprova." };
   window.MS_NOCH = NOCH;
   window.msTippbar = function(e){
     if(window.MS_LEER_LOES) return false;   // „Prüfen“ ohne Eingabe: gleich die Lösung, kein zweiter Versuch
@@ -234,7 +234,7 @@
 // mit „pruef“/„check“. Zugehörige Felder = kleinster umgebender Bereich mit sichtbaren Eingabefeldern.
 // Abschalten je Knopf oder Bereich: data-noleer.
 (function(){
-  var LEER = { de: "Bitte gib zuerst eine Antwort ein.", en: "Please enter an answer first.", es: "Primero escribe una respuesta.", zh: "请先输入答案。", fr: "Écris d’abord une réponse.", ru: "Сначала введи ответ.", ar: "اكتب إجابة أولًا.", ja: "先に答えを入力してね。", pt: "Escreve primeiro uma resposta." };
+  var LEER = { de: "Bitte gib zuerst eine Antwort ein.", en: "Please enter an answer first.", es: "Primero escribe una respuesta.", zh: "请先输入答案。", fr: "Écris d’abord une réponse.", ru: "Сначала введи ответ.", ar: "اكتب إجابة أولًا.", ja: "先に答えを入力してね。", pt: "Escreve primeiro uma resposta.", it: "Prima inserisci una risposta." };
   var RE = /^[\s✓✔→▶]*(prüfen|überprüfen|antwort prüfen|kontrollieren|check|check answer|comprobar|corregir|检查|核对|检验|vérifier|проверить|تحقق|تحقّق|確かめる|確認|チェック|答え合わせ|verificar|conferir)\b/i;
   function sprache(){ var l = "de"; try { l = localStorage.getItem("msMathLang") || window.MS_MATH_LANG || "de"; } catch(e){} return LEER[l] ? l : "de"; }
   function istPruef(b){
@@ -319,7 +319,7 @@
   // 🆕 24.11.2026: sichtbarer Knopf „Lösung zeigen“ neben jedem Prüfen-Knopf mit Eingabefeldern, wenn die Kachel
   // selbst keinen hat – man muss nichts eintragen, um die Lösung zu sehen. Er leert die Felder und löst „Prüfen“
   // aus; der Leer-Weg oben zeigt dann die Lösung. Abschalten: data-noloes am Knopf oder Bereich.
-  var LT = { de: "Lösung zeigen", en: "Show solution", es: "Ver solución", zh: "显示答案", fr: "Voir la solution", ru: "Показать решение", ar: "عرض الحل", ja: "答えを見る", pt: "Ver solução" };
+  var LT = { de: "Lösung zeigen", en: "Show solution", es: "Ver solución", zh: "显示答案", fr: "Voir la solution", ru: "Показать решение", ar: "عرض الحل", ja: "答えを見る", pt: "Ver solução", it: "Mostra la soluzione" };
   var st2 = document.createElement("style");
   st2.textContent = ".ms-loes-btn{font:700 14px system-ui,sans-serif;margin:4px 6px;padding:7px 12px;border-radius:10px;border:2px solid #b0b0b8;background:#fff;color:#1B3B6F;cursor:pointer;vertical-align:middle}.ms-loes-btn:hover{background:#eef5ff;border-color:#1565c0}";
   document.head.appendChild(st2);

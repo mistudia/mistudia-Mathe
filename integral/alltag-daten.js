@@ -61,5 +61,11 @@ pt: [
   ["Água num tanque", "Entra água num tanque com caudal $f(t) = −0,5t² + 4t$ (t em min, f em litros por minuto). Quanta água há ao fim de 8 minutos?", "Quantidade = integral do caudal:\n$∫₀⁸ (−0,5t² + 4t) dt = [−t³/6 + 2t²]₀⁸ = −85,33 + 128 ≈ 42,7 litros$"],
   ["Painéis solares", "Num dia de verão a potência de uma instalação solar é $P(t) = −0,25t² + 6t − 27$ (t = hora, P em kW), das 6 às 18 h. Quanta energia produz?", "Energia = área sob o gráfico da potência:\n$∫₆¹⁸ P(t) dt = [−t³/12 + 3t² − 27t]₆¹⁸ = 0 − (−72) = 72 kWh$\nAo meio-dia a potência é máxima: $P(12) = 9 kW$."],
   ["Secção de uma vala", "Uma vala tem a secção $f(x) = 0,5x² − 2$ (em m) entre $x = −2$ e $x = 2$. Qual é a área da secção (para a água)?", "$∫₋₂² (0,5x² − 2) dx = [x³/6 − 2x]₋₂² = −2,67 − 2,67 ≈ −5,33$\nO integral é negativo porque a curva está abaixo do eixo x. Área $≈ 5,33 m²$ – cada metro de vala leva cerca de 5,3 m³ de água."]
+],
+it: [
+  ["Spazio dalla velocità", "Un’auto parte, la sua velocità è $v(t) = 2t$ (t in s, v in m/s). Quanta strada fa nei primi 10 secondi?", "Spazio = area sotto la curva della velocità:\n$∫₀¹⁰ 2t dt = [t²]₀¹⁰ = 100 − 0 = 100 m$\n(Dopo 10 s va a 20 m/s = 72 km/h.)"],
+  ["Acqua nella vasca", "L’acqua scorre in una vasca, la portata in entrata è $f(t) = −0,5t² + 4t$ (t in min, f in litri al minuto). Quanta acqua c’è dopo 8 minuti?", "Quantità = integrale della portata:\n$∫₀⁸ (−0,5t² + 4t) dt = [−t³/6 + 2t²]₀⁸ = −85,33 + 128 ≈ 42,7 litri$"],
+  ["Impianto solare", "La potenza di un impianto solare in un giorno d’estate è $P(t) = −0,25t² + 6t − 27$ (t = ora, P in kW), dalle 6 alle 18. Quanta energia fornisce?", "Energia = area sotto la curva della potenza:\n$∫₆¹⁸ P(t) dt = [−t³/12 + 3t² − 27t]₆¹⁸ = 0 − (−72) = 72 kWh$\nA mezzogiorno la potenza è massima: $P(12) = 9 kW$."],
+  ["Sezione di un fosso", "Un fosso ha la sezione $f(x) = 0,5x² − 2$ (in m) tra $x = −2$ e $x = 2$. Quanto è grande l’area della sezione (per l’acqua)?", "$∫₋₂² (0,5x² − 2) dx = [x³/6 − 2x]₋₂² = −2,67 − 2,67 ≈ −5,33$\nL’integrale è negativo perché la curva sta sotto l’asse x. Area $≈ 5,33 m²$ – per ogni metro di fosso ci stanno quindi circa 5,3 m³ d’acqua."]
 ]
 }});

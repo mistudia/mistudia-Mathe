@@ -53,5 +53,11 @@ pt: [
   ["Medir um rio", "Dois pontos da margem estão a 50 m um do outro. Deles se vê uma árvore na outra margem sob 60° e 70°. Qual é a largura do rio? Construa o triângulo em escala.", "Um lado e os dois ângulos adjacentes: ALA.\nTerceiro ângulo: $180° − 60° − 70° = 50°$\nDesenhe em escala (1 cm ≙ 10 m) e meça a largura.\n$h ≈ 53 m$"],
   ["Barraca", "Duas varetas de 2 m se encontram no alto com ângulo de 50°. Qual a largura da barraca embaixo?", "Dois lados e o ângulo entre eles: LAL.\nNo desenho você mede cerca de 1,69 m."],
   ["Placa de trânsito", "Uma placa de advertência é um triângulo equilátero. Quanto mede cada ângulo?", "Soma dos ângulos $180°$, três ângulos iguais:\n$180° : 3 = 60°$"]
+],
+it: [
+  ["Frontone del tetto", "Un frontone in basso è largo 8 m, i due lati del tetto sono lunghi 5 m ciascuno. Costruiscilo – quanto è alto?", "Tre lati noti: LLL (8 m, 5 m, 5 m).\nAltezza dal disegno: 3 m (verifica: $√(5² − 4²) = 3$)."],
+  ["Misurare un fiume", "Due punti sulla riva distano 50 m. Da lì si vede un albero sull’altra riva sotto 60° e 70°. Quanto è largo il fiume? Costruisci il triangolo in scala.", "Un lato con i due angoli adiacenti: ALA.\nTerzo angolo: $180° − 60° − 70° = 50°$\nDisegna in scala (1 cm ≙ 10 m) e misura la larghezza.\n$h ≈ 53 m$"],
+  ["Tenda", "Due pali da tenda lunghi 2 m formano in alto un angolo di 50°. Quanto è larga la tenda in basso?", "Due lati e l’angolo compreso: LAL.\nNel disegno misuri circa 1,69 m."],
+  ["Cartello stradale", "Un cartello di pericolo è un triangolo equilatero. Quanto misura ogni angolo?", "Somma degli angoli $180°$, tre angoli uguali:\n$180° : 3 = 60°$"]
 ]
 }});

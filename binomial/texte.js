@@ -179,5 +179,25 @@ pt: {
   u_wieoft: "Uma prova tem êxito com probabilidade {p}. Quantas vezes, no mínimo, é preciso realizá-la para haver pelo menos um sucesso com probabilidade de pelo menos {q}?",
   runden2: "às centésimas", runden4: "em decimal (4 casas) ou em %",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}"
+},
+it: {
+  titel: "Distribuzione binomiale", tab_erkl: "Spiegazione", tab_vert: "Distribuzione", tab_galton: "Tavola di Galton", tab_ueben: "Allena", binkoSym: "(n su k)",
+  bspL: "Esempio:", bsp_eigen: "valori tuoi", bsp_muenze: "10 lanci di moneta", bsp_wuerfel: "Lanciare un dado 12 volte (sei)", bsp_mc: "Tirare a indovinare in un test a scelta multipla", bsp_ausschuss: "Scarti nella produzione", bsp_elfmeter: "Calci di rigore",
+  bt_eigen: "Scegli n (numero di prove) e p (probabilità di successo).", bt_muenze: "Una moneta viene lanciata 10 volte. X = numero di «testa» (p = 0,5).", bt_wuerfel: "Un dado viene lanciato 12 volte. X = numero di sei (p = 1/6).",
+  bt_mc: "Un test ha 20 domande con 4 risposte ciascuna, una è giusta. Chi tira solo a indovinare: X = numero di risposte giuste (p = 0,25).", bt_ausschuss: "Il 5 % dei pezzi è difettoso. Si controllano 50 pezzi. X = numero di pezzi difettosi.", bt_elfmeter: "Una giocatrice segna il 75 % dei suoi rigori. Tira 8 volte. X = numero di gol.",
+  art_gleich: "esattamente k", art_hoechstens: "al massimo k", art_mindestens: "almeno k", art_zwischen: "tra a e b",
+  bernoulli: "Formula di Bernoulli:", binkoInfo: "(n su k) = ({n} su {k}) = {b}: tanti percorsi nel diagramma ad albero hanno esattamente {k} successi.", gegen: "Con l’evento complementare:", summe: "Sommare le probabilità delle barre arancioni:",
+  kenn: "Valore atteso {mu}, deviazione standard {s}. Linea rossa: μ, zona rosa: μ ± σ.",
+  vMerke: "Distribuzione binomiale: n prove indipendenti con due esiti ciascuna (successo/insuccesso) e stessa probabilità di successo p (schema di Bernoulli). X conta i successi. Le barre insieme danno sempre 1.",
+  gText: "Ogni pallina a ogni chiodo rimbalza verso destra con probabilità p. La casella conta quante volte è andata a destra – questo ha distribuzione binomiale.",
+  reihenL: "File n =", kugeln: "+{n}", reset: "Svuota",
+  gStat: "{k} palline – media delle caselle {m}, valore atteso μ = {mu}. Punti rossi: B(n, p), barre blu: simulazione.",
+  gMerke: "Più palline cadono, più le barre corrispondono ai punti rossi (legge dei grandi numeri). Con p = 0,5 la distribuzione è simmetrica, altrimenti asimmetrica.",
+  u_gleich: "X ha distribuzione binomiale con n = {n} e p = {p}. Calcola P(X = {k}).", u_hoechstens: "X ha distribuzione binomiale con n = {n} e p = {p}. Calcola P(X ≤ {k}).",
+  u_mind1: "Una prova riesce con probabilità {p}. Viene ripetuta {n} volte. Qual è la probabilità di almeno un successo?",
+  u_mu: "Calcola il valore atteso di X ~ B({n}; {p}).", u_sigma: "Calcola la deviazione standard di X ~ B({n}; {p}).",
+  u_wieoft: "Una prova riesce con probabilità {p}. Quante volte bisogna ripeterla come minimo perché con probabilità di almeno {q} ci sia almeno un successo?",
+  runden2: "con 2 decimali", runden4: "come numero decimale (4 cifre decimali) o in %",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}"
 }
 };

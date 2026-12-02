@@ -47,7 +47,12 @@
       e1: "O quadrado grande tem lado a + b. É formado pelo quadrado a², pelo quadrado pequeno b² e por dois retângulos iguais a · b – por isso 2ab.",
       e2: "Do quadrado a² corta-se uma faixa a · b à direita e outra embaixo. O quadradinho do canto b² é tirado duas vezes – por isso soma-se + b² de volta. Sobra (a − b)².",
       e3: "Ao quadrado a² falta o quadradinho do canto b². A faixa de baixo (a − b) · b vai para o lado direito – forma-se um retângulo de lados a + b e a − b.",
-      bKlein: "Nesta fórmula b precisa ser menor que a – b foi ajustado." }
+      bKlein: "Nesta fórmula b precisa ser menor que a – b foi ajustado." },
+    it: { titel: "Modello delle aree – perché le formule funzionano", text: "Trascina i cursori: l’immagine e il calcolo cambiano subito.", f1: "1ª formula", f2: "2ª formula", f3: "3ª formula",
+      e1: "Il quadrato grande ha lato a + b. È formato dal quadrato a², dal quadratino b² e da due rettangoli uguali a · b – per questo 2ab.",
+      e2: "Dal quadrato a² si taglia a destra e in basso una striscia a · b. Così il quadratino nell’angolo b² viene tolto due volte – per questo si aggiunge di nuovo + b². Resta (a − b)².",
+      e3: "Al quadrato a² manca il quadratino nell’angolo b². La striscia in basso (a − b) · b si mette a destra – si forma un rettangolo con i lati a + b e a − b.",
+      bKlein: "Per questa formula b deve essere minore di a – b è stato adattato." }
   };
   function $(id){ return document.getElementById(id); }
   function tx(k){ return (TX[lang] || TX.de)[k]; }

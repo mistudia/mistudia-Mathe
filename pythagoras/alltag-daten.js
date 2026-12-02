@@ -53,5 +53,11 @@ pt: [
   ["Televisão", "Uma TV tem 80 cm de largura e 45 cm de altura. Qual é a diagonal da tela?", "$d² = 80² + 45²$\n$d² = 6400 + 2025 = 8425$\n$d ≈ 91,8 cm$ (cerca de 36 polegadas)"],
   ["Atalho pelo gramado", "Em vez de andar 60 m e depois 80 m pelos caminhos, você corta o gramado na diagonal. Quanto economiza?", "$d² = 60² + 80² = 10000$\n$d = 100 m$\nEconomia: $140 m − 100 m = 40 m$"],
   ["Rampa", "Uma rampa de 4 m sobe 0,5 m. Quanto ela ocupa no chão?", "$b² = 4² − 0,5²$\n$b² = 15,75$\n$b ≈ 3,97 m$"]
+],
+it: [
+  ["Scala appoggiata al muro", "Una scala lunga 5 m sta in basso a 1,5 m dal muro. Fino a che altezza arriva?", "$h² = 5² − 1,5²$\n$h² = 25 − 2,25 = 22,75$\n$h ≈ 4,77 m$"],
+  ["Televisore", "Un televisore è largo 80 cm e alto 45 cm. Quanto è lunga la diagonale dello schermo?", "$d² = 80² + 45²$\n$d² = 6400 + 2025 = 8425$\n$d ≈ 91,8 cm$ (circa 36 pollici)"],
+  ["Scorciatoia sul prato", "Invece di 60 m e poi 80 m lungo i sentieri attraversi il prato in diagonale. Quanta strada risparmi?", "$d² = 60² + 80² = 10000$\n$d = 100 m$\nRisparmiati: $140 m − 100 m = 40 m$"],
+  ["Rampa", "Una rampa lunga 4 m supera 0,5 m di dislivello. Quanto si estende sul terreno?", "$b² = 4² − 0,5²$\n$b² = 15,75$\n$b ≈ 3,97 m$"]
 ]
 }});

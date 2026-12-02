@@ -74,5 +74,13 @@ pt: [
   ["Duas linhas de autocarro", "O autocarro A parte de 12 em 12 minutos e o B de 18 em 18. Às 8:00 partem juntos. Quando voltam a partir juntos?", "Procura-se o mínimo múltiplo comum: $12 = 2² · 3$, $18 = 2 · 3²$\n$mmc = 2² · 3² = 36$ – ou seja, às 8:36."],
   ["Pôr azulejos", "Um chão tem 240 cm por 180 cm. Quer-se cobri-lo com azulejos quadrados o maior possível, sem cortar nenhum. Que tamanho têm?", "Procura-se o máximo divisor comum: $240 = 2⁴ · 3 · 5$, $180 = 2² · 3² · 5$\n$mdc = 2² · 3 · 5 = 60$ – azulejos de 60 cm de lado, $4 · 3 = 12$ no total."],
   ["Dia da semana", "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?", "Uma semana tem 7 dias. $100 = 14 · 7 + 2$, resto 2.\nDepois de 14 semanas completas volta a ser segunda; mais 2 dias: quarta-feira."]
+],
+it: [
+  ["Formare gruppi", "24 bambini devono essere divisi in gruppi uguali, senza che nessuno resti fuori. Quali grandezze di gruppo vanno bene?", "Servono i divisori di 24: $1, 2, 3, 4, 6, 8, 12, 24$.\nQuindi es. 12 gruppi da 2, 8 da 3, 6 da 4, 4 da 6, 3 da 8 o 2 da 12."],
+  ["Anno bisestile", "Un anno è (quasi sempre) bisestile se è divisibile per 4. Il 2028 è bisestile?", "Divisibile per 4 se le ultime due cifre sono divisibili per 4: $28 : 4 = 7$.\nQuindi il 2028 è bisestile (eccezione: i centenari come il 2100)."],
+  ["Dividere in modo giusto", "Tre amici vincono insieme 471 € e vogliono dividerli in modo giusto. Si può senza resto in centesimi?", "Divisibile per 3 se la somma delle cifre è divisibile per 3: $4 + 7 + 1 = 12$ – sì!\n$471 € : 3 = 157 €$ a testa."],
+  ["Due linee di autobus", "L’autobus A passa ogni 12 minuti, l’autobus B ogni 18 minuti. Alle 8:00 partono insieme. Quando di nuovo?", "Si cerca il minimo comune multiplo: $12 = 2² · 3$, $18 = 2 · 3²$\n$mcm = 2² · 3² = 36$ – quindi alle 8:36."],
+  ["Posare le piastrelle", "Un pavimento è lungo 240 cm e largo 180 cm. Deve essere coperto con piastrelle quadrate più grandi possibile, senza tagliarne nessuna. Quanto sono grandi le piastrelle?", "Si cerca il massimo comune divisore: $240 = 2⁴ · 3 · 5$, $180 = 2² · 3² · 5$\n$MCD = 2² · 3 · 5 = 60$ – piastrelle di 60 cm di lato, $4 · 3 = 12$ pezzi."],
+  ["Giorno della settimana", "Oggi è lunedì. Che giorno della settimana sarà tra 100 giorni?", "Una settimana ha 7 giorni. $100 = 14 · 7 + 2$, resto 2.\nDopo 14 settimane intere è di nuovo lunedì, 2 giorni dopo: mercoledì."]
 ]
 }});

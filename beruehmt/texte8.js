@@ -389,6 +389,49 @@ var BA8 = {
     pr_rek_w1: "O número recorde (outubro de 2024):", pr_rek_w2: "Cada duplicação acrescenta cerca de 0,30103 algarismos (porque 10 elevado a 0,30103 é aproximadamente 2):", pr_rek_w3: "Impresso com 3000 algarismos por página, seriam tantas páginas:", pr_rek_w4: "Algarismos de 2 mm de largura lado a lado fariam uma fila de:",
     pr_wozu: "Para que serve tudo isto? Os primos grandes protegem os nossos dados todos os dias: a encriptação na internet baseia-se no facto de ser fácil multiplicar dois primos grandes, mas muito difícil voltar a decompor o produto. Os primos de Mersenne recorde não são precisos para isso – caçá-los é um desporto e um teste para os computadores.",
     pr_qE: "Euclides: calcule {l} + 1.", pr_qM: "Número de Mersenne: calcule {f}.", pr_qT: "{f} é {M} e é divisível por {d}. Calcule {M} : {d}."
+  },
+  it: {
+    pj_name: "La caccia a π", pj_zeit: "da quasi 4000 anni", pj_kurz: "Come si determina π sempre più precisamente – dalle tavolette d’argilla ai supercomputer",
+    pj_story: "π è il rapporto tra circonferenza e diametro – uguale per ogni cerchio. Già quasi 4000 anni fa le persone cercavano questo numero. Poiché π ha infinite cifre decimali che non si ripetono mai, la caccia non finisce mai. Prima si stimava, poi si calcolava con i poligoni, più tardi con somme infinite e oggi con i computer. Per quasi tutto nella tecnica e nei viaggi spaziali bastano circa 15 cifre – i record sono una gara e un test per i computer.",
+    pj_modi: ["Viaggio nel tempo", "Gocce di pioggia (caso)", "Somme infinite"],
+    pj_zeit_erkl: "Ecco come π è stato determinato sempre più precisamente nel tempo:",
+    pj_jahr: "Anno", pj_wer_h: "Chi e come?", pj_wert: "Valore", pj_richtig: "cifre decimali giuste", pj_vchr: "verso il {j} a.C.",
+    pj_wer: ["Babilonia", "Egitto", "Archimede", "Liu Hui", "Zu Chongzhi", "Madhava (India)", "al-Kashi (Samarcanda)", "Ludolph van Ceulen", "John Machin", "ENIAC", "StorageReview"],
+    pj_wie: ["Tavoletta d’argilla da Susa", "Papiro di Rhind: quadrato con 8/9 del diametro", "Poligoni con 96 lati dentro e fuori", "Poligono con 3072 lati", "una frazione, insuperata per quasi 1000 anni", "prima somma infinita per π", "Poligono con 3 · 2²⁸ lati", "Poligono con 2⁶² lati – le cifre erano sulla sua lapide", "formula veloce; nello stesso anno William Jones introdusse il simbolo π", "uno dei primi computer, calcolò per 70 ore", "un solo server calcolò per 110 giorni"],
+    pj_rek_zahl: "314 000 miliardi",
+    pj_zeit_fazit: "Già circa 40 cifre basterebbero per calcolare la circonferenza di tutto l’universo visibile con la precisione della larghezza di un atomo di idrogeno. La caccia ai record continua lo stesso: π è un metro di misura per l’arte del calcolo e per i computer.",
+    pj_mc_erkl: "Immagina un quadrato di lato 1 in cui c’è un quarto di cerchio. Le gocce di pioggia ci cadono dentro a caso. Il quarto di cerchio è grande π/4 del quadrato – alla lunga quindi vi cade dentro circa questa parte delle gocce.",
+    pj_innen: "nel quarto di cerchio", pj_aussen: "fuori",
+    pj_mc_w1: "La parte di gocce nel quarto di cerchio (k su n) è circa la parte di area:", pj_mc_w2: "Moltiplicare per 4:",
+    pj_stellen: "Cifre decimali giuste: {n}.", pj_mc_leer: "Fai piovere!",
+    pj_mc_warum: "Questo metodo casuale si chiama metodo Monte Carlo (dal famoso casinò). È semplice, ma lento: per ogni cifra giusta in più servono circa 100 volte più gocce. Per questo i record si calcolano in tutt’altro modo.",
+    pj_r_erkl: "Sorprendente: π si può scrivere come somma o prodotto con infiniti termini. Più termini si prendono, più ci si avvicina a π. Sposta il cursore e confronta quanto sono veloci le formule!",
+    pj_reihen: ["Leibniz / Madhava", "Nilakantha", "Wallis"], pj_glieder: "Numero di termini:", pj_nach: "Dopo {n} termini:",
+    pj_r_hinweis0: "Questa somma la trovò Madhava in India verso il 1400, Leibniz di nuovo nel 1674. È molto lenta: per 2 cifre decimali giuste servono già diverse centinaia di termini.",
+    pj_r_hinweis1: "Nilakantha (India, verso il 1500) è molto più veloce: già con 20 termini sono giuste 4 cifre decimali.",
+    pj_r_hinweis2: "Questo prodotto lo trovò John Wallis nel 1655. Anche lui avanza solo lentamente.",
+    pj_r_heute: "Per i record si usano formule che con ogni termine danno molte cifre in una volta: Ramanujan nel 1914 trovò una serie con circa 8 nuove cifre per termine, i fratelli Chudnovsky nel 1988 una con circa 14 cifre per termine. Con questa sono stati calcolati tutti i record mondiali più recenti.",
+    pj_qMC: "Monte Carlo: di {n} gocce di pioggia casuali, {k} cadono nel quarto di cerchio. Che valore approssimato di π dà? (2 decimali)",
+    pj_qL: "Calcola con la somma di Leibniz e {g} termini: π ≈ 4 · ({s}). (3 decimali)",
+    pr_name: "Numeri primi enormi", pr_zeit: "Euclide verso il 300 a.C. – record 2024", pr_kurz: "Esiste un numero primo più grande di tutti? E come si trovano numeri primi con milioni di cifre?",
+    pr_story: "I numeri primi sono numeri maggiori di 1 divisibili solo per 1 e per se stessi: 2, 3, 5, 7, 11, 13 … Già Euclide dimostrò verso il 300 a.C. che sono infiniti. Da allora si cacciano numeri sempre più grandi. Nel 1772 Leonhard Euler mostrò a mano che 2³¹ − 1 è primo. Nel 1876 Édouard Lucas lo dimostrò per 2¹²⁷ − 1, un numero di 39 cifre – rimase per 75 anni il numero primo più grande conosciuto. Oggi migliaia di computer cercano insieme nel progetto GIMPS. Nell’ottobre 2024 Luke Durant, con schede grafiche nel cloud, trovò il numero primo 2¹³⁶²⁷⁹⁸⁴¹ − 1 con 41 024 320 cifre.",
+    pr_eu_h: "La dimostrazione di Euclide: i numeri primi sono infiniti",
+    pr_eu_erkl: "Supponiamo di conoscere solo alcuni numeri primi. Sceglili: vengono moltiplicati e poi si aggiunge 1. Se si divide il nuovo numero per uno dei primi scelti, resta sempre 1. Quindi dentro c’è almeno un numero primo nuovo. Non importa quanti primi si conoscono – ce n’è sempre un altro.",
+    pr_eu_prim: "{n} è esso stesso un numero primo.", pr_eu_zerl: "{n} non è un numero primo, ma i suoi fattori primi sono nuovi:", pr_eu_neu: "Numero/i primo/i nuovo/i, che non è/sono nella tua lista: {f}.",
+    pr_me_h: "Numeri di Mersenne e il test di Lucas-Lehmer",
+    pr_me_erkl: "Tutti i numeri primi da record degli ultimi decenni hanno la forma 2ᵖ − 1 (numeri di Mersenne, dal monaco Marin Mersenne, 1644). Perché possa essere primo, p stesso deve essere primo – ma non basta. Per questi numeri c’è un test particolarmente veloce: comincia con 4, calcola sempre «quadrato meno 2» e prendi il resto della divisione per 2ᵖ − 1. Se dopo p − 2 passi il resto è 0, il numero è primo.",
+    pr_stellen: "{n} cifre", pr_binaer: "nel sistema binario solo uni:",
+    pr_ll_info: "Il test è di Édouard Lucas (1876) e Derrick Lehmer (1930). Con esso i computer di GIMPS controllano ancora oggi i loro candidati – per il record sono serviti 136 279 839 di questi passi con numeri di 41 milioni di cifre.",
+    pr_ll_2: "Con p = 2 viene 3, un numero primo. Il test inizia solo da p = 3.",
+    pr_ll_ja: "Dopo {k} passi il resto è 0: {f} è un numero primo!",
+    pr_ll_nein: "Dopo {k} passi il resto non è 0: {f} non è un numero primo, anche se {p} è primo.",
+    pr_ll_teiler: "Un divisore è per esempio {d} (per {q}).",
+    pr_cole: "Famoso: nel 1903 Frank Cole tenne una conferenza senza dire una sola parola. Calcolò alla lavagna 2⁶⁷ − 1 e accanto 193 707 721 · 761 838 257 287. I due risultati erano uguali – e il pubblico applaudì.",
+    pr_rek_h: "Quanto è grande il numero primo da record?",
+    pr_rek: "Il numero 2¹³⁶²⁷⁹⁸⁴¹ − 1 ha più di 41 milioni di cifre. Quante esattamente si può calcolare senza scriverlo:",
+    pr_rek_w1: "Il numero da record (ottobre 2024):", pr_rek_w2: "Ogni raddoppio aggiunge circa 0,30103 cifre (perché 10 elevato a 0,30103 è circa 2):", pr_rek_w3: "Stampato con 3000 cifre per pagina sarebbero tante pagine così:", pr_rek_w4: "Cifre larghe 2 mm l’una accanto all’altra formerebbero una fila di:",
+    pr_wozu: "A che serve tutto questo? I grandi numeri primi proteggono ogni giorno i nostri dati: la crittografia in Internet si basa sul fatto che due grandi numeri primi si moltiplicano facilmente, ma il prodotto quasi non si riesce a scomporre. I primi di Mersenne da record non servono a questo – la loro caccia è uno sport e un test per i computer.",
+    pr_qE: "Euclide: calcola {l} + 1.", pr_qM: "Numero di Mersenne: calcola {f}.", pr_qT: "{f} è {M} ed è divisibile per {d}. Calcola {M} : {d}."
   }
 };
 for(var _l8 in BA8) if(BA[_l8]) for(var _k8 in BA8[_l8]) BA[_l8][_k8] = BA8[_l8][_k8];
@@ -680,6 +723,38 @@ var BA8b = {
    "6",
    "7",
    "8"
+  ]
+ },
+ "it": {
+  "e_mod": [
+   "Impostare direttamente l’angolo",
+   "Angolo con obelisco e ombra (tan)"
+  ],
+  "e_H": "Altezza H dell’obelisco:",
+  "e_Sch": "Lunghezza dell’ombra S:",
+  "e_wtan": "Obelisco e ombra formano un triangolo rettangolo. L’angolo α in cima:",
+  "e_obelisk": "Come ottenne Eratostene l’angolo? Misurò un bastone verticale (qui: un obelisco) e la sua ombra. Con la trigonometria se ne ricava l’angolo: tan α è ombra diviso altezza. Nella scheda Trigonometria c’è un esercizio su questo con tutti i passaggi.",
+  "e_qO": "Un obelisco alto {H} m a mezzogiorno fa un’ombra lunga {S} m, mentre in una città distante {s} km il sole è esattamente a picco. Quanto è grande circa la circonferenza terrestre U (in km)? Arrotonda α a un decimale.",
+  "eu_nk_h": "Prova: la casa di Nicola",
+  "eu_nk_anl": "Disegna la casa in un solo tratto, senza ripassare una linea: tocca prima un angolo, poi uno dopo l’altro gli angoli vicini. A ogni tratto si aggiunge una sillaba.",
+  "eu_nk_grad": "Mostra il grado degli angoli (giallo = dispari)",
+  "eu_nk_tipp": "Tocca un angolo per iniziare.",
+  "eu_nk_stand": "{n} linee su 8 tracciate.",
+  "eu_nk_ok": "Fatto – ecco la casa di Nicola! Hai iniziato in un angolo di grado 3 e finito nell’altro.",
+  "eu_nk_fest": "Vicolo cieco: da qui non parte nessuna linea libera ({n} linee su 8).",
+  "eu_nk_start": "Hai iniziato in un angolo di grado pari – così non funziona mai. Parti in basso a sinistra o in basso a destra!",
+  "eu_nk_neu": "Ricomincia",
+  "eu_nk_loes": "Mostra la soluzione",
+  "eu_nk_regel": "Proprio come per i ponti: la casa ha 2 angoli di grado dispari (in basso a sinistra e in basso a destra, 3 ciascuno). Per questo si può fare in un solo tratto – ma solo se si parte da uno di questi; si finisce sempre nell’altro. Partendo in basso a sinistra ci sono 44 percorsi diversi, da destra altrettanti.",
+  "eu_nk_silben": [
+   "Ec-",
+   "co",
+   "la",
+   "Casa",
+   "di",
+   "Ni-",
+   "co-",
+   "la"
   ]
  }
 };

@@ -18,13 +18,14 @@
     ru: { play: "Играть в охоту по матрице", sub: "Таблица умножения как игра: очки, сердца, отсчёт – насколько ты быстр?", title: "Таблица умножения", lab: "Таблица умножения 1–10", name: "от 1 × 1 до 10 × 10" },
     ar: { play: "العب مطاردة المصفوفة", sub: "جدول الضرب كلعبة: نقاط وقلوب وعد تنازلي – ما مدى سرعتك؟", title: "جدول الضرب", lab: "جدول الضرب 1–10", name: "من 1 × 1 إلى 10 × 10" },
     ja: { play: "マトリックス・ハントで遊ぶ", sub: "九九をゲームで：ポイント・ハート・カウントダウン – どれだけ速い？", title: "九九", lab: "九九 1–10", name: "1 × 1 〜 10 × 10" },
-    pt: { play: "Jogar caça à matriz", sub: "A tabuada como jogo: pontos, corações, contagem regressiva – você é rápido?", title: "Tabuada", lab: "Tabuada 1–10", name: "1 × 1 a 10 × 10" }
+    pt: { play: "Jogar caça à matriz", sub: "A tabuada como jogo: pontos, corações, contagem regressiva – você é rápido?", title: "Tabuada", lab: "Tabuada 1–10", name: "1 × 1 a 10 × 10" },
+    it: { play: "Gioca alla caccia alla matrice", sub: "Le tabelline come gioco: punti, cuori, conto alla rovescia – quanto sei veloce?", title: "Tabelline", lab: "Tabelline 1–10", name: "da 1 × 1 a 10 × 10" }
   };
-  var LS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"];
+  var LS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
   function ui(){ var l = "de"; try { l = (typeof aktivSprache !== "undefined" && aktivSprache) || localStorage.getItem("msMathLang") || document.documentElement.lang || "de"; } catch(e){} l = String(l).slice(0, 2); return LS.indexOf(l) >= 0 ? l : "de"; }
   // 🆕 01.12.2026: Aufgabe vorlesen („7 mal 8“), nach der Antwort das Ergebnis („56“) – in der Menüsprache
   var SAY = { de: ["mal", "ist", "de-DE"], en: ["times", "is", "en-US"], es: ["por", "son", "es-ES"], zh: ["乘", "等于", "zh-CN"], fr: ["fois", "font", "fr-FR"],
-    ru: ["умножить на", "будет", "ru-RU"], ar: ["ضرب", "يساوي", "ar-SA"], ja: ["かける", "は", "ja-JP"], pt: ["vezes", "são", "pt-BR"] };
+    ru: ["умножить на", "будет", "ru-RU"], ar: ["ضرب", "يساوي", "ar-SA"], ja: ["かける", "は", "ja-JP"], pt: ["vezes", "são", "pt-BR"], it: ["per", "fa", "it-IT"] };
   function say(text){
     try {
       if(!window.speechSynthesis) return;

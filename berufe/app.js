@@ -12,7 +12,7 @@
   function t(k, v){ var s = (BF[lang] && BF[lang][k]) || BF.de[k] || k; if(Array.isArray(s)) return s; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function tA(k){ var v = (BF[lang] && BF[lang][k]) || BF.de[k]; return Array.isArray(v) ? v : []; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function komma(){ return ["de", "es", "fr", "ru", "pt"].indexOf(lang) >= 0; }
+  function komma(){ return ["de", "es", "fr", "ru", "pt", "it"].indexOf(lang) >= 0; }
   function z(x, d){ d = d == null ? 2 : d; var r = Math.round(x * Math.pow(10, d)) / Math.pow(10, d), s = r.toFixed(d); return (komma() ? s.replace(".", ",") : s).replace("-", "−"); }
   function zk(x){ var s = String(Math.round(x * 1e6) / 1e6); return (komma() ? s.replace(".", ",") : s).replace("-", "−"); }
   function gz(n){ var s = String(Math.round(Math.abs(n))), sep = ["en", "zh", "ja", "ar"].indexOf(lang) >= 0 ? "," : " "; return (n < 0 ? "−" : "") + (s.length >= 5 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : s); }

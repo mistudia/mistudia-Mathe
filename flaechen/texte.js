@@ -234,5 +234,31 @@ pt: {
   u_rueckQ: "Um quadrado tem área {A}. Quanto mede cada lado?", u_rueckK: "Um círculo tem perímetro {u}. Qual é o raio (número inteiro)?",
   u_LA: "Calcula a área da forma em L.", u_Lu: "Calcula o perímetro da forma em L.",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}"
+},
+it: {
+  titel: "Perimetro e aree", tab_figur: "Figure", tab_zus: "Composte", tab_ueben: "Allena",
+  figurL: "Figura:", einheitL: "Unità:",
+  f_quadrat: "Quadrato", f_rechteck: "Rettangolo", f_parallelogramm: "Parallelogramma", f_dreieck: "Triangolo", f_trapez: "Trapezio", f_raute: "Rombo", f_drachen: "Deltoide", f_kreis: "Cerchio",
+  p_a: "a =", p_b: "b =", p_c: "c =", p_h: "Altezza h =", p_g: "Base g =", p_v: "Sposta il vertice:", p_vt: "Sposta il lato c:", p_e: "Diagonale e =", p_f: "Diagonale f =", p_pd: "Sposta il punto d’incrocio:", p_r: "Raggio r =",
+  fehler: "Inserisci lunghezze positive.", fehlerH: "L’altezza h non può essere più lunga del lato b.", fehlerP: "Il punto d’incrocio deve stare sulla diagonale e.",
+  flaecheL: "Area", umfangL: "Perimetro", seitenL: "Lati obliqui (calcolati):", warumL: "Perché vale la formula? Sposta il cursore.",
+  w_quadrat: "L’area dice quanti quadratini unitari (1 cm²) ci stanno dentro. Nel quadrato sono a file con a quadretti ciascuna.", w_quadrat2: "a file · a quadretti = a · a = a².",
+  w_rechteck: "L’area dice quanti quadratini unitari ci stanno dentro: b file con a quadretti ciascuna.", w_rechteck2: "a · b quadretti – per questo A = a · b.",
+  w_parallelogramm: "Taglia il triangolo a sinistra lungo l’altezza e spostalo a destra …", w_parallelogramm2: "… si forma un rettangolo con i lati a e h. Per questo A = a · h – il lato obliquo b non conta per l’area.",
+  w_dreieck: "Ruota una copia del triangolo di 180° …", w_dreieck2: "… due triangoli uguali formano un parallelogramma con A = g · h. Un triangolo è la metà: A = g · h : 2. Sposta il vertice – l’area resta uguale!",
+  w_trapez: "Ruota una copia del trapezio di 180° …", w_trapez2: "… insieme si forma un parallelogramma con base a + c e altezza h. Un trapezio è la metà: A = (a + c) · h : 2.",
+  w_raute: "Metti un rettangolo con i lati e e f intorno al rombo …", w_raute2: "… i quattro triangoli arancioni sono grandi esattamente quanto il rombo stesso. Il rombo è la metà del rettangolo: A = e · f : 2.",
+  w_drachen: "Metti un rettangolo con i lati e e f intorno al deltoide …", w_drachen2: "… i triangoli arancioni insieme formano di nuovo il deltoide. È la metà del rettangolo: A = e · f : 2.",
+  w_kreis: "Taglia il cerchio in 16 fette e mettile una accanto all’altra alternandole …", w_kreis2: "… si forma quasi un rettangolo: altezza r, lunghezza mezza circonferenza π · r. Quindi A = π · r · r = π · r². Più fette, più è preciso.",
+  z_a: "a =", z_b: "b =", z_c: "Angolo c =", z_d: "Angolo d =", zFehler: "L’angolo mancante deve essere più piccolo del rettangolo grande.",
+  zText: "Una forma a L: un rettangolo a × b a cui manca in alto a destra un rettangolo c × d.",
+  zw1: "scomporre", zw2: "completare", zw3: "Perimetro", zWeg1: "Scomporre in due rettangoli:", zWeg2: "Rettangolo grande meno angolo mancante:", zWeg3: "Perimetro:",
+  zMerke: "Figure composte: o si scompongono in parti note e si sommano – o si completano fino a una figura nota e si sottrae ciò che manca. Entrambe le strade portano allo stesso risultato.",
+  zMerkeU: "Se si ribaltano i due gradini rossi verso l’esterno, si ottiene esattamente il bordo del rettangolo grande. Per questo il perimetro della forma a L è uguale a quello del rettangolo: u = 2 · (a + b).",
+  u_A: "Calcola l’area della figura ({f}).", u_u: "Calcola il perimetro della figura ({f}).", u_pi: "Arrotonda a 2 decimali.",
+  u_rueckR: "Un rettangolo ha area {A}. Il lato a è lungo {a}. Quanto è lungo il lato b?",
+  u_rueckQ: "Un quadrato ha area {A}. Quanto è lungo un lato?", u_rueckK: "Un cerchio ha circonferenza {u}. Quanto misura il raggio (numero intero)?",
+  u_LA: "Calcola l’area della forma a L.", u_Lu: "Calcola il perimetro della forma a L.",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}"
 }
 };

@@ -1,7 +1,7 @@
 // Alltagsbeispiele für /matrizen/, 9 Sprachen. Baustein: /alltag.js
 // 🆕 24.11.2026 – Lösungsbild: Matrix · Vektor (oder Matrix) = Ergebnis, mit den Klassen .mw/.mat der Kachel
 (function(){
-  function komma(){ var l = "de"; try { l = (window.MS_ALLTAG && MS_ALLTAG.lang) ? MS_ALLTAG.lang() : (localStorage.getItem("msMathLang") || "de"); } catch(e){} return /^(de|es|fr|ru|pt)$/.test(l); }
+  function komma(){ var l = "de"; try { l = (window.MS_ALLTAG && MS_ALLTAG.lang) ? MS_ALLTAG.lang() : (localStorage.getItem("msMathLang") || "de"); } catch(e){} return /^(de|es|fr|ru|pt|it)$/.test(l); }
   function z(x){ x = String(x).replace("-", "−"); return komma() ? x.replace(".", ",") : x; }
   function mw(M){ return '<span class="mw" dir="ltr"><table class="mat">' + M.map(function(r){ return "<tr>" + r.map(function(x){ return "<td>" + z(x) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table></span>"; }
   function produkt(A, B, C){ return '<div dir="ltr" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 20px system-ui,sans-serif;color:#1a2233">' + mw(A) + "<span>·</span>" + mw(B) + "<span>=</span>" + mw(C) + "</div>"; }
@@ -76,6 +76,13 @@ pt: [
   ["Dois cafés fazem pedidos", "O café 1 pede 4 bolos e 2 assadeiras de pãezinhos; o café 2, 1 bolo e 3 assadeiras (mesmas receitas da padaria). Quantos ovos e quanta farinha cada café precisa?", "Matriz de receitas vezes matriz de pedidos (coluna = café):\nCafé 1, ovos: $3 · 4 + 1 · 2$\n$= 14$\nCafé 1, farinha: $200 · 4 + 500 · 2$\n$= 1800$ g\nCafé 2, ovos: $3 · 1 + 1 · 3$\n$= 6$\nCafé 2, farinha: $200 · 1 + 500 · 3$\n$= 1700$ g"],
   ["Girar num videogame", "Um personagem está no ponto (3 | 1). O jogo o gira 90° no sentido anti-horário em torno da origem. Onde ele fica depois?", "Matriz de rotação de 90°: linhas (0  −1) e (1  0).\nx: $0 · 3 + (−1) · 1$\n$= −1$\ny: $1 · 3 + 0 · 1$\n$= 3$\nNovo ponto: (−1 | 3)"],
   ["Previsão do tempo", "Se hoje faz sol, amanhã faz sol de novo com 80 % de probabilidade (senão chove). Se hoje chove, amanhã faz sol com 40 %. Hoje faz sol. Qual a probabilidade de sol depois de amanhã?", "Aplicar duas vezes a matriz de transição. Amanhã: sol 0,8, chuva 0,2.\nSol depois de amanhã: $0,8 · 0,8 + 0,4 · 0,2$\n$= 0,64 + 0,08$\n$= 0,72$\nOu seja, 72 %."]
+],
+it: [
+  ["Ingredienti in panetteria", "Una torta richiede 3 uova e 200 g di farina, una teglia di panini 1 uovo e 500 g di farina. Sono state ordinate 4 torte e 2 teglie. Quante uova e quanta farina servono alla panetteria?", "Riga = ingrediente, colonna = prodotto. Matrice delle ricette per vettore degli ordini:\nUova: $3 · 4 + 1 · 2$\n$= 14$\nFarina: $200 · 4 + 500 · 2$\n$= 1800$ g"],
+  ["Classifica di calcio", "Una vittoria vale 3 punti, un pareggio 1, una sconfitta 0. La squadra A ha 4 vittorie, 2 pareggi e 1 sconfitta, la squadra B 3 vittorie, 4 pareggi e 0 sconfitte. Chi ha più punti?", "Matrice dei risultati per vettore dei punti:\nSquadra A: $4 · 3 + 2 · 1 + 1 · 0$\n$= 14$\nSquadra B: $3 · 3 + 4 · 1 + 0 · 0$\n$= 13$\nLa squadra A è in testa."],
+  ["Due bar ordinano", "Il bar 1 ordina 4 torte e 2 teglie di panini, il bar 2 ordina 1 torta e 3 teglie (ricette come per la panetteria). Quante uova e quanta farina servono a ciascun bar?", "Matrice delle ricette per matrice degli ordini (colonna = bar):\nBar 1, uova: $3 · 4 + 1 · 2$\n$= 14$\nBar 1, farina: $200 · 4 + 500 · 2$\n$= 1800$ g\nBar 2, uova: $3 · 1 + 1 · 3$\n$= 6$\nBar 2, farina: $200 · 1 + 500 · 3$\n$= 1700$ g"],
+  ["Ruotare in un videogioco", "Un personaggio si trova nel punto (3 | 1). Il gioco lo ruota di 90° in senso antiorario attorno all’origine. Dove si trova dopo?", "Matrice di rotazione per 90°: righe (0  −1) e (1  0).\nx: $0 · 3 + (−1) · 1$\n$= −1$\ny: $1 · 3 + 0 · 1$\n$= 3$\nNuovo punto: (−1 | 3)"],
+  ["Previsioni del tempo", "Se oggi c’è il sole, domani c’è di nuovo il sole con probabilità 80 % (altrimenti pioggia). Se oggi piove, domani c’è il sole con il 40 %. Oggi c’è il sole. Quanto è probabile il sole dopodomani?", "Applicare due volte la matrice di transizione. Domani: sole 0,8, pioggia 0,2.\nSole dopodomani: $0,8 · 0,8 + 0,4 · 0,2$\n$= 0,64 + 0,08$\n$= 0,72$\nQuindi 72 %."]
 ]
 }});
 })();

@@ -71,5 +71,12 @@ pt: [
   ["Canteiro do jardim", "Um canteiro quadrado tem 4 m de lado. Quanta cerca é preciso e qual é a área?", "Cerca = perímetro: $u = 4 · 4 m = 16 m$.\nÁrea: $A = 4 m · 4 m = 16 m²$. O mesmo número, mas unidades diferentes: m e m²!"],
   ["Fazer um papagaio", "Um papagaio de papel tem diagonais de 80 cm e 50 cm. Quanto papel é preciso (sem margens)?", "$A = e · f : 2 = 80 cm · 50 cm : 2 = 2000 cm² = 0,2 m²$"],
   ["Pintar uma empena", "A parede triangular do telhado de uma casa tem 8 m de largura em baixo e 3 m de altura. Qual é a área?", "$A = g · h : 2 = 8 m · 3 m : 2 = 12 m²$\nSe 1 litro de tinta dá para 6 m², são precisos 2 litros (por demão)."]
+],
+it: [
+  ["Pavimento nuovo", "Una stanza è lunga 5 m e larga 4 m. Quanto laminato serve? Quanto è lungo il battiscopa tutto intorno (la porta è larga 1 m)?", "Area: $A = 5 m · 4 m = 20 m²$ di laminato.\nPerimetro: $u = 2 · (5 m + 4 m) = 18 m$, senza porta $18 m − 1 m = 17 m$ di battiscopa."],
+  ["Confronto di pizze", "Conviene di più una pizza grande da 30 cm di diametro o due piccole da 20 cm ciascuna?", "Grande: $r = 15 cm$, $A = π · 15² ≈ 706,9 cm²$.\nPiccola: $r = 10 cm$, $A = π · 10² ≈ 314,2 cm²$, due pezzi $≈ 628,3 cm²$.\nLa pizza grande ha circa 79 cm² in più – anche se 30 cm è meno di 2 · 20 cm."],
+  ["Aiuola del giardino", "Un’aiuola quadrata ha 4 m di lato. Quanta recinzione serve, quanto è grande l’area?", "Recinzione = perimetro: $u = 4 · 4 m = 16 m$.\nArea: $A = 4 m · 4 m = 16 m²$. Stesso numero, ma unità diversa: m e m²!"],
+  ["Costruire un aquilone", "Un aquilone ha diagonali di 80 cm e 50 cm. Quanta carta serve (senza bordo)?", "$A = e · f : 2 = 80 cm · 50 cm : 2 = 2000 cm² = 0,2 m²$"],
+  ["Dipingere il frontone", "Il frontone triangolare di una casa è largo in basso 8 m e alto 3 m. Quanto è grande l’area?", "$A = g · h : 2 = 8 m · 3 m : 2 = 12 m²$\nSe 1 litro di vernice basta per 6 m², servono 2 litri (per mano)."]
 ]
 }});

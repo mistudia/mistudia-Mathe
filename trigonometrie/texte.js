@@ -179,7 +179,27 @@ pt: {
   aufBegriff: "Que lado é o {s} do ângulo {w}?", aufSeite: "Calcula o lado {x} (com uma casa decimal).", aufWinkel: "Calcula o ângulo α (em graus inteiros).",
   aufKreis: "Calcula com o círculo trigonométrico (com duas casas decimais):",
   eingabe: "Resposta", pruefen: "Verificar", weiter: "Próximo exercício", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}", punkte: "{p} de {n} certas", vorzeichen: "Trocar o sinal"
+},
+it: {
+  titel: "Trigonometria", tab_kreis: "Circonferenza goniometrica", tab_dreieck: "Triangolo", tab_rechner: "Calcolare", tab_ueben: "Allena",
+  kreisH: "Trascina il punto P sulla circonferenza (raggio 1) – o trascina sul grafico a destra.", winkel: "Angolo α:", graphen: "Curve:", bogen: "Radianti", genau: "esatto: {e}", nd: "non definito",
+  pos: "positivo", neg: "negativo", quad: "Quadrante {q}: sin è {s}, cos è {c}, tan è {t}.", aufAchse: "P sta su un asse – almeno un valore è 0 (o tan non è definita).",
+  tanDef: "tan α = sin α : cos α – è il segmento verde sulla tangente in x = 1.",
+  kreisErkl: "Nella circonferenza goniometrica il raggio è 1. Allora cos α è esattamente la coordinata x e sin α la coordinata y di P. Nel triangolo rettangolo sotto P l’ipotenusa è 1 – per questo corrisponde a sin = cateto opposto : ipotenusa. Con la circonferenza però si possono dare sin e cos per ogni angolo, anche oltre 90°.",
+  sinusLink: "Di più sulle curve: scheda «Funzioni sinusoidali» →", namenT: "Da dove vengono i nomi",
+  namen1: "Seno: i matematici indiani chiamavano la mezza corda nel cerchio «jyā» (corda dell’arco). In arabo divenne «jiba», poi letto come «jaib» (insenatura, seno) e tradotto in latino con «sinus».",
+  namen2: "Coseno: abbreviazione di «complementi sinus» – il seno dell’angolo complementare: cos α = sin(90° − α).",
+  namen3: "Tangente: dal latino «tangere» = toccare. Il segmento verde sta sulla tangente che tocca il cerchio nel punto (1|0).",
+  hypL: "Ipotenusa c:", bezug: "rispetto a", dreieckH: "I cateti si chiamano sempre visti dall’angolo {w}:",
+  gk: "Cateto opposto", ak: "Cateto adiacente", hyp: "Ipotenusa",
+  gkE: "sta di fronte all’angolo", akE: "sta accanto all’angolo (e non è l’ipotenusa)", hypE: "sta di fronte all’angolo retto ed è il lato più lungo",
+  merk: "Promemoria: sin = O : I, cos = A : I, tan = O : A (O = cateto opposto, A = cateto adiacente, I = ipotenusa).",
+  rechnerH: "Triangolo rettangolo con l’angolo retto in C. Scegli quali due grandezze conosci – la calcolatrice mostra il procedimento.", kennt: "Noto:",
+  fehlerWinkel: "α deve stare tra 0° e 90°.", fehlerEing: "Inserisci numeri positivi.", fehlerHyp: "L’ipotenusa c deve essere il lato più lungo.", pyth2: "Pitagora",
+  aufBegriff: "Quale lato è «{s}» rispetto all’angolo {w}?", aufSeite: "Calcola il lato {x} (con un decimale).", aufWinkel: "Calcola l’angolo α (in gradi interi).",
+  aufKreis: "Calcola con la circonferenza goniometrica (con due decimali):",
+  eingabe: "Risposta", pruefen: "Controlla", weiter: "Esercizio successivo", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}", punkte: "{p} su {n} giuste", vorzeichen: "Cambia segno"
 }
 };
 // Ergänzung: Titel im Einheitskreis
-(function(){ var X = {"de": "Einheitskreis (r = 1)", "en": "Unit circle (r = 1)", "es": "Circunferencia unidad (r = 1)", "zh": "单位圆（r = 1）", "fr": "Cercle trigonométrique (r = 1)", "ru": "Единичная окружность (r = 1)", "ar": "دائرة الوحدة (r = 1)", "ja": "単位円（r = 1）", "pt": "Círculo trigonométrico (r = 1)"}; for(var l in X) if(TG[l]) TG[l].ekTitel = X[l]; })();
+(function(){ var X = {"de": "Einheitskreis (r = 1)", "en": "Unit circle (r = 1)", "es": "Circunferencia unidad (r = 1)", "zh": "单位圆（r = 1）", "fr": "Cercle trigonométrique (r = 1)", "ru": "Единичная окружность (r = 1)", "ar": "دائرة الوحدة (r = 1)", "ja": "単位円（r = 1）", "pt": "Círculo trigonométrico (r = 1)", "it": "Circonferenza goniometrica (r = 1)"}; for(var l in X) if(TG[l]) TG[l].ekTitel = X[l]; })();

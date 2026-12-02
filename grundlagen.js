@@ -227,6 +227,30 @@ pt: {
   k_txt: "Escreva as potências como produtos. O que aparece igual em cima e embaixo pode ser riscado aos pares (simplificado), porque x : x = 1.",
   k_z: "Numerador", k_n: "Denominador", k_aus: "Escrito por extenso e simplificado:", k_zahl: "Simplificar os números: dividir {a} e {b} por {g}.",
   k_err: "Em cima e embaixo, digite só um número vezes variáveis, p. ex. 6x³y² e 3x²y.", k_nochmal: "Mostrar de novo"
+},
+it: {
+  f_t: "Attenzione, facile confondersi!", f_txt: "Inserisci un numero – così si vede subito se due espressioni sono uguali o no.", f_w1: "Più volte più diventa per:", f_w2: "Più volte per diventa esponente:", f_tuete: "Ogni sacchetto contiene a punti. 5a + 3 sono 5 sacchetti e 3 punti singoli.", f_m1: "3x = x + x + x (x sommato tre volte), ma x³ = x · x · x (x moltiplicato tre volte). Sono espressioni diverse!", f_m2: "5a + 3 non si può semplificare: a e un numero puro sono tipi diversi. 5a + 3 non è né 8 né 8a. Si possono sommare solo tipi uguali: 5a + 3a = 8a.", f_zufall: "Qui per caso uguali – prova un altro numero!",
+  tab: "Basi", intro: "Le regole più importanti da guardare – con immagini invece che solo con formule.",
+  m_t: "Meno significa: aggiungere l’opposto",
+  m_txt: "Il verde è 1 € di credito (+1), il rosso 1 € di debito (−1). Un euro verde e uno rosso si annullano – vengono cancellati.",
+  m_plus: "più", m_minus: "meno", m_rest: "Resta: {r}",
+  m_merk: "Meno un numero è la stessa cosa che più il suo opposto: a − b = a + (−b). 5 € di credito − 3 € di credito è quindi lo stesso che 5 € di credito + 3 € di debito. E togliere 3 € di debito è lo stesso che aggiungere 3 € di credito: 5 − (−3) = 5 + 3.",
+  geld_p: "{n} € di credito", geld_n: "{n} € di debito", geld_0: "0 €",
+  v_t: "Per una parentesi: ogni termine riceve il fattore",
+  v_txt: "{k} file con {a} punti blu e {b} punti arancioni ciascuna. Che si calcoli prima la parentesi o si moltiplichi ogni termine singolarmente – i punti sono sempre gli stessi.",
+  v_w1: "Prima la parentesi:", v_w2: "Ogni termine singolarmente:",
+  v_merk: "k · (a + b) = k · a + k · b. Vale allo stesso modo con il meno e con le variabili:",
+  s_t: "Colorare i termini simili e raggrupparli",
+  s_txt: "Stesso colore = stesso tipo. Si possono sommare solo tipi uguali – come 3 mele + 1 mela = 4 mele. Mele e pere restano separate.",
+  s_sort: "Ordinare per tipo (il segno si sposta con il termine):", s_zus: "Raggruppare ogni tipo per sé:",
+  s_merk: "a, b e i numeri puri sono tipi diversi. Anche x e x² sono diversi: x² + x non si semplifica oltre.",
+  neu: "Nuovo esempio",
+  p_t: "Le potenze sono prodotti scritti in breve",
+  p_merk: "L’esponente dice quante volte la variabile viene moltiplicata per se stessa. Con la stessa variabile, nella moltiplicazione gli esponenti si sommano: x² · x³ = x⁵.",
+  k_t: "Rendere visibile la semplificazione",
+  k_txt: "Scrivi le potenze come prodotti. Ciò che compare uguale sopra e sotto si può cancellare a coppie (semplificare) – perché x : x = 1.",
+  k_z: "Numeratore", k_n: "Denominatore", k_aus: "Scritto per esteso e semplificato:", k_zahl: "Semplificare i numeri: dividere {a} e {b} per {g}.",
+  k_err: "Sopra e sotto inserisci solo un numero per variabili, es. 6x³y² e 3x²y.", k_nochmal: "Mostra di nuovo"
 }
   };
   var lang = "de";

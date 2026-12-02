@@ -53,5 +53,11 @@ pt: [
   ["Chutar na prova", "Uma prova tem 5 questões com 4 alternativas. Você chuta todas. Qual a probabilidade de não acertar nenhuma?", "$p = 0,25$, então $1 − p = 0,75$\n$P(X = 0) = 0,75⁵ ≈ 23,7 %$"],
   ["Pênaltis", "Uma jogadora acerta 80 % dos pênaltis. Qual a probabilidade de acertar os 3?", "$P(X = 3) = 0,8³$\n$= 0,512 ≈ 51,2 %$"],
   ["Ovos surpresa", "Um em cada 6 ovos tem um bonequinho. Você compra 30. Quantos bonequinhos pode esperar?", "$E(X) = n · p = 30 · 1/6 = 5$ bonequinhos"]
+],
+it: [
+  ["Lancio della moneta", "Lanci una moneta 10 volte. Quanto è probabile esattamente 5 volte testa?", "$n = 10$, $p = 0,5$, $k = 5$\n$P = (10 su 5) · 0,5¹⁰$\n$= 252 : 1024 ≈ 24,6 %$"],
+  ["Tirare a indovinare in un test", "Un test ha 5 domande con 4 risposte ciascuna. Tiri a indovinare in tutte. Quanto è probabile non averne nessuna giusta?", "$p = 0,25$, quindi $1 − p = 0,75$\n$P(X = 0) = 0,75⁵ ≈ 23,7 %$"],
+  ["Rigori", "Una giocatrice segna l’80 % dei suoi rigori. Quanto è probabile che li segni tutti e 3?", "$P(X = 3) = 0,8³$\n$= 0,512 ≈ 51,2 %$"],
+  ["Ovetti con sorpresa", "In un ovetto su 6 c’è una statuina. Compri 30 ovetti. Quante statuine puoi aspettarti?", "$E(X) = n · p = 30 · 1/6 = 5$ statuine"]
 ]
 }});

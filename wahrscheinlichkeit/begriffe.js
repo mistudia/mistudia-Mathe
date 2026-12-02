@@ -415,5 +415,51 @@ pt: {
     ["p, q", "Probabilidade de sucesso e de insucesso", "Uma prova de Bernoulli só tem dois resultados: sucesso ou insucesso. O p minúsculo é a probabilidade de sucesso, $q = 1 − p$ a de insucesso. Não confundir com o P maiúsculo de P(…)!", "«seis» é sucesso: $p = 1/6$, $q = 5/6$."],
     ["n, k", "Provas de Bernoulli, número de sucessos", "Uma prova de Bernoulli repete-se n vezes de forma independente. k é o número de sucessos. $X ~ B(n; p)$ significa: X segue uma distribuição binomial.", "Lançar um dado 10 vezes, exatamente 2 seis: $n = 10$, $k = 2$, $p = 1/6$."]
   ]]]
+},
+it: {
+  suche: "Cerca termine o simbolo …", nichts: "Nessun risultato.", bsp: "Esempio:",
+  intro: "Tutti i simboli e i termini tecnici che si incontrano a scuola – ognuno con un esempio. Quasi tutti gli esempi usano un normale dado.",
+  gruppen: [
+  ["Concetti base", [
+    ["", "Esperimento casuale", "Un processo con più esiti possibili, di cui non si sa prima cosa uscirà. Si può ripetere (almeno col pensiero) quante volte si vuole nelle stesse condizioni.", "Lanciare un dado, lanciare una moneta, estrarre una pallina da un’urna."],
+    ["ω", "Risultato (esito)", "Un singolo esito possibile dell’esperimento casuale. Simbolo: ω, la omega minuscola greca. $ω ∈ E$ significa: ω appartiene a E.", "Lanciando un dado $ω = 4$ è un risultato."],
+    ["Ω", "Spazio campionario (insieme dei risultati)", "L’insieme di tutti i risultati possibili. Simbolo: Ω, la omega maiuscola greca (a volte anche S). I risultati stanno tra parentesi graffe { }.", "Dado: $Ω = {1, 2, 3, 4, 5, 6}$. Due monete: $Ω = {TT, TC, CT, CC}$."],
+    ["|Ω|", "Cardinalità (numero)", "Le barre verticali significano «numero di elementi». |Ω| è il numero di tutti i risultati, |E| il numero dei risultati in E.", "Dado: $|Ω| = 6$. Per $E = {2, 4, 6}$ è $|E| = 3$."],
+    ["E, A, B", "Evento", "Un sottoinsieme dello spazio campionario, cioè una scelta di risultati. Gli eventi si scrivono con lettere maiuscole: E come evento, spesso anche A, B, C. Un evento si verifica se il risultato vi appartiene.", "E: «numero pari», $E = {2, 4, 6}$. Se esce un 4, E si è verificato."],
+    ["{ω}", "Evento elementare", "Un evento formato da esattamente un risultato.", "«fare un sei»: $E = {6}$."],
+    ["Ω, ∅", "Evento certo ed evento impossibile", "L’evento certo è tutto Ω – si verifica sempre, $P(Ω) = 1$. L’evento impossibile è l’insieme vuoto $∅ = { }$ – non si verifica mai, $P(∅) = 0$.", "«numero minore di 7» è certo, «fare un 7» è impossibile."],
+    ["Ē", "Evento contrario", "Tutti i risultati che non stanno in E. Si legge «E segnato» o «non E». Vale $P(Ē) = 1 − P(E)$.", "$E = {2, 4, 6}$ → $Ē = {1, 3, 5}$."],
+    ["P(E)", "Probabilità", "P sta per probabilità (latino probabilitas, inglese probability). P(E) è un numero da 0 (mai) a 1 (certo), cioè da 0 % a 100 %. Si legge: «P di E».", "$P(numero pari) = 1/2 = 0,5 = 50 %$."],
+    ["|E| : |Ω|", "Esperimento di Laplace", "Un esperimento casuale in cui tutti i risultati sono ugualmente probabili. Allora vale la regola di Laplace: P(E) = numero dei risultati favorevoli : numero di tutti i risultati possibili.", "Dado equo: $P(numero ≥ 5) = 2/6 = 1/3$. Non è un esperimento di Laplace: lanciare una puntina da disegno."]
+  ]],
+  ["Combinare eventi", [
+    ["A ∩ B", "Intersezione («e»)", "A ∩ B si verifica se A e B si verificano entrambi. Contiene i risultati che stanno in A e in B.", "A: pari, $A = {2, 4, 6}$; B: maggiore di 3, $B = {4, 5, 6}$. Allora $A ∩ B = {4, 6}$."],
+    ["A ∪ B", "Unione («o»)", "A ∪ B si verifica se si verifica almeno uno dei due (A o B o entrambi).", "Con A e B come sopra: $A ∪ B = {2, 4, 5, 6}$."],
+    ["A ∩ B = ∅", "Incompatibili (disgiunti)", "A e B non possono verificarsi insieme – non hanno nessun risultato in comune. Allora vale $P(A ∪ B) = P(A) + P(B)$.", "«pari» e «dispari» sono incompatibili."]
+  ]],
+  ["Esperimenti a più stadi", [
+    ["", "Esperimento casuale a più stadi, diagramma ad albero", "Più esperimenti casuali uno dopo l’altro. Si disegnano come diagramma ad albero: ogni stadio è una diramazione, ogni strada dalla partenza alla fine è un percorso.", "Lanciare due volte una moneta; estrarre tre volte da un’urna."],
+    ["·", "Regola del percorso (regola del prodotto)", "La probabilità di un percorso è il prodotto delle probabilità sui suoi rami.", "Due volte sei: $1/6 · 1/6 = 1/36$."],
+    ["+", "Regola della somma", "Se più percorsi appartengono a un evento, si sommano le loro probabilità.", "Due monete, esattamente una testa: $P(TC) + P(CT) = 1/4 + 1/4 = 1/2$."],
+    ["", "Con e senza reinserimento", "Con reinserimento la pallina estratta torna nell’urna – le probabilità restano uguali a ogni stadio. Senza reinserimento dopo manca – le probabilità cambiano.", "3 palline rosse e 2 blu, due volte rosso: con reinserimento $3/5 · 3/5$, senza reinserimento $3/5 · 2/4$."]
+  ]],
+  ["Frequenze", [
+    ["n", "Numero di prove", "n indica quante volte si esegue un esperimento (numero di prove, ampiezza del campione).", "Lanciare il dado 100 volte: $n = 100$."],
+    ["H, h", "Frequenza assoluta e relativa", "La frequenza assoluta H dice quante volte si è verificato un evento. La frequenza relativa è la sua quota: $h = H : n$.", "100 lanci, di cui 18 sei: $H = 18$, $h = 18/100 = 0,18 = 18 %$."],
+    ["h → P", "Legge dei grandi numeri", "Se un esperimento si ripete moltissime volte, la frequenza relativa si avvicina sempre più alla probabilità. Prova nella scheda «Simulazione».", "Dopo 10 lanci il 30 % di sei è ben possibile, dopo 10 000 lanci la quota è molto vicina a $1/6 ≈ 16,7 %$."]
+  ]],
+  ["Probabilità condizionata", [
+    ["", "Tabella a doppia entrata", "Una tabella per due caratteristiche A e B con due possibilità ciascuna (A o Ā, B o B̄). Le quattro caselle interne sono $A ∩ B$, $A ∩ B̄$, $Ā ∩ B$, $Ā ∩ B̄$. Sul bordo ci sono le somme, in basso a destra 1 (o il totale).", "A: «malato», B: «test positivo» – vedi la scheda «Tabella a doppia entrata»."],
+    ["P(B | A) = P<sub>A</sub>(B)", "Probabilità condizionata", "La probabilità di B quando si sa già che A si è verificato. Si legge: «P di B dato A». Altra scrittura: P<sub>A</sub>(B). Calcolo: $P(B | A) = P(A ∩ B) : P(A)$.", "Dado, A: pari, B: maggiore di 3. $P(B | A) = 2/3$, perché di 2, 4, 6 due numeri sono maggiori di 3."],
+    ["", "Stocasticamente indipendenti", "A e B non si influenzano: $P(A ∩ B) = P(A) · P(B)$, equivalente a $P(B | A) = P(B)$.", "Due lanci di moneta sono indipendenti. «pari» e «maggiore di 3» non lo sono: $P(B | A) = 2/3$, ma $P(B) = 1/2$."],
+    ["", "Teorema di Bayes (albero inverso)", "Si conosce P(B | A) e si vuole sapere al contrario P(A | B): $P(A | B) = P(A) · P(B | A) : P(B)$.", "Quanto è probabile essere malati se il test è positivo?"]
+  ]],
+  ["Variabili casuali (dalla classe 10)", [
+    ["X", "Variabile casuale", "X associa a ogni risultato un numero. $P(X = k)$ è la probabilità che X assuma esattamente il valore k.", "Due dadi, X = somma dei punti: $P(X = 7) = 6/36 = 1/6$."],
+    ["E(X), μ", "Valore atteso", "Il valore che si ottiene in media a lungo andare: ogni valore per la sua probabilità, tutto sommato. Simbolo anche μ (greco «mi»). Attenzione: questa E non ha niente a che fare con un evento E!", "Un dado: $E(X) = (1 + 2 + 3 + 4 + 5 + 6) · 1/6 = 3,5$."],
+    ["V(X), σ", "Varianza e deviazione standard", "Misurano quanto i valori si disperdono intorno al valore atteso. σ (greco «sigma») è la radice della varianza: $σ = √V(X)$.", "Un dado: $V(X) ≈ 2,92$, $σ ≈ 1,71$."],
+    ["p, q", "Probabilità di successo e di insuccesso", "In un esperimento di Bernoulli ci sono solo due esiti: successo o insuccesso. La p minuscola è la probabilità di successo, $q = 1 − p$ quella di insuccesso. Da non confondere con la P maiuscola di P(…)!", "«Sei» è il successo: $p = 1/6$, $q = 5/6$."],
+    ["n, k", "Schema di Bernoulli, numero di successi", "Un esperimento di Bernoulli viene ripetuto n volte in modo indipendente. k è il numero di successi. $X ~ B(n; p)$ significa: X ha distribuzione binomiale.", "Lanciare il dado 10 volte, esattamente 2 sei: $n = 10$, $k = 2$, $p = 1/6$."]
+  ]]]
 }
 };

@@ -164,6 +164,24 @@ pt: {
   ra_a: "primeiro número a:", ra_b: "segundo número b:", ra_gleich: "A mesma soma também com: {p}", ra_keine: "Esta soma só se obtém de uma maneira (até 20).",
   ra_liste: "Números táxi até 20³ + 20³:", ra_kubik: "Cubo: n³ = n · n · n",
   ra_q: "Calcule {a}³ + {b}³."
+},
+it: {
+  link_zinsen: "Percentuali e interessi", link_terme: "Espressioni",
+  ga_name: "Galileo Galilei", ga_zeit: "1564–1642", ga_kurz: "Quanto velocemente cade un sasso?",
+  ga_story: "Galileo Galilei fu matematico, fisico e astronomo in Italia. Allora si credeva che le cose pesanti cadessero più velocemente di quelle leggere. Galilei dimostrò: senza resistenza dell’aria tutte cadono alla stessa velocità – secondo la leggenda fece cadere delle sfere dalla Torre pendente di Pisa. Poiché la caduta libera era troppo veloce da misurare, fece rotolare delle sfere giù per una scanalatura inclinata. Scoprì: nel 1°, 2°, 3°, 4° secondo percorrono distanze nel rapporto 1 : 3 : 5 : 7. Oggi si scrive s = ½ · g · t².",
+  ga_hoehe: "Altezza di caduta:", ga_fallen: "Lascia cadere", ga_erde: "Terra", ga_mond: "Luna", ga_tab: "Tempo", ga_weg: "caduto", ga_dazu: "in questo secondo",
+  ga_turm: "La Torre pendente di Pisa è alta circa 56 m.",
+  ga_q: "Un sasso cade per {t} s (senza resistenza dell’aria, g ≈ 9,81 m/s²). Di quanti metri cade? (con 1 cifra decimale)",
+  jb_name: "Jakob Bernoulli", jb_zeit: "1655–1705", jb_kurz: "Interessi, interessi, interessi – e il numero e",
+  jb_story: "Jakob Bernoulli di Basilea veniva da una famosa famiglia di matematici. Nel 1683 pose una domanda sugli interessi: una banca dà il 100 % di interessi all’anno. Da 1 € si ottengono quindi 2 €. Che cosa succede se gli interessi vengono pagati ogni sei mesi e subito capitalizzati – o ogni mese, ogni giorno, ogni secondo? Si ottiene di più, ma non infinitamente: l’importo si avvicina a un numero fisso, 2,71828… Più tardi lo si chiamò e. Si trova nella crescita, nel decadimento e in molte formule.",
+  jb_n: "Interessi quante volte all’anno:", jb_N: ["1 volta", "2 volte", "4 volte", "12 volte (mensile)", "52 volte (settimanale)", "365 volte (giornaliero)", "8760 volte (ogni ora)", "525 600 volte (ogni minuto)"],
+  jb_tab: "Frequenza", jb_betrag: "1 € diventa",
+  jb_q: "La banca di Bernoulli: 100 % di interessi all’anno, ma pagati e capitalizzati {n} volte all’anno. Che cosa diventa 1 €? Calcola (1 + 1/{n})^{n} con 3 cifre decimali.",
+  ra_name: "Srinivasa Ramanujan", ra_zeit: "1887–1920", ra_kurz: "1729 – un numero di taxi molto speciale",
+  ra_story: "Ramanujan crebbe in India e imparò la matematica soprattutto da solo. Mandò le sue formule al matematico inglese G. H. Hardy, che riconobbe subito il suo genio e lo portò a Cambridge. Quando Hardy una volta andò a trovarlo in ospedale, disse che il suo taxi aveva il noioso numero 1729. Ramanujan lo contraddisse subito: è il numero più piccolo che si può scrivere in due modi diversi come somma di due cubi: 1729 = 1³ + 12³ = 9³ + 10³.",
+  ra_a: "primo numero a:", ra_b: "secondo numero b:", ra_gleich: "Stessa somma anche con: {p}", ra_keine: "Questa somma esiste (fino a 20) in un solo modo.",
+  ra_liste: "Numeri del taxi fino a 20³ + 20³:", ra_kubik: "Cubo: n³ = n · n · n",
+  ra_q: "Calcola {a}³ + {b}³."
 }
 };
 for(var _l4 in BA4) if(BA[_l4]) for(var _k4 in BA4[_l4]) BA[_l4][_k4] = BA4[_l4][_k4];

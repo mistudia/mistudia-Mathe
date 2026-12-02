@@ -138,7 +138,7 @@
   var BSP = [
     { id: "pin",       fall: "pin",    gross: [10, 4],  klein: [3, 2], items: ["1", "2", "3"] },
     { id: "schloss",   fall: "pin",    gross: [10, 3],  klein: [2, 2], items: ["0", "1"] },
-    { id: "muenze",    fall: "pin",    gross: [2, 5],   klein: [2, 3], items: { de: ["K", "Z"], en: ["H", "T"], es: ["C", "X"], zh: ["Z", "F"], fr: ["P", "F"], ru: ["О", "Р"], ar: ["ص", "ك"], ja: ["O", "U"], pt: ["C", "K"] } },
+    { id: "muenze",    fall: "pin",    gross: [2, 5],   klein: [2, 3], items: { de: ["K", "Z"], en: ["H", "T"], es: ["C", "X"], zh: ["Z", "F"], fr: ["P", "F"], ru: ["О", "Р"], ar: ["ص", "ك"], ja: ["O", "U"], pt: ["C", "K"], it: ["T", "C"] } },
     { id: "toto",      fall: "pin",    gross: [3, 13],  klein: [3, 2], items: { de: ["1", "0", "2"], es: ["1", "X", "2"], fr: ["1", "N", "2"], pt: ["1", "X", "2"], _: ["1", "0", "2"] } },
     { id: "podest",    fall: "podest", gross: [8, 3],   klein: [4, 2], items: ["A", "B", "C", "D"] },
     { id: "sprecher",  fall: "podest", gross: [25, 2],  klein: [3, 2], items: ["A", "B", "C"] },
@@ -195,7 +195,7 @@
   function ggt(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var r = a % b; a = b; b = r; } return a || 1; }
   function wkKurz(z, n){ var g = ggt(z, n); return [z / g, n / g]; }
   function wbr(z, n){ return z + "/" + n; }
-  function komma(){ return /^(de|es|fr|ru|pt)$/.test(lang); }
+  function komma(){ return /^(de|es|fr|ru|pt|it)$/.test(lang); }
   function dz(x, d){ var s = x.toFixed(d == null ? 4 : d).replace(/0+$/, "").replace(/\.$/, ""); return komma() ? s.replace(".", ",") : s; }
   function pTxt(P){ var k = wkKurz(P[0], P[1]); return k[1] === 1 ? String(k[0]) : wbr(k[0], k[1]); }
   // Kette: „P = a = b = c ≈ d“ – formel.js setzt daraus Zeilen und Bruchstriche

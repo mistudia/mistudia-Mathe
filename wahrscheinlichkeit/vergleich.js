@@ -166,7 +166,25 @@
       ["Cada bola à parte", "As bolas são V1, V2, V3, A1, A2. Primeiro 5, depois 4 opções: 20 caminhos de 1/5 · 1/4. 8 têm a mesma cor."],
       ["Só as cores", "Vermelha (v) ou azul (a). Na 2.ª etapa há uma bola a menos na urna – e uma a menos da cor tirada."],
       ["Erro típico", "Aqui a 2.ª etapa foi calculada como se houvesse reposição (de novo 3/5 e 2/5). Mas sem reposição as probabilidades mudam."],
-      "A árvore das cores (B). Importante: sem reposição, contar de novo em cada etapa – numerador e denominador diminuem. Verificação: os ramos de cada nó somam 1."] }
+      "A árvore das cores (B). Importante: sem reposição, contar de novo em cada etapa – numerador e denominador diminuem. Verificação: os ramos de cada nó somam 1."] },
+  it: { ueblich: "usuale", tab: "Confrontare gli alberi", sitL: "Situazione:", rechnung: "Calcolo:", richtig: "✓ giusto", falsch: "✗ sbagliato", schule: "Usuale a scuola:", pfade: "{n} percorsi",
+    intro: "Per la stessa domanda si possono disegnare diversi diagrammi ad albero. Qui vedi tre alberi per la stessa situazione – tutti i percorsi evidenziati appartengono all’evento cercato.",
+    g: "p", u: "d", n6: "6̅", r: "r", b: "b",
+    s1: ["Pari, poi dispari", "In un’urna ci sono quattro palline con i numeri da 1 a 4. Si estrae due volte con reinserimento. Qual è la probabilità di estrarre prima un numero pari e poi uno dispari?",
+      ["Albero completo", "Ogni numero ha il suo ramo: 4 · 4 = 16 percorsi. Giusto, ma molto lavoro – bisogna sommare quattro percorsi."],
+      ["Albero riassunto", "Conta solo pari (p) o dispari (d). 2 numeri su 4 ciascuno, quindi 1/2. Solo 4 percorsi, uno solo va bene."],
+      ["Solo il percorso necessario", "Si disegna solo il percorso che serve. È giusto – gli altri rami sono stati solo tralasciati."],
+      "L’albero riassunto (B). Si raggruppano i risultati come serve alla domanda. L’albero completo non è sbagliato, ma inutilmente grande. Disegnare solo l’unico percorso di solito va bene come forma breve, se è chiaro che cosa significano p e d."],
+    s2: ["Almeno un sei", "Un dado viene lanciato due volte. Qual è la probabilità di almeno un sei?",
+      ["Albero completo", "Ogni punteggio un ramo: 6 · 6 = 36 percorsi, ognuno con 1/36. 11 percorsi contengono un sei. Giusto, ma quasi impossibile da disegnare."],
+      ["Albero con 6 e non 6", "Solo «6» o «non 6» (6̅). Vanno bene 3 percorsi su 4, le loro probabilità si sommano."],
+      ["Evento contrario", "«Almeno un 6» è il contrario di «nessun 6, nessun 6». Un solo percorso – e poi 1 meno."],
+      "L’albero con «6 / non 6» – e con «almeno una volta» quasi sempre l’evento contrario (C): P(almeno un 6) = 1 − P(nessun 6). Si risparmiano molti calcoli, soprattutto con molti lanci."],
+    s3: ["Senza reinserimento", "In un’urna ci sono 3 palline rosse e 2 blu. Si estraggono due palline senza reinserimento. Qual è la probabilità che siano dello stesso colore?",
+      ["Ogni pallina da sola", "Le palline si chiamano R1, R2, R3, B1, B2. Prima 5, poi 4 possibilità: 20 percorsi con 1/5 · 1/4 ciascuno. 8 di questi sono dello stesso colore."],
+      ["Solo per colori", "Rosso (r) o blu (b). Al 2° stadio nell’urna c’è una pallina in meno – e una in meno del colore estratto."],
+      ["Errore tipico", "Qui al 2° stadio si è calcolato come se si reinserisse (di nuovo 3/5 e 2/5). Senza reinserimento però le probabilità cambiano."],
+      "L’albero per colori (B). Importante: senza reinserimento si ricontano a ogni stadio – denominatore e numeratore diminuiscono. La verifica: i rami di ogni diramazione insieme fanno 1."] }
   };
   VG.ja.s3[5] = VG.ja.s3[5].replace("each ", "それぞれの");
   VG.ar.s2[5] = VG.ar.s2[5].replace(" (C)", " (C)");

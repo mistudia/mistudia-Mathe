@@ -55,7 +55,13 @@
     AB: "AB = vetor de A para B: «ponta menos origem», ou seja B − A.", M: "M = ponto médio do segmento: ½ · (A + B), a média das coordenadas.", kreuz: "× = produto vetorial: dá um vetor perpendicular aos dois. O seu comprimento é a área do paralelogramo.",
     param: "Equação paramétrica da reta: parte-se do ponto p e anda-se t vezes na direção u (vetor diretor). Cada valor de t dá um ponto da reta.",
     p: "p = vetor posição de um ponto de g.", u: "u = vetor diretor de g: dá a direção da reta.", q: "q = vetor posição de um ponto de h.", v: "v = vetor diretor de h.",
-    ts: "t e s = parâmetros das duas retas. Substituindo-os obtém-se o ponto comum.", S: "S = ponto de interseção das duas retas.", cosA: "cos α = (AB · AC) : (|AB| · |AC|): assim se calcula o ângulo α entre dois vetores – aqui o ângulo em A no triângulo ABC." }
+    ts: "t e s = parâmetros das duas retas. Substituindo-os obtém-se o ponto comum.", S: "S = ponto de interseção das duas retas.", cosA: "cos α = (AB · AC) : (|AB| · |AC|): assim se calcula o ângulo α entre dois vetores – aqui o ângulo em A no triângulo ABC." },
+  it: { betrag: "|…| = modulo (lunghezza) del vettore: radice della somma dei quadrati delle componenti, es. |(3; 4)| = √(3² + 4²) = 5.", k: "k = scalare (un numero): k · a rende il vettore k volte più lungo; con k negativo punta nella direzione opposta.",
+    skalar: "Prodotto scalare: moltiplicare le componenti a coppie e sommare. Il risultato è un numero. Se è 0, i vettori sono perpendicolari (ortogonali).", phi: "φ = angolo tra i due vettori: cos φ = (a · b) : (|a| · |b|).",
+    AB: "AB = vettore da A a B: «punta meno coda», cioè B − A.", M: "M = punto medio del segmento: ½ · (A + B), cioè la media delle coordinate.", kreuz: "× = prodotto vettoriale: dà un vettore perpendicolare a entrambi. La sua lunghezza è l’area del parallelogramma.",
+    param: "Forma parametrica di una retta: si parte dal punto p (vettore di posizione) e si va t volte nella direzione u (vettore direzione). Ogni valore di t dà un punto della retta.",
+    p: "p = vettore di posizione di g: il vettore posizione di un punto per cui passa la retta.", u: "u = vettore direzione di g: indica la direzione della retta.", q: "q = vettore di posizione di h.", v: "v = vettore direzione di h.",
+    ts: "t e s = parametri delle due rette. Sostituendoli si ottiene il punto comune.", S: "S = punto d’intersezione delle due rette.", cosA: "cos α = (AB · AC) : (|AB| · |AC|): così si calcola l’angolo α tra due vettori – qui l’angolo in A nel triangolo ABC." }
   };
   if(!window.MS_TIPP) return;
   var NB = "(?<![\\p{L}\\p{N}])", NA = "(?![\\p{L}\\p{N}])";

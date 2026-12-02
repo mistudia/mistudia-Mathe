@@ -243,5 +243,32 @@ pt: {
   ja: "Sim", nein: "Não", runden: "às centésimas", umkJa: "A igualdade verifica-se – o triângulo é retângulo (recíproco do teorema).", umkNein: "A igualdade não se verifica – o triângulo não é retângulo.",
   abstandWeg: "Distância horizontal {x}, distância vertical {y} – são os catetos.",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}"
+},
+it: {
+  titel: "Teorema di Pitagora", tab_entdecken: "Scoprire", tab_beweis: "Dimostrazione", tab_rechner: "Calcolatrice", tab_ueben: "Allena",
+  eHinweis: "Trascina il vertice rosso C. Sulla circonferenza tratteggiata (circonferenza di Talete) l’angolo in C è esattamente 90° – lì si aggancia.",
+  winkelC: "Angolo in C: {w}.", eRecht: "Rettangolo: i due quadrati piccoli insieme sono grandi esattamente quanto quello grande.", eSpitz: "Angolo acuto: a² + b² è maggiore di c².", eStumpf: "Angolo ottuso: a² + b² è minore di c².",
+  eMerke: "Teorema di Pitagora: in ogni triangolo rettangolo vale a² + b² = c². Qui a e b sono i cateti (formano l’angolo retto) e c è l’ipotenusa (il lato più lungo, di fronte all’angolo retto). Viceversa: se vale a² + b² = c², il triangolo è rettangolo.",
+  umlegen: "Spostare i triangoli:", bVorher: "Nel quadrato di lato a + b ci sono quattro triangoli rettangoli uguali. L’area libera al centro è un quadrato di lato c: <b>c²</b>.",
+  bNachher: "Ora gli stessi quattro triangoli sono disposti diversamente. Restano liberi due quadrati: <b>a² + b²</b>. Poiché il quadrato grande e i triangoli sono rimasti uguali, l’area libera deve essere uguale: <b>a² + b² = c²</b>.",
+  bMerke: "È una delle oltre 300 dimostrazioni del teorema di Pitagora – senza calcoli, solo spostando.",
+  bspL: "Esempio:", bsp_eigen: "valori tuoi", bsp_leiter: "Scala appoggiata al muro", bsp_bild: "Diagonale dello schermo", bsp_abstand: "Distanza tra due punti", bsp_rampe: "Rampa", bsp_kiste: "Asta nella cassa",
+  kontextEigen: "Triangolo rettangolo: a e b sono i cateti, c è l’ipotenusa.",
+  ktx_leiter: "Una scala lunga 5 m (c) sta a 1,5 m (b) dal muro. Fino a che altezza arriva sul muro (a)?",
+  ktx_bild: "Uno schermo è largo 80 cm (a) e alto 45 cm (b). Quanto è lunga la diagonale (c)?",
+  ktx_abstand: "Quanto distano i punti P(1 | 2) e Q(7 | 10)? In orizzontale 6 (a), in verticale 8 (b).",
+  ktx_rampe: "Una rampa lunga 4 m (c) supera 0,5 m di dislivello (a). Quanto è lunga misurata in orizzontale (b)?",
+  ktx_kiste: "Il fondo di una cassa è 60 cm × 40 cm. Ci sta in piano un’asta lunga 70 cm? Decide la diagonale (c).",
+  einh_leiter: "m", einh_bild: "cm", einh_abstand: "unità", einh_rampe: "m", einh_kiste: "cm",
+  ant_leiter: "La scala arriva a circa {v} di altezza.", ant_bild: "La diagonale è lunga circa {v}.", ant_abstand: "P e Q distano {v}.", ant_rampe: "In orizzontale la rampa è lunga circa {v}.", ant_kiste: "La diagonale è lunga circa {v} – l’asta da 70 cm ci sta.",
+  gesucht: "Da trovare:", ges_c: "Ipotenusa c", ges_a: "Cateto a", ges_b: "Cateto b",
+  fehler: "Inserisci due lunghezze positive.", fehlerHyp: "L’ipotenusa c deve essere il lato più lungo.",
+  u_hyp: "Calcola l’ipotenusa c.", u_kat: "Calcola il cateto a.", u_umk: "Un triangolo ha i lati {s}. È rettangolo?",
+  u_leiter: "Una scala lunga {c} sta a {b} dal muro. Fino a che altezza arriva sul muro?",
+  u_abstand: "Quanto distano i punti P{p} e Q{q} nel sistema di coordinate?",
+  u_bild: "Uno schermo è largo {a} e alto {b}. Quanto è lunga la diagonale?",
+  ja: "Sì", nein: "No", runden: "con 2 decimali", umkJa: "L’equazione torna – il triangolo è rettangolo (inverso del teorema).", umkNein: "L’equazione non torna – il triangolo non è rettangolo.",
+  abstandWeg: "Distanza orizzontale {x}, distanza verticale {y} – sono i cateti.",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}"
 }
 };

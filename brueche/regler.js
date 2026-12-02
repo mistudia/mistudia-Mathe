@@ -30,7 +30,10 @@
       gleich: "大きさの等しい分数：下の帯は細かく分かれているけれど、色のついた量は同じ。", gekuerzt: "約分すると", gemischt: "帯分数", ganz: "1 つ分" },
     pt: { titel: "Ver as frações", text: "Mova os controles – a figura e os números mudam na hora.", z: "Numerador:", n: "Denominador:", k: "Ampliar por:",
       erkl: "O denominador diz em quantas partes iguais o todo é dividido. O numerador diz quantas partes se tomam.",
-      gleich: "Frações equivalentes: a barra de baixo está dividida em partes menores, mas a mesma quantidade está colorida.", gekuerzt: "totalmente simplificada", gemischt: "como número misto", ganz: "um inteiro" }
+      gleich: "Frações equivalentes: a barra de baixo está dividida em partes menores, mas a mesma quantidade está colorida.", gekuerzt: "totalmente simplificada", gemischt: "como número misto", ganz: "um inteiro" },
+    it: { titel: "Vedere le frazioni", text: "Trascina i cursori – immagine e numeri cambiano subito.", z: "Numeratore:", n: "Denominatore:", k: "Amplificare per:",
+      erkl: "Il denominatore dice in quante parti uguali viene diviso l’intero. Il numeratore dice quante parti si prendono.",
+      gleich: "Frazioni equivalenti: la striscia in basso è divisa più finemente, ma la parte colorata è la stessa.", gekuerzt: "ridotta ai minimi termini", gemischt: "come numero misto", ganz: "un intero" }
   };
   function $(id){ return document.getElementById(id); }
   function L(){ return typeof aktivSprache !== "undefined" ? aktivSprache : "de"; }

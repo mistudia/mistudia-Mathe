@@ -125,5 +125,19 @@ pt: {
   so: "Como fazer", soLin: "Reta f(x) = m·x + t: t é onde a reta corta o eixo y. Para m, vá de um ponto da malha para a direita (Δx) e para cima ou para baixo (Δy) até o próximo ponto da malha: m = Δy : Δx.",
   soPar: "Parábola f(x) = a·(x − d)² + e: o vértice é S(d | e). Substitua outro ponto e resolva para a. Se a parábola, a partir do vértice, vai 1 para a direita e exatamente a para cima, fica fácil de ler.",
   soPol: "Polinômio a partir dos zeros: f(x) = a·(x − x₁)·(x − x₂)·… Cada zero dá um fator. Tocar = duplo (expoente 2), ponto de sela no eixo x = triplo (expoente 3). O fator a se acha substituindo outro ponto (muitas vezes o coeficiente linear)."
+},
+it: {
+  titel: "Leggere le equazioni delle funzioni dai grafici", intro: "Determina per ogni grafico l’equazione della funzione. Un quadretto è 1 unità.",
+  art_lin: "Rette", art_par: "Parabole", art_pol: "Polinomi (grado 3–5)", art_mix: "Misti", neu: "Nuovi grafici",
+  tipp: "Consiglio", pruefen: "Controlla", richtig: "Giusto!", nochmal: "Non ancora giusto – riprova.", falsch: "Purtroppo no. La risposta giusta è:", punkte: "{p} su {n} giuste",
+  hilfe: "Scrittura ad es.: 2x + 1   |   0,5(x − 1)^2 + 3   |   (x + 2)^2(x − 1)/4", fehlerEingabe: "Non capisco – esempio: 2x + 1",
+  hLin: "Leggi l’intercetta sull’asse y t e disegna un triangolo della pendenza: m = altezza : larghezza.",
+  hPar: "Leggi il vertice S. Sostituisci un altro punto della griglia in f(x) = a·(x − d)² + e per determinare a.",
+  hPol: "Leggi gli zeri: se il grafico tocca l’asse x, lo zero è doppio; se lì è orizzontale e lo attraversa (sella), è triplo. Determina a con il punto segnato.",
+  w_b: "Leggere l’intercetta sull’asse y:", w_m: "Triangolo della pendenza:", w_s: "Leggere il vertice:", w_ein: "Sostituire il punto {p}:", w_nst: "Leggere gli zeri:", w_ans: "Impostazione:", w_erg: "Equazione della funzione:",
+  doppelt: "doppio", dreifach: "triplo",
+  so: "Come funziona", soLin: "Retta f(x) = m·x + t: t è il punto in cui la retta interseca l’asse y. Per m vai da un punto della griglia verso destra (Δx) e verso l’alto o il basso (Δy) fino al punto della griglia successivo: m = Δy : Δx.",
+  soPar: "Parabola f(x) = a·(x − d)² + e: il vertice è S(d | e). Sostituisci un altro punto e ricava a. Se la parabola dal vertice, 1 a destra, sale esattamente di a, è facile da leggere.",
+  soPol: "Polinomio dagli zeri: f(x) = a·(x − x₁)·(x − x₂)·… Ogni zero dà un fattore. Tocca = doppio (esponente 2), punto di sella sull’asse x = triplo (esponente 3). Il fattore di dilatazione a lo trovi sostituendo un altro punto (spesso l’intercetta sull’asse y)."
 }
 };

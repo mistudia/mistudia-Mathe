@@ -190,6 +190,27 @@ var BA5 = {
       "Em 1976, Kenneth Appel e Wolfgang Haken conseguiram: encontraram uma lista de 1936 pequenos pedaços de mapa, dos quais pelo menos um aparece em qualquer mapa. Para cada pedaço, o computador verificou: se um mapa com esse pedaço precisasse de 5 cores, haveria também um mapa mais pequeno que precisaria de 5 cores. Portanto não pode existir um mapa desses que seja o mais pequeno – e 4 cores bastam sempre. O computador calculou durante cerca de 1200 horas.",
       "Em 1996, Robertson, Sanders, Seymour e Thomas reduziram a prova a 633 pedaços de mapa. Em 2005, Georges Gonthier pôs um programa de verificação de provas (Coq) a controlar toda a prova passo a passo."
     ]
+  },
+  it: {
+    f_netz: "Rete dei vicini",
+    f_ring_h: "Anello di 3, 4 o 5 vicini",
+    f_ring_anl: "Un paese al centro, intorno un anello di paesi vicini. Tocca più volte un campo per cambiarne il colore. Quanti colori ti servono?",
+    f_ring_n: "Paesi nell’anello:",
+    f_ring_g: "Anello di {n} paesi – un numero pari: i paesi dell’anello si alternano con 2 colori (A, B, A, B …), e tutto torna perfettamente. Il centro tocca tutti i paesi dell’anello e prende un 3° colore. Quindi qui bastano 3 colori. Ma attenzione: altri punti di una carta possono comunque richiedere 4 colori.",
+    f_ring_u: "Anello di {n} paesi – un numero dispari: alternando 2 colori (A, B, A, B, A …), alla fine si toccano due colori uguali. L’anello da solo richiede già 3 colori. Il centro tocca tutti i paesi dell’anello e richiede un 4° colore. Per questo 3 colori non bastano sempre.",
+    f_bsp: "Esempi reali (numero = vicini nell’anello):",
+    f_bsp_info: "{c} è circondato tutto intorno da {n} vicini: {l}.",
+    f_hier3: "Numero pari – per questo pezzo bastano 3 colori.",
+    f_hier4: "Numero dispari – qui servono 4 colori.",
+    f_bew_h: "Come si è dimostrato che 4 colori bastano sempre?",
+    f_bew: [
+      "La carta diventa una rete: ogni paese diventa un punto, i paesi vicini vengono collegati da una linea (pulsante «Rete dei vicini»). I paesi che si toccano solo in un punto – come lo Utah e il Nuovo Messico negli USA – non ricevono una linea. Una rete così si può sempre disegnare senza incroci.",
+      "Con la formula di Eulero (vertici − spigoli + facce = 2) si dimostra: in ogni rete di questo tipo c’è almeno un paese con al massimo 5 vicini.",
+      "Da qui segue facilmente che 6 colori bastano sempre: togli questo paese, colora il resto e rimettilo. I suoi al massimo 5 vicini occupano al massimo 5 colori – il 6° è ancora libero.",
+      "Nel 1879 Alfred Kempe credette di aver dimostrato così anche i 4 colori. Il suo trucco: in una catena di due colori alternati si scambiano i due colori (catena di Kempe). Nel 1890 Percy Heawood trovò un errore nella dimostrazione di Kempe – ma con il trucco di Kempe dimostrò che 5 colori bastano sempre.",
+      "Nel 1976 ci riuscirono Kenneth Appel e Wolfgang Haken: trovarono una lista di 1936 piccoli pezzi di carta, di cui almeno uno deve comparire in ogni carta. Per ogni pezzo il computer verificò: se una carta con questo pezzo avesse bisogno di 5 colori, ci sarebbe anche una carta più piccola che ha bisogno di 5 colori. Una carta minima di questo tipo quindi non può esistere – per questo 4 colori bastano sempre. Il computer calcolò per circa 1200 ore.",
+      "Nel 1996 Robertson, Sanders, Seymour e Thomas ridussero la dimostrazione a 633 pezzi di carta. Nel 2005 Georges Gonthier fece controllare passo per passo l’intera dimostrazione da un programma di verifica delle dimostrazioni (Coq)."
+    ]
   }
 };
 for(var _l5 in BA5) if(BA[_l5]) for(var _k5 in BA5[_l5]) BA[_l5][_k5] = BA5[_l5][_k5];

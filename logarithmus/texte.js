@@ -152,5 +152,22 @@ pt: {
   u_zeit: "Um capital é aplicado a {p} ao ano. Ao fim de quantos anos duplica (às centésimas)?",
   runden: "às centésimas", dbWeg: "O argumento tem de ser positivo: x − ({c}) > 0, logo x > {c}.",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}"
+},
+it: {
+  titel: "Funzioni logaritmiche", tab_was: "Che cos’è un logaritmo?", tab_funktion: "Funzione", tab_gleichung: "Equazioni", tab_ueben: "Allena",
+  basisL: "Base b =", zahlL: "Numero x =", fehlerLog: "La base deve essere positiva e diversa da 1, il numero positivo (si può anche 1/9 o e).",
+  frage: "«{b} elevato a quanto fa {x}?»",
+  lMerke: "Il logaritmo è l’inverso dell’elevamento a potenza: log<sub>b</sub>(x) è l’esponente a cui bisogna elevare b per ottenere x. Logaritmi particolari: lg = base 10, ln = base e ≈ 2,718. I logaritmi esistono solo per numeri positivi.",
+  hGesetze: "Proprietà – con i tuoi numeri (u = x, v = 2, r = 3)", g1: "Il prodotto diventa somma", g2: "Il quoziente diventa differenza", g3: "La potenza diventa fattore", g4: "Cambio di base (per la calcolatrice)", g5: "Valori particolari",
+  zeigeExp: "Mostra la funzione inversa e y = x", zeigeTreppe: "Mostra la scala",
+  dbL: "Dominio:", asymL: "Asintoto verticale:", monoL: "Monotonia:", m_steigt: "crescente", m_faellt: "decrescente", nsL: "Zero:", fpL: "Punto fisso:", fpInfo: "(perché log(1) = 0)", wbL: "Codominio:", alleZahlen: "tutti i numeri reali", umkehr: "Funzione inversa (funzione esponenziale)",
+  fMerke: "La funzione logaritmica è l’inversa della funzione esponenziale: il suo grafico è il riflesso rispetto alla retta y = x. Cresce molto lentamente: ogni volta che x viene moltiplicato per b, f(x) sale solo di a (scala verde).",
+  fehlerGl: "a ≠ 0, base b > 0 e ≠ 1, e c : a deve essere positivo.", s_teilen: "Dividere per {a}:", s_log: "Applicare il logaritmo:", s_ln: "Calcolare con ln:", probe: "Verifica:",
+  gText: "Equazione esponenziale a · bˣ = c: la x sta all’esponente – il logaritmo la porta giù.", gMerke: "Domande tipiche: quando un capitale è raddoppiato? Quando resta solo la metà di una sostanza? Vale sempre: prima portare a bˣ = numero, poi applicare il logaritmo.",
+  bspVerdopp: "Raddoppio al 5 %", bspHalb: "Dimezzamento al −10 %",
+  u_kopf: "Calcola senza calcolatrice: {l} = ?", u_gesetz: "Calcola con le proprietà: {l} = ?", u_gleich: "Risolvi l’equazione {g}.", u_db: "Per quali x è definita {f}?",
+  u_zeit: "Un capitale viene investito al {p} di interesse annuo. Dopo quanti anni è raddoppiato (con 2 decimali)?",
+  runden: "con 2 decimali", dbWeg: "L’argomento deve essere positivo: x − ({c}) > 0, quindi x > {c}.",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}"
 }
 };

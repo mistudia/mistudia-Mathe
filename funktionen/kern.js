@@ -15,7 +15,7 @@ var FK = (function(){
 
   // ---------- Sprache / Formatierung ----------
   var lang = "de";
-  var LOC = { de:"de-DE", en:"en-US", es:"es-ES", zh:"zh-CN", fr:"fr-FR", ru:"ru-RU", ar:"ar-u-nu-latn", ja:"ja-JP", pt:"pt-BR" };
+  var LOC = { de:"de-DE", en:"en-US", es:"es-ES", zh:"zh-CN", fr:"fr-FR", ru:"ru-RU", ar:"ar-u-nu-latn", ja:"ja-JP", pt:"pt-BR", it: "it-IT" };
   function setLang(l){ if(FT[l]) lang = l; }
   function getLang(){ return lang; }
   function t(k, vars){
@@ -24,7 +24,7 @@ var FK = (function(){
     if(vars) for(var v in vars) s = s.split("{" + v + "}").join(vars[v]);
     return s;
   }
-  function kommaSprache(){ return ["de","es","fr","ru","pt"].indexOf(lang) >= 0; }
+  function kommaSprache(){ return ["de","es","fr","ru","pt","it"].indexOf(lang) >= 0; }
   function zahl(v, max){
     if(!isFinite(v)) return v > 0 ? "∞" : MINUS + "∞";
     if(Math.abs(v) < 1e-10) v = 0;

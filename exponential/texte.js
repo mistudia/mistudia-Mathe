@@ -225,5 +225,30 @@ pt: {
   aNeg: "Como a é negativo, o gráfico é refletido no eixo x – a monotonia inverte-se.", ausP0: "(em x = 0, bˣ = 1)",
   halbN: "semividas, ou seja, dividir {n} vezes por 2:", verdN: "duplicações:", ablesenWeg: "f(0) = {a} é o valor inicial, f(1) = {y}. O fator é b = {y} : {a} = {b}.",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}"
+},
+it: {
+  titel: "Funzioni esponenziali", tab_param: "Parametri", tab_wachstum: "Crescita e decadimento", tab_ueben: "Allena",
+  monoL: "Monotonia:", m_steigt: "crescente", m_faellt: "decrescente", m_konst: "costante (b = 1)",
+  grund_wachs: "– base {b} > 1: crescita.", grund_zerf: "– base {b} tra 0 e 1: diminuzione (decadimento).",
+  asymL: "Asintoto orizzontale:", syL: "Intersezione con l’asse y:", nsL: "Zero:", keineNS: "nessuno", wbL: "Codominio:",
+  eUmrech: "e<sup>k·x</sup> = (e<sup>k</sup>)<sup>x</sup>: con k = {k} la base è b = e<sup>k</sup> ≈ {b}.",
+  merkB: "Con f(x) = a · bˣ il valore della funzione, a ogni passo di 1 verso destra, viene moltiplicato per b (scala verde). a è il valore iniziale in x = 0, c sposta a destra, d in alto – d è anche l’asintoto.",
+  merkE: "La funzione esponenziale naturale ha la base speciale e ≈ 2,718. Ogni funzione esponenziale si può scrivere come a · e^(k·x): k > 0 significa crescita, k < 0 diminuzione.",
+  modellL: "Modello:", mo_bakterien: "Batteri (raddoppio)", mo_zins: "Libretto di risparmio (interesse composto)", mo_bevoelkerung: "Popolazione mondiale", mo_jod: "Iodio-131 radioattivo", mo_medikament: "Farmaco nel sangue", mo_eigen: "valori tuoi",
+  mt_bakterien: "Una coltura di batteri raddoppia ogni 20 minuti.", mt_zins: "1000 € vengono investiti al 3 % annuo.", mt_bevoelkerung: "Molto semplificato: 8 miliardi di persone, crescita dell’1 % all’anno.",
+  mt_jod: "Lo iodio-131 ha un tempo di dimezzamento di circa 8 giorni.", mt_medikament: "Il corpo smaltisce ogni ora circa il 15 % del principio attivo.", mt_eigen: "Scegli liberamente valore iniziale, percentuale per passo e durata (percentuale negativa = diminuzione).",
+  n0L: "Valore iniziale N₀ =", pL: "Variazione per passo p =", tdL: "Tempo di raddoppio =", thL: "Tempo di dimezzamento =", dauerL: "Durata =",
+  z_min: "min", z_j: "anni", z_d: "Giorni", z_h: "ore", z_s: "passi", u_stk: "batteri", u_geld: "€", u_mrd: "miliardi", u_mg: "mg", u_x: "",
+  fehler: "Inserisci valori positivi (percentuale maggiore di −100).",
+  faktorL: "Fattore di crescita:", proSchrittPlus: "– quindi +{p} per passo di tempo", proSchrittMinus: "– quindi −{p} per passo di tempo",
+  endeL: "Per t = {t}:", verdoppL: "Tempo di raddoppio:", halbL: "Tempo di dimezzamento:", linVergl: "In modo lineare (stesso primo passo) sarebbero {l} – in modo esponenziale {e}.",
+  legExp: "esponenziale", legLin: "lineare", mMerke: "Crescita esponenziale: a intervalli di tempo uguali si moltiplica sempre per lo stesso fattore. Crescita lineare: si somma sempre lo stesso numero. All’inizio sono simili – alla lunga la crescita esponenziale supera qualsiasi crescita lineare.",
+  u_wert: "Calcola f({x}) per {f}.", u_faktorPlus: "Una grandezza cresce del {p} all’anno. Quanto vale il fattore di crescita q?", u_faktorMinus: "Una grandezza diminuisce del {p} all’anno. Quanto vale il fattore di crescita q?",
+  u_zweiP: "Il grafico di f(x) = a · bˣ passa per {p} e {q}. Determina b.", u_halb: "Una sostanza ha un tempo di dimezzamento di {T}. Quanto resta di {N} dopo {t} (in g)?",
+  u_verdopp: "Una coltura di batteri raddoppia ogni {T}. All’inizio sono {N}. Quanti sono dopo {t}?", u_mono: "{f} è crescente o decrescente?",
+  u_ablesen: "Leggi dal grafico di f(x) = a · bˣ la base b.",
+  aNeg: "Poiché a è negativo, il grafico viene riflesso rispetto all’asse x – la monotonia si inverte.", ausP0: "(in x = 0 vale bˣ = 1)",
+  halbN: "tempi di dimezzamento, quindi dimezzare {n} volte:", verdN: "Raddoppi:", ablesenWeg: "f(0) = {a} è il valore iniziale, f(1) = {y}. Il fattore è b = {y} : {a} = {b}.",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}"
 }
 };

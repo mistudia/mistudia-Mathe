@@ -18,7 +18,7 @@
   function tA(k){ var v = (GS[lang] && GS[lang][k]) || GS.de[k]; return Array.isArray(v) ? v : []; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function bdi(s){ return '<bdi dir="ltr">' + s + "</bdi>"; }
-  function komma(){ return ["de", "es", "fr", "ru", "pt"].indexOf(lang) >= 0; }
+  function komma(){ return ["de", "es", "fr", "ru", "pt", "it"].indexOf(lang) >= 0; }
   function z(x, d){ d = d == null ? 2 : d; var f = Math.pow(10, d), r = Math.round(x * f) / f, s = String(r); if(s.indexOf("e") >= 0) s = r.toFixed(d); return (komma() ? s.replace(".", ",") : s).replace("-", "−"); }
   function gz(n){ var s = String(Math.round(Math.abs(n))), sep = ["en", "zh", "ja", "ar"].indexOf(lang) >= 0 ? "," : " "; return (n < 0 ? "−" : "") + (s.length >= 5 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : s); }
   function br(a, b){ return '<span class="msf-br"><span>' + a + "</span><span>" + b + "</span></span>"; }

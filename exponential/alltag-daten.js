@@ -53,5 +53,11 @@ pt: [
   ["Poupar com juros", "1000 reais ficam 10 anos a 3 % ao ano. Quanto há no fim?", "$M = 1000 · 1,03¹⁰$\n$≈ 1343,92$ reais"],
   ["Desvalorização", "Um carro de 20 000 reais perde 15 % do valor por ano. Quanto vale depois de 4 anos?", "Sobra 85 % a cada ano.\n$20000 · 0,85⁴ ≈ 10440$ reais"],
   ["Meia-vida", "Um remédio cai pela metade no corpo a cada 6 horas. De 400 mg, quanto sobra após 24 horas?", "24 h são 4 meias-vidas.\n$400 · 0,5⁴ = 25 mg$"]
+],
+it: [
+  ["batteri", "Una coltura di batteri raddoppia ogni ora. All’inizio sono 100. Quanti sono dopo 5 ore?", "$f(t) = 100 · 2^t$\n$f(5) = 100 · 2⁵ = 3200$"],
+  ["Risparmiare con gli interessi", "1000 € restano depositati 10 anni al 3 % di interessi annui. Quanto diventano?", "$K = 1000 · 1,03¹⁰$\n$≈ 1343,92 €$"],
+  ["Perdita di valore", "Un’auto da 20 000 € perde ogni anno il 15 % del suo valore. Quanto vale dopo 4 anni?", "Ogni anno resta l’85 %.\n$20000 · 0,85⁴ ≈ 10440 €$"],
+  ["Tempo di dimezzamento", "Un farmaco viene smaltito dal corpo per metà ogni 6 ore. Di 400 mg – quanto ne resta dopo 24 ore?", "24 h sono 4 tempi di dimezzamento.\n$400 · 0,5⁴ = 25 mg$"]
 ]
 }});

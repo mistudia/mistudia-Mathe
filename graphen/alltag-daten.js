@@ -53,5 +53,11 @@ pt: [
   ["Arco de ponte", "Um arco de ponte tem 40 m de largura e 8 m de altura no meio. Coloque o meio no eixo y. Qual é a equação do arco?", "$S(0 | 8)$\n$f(x) = a·x² + 8$\n$0 = a·20² + 8$\n$0 = 400a + 8$\n$a = −0,02$\n$f(x) = −0,02x² + 8$"],
   ["Lançamento de bola", "Uma bola é lançada a 2 m de altura e atinge a altura máxima de 5 m após 3 m na horizontal. Qual é a equação da trajetória (x = distância horizontal desde o lançamento, f(x) = altura, ambas em m)?", "$S(3 | 5)$\n$f(x) = a·(x − 3)² + 5$\n$2 = a·(0 − 3)² + 5$\n$2 = 9a + 5$\n$a = −1/3$\n$f(x) = −1/3·(x − 3)² + 5$"],
   ["Montanha-russa", "Um trecho de montanha-russa começa no chão em x = 0, toca o chão de novo em x = 4 e está a 8 m de altura em x = 2 (polinômio de grau 3). Qual é a equação?", "$f(x) = a·x·(x − 4)²$\n$8 = a·2·(2 − 4)²$\n$8 = 8a$\n$a = 1$\n$f(x) = x·(x − 4)²$"]
+],
+it: [
+  ["Tariffa del telefono", "Il grafico mostra i costi di una tariffa telefonica: 0 minuti costano 5 €, 100 minuti costano 15 €. Qual è l’equazione?", "$m = (15 − 5) : 100$\n$m = 0,1$\n$t = 5$\n$f(x) = 0,1x + 5$"],
+  ["Arco di un ponte", "L’arco di un ponte è largo 40 m e al centro alto 8 m. Metti il centro sull’asse y. Qual è l’equazione della funzione dell’arco?", "$S(0 | 8)$\n$f(x) = a·x² + 8$\n$0 = a·20² + 8$\n$0 = 400a + 8$\n$a = −0,02$\n$f(x) = −0,02x² + 8$"],
+  ["Lancio della palla", "Una palla viene lanciata da 2 m di altezza e dopo 3 m di distanza orizzontale raggiunge la sua altezza massima di 5 m. Qual è l’equazione della traiettoria (x = distanza orizzontale dal lancio, f(x) = altezza, entrambe in m)?", "$S(3 | 5)$\n$f(x) = a·(x − 3)² + 5$\n$2 = a·(0 − 3)² + 5$\n$2 = 9a + 5$\n$a = −1/3$\n$f(x) = −1/3·(x − 3)² + 5$"],
+  ["Montagne russe", "Un tratto di montagne russe parte in x = 0 dal suolo, in x = 4 tocca di nuovo il suolo e in x = 2 è alto esattamente 8 m (polinomio di 3° grado). Qual è l’equazione della funzione?", "$f(x) = a·x·(x − 4)²$\n$8 = a·2·(2 − 4)²$\n$8 = 8a$\n$a = 1$\n$f(x) = x·(x − 4)²$"]
 ]
 } });

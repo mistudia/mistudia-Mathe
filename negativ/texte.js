@@ -243,6 +243,33 @@ pt: {
   aufRechnen: "Calcula:", aufBetrag: "Quanto é o valor absoluto {z}?", aufGegen: "Qual é o simétrico de {z}?",
   eingabe: "Resposta", vorzeichenKnopf: "Trocar o sinal", pruefen: "Verificar", weiter: "Próximo exercício",
   richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}", punkte: "{p} de {n} certas"
+},
+it: {
+  titel: "Numeri negativi", tab_entd: "Scoprire", tab_rech: "Calcolare", tab_ueben: "Allena",
+  zieh: "Trascina il termometro o la retta dei numeri.",
+  unterNull: "{n} gradi sotto zero – un numero negativo.", ueberNull: "{n} gradi sopra zero – un numero positivo.",
+  nullGrad: "Esattamente zero gradi: l’acqua gela. Lo zero non è né positivo né negativo.",
+  betrag: "Il valore assoluto è la distanza dallo zero – non è mai negativo.",
+  gegenL: "L’opposto di {z} è {g}: riflesso rispetto allo zero, alla stessa distanza, solo dall’altra parte.",
+  tVergleich: "Confrontare", vGleich: "I due numeri sono uguali.",
+  vErkl: "Ciò che sulla retta dei numeri sta più a sinistra è più piccolo: {k} è minore di {g}.",
+  tAlltag: "Numeri negativi nella vita di tutti i giorni",
+  a1: "−18 °C|Temperatura nel congelatore", a2: "−50 €|Saldo del conto: 50 € di debito", a3: "−2|Piano: secondo piano interrato, es. il garage sotterraneo",
+  a4: "−430 m|Il Mar Morto si trova circa 430 m sotto il livello del mare.", a5: "−89 °C|Circa la temperatura più fredda mai misurata sulla Terra (Antartide)",
+  tRechnen: "Calcolare sulla retta dei numeri", tRegeln: "Regole dei segni per per e diviso",
+  regelHinweis: "Segni uguali danno più, segni diversi danno meno.",
+  start: "Partenza da {a}.", plusPos: "+ {b}: {n} passi a destra.", plusNeg: "+ ({b}): più e meno dà meno → {n} passi a sinistra.",
+  minusPos: "− {b}: {n} passi a sinistra.", minusNeg: "− ({b}): meno e meno dà più → {n} passi a destra.",
+  ergebnis: "Risultato: {r}", umform: "In breve: {u}",
+  geschW: "Sul termometro: ci sono {a} °C e si scalda di {n} gradi – allora ci sono {r} °C.",
+  geschK: "Sul termometro: ci sono {a} °C e si raffredda di {n} gradi – allora ci sono {r} °C.",
+  malSpr: "{a} volte il salto {b} → {p}.", malUm: "Il meno davanti al primo fattore inverte la direzione → {r}.",
+  vorz: "Segni: {v}", betr: "Valori assoluti: {v}", durchNull: "Non si può dividere per zero.",
+  aufAblesen: "Quale numero è segnato sulla retta dei numeri?", aufVergleich: "Quale segno va nel riquadro?",
+  aufTemp: "Al mattino ci sono {a} °C. Fino a mezzogiorno si fa più {w} di {n} gradi. Quanti gradi ci sono a mezzogiorno?", waermer: "caldo", kaelter: "freddo",
+  aufRechnen: "Calcola:", aufBetrag: "Quanto vale il valore assoluto {z}?", aufGegen: "Qual è l’opposto di {z}?",
+  eingabe: "Risposta", vorzeichenKnopf: "Cambia segno", pruefen: "Controlla", weiter: "Esercizio successivo",
+  richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}", punkte: "{p} su {n} giuste"
 }
 };
 
@@ -311,7 +338,14 @@ pt: {
     regelMal: "Multiplicação: calcula-se com os valores absolutos. Sinais iguais dão mais, sinais diferentes dão menos.",
     regelGeteilt: "Divisão: tal como na multiplicação – dividem-se os valores absolutos; sinais iguais dão mais, diferentes dão menos.",
     plusGleich: "Sinais iguais: {x}, o sinal {v} mantém-se.", plusVersch: "Sinais diferentes: {x}. O maior valor absoluto é o de {g}, por isso o resultado fica com o sinal {v}.",
-    plusNull: "Somar 0 não muda nada.", minusUm: "Somar o simétrico: {u}", probe: "Verificação: {p}" }
+    plusNull: "Somar 0 não muda nada.", minusUm: "Somar o simétrico: {u}", probe: "Verificação: {p}" },
+  it: { tVier: "Tutte e quattro le operazioni con gli stessi numeri", vierH: "Con i numeri {a} e {b} di sopra:", neuesBsp: "Altro esempio",
+    regelPlus: "Addizione: con segni uguali sommi i valori assoluti, il segno resta. Con segni diversi sottrai il valore assoluto minore dal maggiore – il risultato prende il segno del numero con il valore assoluto maggiore.",
+    regelMinus: "Sottrazione: sottrarre un numero significa sommare il suo opposto. «− (+3)» diventa «+ (−3)», «− (−3)» diventa «+ 3». Poi calcoli come nell’addizione.",
+    regelMal: "Moltiplicazione: calcola con i valori assoluti. Segni uguali danno più, diversi danno meno.",
+    regelGeteilt: "Divisione: proprio come nella moltiplicazione – dividi i valori assoluti; segni uguali danno più, diversi meno.",
+    plusGleich: "Segni uguali: {x}, il segno {v} resta.", plusVersch: "Segni diversi: {x}. Il valore assoluto maggiore appartiene a {g}, quindi il risultato prende il segno {v}.",
+    plusNull: "Con 0 non cambia nulla.", minusUm: "Sommare l’opposto: {u}", probe: "Verifica: {p}" }
   };
   for(var l in X) for(var k in X[l]) NT[l][k] = X[l][k];
 })();
@@ -345,7 +379,10 @@ pt: {
     malUm2: "2つ目の数の−で向きが反対になる → {r}。" },
   pt: { tVarianten: "Todas as combinações de sinais", varH: "Os mesmos valores absolutos {a} e {b} com todos os sinais. Toca numa linha para a ver em detalhe acima.",
     varMerk: "Na multiplicação e na divisão só muda o sinal do resultado; o valor absoluto fica igual. Na adição e na subtração o valor absoluto também pode mudar.",
-    malUm2: "O menos antes do segundo fator inverte o sentido → {r}." }
+    malUm2: "O menos antes do segundo fator inverte o sentido → {r}." },
+  it: { tVarianten: "Tutte le varianti di segno", varH: "Gli stessi valori assoluti {a} e {b} con tutti i segni. Tocca una riga per vederla in dettaglio sopra.",
+    varMerk: "Con per e diviso cambia solo il segno del risultato, il valore assoluto resta uguale. Con più e meno può cambiare anche il valore assoluto.",
+    malUm2: "Il meno davanti al secondo fattore inverte la direzione → {r}." }
   };
   for(var l in X) for(var k in X[l]) NT[l][k] = X[l][k];
 })();
@@ -361,7 +398,8 @@ pt: {
   ru: { selbst: "Посчитай сам", selbstH: "Введи каждый результат, Enter проверяет и переходит дальше.", selbstStand: "Верно: {r} из {n}", selbstAlle: "✓ Всё верно!", selbstLoes: "Показать ответы", selbstVerbergen: "Скрыть ответы" },
   ar: { selbst: "احسبها بنفسك", selbstH: "اكتب كل ناتج، ومفتاح الإدخال يتحقق وينتقل إلى التالي.", selbstStand: "{r} من {n} صحيحة", selbstAlle: "✓ كلها صحيحة!", selbstLoes: "إظهار الحلول", selbstVerbergen: "إخفاء الحلول" },
   ja: { selbst: "自分で計算する", selbstH: "答えを入力して Enter で確認、次へ進みます。", selbstStand: "{n} 問中 {r} 問正解", selbstAlle: "✓ 全問正解！", selbstLoes: "答えを見る", selbstVerbergen: "答えをかくす" },
-  pt: { selbst: "Calcula tu", selbstH: "Escreve cada resultado; Enter verifica e passa ao seguinte.", selbstStand: "{r} de {n} certas", selbstAlle: "✓ Tudo certo!", selbstLoes: "Mostrar soluções", selbstVerbergen: "Esconder soluções" }
+  pt: { selbst: "Calcula tu", selbstH: "Escreve cada resultado; Enter verifica e passa ao seguinte.", selbstStand: "{r} de {n} certas", selbstAlle: "✓ Tudo certo!", selbstLoes: "Mostrar soluções", selbstVerbergen: "Esconder soluções" },
+  it: { selbst: "Calcola da solo", selbstH: "Scrivi il risultato, Invio controlla e passa avanti.", selbstStand: "{r} su {n} giuste", selbstAlle: "✓ Tutto giusto!", selbstLoes: "Mostra le soluzioni", selbstVerbergen: "Nascondi le soluzioni" }
   };
   for(var l in X) for(var k in X[l]) NT[l][k] = X[l][k];
 })();
@@ -377,13 +415,14 @@ pt: {
   ru: { modAnsehen: "Смотреть", modVz: "Объединить знаки", vzH: "Нажми + или −: при сложении и вычитании – знак, который остаётся в записи, при умножении и делении – знак результата.", legS: "Сложение и вычитание: знак действия и знак числа стоят рядом и в записи становятся одним знаком – одинаковые дают +, разные −. Знак результата зависит ещё от модулей.", legP: "Умножение и деление: знак действия остаётся. Знаки двух чисел определяют знак результата – одинаковые дают +, разные −." },
   ar: { modAnsehen: "عرض", modVz: "دمج الإشارات", vzH: "اضغط + أو −: في الجمع والطرح الإشارة التي تبقى في العملية، وفي الضرب والقسمة إشارة الناتج.", legS: "الجمع والطرح: إشارة العملية وإشارة العدد متجاورتان وتصبحان إشارة واحدة في العملية – المتشابهتان تعطيان +، والمختلفتان تعطيان −. أما إشارة الناتج فتعتمد بعد ذلك على القيم المطلقة.", legP: "الضرب والقسمة: تبقى العملية كما هي. إشارتا العددين تحددان إشارة الناتج – المتشابهتان تعطيان +، والمختلفتان تعطيان −." },
   ja: { modAnsehen: "見る", modVz: "符号をまとめる", vzH: "+ か − をタップ：たし算・ひき算では式に残る記号、かけ算・わり算では答えの符号。", legS: "たし算とひき算：演算の記号と数の符号が並んでいて、式の中で1つの記号になります。同じなら +、ちがえば −。答えの符号は、そのあと絶対値で決まります。", legP: "かけ算とわり算：演算の記号はそのまま。2つの数の符号で答えの符号が決まります。同じなら +、ちがえば −。" },
-  pt: { modAnsehen: "Ver", modVz: "Juntar os sinais", vzH: "Toca em + ou −: na adição/subtração, o sinal que fica no cálculo; na multiplicação/divisão, o sinal do resultado.", legS: "Adição e subtração: o sinal da operação e o sinal do número ficam lado a lado e tornam-se um só sinal no cálculo – iguais dão +, diferentes dão −. O sinal do resultado depende ainda dos valores absolutos.", legP: "Multiplicação e divisão: a operação mantém-se. Os sinais dos dois números decidem o sinal do resultado – iguais dão +, diferentes dão −." }
+  pt: { modAnsehen: "Ver", modVz: "Juntar os sinais", vzH: "Toca em + ou −: na adição/subtração, o sinal que fica no cálculo; na multiplicação/divisão, o sinal do resultado.", legS: "Adição e subtração: o sinal da operação e o sinal do número ficam lado a lado e tornam-se um só sinal no cálculo – iguais dão +, diferentes dão −. O sinal do resultado depende ainda dos valores absolutos.", legP: "Multiplicação e divisão: a operação mantém-se. Os sinais dos dois números decidem o sinal do resultado – iguais dão +, diferentes dão −." },
+  it: { modAnsehen: "Guarda", modVz: "Riassumere i segni", vzH: "Tocca + o −: con più/meno il segno che resta nel calcolo, con per/diviso il segno del risultato.", legS: "Più e meno: segno dell’operazione e segno del numero stanno uno dopo l’altro e nel calcolo diventano un solo segno – uguali danno +, diversi −. Il segno del risultato dipende poi ancora dai valori assoluti.", legP: "Per e diviso: il segno dell’operazione resta. I segni dei due numeri determinano il segno del risultato – uguali danno +, diversi −." }
   };
   for(var l in X) for(var k in X[l]) NT[l][k] = X[l][k];
 })();
 
 // Ergänzung: Markierungen ein/aus
 (function(){
-  var X = {de: { markZeigen: "Markierungen zeigen" }, en: { markZeigen: "Show markings" }, es: { markZeigen: "Mostrar marcas" }, zh: { markZeigen: "显示标记" }, fr: { markZeigen: "Afficher les repères" }, ru: { markZeigen: "Показывать пометки" }, ar: { markZeigen: "إظهار العلامات" }, ja: { markZeigen: "印を表示" }, pt: { markZeigen: "Mostrar marcações" }};
+  var X = {de: { markZeigen: "Markierungen zeigen" }, en: { markZeigen: "Show markings" }, es: { markZeigen: "Mostrar marcas" }, zh: { markZeigen: "显示标记" }, fr: { markZeigen: "Afficher les repères" }, ru: { markZeigen: "Показывать пометки" }, ar: { markZeigen: "إظهار العلامات" }, ja: { markZeigen: "印を表示" }, pt: { markZeigen: "Mostrar marcações" }, it: { markZeigen: "Mostra i segni" }};
   for(var l in X) for(var k in X[l]) NT[l][k] = X[l][k];
 })();

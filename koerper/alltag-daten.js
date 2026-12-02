@@ -71,6 +71,14 @@ pt: [
   ["Silo", "Um silo é um cilindro (r = 3 m, h = 10 m) com uma semiesfera como teto. Quanto grão cabe nele?", "$V = π · r² · h + ⅔ · π · r³$\n$V = π · 3² · 10 + ⅔ · π · 3³$\n$V ≈ 282,74 + 56,55$\n$V ≈ 339,29 m³$"],
   ["Casa com telhado", "Uma casa tem 10 m de comprimento, 8 m de largura e 6 m de altura. O telhado de duas águas tem 3 m de altura. Qual é o volume?", "$V = a · b · h + ½ · b · d · a$\n$V = 10 · 8 · 6 + ½ · 8 · 3 · 10$\n$V = 480 + 120$\n$V = 600 m³$"],
   ["Vela", "Uma vela é um cilindro com r = 2,5 cm e h = 15 cm. Quanta cera ela tem?", "$V = π · r² · h$\n$V = π · 2,5² · 15$\n$V ≈ 294,52 cm³$"]
+],
+it: [
+  ["Lattina", "Una lattina ha raggio 4 cm ed è alta 11 cm. Quanto ci sta dentro, e quanto è grande l’etichetta tutto intorno (superficie laterale)?", "$V = π · r² · h$\n$V = π · 4² · 11$\n$V ≈ 552,92 cm³$ (≈ 0,55 l)\n$M = 2 · π · r · h$\n$M = 2 · π · 4 · 11$\n$M ≈ 276,46 cm²$"],
+  ["Cono gelato", "Un cono di cialda con r = 3 cm e h = 10 cm è pieno fino all’orlo, sopra c’è mezza pallina di gelato. Quanto gelato è?", "$V = ⅓ · π · r² · h + ⅔ · π · r³$\n$V = ⅓ · π · 3² · 10 + ⅔ · π · 3³$\n$V ≈ 94,25 + 56,55$\n$V ≈ 150,8 cm³$"],
+  ["Tenda", "Una tenda è un prisma triangolare: largo 2 m in basso, alto 1,5 m e lungo 3 m. Quanta aria c’è dentro, e quanta stoffa serve senza il fondo?", "$V = ½ · g · h_d · l$\n$V = ½ · 2 · 1,5 · 3$\n$V = 4,5 m³$\n$s = √(1,5² + 1²)$\n$s ≈ 1,8 m$\n$A = 2 · s · l + 2 · ½ · g · h_d$\n$A ≈ 10,82 + 3$\n$A ≈ 13,82 m²$"],
+  ["Silo", "Un silo è formato da un cilindro (r = 3 m, h = 10 m) con una semisfera come tetto. Quanto grano ci sta?", "$V = π · r² · h + ⅔ · π · r³$\n$V = π · 3² · 10 + ⅔ · π · 3³$\n$V ≈ 282,74 + 56,55$\n$V ≈ 339,29 m³$"],
+  ["Casa con tetto", "Una casa è lunga 10 m, larga 8 m e alta 6 m. Il tetto a due falde è alto 3 m. Quanto è grande il volume costruito?", "$V = a · b · h + ½ · b · d · a$\n$V = 10 · 8 · 6 + ½ · 8 · 3 · 10$\n$V = 480 + 120$\n$V = 600 m³$"],
+  ["Candela", "Una candela è un cilindro con r = 2,5 cm e h = 15 cm. Quanta cera contiene?", "$V = π · r² · h$\n$V = π · 2,5² · 15$\n$V ≈ 294,52 cm³$"]
 ]
 }, werte: [
   { k: "zylinder", d: { r: 4, h: 11 } }, { k: "eis", d: { r: 3, h: 10 } }, { k: "prisma", d: { g: 2, hd: 1.5, h: 3 }, e: "m" },

@@ -53,5 +53,11 @@ pt: [
   ["Pódio", "Largam 8 corredoras. Quantas possibilidades há para 1.º, 2.º e 3.º lugar?", "A ordem importa, sem repetir:\n$8 · 7 · 6 = 336$"],
   ["Cadeado de números", "Um cadeado de bicicleta tem 4 rodinhas com os dígitos de 0 a 9. Quantos códigos existem?", "Cada dígito pode se repetir:\n$10⁴ = 10000$ códigos"],
   ["Ingressos de cinema", "De 5 amigos, 2 podem ir ao cinema. Quantas duplas diferentes existem?", "A ordem não importa:\n$C(5, 2) = 5 · 4 : 2 = 10$ duplas"]
+],
+it: [
+  ["Abbinamenti", "Hai 4 magliette e 3 pantaloni. Quanti abbinamenti diversi puoi indossare?", "Ogni maglietta con ogni pantalone:\n$4 · 3 = 12$ abbinamenti"],
+  ["Podio", "Partono 8 atlete. Quante possibilità ci sono per il 1°, 2° e 3° posto?", "L’ordine conta, nessuno due volte:\n$8 · 7 · 6 = 336$"],
+  ["Lucchetto a combinazione", "Un lucchetto per bici ha 4 rotelle con le cifre da 0 a 9. Quanti codici ci sono?", "Ogni cifra può comparire più volte:\n$10⁴ = 10000$ codici"],
+  ["Biglietti del cinema", "Di 5 amici, 2 possono andare al cinema. Quante coppie diverse ci sono?", "L’ordine non conta:\n$(5 su 2) = 5 · 4 : 2 = 10$ coppie"]
 ]
 }});

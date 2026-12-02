@@ -1,4 +1,4 @@
-// Zusätzliche Sprachen für "Binomische Formeln" in der Mathe-App (fr, ru, ar, ja, pt).
+// Zusätzliche Sprachen für "Binomische Formeln" in der Mathe-App (fr, ru, ar, ja, pt, it).
 function msBinomBase(o){
   return Object.assign({
     aInfo:"a = <b>{v}</b>", bInfo:"b = <b>{v}</b>",
@@ -65,6 +65,33 @@ TR.pt = msBinomBase({
   pruefenBtn:"✓ Conferir", loesungBtn:"💡 Solução", neueAufgabeBtn:"🔄 Nova tarefa",
   statusRichtig:"🎉 Ótimo, tudo certo!", statusFalsch:"Ainda não – olhe as setas!", statusLoesung:"💡 Assim se faz!"
 });
+TR.it = {
+    title:"Prodotti notevoli",
+    easy:"😊 Facile", medium:"🧠 Medio", hard:"🔥 Difficile",
+    artText:"Moltiplicare due parentesi – ogni termine della 1ª parentesi per ogni termine della 2ª parentesi",
+    formelName:["1° prodotto notevole","2° prodotto notevole","3° prodotto notevole"],
+    zuordnungDefault:"Qui compare che cosa significa questa parte nell’esercizio.",
+    aInfo:"a = <b>{v}</b>",
+    bInfo:"b = <b>{v}</b>",
+    a2Info:"a² = ({a})² = <b>{v}</b>",
+    twoabInfo:"2ab = 2 · {a} · {b} = <b>{v}</b>",
+    twoabNote:"  (sono le frecce 2 + 3 insieme)",
+    b2Info:"b² = ({b})² = <b>{v}</b>",
+    zuordnungHover:"a = <b>{a}</b>, b = <b>{b}</b> – passa sopra una parte della formula.",
+    steps:[
+      "1° termine della 1ª parentesi · 1° termine della 2ª parentesi",
+      "1° termine della 1ª parentesi · 2° termine della 2ª parentesi",
+      "2° termine della 1ª parentesi · 1° termine della 2ª parentesi",
+      "2° termine della 1ª parentesi · 2° termine della 2ª parentesi"
+    ],
+    zwischenergebnis:"Risultato parziale",
+    ergebnisLabel:"Risultato semplificato:",
+    ergebnisPlaceholder:"ad es. x^2+10x+25",
+    pruefenBtn:"✓ Controlla", loesungBtn:"💡 Soluzione", neueAufgabeBtn:"🔄 Nuovo esercizio",
+    statusRichtig:"🎉 Ottimo, tutto giusto!",
+    statusFalsch:"Non ancora del tutto – guarda le frecce!",
+    statusLoesung:"💡 Ecco come si fa!"
+  };
 window.MS_LANG = {
   hide: ".sprachleiste",
   apply: function(l){ if(TR[l]) setLang(l); }

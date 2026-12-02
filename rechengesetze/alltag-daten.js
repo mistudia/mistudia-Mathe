@@ -53,5 +53,11 @@ pt: [
   ["Poltronas do cinema", "Uma sala de cinema tem 6 fileiras. Cada fileira tem 12 poltronas no meio e 3 na lateral. Quantas poltronas há?", "Parênteses ou distribuir (propriedade distributiva):\n$6 · (12 + 3) = 6 · 15$\n$= 90$\nou $6 · 12 + 6 · 3$\n$= 72 + 18$\n$= 90$ poltronas"],
   ["Livros de presente", "Você já tem 3 livros. No aniversário ganha 4 pacotes com 2 livros cada. Quantos livros você tem agora?", "Multiplicação antes da adição: primeiro 4 · 2.\n$3 + 4 · 2 = 3 + 8$\n$= 11$ livros\nErrado seria $(3 + 4) · 2 = 14$."],
   ["Garrafas no depósito", "Um depósito tem 25 paletes. Em cada uma há 4 caixas com 7 garrafas. Quantas garrafas há?", "Agrupar de forma esperta (propriedade associativa): primeiro 25 · 4.\n$25 · 4 · 7 = 100 · 7$\n$= 700$ garrafas"]
+],
+it: [
+  ["Zucche nella fattoria", "Un negozio di una fattoria vende in tre giorni 17, 25 e 3 zucche. Quante sono in tutto? Calcola in modo furbo.", "Scambiare (proprietà commutativa): prima 17 + 3.\n$17 + 25 + 3 = 17 + 3 + 25$\n$= 20 + 25$\n$= 45$ zucche"],
+  ["Posti al cinema", "Una sala del cinema ha 6 file. Ogni fila ha 12 posti al centro e 3 posti sul lato. Quanti posti ci sono?", "Parentesi o moltiplicare (proprietà distributiva):\n$6 · (12 + 3) = 6 · 15$\n$= 90$\noppure $6 · 12 + 6 · 3$\n$= 72 + 18$\n$= 90$ posti"],
+  ["Libri in regalo", "Hai già 3 libri. Per il compleanno ricevi 4 pacchi con 2 libri ciascuno. Quanti libri hai adesso?", "Prima moltiplicazioni e divisioni: prima 4 · 2.\n$3 + 4 · 2 = 3 + 8$\n$= 11$ libri\nSbagliato sarebbe $(3 + 4) · 2 = 14$."],
+  ["Bottiglie in magazzino", "In un magazzino ci sono 25 pallet. Su ognuno ci sono 4 casse con 7 bottiglie ciascuna. Quante bottiglie sono?", "Raggruppare in modo furbo (proprietà associativa): prima 25 · 4.\n$25 · 4 · 7 = 100 · 7$\n$= 700$ bottiglie"]
 ]
 }});

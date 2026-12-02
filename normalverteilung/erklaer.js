@@ -254,7 +254,34 @@
       },
       s1: "1. O que é dado, o que se pergunta?", s2: "2. Padronizar", s2t: "{x} está {z} desvios padrão {r} a média.", ueber: "acima de", unter: "abaixo de", gleich: "exatamente em",
       s3: "3. Encontrar a área", s3h: "Procura-se a área à esquerda de x:", s3m: "Procura-se a área à direita de x – ou seja, 1 menos a área à esquerda:", s3z: "Procura-se a área entre a e b – área grande à esquerda de b menos área pequena à esquerda de a:",
-      s4: "4. Resultado", bild: "A área colorida é a probabilidade procurada.", zurGlocke: "No separador «Curva em sino» você escolhe μ, σ e os limites livremente." }
+      s4: "4. Resultado", bild: "A área colorida é a probabilidade procurada.", zurGlocke: "No separador «Curva em sino» você escolhe μ, σ e os limites livremente." },
+    it: { tab: "Spiegazione",
+      h1: "Di che cosa si tratta?", intro: "Molte grandezze della vita quotidiana – altezza, peso di una confezione, durata del tragitto per la scuola – oscillano a caso intorno a un valore medio: la maggior parte dei valori è vicina, valori molto grandi o molto piccoli sono rari. Riportandoli su un grafico si ottiene una <b>curva a campana</b>. Importante: qui le probabilità sono <b>aree sotto la curva</b>. L’area totale è 1 (= 100 %). La probabilità di un valore esattissimo (ad es. esattamente 170,000… cm) è 0 – si chiede sempre di intervalli.",
+      h2: "Le lettere", bspSpalte: "nell’esempio qui sotto",
+      zeichen: [
+        ["X", "Variabile aleatoria, ad es. l’altezza di una persona scelta a caso"],
+        ["μ", "Valore atteso (in greco «mi»): il centro della campana, il valore medio"],
+        ["σ", "Deviazione standard (in greco «sigma»): quanto è larga la campana – più σ è grande, più è piatta e larga"],
+        ["σ²", "Varianza (σ per σ)"],
+        ["X ~ N(μ; σ²)", "«X è distribuita normalmente con media μ e deviazione standard σ»"],
+        ["φ", "Funzione di densità (phi minuscolo): la curva a campana stessa; la sua altezza non è una probabilità"],
+        ["z = (x − μ) : σ", "Standardizzare: a quante deviazioni standard x si trova dalla media"],
+        ["Φ(z)", "Phi maiuscolo: area a sinistra di z nella distribuzione normale standard (μ = 0, σ = 1) – tabella o calcolatrice (normalcdf)"],
+        ["P(X ≤ x)", "Probabilità di al massimo x = area a sinistra di x = Φ(z)"],
+        ["μ ± σ", "Punti di flesso della campana: lì la curva cambia concavità"]
+      ],
+      h3: "Le regole di σ (da ricordare)", regeln: ["Circa il 68,3 % di tutti i valori sta tra μ − σ e μ + σ.", "Circa il 95,4 % sta tra μ − 2σ e μ + 2σ.", "Circa il 99,7 % sta tra μ − 3σ e μ + 3σ."], regelT: "I valori che distano più di 3σ dalla media quindi non compaiono quasi mai.",
+      h4: "Esempio dalla vita quotidiana – passo per passo", wahl: "Esempio:", wL: "Valore x =", dL: "Distanza d =",
+      f: {
+        koerper: ["Altezza", "L’altezza delle donne adulte è distribuita circa normalmente con μ = 170 cm e σ = 8 cm. Quale frazione è alta al massimo {x} cm?", "Circa il {P} delle donne è alto al massimo {x} cm.", "cm"],
+        schoko: ["Tavolette di cioccolato", "Una macchina riempie tavolette con μ = 100 g e σ = 2 g. Quale frazione pesa meno di {x} g (troppo leggera)?", "Circa il {P} delle tavolette pesa meno di {x} g.", "p"],
+        schulweg: ["In ritardo a scuola?", "Il tuo tragitto per la scuola dura in media μ = 20 min con σ = 4 min. Hai {x} min di tempo. Quanto è probabile che ti serva più tempo?", "Con una probabilità di circa il {P} ti servono più di {x} min.", "min"],
+        iq: ["Test d’intelligenza", "I valori del QI sono distribuiti normalmente con μ = 100 e σ = 15. Quale frazione ha un QI tra {a} e {b}?", "Circa il {P} delle persone ha un QI tra {a} e {b}.", ""],
+        lampe: ["Durata di una lampadina", "Una lampadina dura in media μ = 1000 h con σ = 80 h. Quanto è probabile che duri almeno {x} h?", "Circa il {P} delle lampadine dura almeno {x} h.", "h"]
+      },
+      s1: "1. Che cosa è dato, che cosa si chiede?", s2: "2. Standardizzare", s2t: "{x} si trova a {z} deviazioni standard {r} media.", ueber: "sopra la", unter: "sotto la", gleich: "esattamente sulla",
+      s3: "3. Determinare l’area", s3h: "Si chiede l’area a sinistra di x:", s3m: "Si chiede l’area a destra di x – quindi 1 meno l’area a sinistra:", s3z: "Si chiede l’area tra a e b – area grande a sinistra di b meno area piccola a sinistra di a:",
+      s4: "4. Risultato", bild: "L’area colorata è la probabilità cercata.", zurGlocke: "Nella scheda «Curva a campana» puoi scegliere liberamente μ, σ e i limiti." }
   };
   function $(id){ return document.getElementById(id); }
   var L = "de"; try { L = localStorage.getItem("msMathLang") || "de"; } catch(e){}

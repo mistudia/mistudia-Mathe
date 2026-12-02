@@ -53,5 +53,11 @@ pt: [
   ["Meia receita", "A receita pede 3/4 de litro de leite. Você faz só metade. Quanto leite precisa?", "$3/4 · 1/2 = 3/8$\nPrecisa de 3/8 de litro."],
   ["Dar chocolate", "Uma barra tem 24 quadradinhos. Você dá 2/3 dela. Quantos quadradinhos são?", "$24 : 3 = 8$\n$8 · 2 = 16$ quadradinhos."],
   ["Encher copos", "Quantos copos de 1/4 de litro dá para encher com 3 litros de suco?", "$3 : 1/4 = 3 · 4 = 12$\nDá para encher 12 copos."]
+],
+it: [
+  ["Dividere la pizza", "Una pizza è divisa in 8 fette. Tu ne mangi 3, il tuo amico 2. Quale parte della pizza è finita, quale resta?", "$3/8 + 2/8 = 5/8$ sono finiti.\n$8/8 − 5/8 = 3/8$ restano."],
+  ["Dimezzare la ricetta", "Nella ricetta ci sono 3/4 di litro di latte. Fai solo metà dose. Quanto latte ti serve?", "$3/4 · 1/2 = 3/8$\nTi servono 3/8 di litro di latte."],
+  ["Regalare cioccolato", "Una tavoletta ha 24 quadratini. Ne regali i 2/3. Quanti quadratini sono?", "$24 : 3 = 8$\n$8 · 2 = 16$ quadratini."],
+  ["Riempire i bicchieri", "Quanti bicchieri da 1/4 di litro puoi riempire con 3 litri di succo?", "$3 : 1/4 = 3 · 4 = 12$\nPuoi riempire 12 bicchieri."]
 ]
 }});

@@ -53,5 +53,11 @@ pt: [
   ["Fileiras de cadeiras", "No auditório há 8 fileiras com 9 cadeiras cada. Quantas cadeiras são?", "$8 · 9 = 72$ cadeiras"],
   ["Álbum de figurinhas", "Um álbum tem 5 páginas com 8 figurinhas cada. Quantas cabem?", "$5 · 8 = 40$ figurinhas"],
   ["Dividir balas", "56 balas são divididas igualmente entre 7 crianças. Quantas cada uma recebe?", "$56 : 7 = 8$, porque $7 · 8 = 56$."]
+],
+it: [
+  ["Cartoni delle uova", "In un cartone ci stanno 6 uova. Quante uova ci sono in 7 cartoni?", "$7 · 6 = 42$ uova"],
+  ["File di sedie", "Nell’aula magna ci sono 8 file con 9 sedie ciascuna. Quante sedie sono?", "$8 · 9 = 72$ sedie"],
+  ["Album di figurine", "Un album ha 5 pagine con 8 figurine ciascuna. Quante figurine ci stanno?", "$5 · 8 = 40$ figurine"],
+  ["Distribuire caramelle", "56 caramelle vengono divise in parti uguali tra 7 bambini. Quante ne riceve ogni bambino?", "$56 : 7 = 8$, perché $7 · 8 = 56$."]
 ]
 }});

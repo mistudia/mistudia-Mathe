@@ -104,7 +104,15 @@
       empty: "Ainda não há entradas – seja o primeiro!", login: "Entre na conta para o ranking.", load: "Carregando …", err: "Ranking indisponível no momento.",
       weak: "Treinar casas fracas ({n})", again: "De novo", other: "Mudar seleção", close: "Fechar",
       rules: "3 corações · {s} s por pergunta · responder rápido dá pontos extra, sequências longas ainda mais.", legend: "Verde = certo · dourado = pergunta atual · vermelho = errado",
-      hearts: "{n} de 3 corações", recIs: "Seu recorde: {n}", weakTitle: "Casas fracas", none: "Nada selecionado." }
+      hearts: "{n} de 3 corações", recIs: "Seu recorde: {n}", weakTitle: "Casas fracas", none: "Nada selecionado." },
+    it: { name: "Caccia alla matrice", go: "Si parte", choice: "4 proposte", type: "Scrivi tu", pts: "Punti", streak: "Serie", rec: "Record",
+      fields: "{a} campi su {b}", left: "ancora {n} s", fast: "veloce = più punti", ok: "Controlla", ph: "Scrivi la risposta",
+      wrong: "Purtroppo sbagliato – giusto è: {a}", timeUp: "Tempo scaduto – giusto è: {a}", gain: "+{p} · tempo +{z} · serie +{s}", mega: " · Mega +5",
+      over: "Turno finito", newRec: "Nuovo record!", sum: "{c} giuste · serie più lunga {s}", tabGrp: "Gruppo", tabGlobal: "Globale", tabMe: "Io",
+      empty: "Ancora nessuna voce – sii il primo!", login: "Per la classifica accedi.", load: "Caricamento …", err: "Classifica al momento non raggiungibile.",
+      weak: "Allena i campi deboli ({n})", again: "Ancora", other: "Altra scelta", close: "Chiudi",
+      rules: "3 cuori · {s} s per domanda · rispondere in fretta dà punti extra, le serie lunghe ancora di più.", legend: "Verde = giusto · oro = chiesto ora · rosso = sbagliato",
+      hearts: "{n} cuori su 3", recIs: "Il tuo record: {n}", weakTitle: "Campi deboli", none: "Nessun campo scelto." }
   };
   Object.assign(TX.de, {"spkOn": "Vorlesen ist an – antippen zum Ausschalten", "spkOff": "Vorlesen ist aus – antippen zum Einschalten", "best": "Bestenliste"});
   Object.assign(TX.en, {"spkOn": "Read-aloud is on – tap to turn off", "spkOff": "Read-aloud is off – tap to turn on", "best": "Leaderboard"});
@@ -115,6 +123,7 @@
   Object.assign(TX.ar, {"spkOn": "القراءة بصوت عالٍ مفعّلة – اضغط للإيقاف", "spkOff": "القراءة بصوت عالٍ متوقفة – اضغط للتشغيل", "best": "قائمة المتصدرين"});
   Object.assign(TX.ja, {"spkOn": "読み上げオン – タップでオフ", "spkOff": "読み上げオフ – タップでオン", "best": "ランキング"});
   Object.assign(TX.pt, {"spkOn": "Leitura em voz alta ligada – toque para desligar", "spkOff": "Leitura em voz alta desligada – toque para ligar", "best": "Ranking"});
+Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per disattivarla", "spkOff": "La lettura ad alta voce è disattivata – tocca per attivarla", "best": "Classifica"});
   var HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg>';
   var FLAME = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>';
   var SPK_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';

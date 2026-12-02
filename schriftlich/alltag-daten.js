@@ -61,5 +61,11 @@ pt: [
   ["Economias", "Você economizou 1000 reais e compra um celular por 368 reais. Quanto sobra?", "$1000 − 368 = 632$, ou seja, 632 reais.\nCom os zeros é preciso emprestar várias vezes."],
   ["Excursão da escola", "27 alunos vão numa excursão e cada um paga 145 reais. Quanto dinheiro é arrecadado?", "$145 · 27 = 3915$, ou seja, 3915 reais.\nPor partes: $145 · 20 = 2900$ e $145 · 7 = 1015$, juntos 3915."],
   ["Dividir balas", "1176 balas são divididas igualmente entre 24 crianças. Quantas cada uma recebe?", "$1176 : 24 = 49$ balas.\nProva: $49 · 24 = 1176$ ✓"]
+],
+it: [
+  ["Bici e casco", "Una bici costa 238 €, un casco 175 €. Quanto costano insieme?", "$238 + 175 = 413$, quindi 413 €.\nUnità: 8 + 5 = 13, scrivo 3, riporto 1. Decine: 3 + 7 + 1 = 11, scrivo 1, riporto 1. Centinaia: 2 + 1 + 1 = 4."],
+  ["Risparmi", "Hai risparmiato 1000 € e compri un telefono da 368 €. Quanto resta?", "$1000 − 368 = 632$, quindi 632 €.\nCon gli zeri bisogna fare il prestito più volte."],
+  ["Gita di classe", "27 bambini vanno in gita, ognuno paga 145 €. Quanti soldi si raccolgono?", "$145 · 27 = 3915$, quindi 3915 €.\nCalcoli parziali: $145 · 20 = 2900$ e $145 · 7 = 1015$, insieme 3915."],
+  ["Distribuire caramelle", "1176 caramelle vengono divise in parti uguali tra 24 bambini. Quante ne riceve ogni bambino?", "$1176 : 24 = 49$ caramelle.\nVerifica: $49 · 24 = 1176$ ✓"]
 ]
 }});

@@ -72,5 +72,12 @@ pt: [
   ["Medir uma árvore", "Estás a 20 m de uma árvore e vês o topo sob um ângulo de 35°. Os teus olhos estão a 1,6 m do chão. Qual é a altura da árvore?", "$tg 35° = a : 20 m$ ⇒ $a = 20 m · tg 35° ≈ 14,0 m$\nAltura da árvore $≈ 14,0 m + 1,6 m = 15,6 m$"],
   ["Inclinação do telhado", "Um telhado de duas águas tem 3 m de altura e a casa 10 m de largura (5 m até ao meio). Qual é a inclinação e o comprimento de uma viga?", "$tg α = 3 : 5 = 0,6$ ⇒ $α ≈ 31,0°$\nViga: $c = √(3² + 5²) = √34 ≈ 5,83 m$"],
   ["Avião a descolar", "Um avião sobe com um ângulo de 12°. A que altura está depois de voar 10 km?", "$a = 10 km · sen 12° ≈ 2,08 km$ (cerca de 2080 m)\nDistância sobre o solo: $b = 10 km · cos 12° ≈ 9,78 km$"]
+],
+it: [
+  ["Appoggiare la scala", "Una scala lunga 6 m deve stare, per sicurezza, a 75° rispetto al pavimento. Fino a che altezza arriva e quanto dista il piede dal muro?", "Altezza = cateto opposto: $a = 6 m · sin 75° ≈ 5,80 m$\nDistanza = cateto adiacente: $b = 6 m · cos 75° ≈ 1,55 m$"],
+  ["Rampa per sedie a rotelle", "Una rampa lunga 8 m supera 0,5 m di dislivello. Quanto è ripida?", "$sin α = 0,5 : 8 = 0,0625$ ⇒ $α ≈ 3,6°$\nLunghezza orizzontale: $b = √(8² − 0,5²) ≈ 7,98 m$"],
+  ["Misurare l’altezza di un albero", "Sei a 20 m dall’albero e vedi la cima sotto un angolo di 35°. I tuoi occhi sono a 1,6 m dal suolo. Quanto è alto l’albero?", "$tan 35° = a : 20 m$ ⇒ $a = 20 m · tan 35° ≈ 14,0 m$\nAltezza dell’albero $≈ 14,0 m + 1,6 m = 15,6 m$"],
+  ["Pendenza del tetto", "Un tetto a due falde è alto 3 m, la casa è larga 10 m (quindi 5 m fino al centro). Quanto è ripido il tetto, quanto è lunga una trave?", "$tan α = 3 : 5 = 0,6$ ⇒ $α ≈ 31,0°$\nTrave: $c = √(3² + 5²) = √34 ≈ 5,83 m$"],
+  ["Aereo in decollo", "Un aereo sale con un angolo di 12°. A che altezza è dopo 10 km di volo?", "$a = 10 km · sin 12° ≈ 2,08 km$ (quindi circa 2080 m)\nPercorsi sopra il suolo: $b = 10 km · cos 12° ≈ 9,78 km$"]
 ]
 }});

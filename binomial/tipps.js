@@ -144,6 +144,22 @@ pt: { legH: "Os símbolos aqui:",
   tip_pk: "p^k: probabilidade de k tentativas determinadas serem todas sucessos (regra do caminho: multiplicar p k vezes).",
   tip_q: "(1 − p)^(n − k): as outras n − k tentativas são insucessos. 1 − p = {q} é a probabilidade de insucesso.",
   tip_mu: "μ = n · p = valor esperado: em média há tantos sucessos se repetirmos tudo muitas vezes. Aqui μ ≈ {mu} (linha vermelha).",
-  tip_sigma: "σ = desvio padrão: X costuma ficar a esta distância de μ. Aqui σ ≈ {s}. Zona rosa: μ ± σ." }
+  tip_sigma: "σ = desvio padrão: X costuma ficar a esta distância de μ. Aqui σ ≈ {s}. Zona rosa: μ ± σ." },
+it: { legH: "I simboli qui:",
+  tr_eigen: "Centri", tr_muenze: "Testa", tr_wuerfel: "Sei", tr_mc: "risposta giusta", tr_ausschuss: "pezzo difettoso", tr_elfmeter: "gol",
+  tip_n: "n = numero di prove (stadi nel diagramma ad albero). Qui: n = {n}.",
+  tip_p: "p = probabilità di successo in una singola prova. Successo qui significa: {tr}. p = {p}.",
+  tip_k: "k = il numero di successi che si chiede. Qui: k = {k}.",
+  tip_a: "a = limite inferiore: almeno tanti successi. Qui: a = {a}.", tip_b: "b = limite superiore: al massimo tanti successi. Qui: b = {b}.",
+  tip_X: "X = numero di successi ({tr}). X è una variabile casuale: prima non si sa quale valore da 0 a {n} uscirà.",
+  tipP_gleich: "Probabilità che X sia esattamente {k} – cioè esattamente {k} volte {tr} in {n} prove.",
+  tipP_hoechstens: "Probabilità che X sia al massimo {k} – cioè 0, 1, … o {k} volte {tr}.",
+  tipP_mindestens: "Probabilità che X sia almeno {k} – cioè {k}, …, {n} volte {tr}.",
+  tipP_zwischen: "Probabilità che X stia tra {a} e {b} (entrambi i limiti inclusi).",
+  tip_binko: "(n su k) = coefficiente binomiale: tanti percorsi nel diagramma ad albero hanno esattamente k successi. Qui: ({n} su {k}) = {bk}. Calcolatrice: nCr.",
+  tip_pk: "p^k: probabilità che k prove determinate siano tutte successi (regola del percorso: moltiplicare k volte p).",
+  tip_q: "(1 − p)^(n − k): le restanti n − k prove sono insuccessi. 1 − p = {q} è la probabilità di un insuccesso.",
+  tip_mu: "μ = n · p = valore atteso: tanti successi ci sono in media, se si ripete tutto moltissime volte. Qui μ ≈ {mu} (linea rossa).",
+  tip_sigma: "σ = deviazione standard: di tanto X dista tipicamente da μ. Qui σ ≈ {s}. Zona rosa: μ ± σ." }
 };
 for(var l in BN_TIPP) if(BN[l]) for(var k in BN_TIPP[l]) BN[l][k] = BN_TIPP[l][k];

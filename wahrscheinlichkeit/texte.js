@@ -189,6 +189,27 @@ pt: {
   eingabe: "Resposta", eingabeH: "em fração, decimal ou percentagem", pruefen: "Verificar", weiter: "Próximo exercício", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}", punkte: "{p} de {n} certas",
   kopf: "cara", kopfK: "Ca", zahl: "coroa", zahlK: "Co", sechs: "seis", sechsK: "6", nicht6: "não seis", nicht6K: "6̄",
   rot: "vermelho", rotK: "V", blau: "azul", blauK: "A", gelb: "amarelo", gelbK: "Am", gruen: "verde", gruenK: "Vd", treffer: "sucesso", trefferK: "S", niete: "insucesso", nieteK: "I"
+},
+it: {
+  titel: "Probabilità", tab_baum: "Diagramma ad albero", tab_sim: "Simulazione", tab_ueben: "Allena",
+  versuch: "Esperimento casuale:", stufen: "Stadi:", rotN: "palline rosse:", blauN: "palline blu:", gruenN: "palline verdi:", gelbN: "palline gialle:", pTreffer: "P(successo) =",
+  v_muenze: "Lanciare una moneta", v_wuerfel: "Lanciare un dado (sei o non sei)", v_urneMit: "Urna – con reinserimento", v_urneOhne: "Urna – senza reinserimento", v_rad: "Ruota della fortuna (½ rosso, ⅓ giallo, ⅙ blu)", v_eigen: "Personalizzato: successo o insuccesso",
+  f_bruch: "Frazione", f_dezimal: "Numero decimale", f_prozent: "Percentuale",
+  hinweisKlick: "Tocca a destra i percorsi che appartengono al tuo evento – o scegli sotto un evento.",
+  ohneHinweis: "Senza reinserimento le probabilità cambiano a ogni stadio: nell’urna c’è una pallina in meno – e una in meno del colore estratto.",
+  fehlerP: "Inserisci una probabilità tra 0 e 1, es. 1/4 o 0,25.", fehlerUrne: "Senza reinserimento non si può estrarre più volte di quante palline ci sono nell’urna.",
+  ereignisL: "Evento:", eMind: "almeno una volta {x}", eGenau: "esattamente una volta {x}", eAlle: "solo {x}", eKein: "mai {x}", eGleich: "tutti uguali", eLeer: "Cancella la scelta", eigeneAusw: "la tua scelta",
+  pfadregel: "Regola del percorso: lungo un percorso le probabilità si moltiplicano.", summenregel: "Regola della somma (sommare i percorsi):", summeEins: "Tutti i percorsi insieme fanno sempre 1:",
+  gegenL: "Oppure più veloce con l’evento contrario «{g}»:",
+  regelnText: "1. Regola del percorso: la probabilità di un percorso è il prodotto delle probabilità sui suoi rami. 2. Regola della somma: la probabilità di un evento è la somma dei suoi percorsi. 3. Evento contrario: P(E) = 1 − P(non E) – pratico con «almeno una volta».",
+  simH: "Esegui l’esperimento molte volte: la frequenza relativa si avvicina alla probabilità (legge dei grandi numeri).", simKein: "Scegli prima un evento nella scheda «Diagramma ad albero».",
+  mal: "{n}×", reset: "Azzera", letzte: "Ultimo risultato:", anzahl: "Prove", imEreig: "di cui nell’evento", relH: "frequenza relativa", wahr: "Probabilità",
+  expMuenze: "Una moneta viene lanciata {k} volte.", expWuerfel: "Un dado viene lanciato {k} volte (sei o non sei).", expRad: "Una ruota della fortuna (rosso ½, giallo ⅓, blu ⅙) viene girata {k} volte.",
+  expUrneMit: "In un’urna ci sono {r} palline rosse e {b} blu. Si estrae {k} volte con reinserimento.", expUrneOhne: "In un’urna ci sono {r} palline rosse e {b} blu. Si estrae {k} volte senza reinserimento.",
+  aufPfad: "Qual è la probabilità di {p}?", aufEreig: "Qual è la probabilità di «{e}»?",
+  eingabe: "Risposta", eingabeH: "come frazione, numero decimale o percentuale", pruefen: "Controlla", weiter: "Esercizio successivo", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}", punkte: "{p} su {n} giuste",
+  kopf: "Testa", kopfK: "T", zahl: "Croce", zahlK: "C", sechs: "Sei", sechsK: "6", nicht6: "non sei", nicht6K: "6̄",
+  rot: "rosso", rotK: "R", blau: "blu", blauK: "B", gelb: "giallo", gelbK: "G", gruen: "verdi", gruenK: "V", treffer: "Centri", trefferK: "S", niete: "Insuccesso", nieteK: "I"
 }
 };
 
@@ -466,6 +487,37 @@ Object.assign(WT.pt, {
   aufVierLuecke: "Que número vai na célula com «?»?", aufVierBed: "Calcula {q}.",
   eingabeZ: "número inteiro", lueckeRech: "Soma da linha ou coluna:", bedRech: "Célula comum a dividir pela soma de «{y}»:"
 });
+Object.assign(WT.it, {
+  AK: "A", nAK: "Ā", BK: "B", nBK: "B̄",
+  tab_vier: "Tabella a doppia entrata", vBeispiel: "Esempio:",
+  vp_med: "Test medico", vp_regen: "Pioggia e autobus", vp_sport: "Sport e frutta", vp_eigen: "Valori tuoi",
+  med_A: "malato", med_nA: "sano", med_B: "test positivo", med_nB: "test negativo",
+  regen_A: "pioggia", regen_nA: "niente pioggia", regen_B: "autobus in ritardo", regen_nB: "autobus puntuale",
+  sport_A: "fa sport", sport_nA: "niente sport", sport_B: "mangia frutta ogni giorno", sport_nB: "niente frutta",
+  eigen_A: "A", eigen_nA: "non A", eigen_B: "B", eigen_nB: "non B",
+  med_ctx: "Il {pa} delle persone ha una certa malattia. Il test è positivo nel {pba} dei malati – ma anche nel {pbna} dei sani (falso allarme).",
+  regen_ctx: "Piove nel {pa} dei giorni. Con la pioggia l’autobus è in ritardo nel {pba} dei giorni, senza pioggia solo nel {pbna}.",
+  sport_ctx: "Il {pa} degli studenti fa sport regolarmente. Di loro il {pba} mangia frutta ogni giorno, degli altri il {pbna}.",
+  eigen_ctx: "Inserisci tu P(A), P(B | A) e P(B | Ā) – come frazione, numero decimale o percentuale.",
+  vAnteile: "Probabilità", vAnzahl: "Quantità", vN: "Totale:",
+  vFehler: "Inserisci probabilità tra 0 e 1, es. 1 %, 0,3 o 1/4.",
+  vTafelH: "Tabella a doppia entrata",
+  vErkl: "All’interno ci sono le probabilità di due caratteristiche insieme, es. P(A∩B) = P(A) · P(B | A). Sul bordo (Σ) ci sono le somme P(A), P(Ā), P(B), P(B̄); in basso a destra c’è sempre 1 (o il totale).",
+  vBedH: "Probabilità condizionata", vFrageL: "Da trovare:",
+  vFormel: "P(X | Y) significa: probabilità di X quando si sa già che Y si è verificato. Si divide la casella comune (gialla) per la somma di Y (blu).",
+  vDeutung: "Di tutti i casi con «{y}», il {p} ha anche «{x}».",
+  vDeutungN: "Di {ny} casi con «{y}», {nxy} sono anche «{x}» – cioè il {p}.",
+  vNichtDef: "non definito – «{y}» non compare mai.",
+  vBayes: "Sorprendente: anche se il test riconosce il {pba} dei malati, con un test positivo solo il {p} è davvero malato. La malattia è rara – tra i tanti sani ci sono più falsi allarmi che veri positivi tra i malati.",
+  vBaumH: "Diagramma ad albero e diagramma ad albero inverso", vBaum1: "prima A, poi B", vBaum2: "al contrario: prima B, poi A",
+  vBaumErkl: "Le probabilità dei percorsi alla fine sono esattamente le quattro caselle interne della tabella. Nell’albero inverso al secondo stadio ci sono le probabilità condizionate P(A | B), P(A | B̄) …",
+  vUnabH: "Dipendenti o indipendenti?",
+  vUnab: "A e B sono indipendenti: P(A∩B) = P(A) · P(B). Sapere se A si verifica non cambia nulla alla probabilità di B.",
+  vAbh: "A e B sono dipendenti: P(A∩B) ≠ P(A) · P(B). Chi sa se A si verifica valuta B diversamente.",
+  uKtx_med: "Sono state testate {n} persone.", uKtx_regen: "Sono stati osservati {n} giorni.", uKtx_sport: "Sono stati intervistati {n} studenti.",
+  aufVierLuecke: "Quale numero va nella casella con «?»?", aufVierBed: "Calcola {q}.",
+  eingabeZ: "numero intero", lueckeRech: "Somma di riga o di colonna:", bedRech: "Casella comune diviso la somma di «{y}»:"
+});
 
 // ---------- Grundlagen (Laplace) ----------
 Object.assign(WT.de, {
@@ -584,4 +636,17 @@ Object.assign(WT.pt, {
   gKopf: "F", gZahl: "C", gBube: "V", gDame: "D", gKoenig: "R", gAss: "A",
   gMerke: "<b>Espaço amostral Ω:</b> todos os resultados possíveis. <b>Acontecimento E:</b> uma seleção deles. Se todos os resultados são igualmente prováveis (Laplace): <b>P(E) = casos favoráveis : casos possíveis</b>. O acontecimento contrário Ē tem P(Ē) = 1 − P(E).",
   aufLap: "Qual é a probabilidade de «{e}»?", lapWeg: "{k} casos favoráveis em {n} possíveis:"
+});
+Object.assign(WT.it, {
+  tab_begr: "Termini", gZeichen: "Simboli: <b>Ω</b> (omega) = spazio campionario, tutti i risultati possibili · <b>E</b> = evento, i risultati scelti · <b>Ē</b> (E segnato) = evento contrario · <b>|E|</b> = numero di risultati in E · <b>P</b> = probabilità (ingl. probability) · { } = insieme. Tutti i simboli e i termini sono nella scheda «Termini».",
+  tab_grund: "Basi", gx_wuerfel: "un dado", gx_zwei: "due dadi", gx_muenze3: "tre monete", gx_karten: "mazzo di carte (32 carte)",
+  gt_wuerfel: "Un dado viene lanciato una volta.", gt_zwei: "Si lanciano due dadi (primo | secondo). Nella tabella c’è la somma dei punti.", gt_muenze3: "Si lanciano tre monete (T = testa, C = croce).", gt_karten: "Da un mazzo di 32 carte se ne estrae una.",
+  gEvL: "Scegli l’evento E – o tocca i risultati:",
+  ge_wuerfel_gerade: "numero pari", ge_wuerfel_gr4: "maggiore di 4", ge_wuerfel_prim: "Numero primo", ge_wuerfel_sechs: "un sei",
+  ge_zwei_s7: "somma 7", ge_zwei_pasch: "doppio", ge_zwei_s10: "somma almeno 10", ge_zwei_eine6: "almeno un sei",
+  ge_muenze3_genau2: "esattamente due volte testa", ge_muenze3_mind1: "almeno una volta testa", ge_muenze3_gleich: "tutti uguali",
+  ge_karten_herz: "cuori", ge_karten_ass: "un asso", ge_karten_bild: "fante, donna o re", ge_karten_rot: "carta rossa",
+  gKopf: "T", gZahl: "R", gBube: "B", gDame: "D", gKoenig: "T", gAss: "A",
+  gMerke: "<b>Spazio campionario Ω:</b> tutti i risultati possibili. <b>Evento E:</b> una scelta tra questi. Se tutti i risultati sono ugualmente probabili (esperimento di Laplace), vale <b>P(E) = numero favorevoli : numero possibili</b>. L’evento contrario Ē ha P(Ē) = 1 − P(E).",
+  aufLap: "Qual è la probabilità di «{e}»?", lapWeg: "{k} risultati favorevoli su {n} possibili:"
 });

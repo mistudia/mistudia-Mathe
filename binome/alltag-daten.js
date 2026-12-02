@@ -109,5 +109,13 @@ pt: [
   ["Aumentar um canteiro", "Um canteiro quadrado tem lado x m. Cada lado fica 3 m maior. Qual é a nova área?", "$(x + 3)² = x² + 6x + 9$\nÀ área antiga x² juntam-se duas faixas de 3x e um quadradinho de 9 m²."],
   ["Cortar um tapete", "Um tapete quadrado tem lado x m. Os dois lados são encurtados 1 m. Qual é o tamanho agora?", "$(x − 1)² = x² − 2x + 1$\nCortam-se duas faixas x – o quadradinho do canto (1 m²) é tirado duas vezes, por isso + 1."],
   ["Reformar uma praça", "Uma praça quadrada (lado x m) é reformada: um lado fica 5 m maior e o outro 5 m menor. Ficou maior ou menor?", "$(x + 5)(x − 5) = x² − 25$\nA praça fica sempre exatamente 25 m² menor, seja qual for x."]
+],
+it: [
+  ["Calcolo mentale: 21²", "Come si calcola velocemente 21² a mente?", "1° prodotto notevole: $21² = (20 + 1)² = 20² + 2 · 20 · 1 + 1² = 400 + 40 + 1 = 441$"],
+  ["Calcolo mentale: 19²", "E 19²?", "2° prodotto notevole: $19² = (20 − 1)² = 400 − 40 + 1 = 361$"],
+  ["Calcolo mentale: 49 · 51", "Come si calcola 49 · 51 a mente?", "3° prodotto notevole: $49 · 51 = (50 − 1)(50 + 1) = 50² − 1² = 2500 − 1 = 2499$"],
+  ["Ingrandire l’aiuola", "Un’aiuola quadrata ha lato x m. Ogni lato si allunga di 3 m. Quanto è grande la nuova area?", "$(x + 3)² = x² + 6x + 9$\nAll’area vecchia x² si aggiungono due strisce di 3x ciascuna e un quadratino di 9 m²."],
+  ["Tagliare il tappeto", "Un tappeto quadrato ha lato x m. Entrambi i lati vengono accorciati di 1 m. Quanto è grande poi?", "$(x − 1)² = x² − 2x + 1$\nSi tagliano due strisce x – così il quadratino nell’angolo (1 m²) viene tolto due volte, per questo + 1."],
+  ["Ristrutturare la piazza", "Una piazza quadrata (lato x m) viene ristrutturata: un lato 5 m più lungo, l’altro 5 m più corto. Ora è più grande o più piccola?", "$(x + 5)(x − 5) = x² − 25$\nLa piazza è sempre esattamente 25 m² più piccola di prima – qualunque sia x."]
 ]
 }});

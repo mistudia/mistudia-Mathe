@@ -19,7 +19,8 @@
     ru: { titel: "Переведи сам", text: "Введи своё число и выбери единицы – появится решение.", kat: "Величина:", also: "значит,", mal: "умножить на", geteilt: "разделить на", fehler: "Введи число, например 3,5.", gleich: "Одна и та же единица – переводить нечего.", tag: "d = сутки" },
     ar: { titel: "حوّل بنفسك", text: "أدخل عددًا من اختيارك واختر الوحدات – ستظهر خطوات الحل.", kat: "الكمية:", also: "إذن", mal: "ضرب", geteilt: "قسمة على", fehler: "أدخل عددًا، مثلًا 3.5.", gleich: "الوحدة نفسها – لا شيء للتحويل.", tag: "d = يوم" },
     ja: { titel: "自分で換算", text: "好きな数を入れて単位を選ぶと、計算のしかたが出るよ。", kat: "量：", also: "だから", mal: "×", geteilt: "÷", fehler: "数を入れてね（例：3.5）。", gleich: "同じ単位なので換算はいらないよ。", tag: "d = 日" },
-    pt: { titel: "Converta você", text: "Digite seu próprio número e escolha as unidades – o cálculo é mostrado.", kat: "Grandeza:", also: "então", mal: "vezes", geteilt: "dividido por", fehler: "Digite um número, por ex. 3,5.", gleich: "Mesma unidade – nada a converter.", tag: "d = dia" }
+    pt: { titel: "Converta você", text: "Digite seu próprio número e escolha as unidades – o cálculo é mostrado.", kat: "Grandeza:", also: "então", mal: "vezes", geteilt: "dividido por", fehler: "Digite um número, por ex. 3,5.", gleich: "Mesma unidade – nada a converter.", tag: "d = dia" },
+    it: { titel: "Converti da solo", text: "Inserisci un numero tuo e scegli le unità – viene mostrato il procedimento.", kat: "Dimensione:", also: "quindi", mal: "per", geteilt: "diviso", fehler: "Inserisci un numero, es. 3,5.", gleich: "Stessa unità – niente da calcolare.", tag: "d = giorno" }
   };
   function $(id){ return document.getElementById(id); }
   function tx(k){ return (TX[lang] || TX.de)[k]; }

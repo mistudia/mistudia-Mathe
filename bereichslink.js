@@ -19,7 +19,8 @@
     ru: ["Скопировать ссылку на этот раздел", "Ссылка скопирована ✓", "Ссылка на этот раздел:"],
     ar: ["نسخ رابط هذا القسم", "تم نسخ الرابط ✓", "رابط هذا القسم:"],
     ja: ["この場所へのリンクをコピー", "リンクをコピーしました ✓", "この場所へのリンク："],
-    pt: ["Copiar link para esta parte", "Link copiado ✓", "Link para esta parte:"]
+    pt: ["Copiar link para esta parte", "Link copiado ✓", "Link para esta parte:"],
+    it: ["Copia il link a questo punto", "Link copiato ✓", "Link a questo punto:"]
   };
   function sprache(){ var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
   function aus(){ return document.body && document.body.hasAttribute("data-nolink"); }

@@ -18,7 +18,8 @@
     ru: { titel: "Примеры в картинках", graph: "Так это выглядит в приложении", oeffnen: "Открыть пример" },
     ar: { titel: "أمثلة بالصور", graph: "هكذا يبدو في التطبيق", oeffnen: "فتح المثال" },
     ja: { titel: "絵で見る例", graph: "アプリではこう見えます", oeffnen: "例を開く" },
-    pt: { titel: "Exemplos em imagens", graph: "Assim fica no app", oeffnen: "Abrir exemplo" }
+    pt: { titel: "Exemplos em imagens", graph: "Assim fica no app", oeffnen: "Abrir exemplo" },
+    it: { titel: "Esempi in immagini", graph: "Ecco come appare nell’app", oeffnen: "Apri l’esempio" }
   };
   var lang = "de"; try { lang = localStorage.getItem("msMathLang") || document.documentElement.lang || "de"; } catch(e){}
   function ui(k){ return (UI[lang] || UI.de)[k]; }

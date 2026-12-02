@@ -17,7 +17,8 @@
     ru: ["Увеличить или уменьшить страницу", "С клавиатуры: Ctrl и + (больше), Ctrl и − (меньше), Ctrl и 0 (обычный размер). На Mac ⌘ вместо Ctrl. Или удерживать Ctrl и крутить колёсико мыши.", "Обычно (100 %)", "Закрыть", "больше", "меньше"],
     ar: ["تكبير الصفحة أو تصغيرها", "بلوحة المفاتيح: Ctrl و+ (تكبير)، Ctrl و− (تصغير)، Ctrl و0 (الحجم العادي). على Mac استخدم ⌘ بدل Ctrl. أو اضغط Ctrl مع تدوير عجلة الفأرة.", "عادي (100 %)", "إغلاق", "تكبير", "تصغير"],
     ja: ["ページを大きく・小さくする", "キーボード：Ctrl と +（大きく）、Ctrl と −（小さく）、Ctrl と 0（元にもどす）。Mac では Ctrl のかわりに ⌘。Ctrl をおしたままマウスホイールを回してもできます。", "標準（100 %）", "閉じる", "大きく", "小さく"],
-    pt: ["Aumentar ou diminuir a página", "Com o teclado: Ctrl e + (maior), Ctrl e − (menor), Ctrl e 0 (normal). No Mac, ⌘ em vez de Ctrl. Ou mantenha Ctrl premido e rode a roda do rato.", "Normal (100 %)", "Fechar", "maior", "menor"]
+    pt: ["Aumentar ou diminuir a página", "Com o teclado: Ctrl e + (maior), Ctrl e − (menor), Ctrl e 0 (normal). No Mac, ⌘ em vez de Ctrl. Ou mantenha Ctrl premido e rode a roda do rato.", "Normal (100 %)", "Fechar", "maior", "menor"],
+    it: ["Ingrandisci o riduci la pagina", "Con la tastiera: Ctrl e + (più grande), Ctrl e − (più piccolo), Ctrl e 0 (normale). Su Mac ⌘ invece di Ctrl. Oppure tieni premuto Ctrl e gira la rotella del mouse.", "Normale (100 %)", "Chiudi", "più grande", "più piccolo"]
   };
   function sprache(){ var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
   var stufe = 100; try { stufe = +localStorage.getItem("msZoom") || 100; } catch(e){}
@@ -54,7 +55,7 @@
     if(!sc){ sc = document.createElement("script"); sc.src = "/tastenkuerzel.js"; document.head.appendChild(sc); }
     sc.addEventListener("load", f);
   }
-  var TKT = { de: "Tastenkürzel", en: "Keyboard shortcuts", es: "Atajos de teclado", zh: "键盘快捷键", fr: "Raccourcis clavier", ru: "Сочетания клавиш", ar: "اختصارات لوحة المفاتيح", ja: "キーボードショートカット", pt: "Atalhos de teclado" };
+  var TKT = { de: "Tastenkürzel", en: "Keyboard shortcuts", es: "Atajos de teclado", zh: "键盘快捷键", fr: "Raccourcis clavier", ru: "Сочетания клавиш", ar: "اختصارات لوحة المفاتيح", ja: "キーボードショートカット", pt: "Atalhos de teclado", it: "Scorciatoie da tastiera" };
   function hilfe(){ tkLaden(function(){ window.TK_OEFFNEN({ lang: sprache(), reset: function(){ setze(100); } }); }); }
   function hilfeAlt(){
     var T = TX[sprache()], ov = document.createElement("div"); ov.className = "ms-zoom-ov"; if(sprache() === "ar") ov.dir = "rtl";

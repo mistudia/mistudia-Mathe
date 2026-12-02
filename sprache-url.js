@@ -8,7 +8,7 @@
 //   • window.MS_URL_LANG = Sprache aus der Adresse oder null (für Links)
 // ============================================================
 (function(){
-  var L = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"], p = null;
+  var L = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"], p = null;
   try { p = new URLSearchParams(location.search).get("lang"); } catch(e){}
   if(L.indexOf(p) < 0) p = null;
   window.MS_URL_LANG = p;
@@ -28,7 +28,7 @@
   (function(){
     try {
       if(!new URLSearchParams(location.search).get("aufg")) return;
-      var T = { de: "Aufgabe wird geöffnet …", en: "Opening the exercise …", es: "Abriendo el ejercicio …", zh: "正在打开题目……", fr: "Ouverture de l’exercice …", ru: "Открываем задание …", ar: "جارٍ فتح التمرين …", ja: "問題を開いています…", pt: "Abrindo o exercício …" };
+      var T = { de: "Aufgabe wird geöffnet …", en: "Opening the exercise …", es: "Abriendo el ejercicio …", zh: "正在打开题目……", fr: "Ouverture de l’exercice …", ru: "Открываем задание …", ar: "جارٍ فتح التمرين …", ja: "問題を開いています…", pt: "Abrindo o exercício …", it: "Apro l’esercizio …" };
       var l = p; if(!l){ try { l = localStorage.getItem("msMathLang"); } catch(e){} }
       if(L.indexOf(l) < 0) l = String(navigator.language || "de").slice(0, 2); if(L.indexOf(l) < 0) l = "de";
       var d = document.documentElement;

@@ -251,5 +251,33 @@ pt: {
   u_winkel: "Calcula o ângulo entre {a} e {b} (em graus).", u_mitte: "Calcula o ponto médio do segmento de P{p} a Q{q}.", u_kreuz: "Calcula o produto vetorial {a} × {b}.", u_lage: "Qual é a posição relativa das retas g e h?",
   ja: "Sim", nein: "Não", rundenGrad: "às décimas", rundenZ: "número inteiro",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}"
+},
+it: {
+  titel: "Calcolo vettoriale", tab_zwei: "Vettori in 2D", tab_drei: "Calcolare in 3D", tab_geraden: "Rette", tab_ueben: "Allena",
+  op_add: "a + b", op_sub: "a − b", op_mult: "k · a", op_skalar: "Prodotto scalare e angolo",
+  zHinweis: "Trascina le punte dei vettori a (blu) e b (verde).",
+  laenge: "Lunghezza:", subInfo: "a − b è lo stesso di a + (−b). La freccia grigia dalla punta di b alla punta di a è esattamente a − b.",
+  multNeg: "k è negativo: il vettore si gira (verso opposto) e diventa {k} volte più lungo.", multGross: "Il vettore diventa {k} volte più lungo, la direzione resta.", multKlein: "Il vettore si accorcia a {k} volte, la direzione resta.",
+  skalarL: "Prodotto scalare:", winkelL: "Angolo:", orthoJa: "Il prodotto scalare è 0 – i vettori sono ortogonali (perpendicolari).", orthoNein: "Il prodotto scalare non è 0 – i vettori non sono ortogonali.",
+  spitz: "Prodotto scalare > 0: angolo acuto.", stumpf: "Prodotto scalare < 0: angolo ottuso.",
+  m_add: "Addizione: attaccare la seconda freccia alla punta della prima (o parallelogramma). Si calcola componente per componente.",
+  m_sub: "Sottrazione: sottrarre componente per componente. Il vettore da P a Q è Q − P («punta meno coda»).",
+  m_mult: "Multiplo: ogni componente viene moltiplicata per k. I vettori che sono multipli l’uno dell’altro si dicono collineari (paralleli).",
+  m_skalar: "Il prodotto scalare a · b = a₁b₁ + a₂b₂ (+ a₃b₃) è un numero. Con cos φ = (a · b) : (|a| · |b|) si ottiene l’angolo tra i vettori.",
+  fehlerZahl: "Inserisci numeri ovunque.", punktL: "Punto",
+  h_vek: "Vettori di collegamento", h_laenge: "Lunghezze (moduli)", h_mitte: "Punto medio di AB", h_skalar: "Prodotto scalare", h_winkel: "Angolo in A", h_kreuz: "Prodotto vettoriale",
+  flaecheP: "Area del parallelogramma:", flaecheD: "Area del triangolo ABC:", kollinear: "Il prodotto vettoriale è il vettore nullo – A, B, C stanno su una retta.",
+  fehlerRicht: "Un vettore direzione non può essere il vettore nullo.",
+  lage_schnitt: "Le rette si intersecano nel punto", lage_parallel: "Le rette sono parallele distinte.", lage_ident: "Le rette sono coincidenti.", lage_wind: "Le rette sono sghembe.",
+  lageK_schnitt: "incidenti", lageK_parallel: "parallele", lageK_ident: "coincidenti", lageK_wind: "sghembe",
+  w_richt: "Vettori direzione:", w_vielfach: "u e v sono multipli l’uno dell’altro (collineari).", w_keinVielfach: "u e v non sono multipli l’uno dell’altro.",
+  w_punkt: "Verifica del punto – q sta su g?", w_punktJa: "Sì – quindi coincidenti.", w_punktNein: "No – quindi parallele distinte.",
+  w_gleich: "Uguagliando si ottengono tre equazioni:", w_loes: "Dalle equazioni {a} e {b}:", w_probe: "Verifica nell’equazione {c}:", w_probeJa: "torna – punto d’intersezione.", w_probeNein: "Contraddizione – nessun punto d’intersezione, quindi sghembe.",
+  gText: "Retta in forma parametrica: <b>x = p + t · u</b> (vettore posizione p, vettore direzione u). Inserisci due rette g e h:",
+  gMerke: "Posizione di due rette nello spazio: se i vettori direzione sono collineari, le rette sono parallele o coincidenti (verifica del punto). Altrimenti si uguaglia: se il sistema ha una soluzione si intersecano, altrimenti sono sghembe.",
+  u_ab: "Calcola il vettore da P{p} a Q{q}.", u_betrag: "Calcola la lunghezza del vettore {v}.", u_skalar: "Calcola il prodotto scalare di {a} e {b}.", u_ortho: "{a} e {b} sono ortogonali?",
+  u_winkel: "Calcola l’angolo tra {a} e {b} (in gradi).", u_mitte: "Calcola il punto medio del segmento da P{p} a Q{q}.", u_kreuz: "Calcola il prodotto vettoriale {a} × {b}.", u_lage: "Qual è la posizione reciproca delle rette g e h?",
+  ja: "Sì", nein: "No", rundenGrad: "con 1 cifra decimale", rundenZ: "numero intero",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}"
 }
 };

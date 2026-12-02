@@ -71,5 +71,12 @@ pt: [
   ["pH", "O sumo de limão tem 0,01 mol de iões de hidrogénio por litro. O pH é o simétrico do logaritmo decimal desse valor. Quanto é?", "$lg(0,01) = −2$, porque $10⁻² = 0,01$.\n$pH = −lg(0,01) = 2$ – muito ácido. A água tem pH 7."],
   ["Poupar", "Depositas 1000 € a 3 % de juro por ano. Ao fim de quantos anos tens 1500 €?", "$1000 · 1,03ˣ = 1500$ ⇒ $1,03ˣ = 1,5$\n$x = ln(1,5) : ln(1,03) ≈ 13,7$ – ou seja, ao fim de 14 anos."],
   ["Medicamento no sangue", "No sangue há 400 mg de um medicamento. Em cada hora o corpo elimina 20 %. Quando restam só 50 mg?", "Em cada hora fica 80 %: $400 · 0,8ˣ = 50$ ⇒ $0,8ˣ = 0,125$\n$x = ln(0,125) : ln(0,8) ≈ 9,3$ horas."]
+],
+it: [
+  ["Volume in decibel", "Un martello pneumatico è 10 milioni di volte più intenso del suono più debole udibile. Quanti decibel sono? (volume = 10 · lg(intensità rispetto alla soglia uditiva))", "$lg(10 000 000) = 7$, perché $10⁷ = 10 000 000$.\nVolume $= 10 · 7 = 70 dB$. Ogni +10 dB significa un’intensità 10 volte maggiore."],
+  ["Terremoto", "Sulla scala Richter un terremoto ha magnitudo 7, un altro magnitudo 5. Le oscillazioni dello strumento differiscono di un fattore 100. Torna?", "La magnitudo è il logaritmo decimale dell’oscillazione. Differenza $7 − 5 = 2$ e $lg(100) = 2$, quindi l’oscillazione è $10² = 100$ volte più grande."],
+  ["Valore del pH", "Il succo di limone contiene 0,01 mol di ioni idrogeno per litro. Il pH è il logaritmo decimale negativo di questo valore. Quanto vale?", "$lg(0,01) = −2$, perché $10⁻² = 0,01$.\n$pH = −lg(0,01) = 2$ – molto acido. L’acqua ha pH 7."],
+  ["Risparmiare", "Depositi 1000 € al 3 % di interesse annuo. Dopo quanti anni hai 1500 €?", "$1000 · 1,03ˣ = 1500$ ⇒ $1,03ˣ = 1,5$\n$x = ln(1,5) : ln(1,03) ≈ 13,7$ – quindi dopo 14 anni."],
+  ["Farmaco nel sangue", "Nel sangue ci sono 400 mg di un farmaco. Ogni ora il corpo ne smaltisce il 20 %. Quando ne restano solo 50 mg?", "Ogni ora resta l’80 %: $400 · 0,8ˣ = 50$ ⇒ $0,8ˣ = 0,125$\n$x = ln(0,125) : ln(0,8) ≈ 9,3$ ore."]
 ]
 }});

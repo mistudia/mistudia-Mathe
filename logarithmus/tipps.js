@@ -37,7 +37,11 @@
   pt: { log: "log_b(x) = logaritmo de x na base b: o expoente a que se eleva b para obter x. Exemplo: log₂(8) = 3, porque 2³ = 8.", lg: "lg = logaritmo decimal (base 10). lg(1000) = 3, porque 10³ = 1000.", ln: "ln = logaritmo natural, base e ≈ 2,718. ln(e) = 1.",
     b: "b = base: o número que é elevado a uma potência. Tem de ser positivo e ≠ 1.", x: "x = o número cujo logaritmo se procura (o valor da potência). Tem de ser positivo.",
     u: "u = um número positivo – aqui o teu número x.", v: "v = um segundo número positivo – aqui 2.", r: "r = expoente (qualquer número) – aqui 3.",
-    pa: "a = fator de dilatação: deixa o gráfico mais íngreme ou mais plano; a < 0 reflete-o no eixo x.", pb: "b = base do logaritmo: b > 1 e a > 0 → crescente, 0 < b < 1 → decrescente.", pc: "c = deslocamento para a direita (esquerda se c < 0). A assíntota vertical é x = c.", pd: "d = deslocamento para cima (baixo se d < 0). O ponto (c + 1 | d) está sempre no gráfico." }
+    pa: "a = fator de dilatação: deixa o gráfico mais íngreme ou mais plano; a < 0 reflete-o no eixo x.", pb: "b = base do logaritmo: b > 1 e a > 0 → crescente, 0 < b < 1 → decrescente.", pc: "c = deslocamento para a direita (esquerda se c < 0). A assíntota vertical é x = c.", pd: "d = deslocamento para cima (baixo se d < 0). O ponto (c + 1 | d) está sempre no gráfico." },
+  it: { log: "log_b(x) = logaritmo di x in base b: l’esponente a cui bisogna elevare b per ottenere x. Esempio: log₂(8) = 3, perché 2³ = 8.", lg: "lg = logaritmo in base 10 (logaritmo decimale). lg(1000) = 3, perché 10³ = 1000.", ln: "ln = logaritmo naturale, base e ≈ 2,718. ln(e) = 1.",
+    b: "b = base: il numero che viene elevato. Deve essere positivo e ≠ 1.", x: "x = il numero di cui si cerca il logaritmo (il valore della potenza). Deve essere positivo.",
+    u: "u = un numero positivo – qui il tuo numero x.", v: "v = un secondo numero positivo – qui 2.", r: "r = esponente (numero qualsiasi) – qui 3.",
+    pa: "a = fattore di dilatazione: rende il grafico più ripido o più piatto; a < 0 lo riflette rispetto all’asse x.", pb: "b = base del logaritmo: b > 1 e a > 0 → crescente, 0 < b < 1 → decrescente.", pc: "c = traslazione verso destra (con c negativo verso sinistra). L’asintoto verticale è in x = c.", pd: "d = traslazione verso l’alto (con d negativo verso il basso). Il punto (c + 1 | d) sta sempre sul grafico." }
   };
   if(!window.MS_TIPP) return;
   var NB = "(?<![\\p{L}\\p{N}])", NA = "(?![\\p{L}\\p{N}])";

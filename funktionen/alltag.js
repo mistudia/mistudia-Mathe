@@ -10,7 +10,7 @@
 var FA = (function(){
   "use strict";
   var F = {"linear": ["1,15x", "2x + 10", "-2,5x + 20", "2,5x + 4"], "quadratisch": ["-0,05x^2 + x + 1,5", "-0,02x^2 + 8", "-10x^2 + 80x - 70"], "polynom": ["4x^3 - 80x^2 + 400x", "0,01x^3 - 0,3x^2 + 2,25x + 5"], "rational": ["(2x + 600)/x", "120/x", "(x + 2)/(x + 10)"], "sinus": [null, null, null, null], "waage": [["3x+2", "8"], ["x+x+3", "21"], ["12+4x", "30+x"], ["5+0,1x", "15+0,05x"], ["2x+4x", "36"]]};
-  var UI = {"de": {"loesung": "Lösung zeigen", "titel": "Aus dem Alltag", "probieren": "Ausprobieren", "bedeutung": "Was bedeutet was?", "waage": "Auf die Waage legen"}, "en": {"loesung": "Show solution", "titel": "Everyday examples", "probieren": "Try it", "bedeutung": "What means what?", "waage": "Put it on the balance"}, "es": {"loesung": "Ver solución", "titel": "Ejemplos de la vida real", "probieren": "Probar", "bedeutung": "¿Qué significa cada cosa?", "waage": "Poner en la balanza"}, "fr": {"loesung": "Voir la solution", "titel": "Exemples du quotidien", "probieren": "Essayer", "bedeutung": "Que signifie quoi ?", "waage": "Mettre sur la balance"}, "pt": {"loesung": "Ver solução", "titel": "Exemplos do dia a dia", "probieren": "Experimentar", "bedeutung": "O que significa o quê?", "waage": "Colocar na balança"}, "ru": {"loesung": "Показать решение", "titel": "Примеры из жизни", "probieren": "Попробовать", "bedeutung": "Что что значит?", "waage": "Положить на весы"}, "zh": {"loesung": "显示解答", "titel": "生活中的例子", "probieren": "试一试", "bedeutung": "各部分的含义", "waage": "放到天平上"}, "ja": {"loesung": "解答を見る", "titel": "身近な例", "probieren": "試してみる", "bedeutung": "それぞれの意味", "waage": "てんびんにのせる"}, "ar": {"loesung": "عرض الحل", "titel": "أمثلة من الحياة", "probieren": "جرّب", "bedeutung": "ماذا يعني كل جزء؟", "waage": "ضعها على الميزان"}};
+  var UI = {"de": {"loesung": "Lösung zeigen", "titel": "Aus dem Alltag", "probieren": "Ausprobieren", "bedeutung": "Was bedeutet was?", "waage": "Auf die Waage legen"}, "en": {"loesung": "Show solution", "titel": "Everyday examples", "probieren": "Try it", "bedeutung": "What means what?", "waage": "Put it on the balance"}, "es": {"loesung": "Ver solución", "titel": "Ejemplos de la vida real", "probieren": "Probar", "bedeutung": "¿Qué significa cada cosa?", "waage": "Poner en la balanza"}, "fr": {"loesung": "Voir la solution", "titel": "Exemples du quotidien", "probieren": "Essayer", "bedeutung": "Que signifie quoi ?", "waage": "Mettre sur la balance"}, "pt": {"loesung": "Ver solução", "titel": "Exemplos do dia a dia", "probieren": "Experimentar", "bedeutung": "O que significa o quê?", "waage": "Colocar na balança"}, "it": {"loesung": "Mostra la soluzione", "titel": "Dalla vita di tutti i giorni", "probieren": "Prova", "bedeutung": "Che cosa significa che cosa?", "waage": "Mettere sulla bilancia"}, "ru": {"loesung": "Показать решение", "titel": "Примеры из жизни", "probieren": "Попробовать", "bedeutung": "Что что значит?", "waage": "Положить на весы"}, "zh": {"loesung": "显示解答", "titel": "生活中的例子", "probieren": "试一试", "bedeutung": "各部分的含义", "waage": "放到天平上"}, "ja": {"loesung": "解答を見る", "titel": "身近な例", "probieren": "試してみる", "bedeutung": "それぞれの意味", "waage": "てんびんにのせる"}, "ar": {"loesung": "عرض الحل", "titel": "أمثلة من الحياة", "probieren": "جرّب", "bedeutung": "ماذا يعني كل جزء؟", "waage": "ضعها على الميزان"}};
   var D = {
 "de": {
 "linear": [
@@ -607,6 +607,125 @@ var FA = (function(){
 ]
 ]
 },
+"it": {
+"linear": [
+[
+"Latte al supermercato",
+"Un litro di latte costa 1,15 €. x = numero di litri, f(x) = prezzo totale in €.",
+"f(x) = 1,15·x: m = 1,15 € al litro, t = 0 (0 litri non costano nulla – retta per l’origine, proporzionale). 2 litri: f(2) = 1,15·2 = 2,30 €. 3 litri: f(3) = 1,15·3 = 3,45 €. 6 litri: f(6) = 1,15·6 = 6,90 €. All’indietro: con 9,20 € ottieni 9,20 : 1,15 = 8 litri."
+],
+[
+"Tariffa del telefono",
+"Una tariffa telefonica costa 10 € di canone al mese e 2 € per ogni gigabyte. x = gigabyte, f(x) = costo in €.",
+"t = 10 è il canone (costo con 0 GB), m = 2 il prezzo per GB: ogni GB in più costa 2 € in più. Ha senso solo x ≥ 0."
+],
+[
+"Candela",
+"Una candela è lunga 20 cm e ogni ora si consuma di 2,5 cm. x = ore, f(x) = lunghezza in cm.",
+"t = 20: lunghezza all’inizio. m = −2,5: ogni ora diventa 2,5 cm più corta (retta decrescente). Zero x = 8: dopo 8 ore la candela è consumata. Ha senso solo 0 ≤ x ≤ 8."
+],
+[
+"Corsa in taxi",
+"Una corsa in taxi costa 4 € di tariffa base e 2,50 € al chilometro. x = chilometri, f(x) = prezzo in €.",
+"t = 4 € si pagano già salendo, m = 2,5 € al km. Quanto lontano arrivi con 24 €? Risolvi 2,5x + 4 = 24 → x = 8 km."
+]
+],
+"quadratisch": [
+[
+"Lancio della palla",
+"Una palla viene lanciata obliquamente verso l’alto da 1,5 m di altezza. x = distanza orizzontale in m, f(x) = altezza in m.",
+"f(0) = 1,5: altezza di lancio. Vertice S(10 | 6,5): dopo 10 m la palla è nel punto più alto, a 6,5 m. Zero positivo x ≈ 21,4: lì atterra la palla. La parabola è rivolta verso il basso perché a < 0."
+],
+[
+"Arco di un ponte",
+"L’arco di un ponte al centro è alto 8 m. x = distanza dal centro in m, f(x) = altezza in m.",
+"Vertice S(0 | 8): il punto più alto al centro. Zeri x = −20 e x = 20: lì l’arco poggia a terra – la luce è di 40 m. Il grafico è simmetrico rispetto all’asse, proprio come il ponte."
+],
+[
+"Vendita di torte",
+"Alla festa della scuola la vostra classe vende torte. Più costa una fetta, meno persone comprano. x = prezzo per fetta in €, f(x) = guadagno in €.",
+"Vertice S(4 | 90): a 4 € a fetta il guadagno è massimo, cioè 90 €. Zeri x = 1 e x = 7: sotto 1 € o sopra 7 € siete in perdita (f(x) < 0)."
+]
+],
+"polynom": [
+[
+"Piegare una scatola",
+"Da un cartone quadrato (20 cm × 20 cm) tagli agli angoli dei quadrati di lato x e pieghi una scatola aperta. Il suo volume è V(x) = x · (20 − 2x)².",
+"Ha senso solo 0 < x < 10. Massimo in x = 10/3 ≈ 3,33 cm: così la scatola è la più grande, circa 593 cm³. Zeri x = 0 e x = 10 (doppio): allora non c’è nessuna scatola."
+],
+[
+"Montagne russe",
+"Un tratto di montagne russe: x = distanza orizzontale in m, f(x) = altezza del binario in m.",
+"Massimo H(5 | 10): cima a 10 m di altezza. Minimo T(15 | 5): avvallamento a 5 m di altezza. Punto di flesso W(10 | 7,5): qui la discesa è più ripida – il binario passa da una curva a destra a una curva a sinistra."
+]
+],
+"rational": [
+[
+"Stampare magliette",
+"La vostra classe fa stampare delle magliette: una tantum 600 € per il modello di stampa, più 2 € per maglietta. Costo per maglietta: k(x) = (2x + 600) / x, x = numero di magliette.",
+"Polo x = 0: con pochissime magliette ognuna diventa carissima. Asintoto orizzontale y = 2: più magliette, più il costo per pezzo si avvicina a 2 € – sotto non si scende mai. Ha senso solo x > 0."
+],
+[
+"Tempo di viaggio",
+"Fino alla nonna ci sono 120 km. x = velocità in km/h, f(x) = tempo di viaggio in ore.",
+"Il doppio della velocità significa metà tempo. Polo x = 0: chi sta fermo non arriva mai. Asintoto y = 0: il tempo diventa sempre più breve, ma mai 0. Esempio: f(80) = 1,5 ore."
+],
+[
+"Succo allungato",
+"In 10 litri di succo allungato con acqua frizzante ci sono 2 litri di succo. Aggiungi x litri di succo puro. f(x) = frazione di succo (0,2 significa 20 %).",
+"f(0) = 0,2: all’inizio 20 % di succo. Asintoto y = 1: con sempre più succo la frazione si avvicina al 100 %, ma non lo raggiunge mai. Il polo x = −10 qui non ha significato – ha senso solo x ≥ 0."
+]
+],
+"sinus": [
+[
+"Ruota panoramica",
+"Una ruota panoramica ha 40 m di diametro, il suo asse è alto 22 m, un giro dura 10 minuti. Altezza di una cabina dopo t minuti: h(t) = 20 · sin(2π/10 · (t − 2,5)) + 22.",
+"a = 20: il raggio – tanto si sale sopra e si scende sotto l’asse. d = 22: altezza dell’asse (linea media). Periodo p = 10 min, per questo b = 2π/10. Lo spostamento fa sì che a t = 0 si salga nel punto più basso, 2 m sopra il suolo."
+],
+[
+"Bassa e alta marea",
+"In un porto il livello dell’acqua oscilla tra 1 m con la bassa marea e 4 m con l’alta marea. Da un’alta marea alla successiva passano circa 12,4 ore.",
+"d = 2,5 m: livello medio dell’acqua. a = 1,5 m: metà della differenza tra bassa e alta marea (escursione di marea 3 m). p ≈ 12,4 h, quindi b = 2π/12,4 ≈ 0,51."
+],
+[
+"Durata del giorno",
+"A Berlino il giorno più corto (21 dicembre) ha poco meno di 7,7 ore di luce, il più lungo (21 giugno) circa 16,8 ore.",
+"d ≈ 12,2 h: durata media del giorno (a marzo e settembre). a ≈ 4,5 h. p = 365 giorni, b = 2π/365. La curva sale più ripida a marzo – allora le giornate si allungano più in fretta."
+],
+[
+"Presa elettrica",
+"La tensione nella presa oscilla avanti e indietro 50 volte al secondo (50 hertz): U(t) = 325 · sin(2π · 50 · t), t in secondi.",
+"a = 325 V: tensione di picco – i noti 230 V sono un valore medio (valore efficace). p = 1/50 s = 0,02 s, quindi b = 2π · 50 ≈ 314. d = 0: la tensione oscilla intorno a 0, a volte positiva, a volte negativa."
+]
+],
+"waage": [
+[
+"Comprare quaderni",
+"3 quaderni uguali e una penna da 2 € costano insieme 8 €. Quanto costa un quaderno?",
+"x = prezzo di un quaderno. La soluzione x = 2 significa: un quaderno costa 2 €."
+],
+[
+"Fratelli",
+"Mia ha 3 anni più di suo fratello. Insieme hanno 21 anni. Quanti anni ha il fratello?",
+"x = età del fratello, Mia ha x + 3. Soluzione x = 9: il fratello ha 9 anni, Mia 12."
+],
+[
+"Risparmiare",
+"Ben ha 12 € e risparmia 4 € ogni settimana. Lea ha 30 € e risparmia 1 € a settimana. Dopo quante settimane hanno la stessa somma?",
+"x = numero di settimane. Soluzione x = 6: dopo 6 settimane entrambi hanno 36 €."
+],
+[
+"Confrontare tariffe telefoniche",
+"Tariffa A: 5 € al mese e 10 centesimi al minuto. Tariffa B: 15 € al mese e 5 centesimi al minuto. Con quanti minuti costano uguale?",
+"x = minuti. Soluzione x = 200: con 200 minuti entrambe costano 25 €. Chi telefona di più risparmia con la tariffa B."
+],
+[
+"Recinzione del giardino",
+"Un giardino è lungo il doppio della sua larghezza. La recinzione tutto intorno è lunga 36 m. Quanto è largo il giardino?",
+"x = larghezza, la lunghezza è 2x, il perimetro 2 · x + 2 · 2x = 6x. Soluzione x = 6: il giardino è largo 6 m e lungo 12 m."
+]
+]
+},
 "ru": {
 "linear": [
 [
@@ -1086,7 +1205,7 @@ var FA = (function(){
 };
   // 🆕 24.11.2026: Jede Karte sagt, was gesucht ist ([0] Gleichung + Bedeutung, [1] Gleichung steht schon im Text)
   var ND = { quadratisch: [0, 1, 2], polynom: [1] };
-  var GES = {"de": {"linear": ["Gesucht: die Funktionsgleichung f(x) = m·x + t – und was m und t hier bedeuten.", "Gesucht: was m und t hier bedeuten."], "quadratisch": ["Gesucht: die Funktionsgleichung – und was Scheitelpunkt, Nullstellen und a hier bedeuten.", "Gesucht: was Scheitelpunkt, Nullstellen und a hier bedeuten."], "polynom": ["Gesucht: die Funktionsgleichung – und was Nullstellen, Hoch- und Tiefpunkte hier bedeuten.", "Gesucht: was Nullstellen, Hoch- und Tiefpunkte hier bedeuten (z. B. größtes Volumen)."], "rational": ["Gesucht: die Funktionsgleichung – und was Definitionslücke, Asymptote und Verlauf hier bedeuten.", "Gesucht: was Definitionslücke, Asymptote und Verlauf hier bedeuten."], "sinus": ["Gesucht: die Funktionsgleichung – und was Amplitude, Periode und Mittellinie hier bedeuten.", "Gesucht: was Amplitude, Periode und Mittellinie hier bedeuten."]}, "en": {"linear": ["Wanted: the equation f(x) = m·x + t – and what m and t mean here.", "Wanted: what m and t mean here."], "quadratisch": ["Wanted: the equation – and what the vertex, the zeros and a mean here.", "Wanted: what the vertex, the zeros and a mean here."], "polynom": ["Wanted: the equation – and what the zeros, maxima and minima mean here.", "Wanted: what the zeros, maxima and minima mean here (e.g. the largest volume)."], "rational": ["Wanted: the equation – and what the gap in the domain, the asymptote and the shape mean here.", "Wanted: what the gap in the domain, the asymptote and the shape mean here."], "sinus": ["Wanted: the equation – and what amplitude, period and midline mean here.", "Wanted: what amplitude, period and midline mean here."]}, "es": {"linear": ["Se busca: la ecuación f(x) = m·x + t y qué significan aquí m y t.", "Se busca: qué significan aquí m y t."], "quadratisch": ["Se busca: la ecuación y qué significan aquí el vértice, los ceros y a.", "Se busca: qué significan aquí el vértice, los ceros y a."], "polynom": ["Se busca: la ecuación y qué significan aquí los ceros, máximos y mínimos.", "Se busca: qué significan aquí los ceros, máximos y mínimos (p. ej. el volumen mayor)."], "rational": ["Se busca: la ecuación y qué significan aquí la discontinuidad, la asíntota y la forma.", "Se busca: qué significan aquí la discontinuidad, la asíntota y la forma."], "sinus": ["Se busca: la ecuación y qué significan aquí amplitud, período y línea media.", "Se busca: qué significan aquí amplitud, período y línea media."]}, "fr": {"linear": ["On cherche : l’équation f(x) = m·x + t – et ce que signifient m et t ici.", "On cherche : ce que signifient m et t ici."], "quadratisch": ["On cherche : l’équation – et ce que signifient ici le sommet, les zéros et a.", "On cherche : ce que signifient ici le sommet, les zéros et a."], "polynom": ["On cherche : l’équation – et ce que signifient ici les zéros, maximums et minimums.", "On cherche : ce que signifient ici les zéros, maximums et minimums (p. ex. le plus grand volume)."], "rational": ["On cherche : l’équation – et ce que signifient ici la valeur interdite, l’asymptote et l’allure.", "On cherche : ce que signifient ici la valeur interdite, l’asymptote et l’allure."], "sinus": ["On cherche : l’équation – et ce que signifient ici amplitude, période et ligne médiane.", "On cherche : ce que signifient ici amplitude, période et ligne médiane."]}, "pt": {"linear": ["Procura-se: a equação f(x) = m·x + t – e o que m e t significam aqui.", "Procura-se: o que m e t significam aqui."], "quadratisch": ["Procura-se: a equação – e o que o vértice, os zeros e a significam aqui.", "Procura-se: o que o vértice, os zeros e a significam aqui."], "polynom": ["Procura-se: a equação – e o que zeros, máximos e mínimos significam aqui.", "Procura-se: o que zeros, máximos e mínimos significam aqui (ex. o maior volume)."], "rational": ["Procura-se: a equação – e o que a descontinuidade, a assíntota e a forma significam aqui.", "Procura-se: o que a descontinuidade, a assíntota e a forma significam aqui."], "sinus": ["Procura-se: a equação – e o que amplitude, período e linha média significam aqui.", "Procura-se: o que amplitude, período e linha média significam aqui."]}, "ru": {"linear": ["Найти: уравнение f(x) = m·x + t и что здесь означают m и t.", "Найти: что здесь означают m и t."], "quadratisch": ["Найти: уравнение и что здесь означают вершина, нули и a.", "Найти: что здесь означают вершина, нули и a."], "polynom": ["Найти: уравнение и что здесь означают нули, максимумы и минимумы.", "Найти: что здесь означают нули, максимумы и минимумы (напр. наибольший объём)."], "rational": ["Найти: уравнение и что здесь означают точка разрыва, асимптота и ход графика.", "Найти: что здесь означают точка разрыва, асимптота и ход графика."], "sinus": ["Найти: уравнение и что здесь означают амплитуда, период и средняя линия.", "Найти: что здесь означают амплитуда, период и средняя линия."]}, "zh": {"linear": ["所求：函数式 f(x) = m·x + t，以及 m 和 t 在这里的含义。", "所求：m 和 t 在这里的含义。"], "quadratisch": ["所求：函数式，以及顶点、零点和 a 在这里的含义。", "所求：顶点、零点和 a 在这里的含义。"], "polynom": ["所求：函数式，以及零点、极大值和极小值在这里的含义。", "所求：零点、极大值和极小值在这里的含义（例如最大体积）。"], "rational": ["所求：函数式，以及间断点、渐近线和图像走势在这里的含义。", "所求：间断点、渐近线和图像走势在这里的含义。"], "sinus": ["所求：函数式，以及振幅、周期和中线在这里的含义。", "所求：振幅、周期和中线在这里的含义。"]}, "ja": {"linear": ["求めるもの：式 f(x) = m·x + t と、ここでの m と t の意味。", "求めるもの：ここでの m と t の意味。"], "quadratisch": ["求めるもの：式と、ここでの頂点・零点・a の意味。", "求めるもの：ここでの頂点・零点・a の意味。"], "polynom": ["求めるもの：式と、ここでの零点・極大・極小の意味。", "求めるもの：ここでの零点・極大・極小の意味（例：最大の体積）。"], "rational": ["求めるもの：式と、ここでの定義されない点・漸近線・グラフの形の意味。", "求めるもの：ここでの定義されない点・漸近線・グラフの形の意味。"], "sinus": ["求めるもの：式と、ここでの振幅・周期・中心線の意味。", "求めるもの：ここでの振幅・周期・中心線の意味。"]}, "ar": {"linear": ["المطلوب: المعادلة f(x) = m·x + t وماذا يعني m و t هنا.", "المطلوب: ماذا يعني m و t هنا."], "quadratisch": ["المطلوب: المعادلة وماذا يعني الرأس والأصفار و a هنا.", "المطلوب: ماذا يعني الرأس والأصفار و a هنا."], "polynom": ["المطلوب: المعادلة وماذا تعني الأصفار والقيم العظمى والصغرى هنا.", "المطلوب: ماذا تعني الأصفار والقيم العظمى والصغرى هنا (مثل أكبر حجم)."], "rational": ["المطلوب: المعادلة وماذا تعني نقطة عدم التعريف والخط المقارب وشكل المنحنى هنا.", "المطلوب: ماذا تعني نقطة عدم التعريف والخط المقارب وشكل المنحنى هنا."], "sinus": ["المطلوب: المعادلة وماذا تعني السعة والدورة وخط الوسط هنا.", "المطلوب: ماذا تعني السعة والدورة وخط الوسط هنا."]}};
+  var GES = {"de": {"linear": ["Gesucht: die Funktionsgleichung f(x) = m·x + t – und was m und t hier bedeuten.", "Gesucht: was m und t hier bedeuten."], "quadratisch": ["Gesucht: die Funktionsgleichung – und was Scheitelpunkt, Nullstellen und a hier bedeuten.", "Gesucht: was Scheitelpunkt, Nullstellen und a hier bedeuten."], "polynom": ["Gesucht: die Funktionsgleichung – und was Nullstellen, Hoch- und Tiefpunkte hier bedeuten.", "Gesucht: was Nullstellen, Hoch- und Tiefpunkte hier bedeuten (z. B. größtes Volumen)."], "rational": ["Gesucht: die Funktionsgleichung – und was Definitionslücke, Asymptote und Verlauf hier bedeuten.", "Gesucht: was Definitionslücke, Asymptote und Verlauf hier bedeuten."], "sinus": ["Gesucht: die Funktionsgleichung – und was Amplitude, Periode und Mittellinie hier bedeuten.", "Gesucht: was Amplitude, Periode und Mittellinie hier bedeuten."]}, "en": {"linear": ["Wanted: the equation f(x) = m·x + t – and what m and t mean here.", "Wanted: what m and t mean here."], "quadratisch": ["Wanted: the equation – and what the vertex, the zeros and a mean here.", "Wanted: what the vertex, the zeros and a mean here."], "polynom": ["Wanted: the equation – and what the zeros, maxima and minima mean here.", "Wanted: what the zeros, maxima and minima mean here (e.g. the largest volume)."], "rational": ["Wanted: the equation – and what the gap in the domain, the asymptote and the shape mean here.", "Wanted: what the gap in the domain, the asymptote and the shape mean here."], "sinus": ["Wanted: the equation – and what amplitude, period and midline mean here.", "Wanted: what amplitude, period and midline mean here."]}, "es": {"linear": ["Se busca: la ecuación f(x) = m·x + t y qué significan aquí m y t.", "Se busca: qué significan aquí m y t."], "quadratisch": ["Se busca: la ecuación y qué significan aquí el vértice, los ceros y a.", "Se busca: qué significan aquí el vértice, los ceros y a."], "polynom": ["Se busca: la ecuación y qué significan aquí los ceros, máximos y mínimos.", "Se busca: qué significan aquí los ceros, máximos y mínimos (p. ej. el volumen mayor)."], "rational": ["Se busca: la ecuación y qué significan aquí la discontinuidad, la asíntota y la forma.", "Se busca: qué significan aquí la discontinuidad, la asíntota y la forma."], "sinus": ["Se busca: la ecuación y qué significan aquí amplitud, período y línea media.", "Se busca: qué significan aquí amplitud, período y línea media."]}, "fr": {"linear": ["On cherche : l’équation f(x) = m·x + t – et ce que signifient m et t ici.", "On cherche : ce que signifient m et t ici."], "quadratisch": ["On cherche : l’équation – et ce que signifient ici le sommet, les zéros et a.", "On cherche : ce que signifient ici le sommet, les zéros et a."], "polynom": ["On cherche : l’équation – et ce que signifient ici les zéros, maximums et minimums.", "On cherche : ce que signifient ici les zéros, maximums et minimums (p. ex. le plus grand volume)."], "rational": ["On cherche : l’équation – et ce que signifient ici la valeur interdite, l’asymptote et l’allure.", "On cherche : ce que signifient ici la valeur interdite, l’asymptote et l’allure."], "sinus": ["On cherche : l’équation – et ce que signifient ici amplitude, période et ligne médiane.", "On cherche : ce que signifient ici amplitude, période et ligne médiane."]}, "pt": {"linear": ["Procura-se: a equação f(x) = m·x + t – e o que m e t significam aqui.", "Procura-se: o que m e t significam aqui."], "quadratisch": ["Procura-se: a equação – e o que o vértice, os zeros e a significam aqui.", "Procura-se: o que o vértice, os zeros e a significam aqui."], "polynom": ["Procura-se: a equação – e o que zeros, máximos e mínimos significam aqui.", "Procura-se: o que zeros, máximos e mínimos significam aqui (ex. o maior volume)."], "rational": ["Procura-se: a equação – e o que a descontinuidade, a assíntota e a forma significam aqui.", "Procura-se: o que a descontinuidade, a assíntota e a forma significam aqui."], "sinus": ["Procura-se: a equação – e o que amplitude, período e linha média significam aqui.", "Procura-se: o que amplitude, período e linha média significam aqui."]}, "it": {"linear": ["Si cerca: l’equazione della funzione f(x) = m·x + t – e che cosa significano qui m e t.", "Si cerca: che cosa significano qui m e t."], "quadratisch": ["Si cerca: l’equazione della funzione – e che cosa significano qui vertice, zeri e a.", "Si cerca: che cosa significano qui vertice, zeri e a."], "polynom": ["Si cerca: l’equazione della funzione – e che cosa significano qui zeri, massimi e minimi.", "Si cerca: che cosa significano qui zeri, massimi e minimi (ad es. volume massimo)."], "rational": ["Si cerca: l’equazione della funzione – e che cosa significano qui punto di discontinuità, asintoto e andamento.", "Si cerca: che cosa significano qui punto di discontinuità, asintoto e andamento."], "sinus": ["Si cerca: l’equazione della funzione – e che cosa significano qui ampiezza, periodo e linea media.", "Si cerca: che cosa significano qui ampiezza, periodo e linea media."]}, "ru": {"linear": ["Найти: уравнение f(x) = m·x + t и что здесь означают m и t.", "Найти: что здесь означают m и t."], "quadratisch": ["Найти: уравнение и что здесь означают вершина, нули и a.", "Найти: что здесь означают вершина, нули и a."], "polynom": ["Найти: уравнение и что здесь означают нули, максимумы и минимумы.", "Найти: что здесь означают нули, максимумы и минимумы (напр. наибольший объём)."], "rational": ["Найти: уравнение и что здесь означают точка разрыва, асимптота и ход графика.", "Найти: что здесь означают точка разрыва, асимптота и ход графика."], "sinus": ["Найти: уравнение и что здесь означают амплитуда, период и средняя линия.", "Найти: что здесь означают амплитуда, период и средняя линия."]}, "zh": {"linear": ["所求：函数式 f(x) = m·x + t，以及 m 和 t 在这里的含义。", "所求：m 和 t 在这里的含义。"], "quadratisch": ["所求：函数式，以及顶点、零点和 a 在这里的含义。", "所求：顶点、零点和 a 在这里的含义。"], "polynom": ["所求：函数式，以及零点、极大值和极小值在这里的含义。", "所求：零点、极大值和极小值在这里的含义（例如最大体积）。"], "rational": ["所求：函数式，以及间断点、渐近线和图像走势在这里的含义。", "所求：间断点、渐近线和图像走势在这里的含义。"], "sinus": ["所求：函数式，以及振幅、周期和中线在这里的含义。", "所求：振幅、周期和中线在这里的含义。"]}, "ja": {"linear": ["求めるもの：式 f(x) = m·x + t と、ここでの m と t の意味。", "求めるもの：ここでの m と t の意味。"], "quadratisch": ["求めるもの：式と、ここでの頂点・零点・a の意味。", "求めるもの：ここでの頂点・零点・a の意味。"], "polynom": ["求めるもの：式と、ここでの零点・極大・極小の意味。", "求めるもの：ここでの零点・極大・極小の意味（例：最大の体積）。"], "rational": ["求めるもの：式と、ここでの定義されない点・漸近線・グラフの形の意味。", "求めるもの：ここでの定義されない点・漸近線・グラフの形の意味。"], "sinus": ["求めるもの：式と、ここでの振幅・周期・中心線の意味。", "求めるもの：ここでの振幅・周期・中心線の意味。"]}, "ar": {"linear": ["المطلوب: المعادلة f(x) = m·x + t وماذا يعني m و t هنا.", "المطلوب: ماذا يعني m و t هنا."], "quadratisch": ["المطلوب: المعادلة وماذا يعني الرأس والأصفار و a هنا.", "المطلوب: ماذا يعني الرأس والأصفار و a هنا."], "polynom": ["المطلوب: المعادلة وماذا تعني الأصفار والقيم العظمى والصغرى هنا.", "المطلوب: ماذا تعني الأصفار والقيم العظمى والصغرى هنا (مثل أكبر حجم)."], "rational": ["المطلوب: المعادلة وماذا تعني نقطة عدم التعريف والخط المقارب وشكل المنحنى هنا.", "المطلوب: ماذا تعني نقطة عدم التعريف والخط المقارب وشكل المنحنى هنا."], "sinus": ["المطلوب: المعادلة وماذا تعني السعة والدورة وخط الوسط هنا.", "المطلوب: ماذا تعني السعة والدورة وخط الوسط هنا."]}};
   var knopf = null, APP = null, LADEN = null, FORMEL = null;
   function lang(){ var l = FB.lang(); return D[l] ? l : "de"; }
   function ui(k){ return UI[lang()][k] || UI.de[k]; }

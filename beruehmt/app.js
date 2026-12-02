@@ -11,7 +11,7 @@
   function t(k, v){ var s = (BA[lang] && BA[lang][k]) || BA.de[k] || k; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function bdi(s){ return '<bdi dir="ltr">' + s + "</bdi>"; }
-  function komma(){ return ["de", "es", "fr", "ru", "pt"].indexOf(lang) >= 0; }
+  function komma(){ return ["de", "es", "fr", "ru", "pt", "it"].indexOf(lang) >= 0; }
   function z(x, d){ d = d == null ? 2 : d; var f = Math.pow(10, d), r = Math.round(x * f) / f, s = String(r); if(s.indexOf("e") >= 0) s = r.toFixed(d); return (komma() ? s.replace(".", ",") : s).replace("-", "−"); }
   function lies(s){ s = String(s).trim().replace(/\s+/g, ""); if(/^-?\d{1,3}(,\d{3})+$/.test(s) && !komma()) s = s.replace(/,/g, ""); if(/^-?\d{1,3}(\.\d{3})+$/.test(s) && komma()) s = s.replace(/\./g, ""); s = s.replace(/[−–]/g, "-").replace(/[%a-zA-Zа-яА-Я]+$/, "").replace(",", "."); return /^-?\d*\.?\d+$/.test(s) ? +s : NaN; }
   function hoch(n){ return String(n).replace(/\d/g, function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]; }); }
@@ -491,7 +491,7 @@
     fView = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w: w, h: h }; fKlemmen();
   }
   var F_BSP = [["deutschland", "Thüringen"], ["deutschland", "Sachsen-Anhalt"], ["europa", "Luxemburg"], ["europa", "Tschechien"], ["afrika", "Malawi"], ["afrika", "Burundi"], ["afrika", "Tschad"], ["afrika", "Niger"], ["asien", "Laos"], ["asien", "Usbekistan"], ["asien", "Kirgisistan"], ["asien", "Afghanistan"], ["usa", "Nevada"], ["usa", "Kansas"], ["suedamerika", "Paraguay"], ["suedamerika", "Bolivien"]];
-  function fNameVon(art, name){ var K = window.F_KARTEN && F_KARTEN[art], ni = Math.max(0, ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"].indexOf(lang)); if(!K) return null; var r = K.r.filter(function(x){ return x.n[0] === name; })[0]; return r ? { r: r, g: K.r.indexOf(r), name: r.n[ni] || r.n[1], K: K } : null; }
+  function fNameVon(art, name){ var K = window.F_KARTEN && F_KARTEN[art], ni = Math.max(0, ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"].indexOf(lang)); if(!K) return null; var r = K.r.filter(function(x){ return x.n[0] === name; })[0]; return r ? { r: r, g: K.r.indexOf(r), name: r.n[ni] || r.n[1], K: K } : null; }
   function fBspZeigen(){
     var box = $("fBsp"); if(!box || !window.F_KARTEN || box.dataset.ok) return; box.dataset.ok = "1";
     var gr = {}, folge = [];
@@ -606,7 +606,7 @@
     s.appendChild(el("rect", { x: 0, y: 0, width: K.w, height: K.h, rx: 12, fill: "#e0f2fe" }));
     var konf = {}, schlecht = {};
     K.nb.forEach(function(L, g){ L.forEach(function(h){ if(fGel[g] >= 0 && fGel[g] === fGel[h]){ konf[Math.min(g, h) + "-" + Math.max(g, h)] = 1; schlecht[g] = schlecht[h] = 1; } }); });
-    var ni = Math.max(0, ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"].indexOf(lang));
+    var ni = Math.max(0, ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"].indexOf(lang));
     K.r.forEach(function(r, g){
       var f = fGel[g] >= 0 ? F_FARBEN[fGel[g]] : "#ffffff", p = el("path", { d: r.d, fill: f, stroke: "#1a2233", "stroke-width": sw, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", "data-g": g, "class": "fZelle" });
       p.appendChild(el("title", {}, r.n[ni] || r.n[1])); s.appendChild(p);
@@ -631,7 +631,7 @@
     $("fNetzB").setAttribute("aria-pressed", fNetz ? "true" : "false");
     var hx = $("fHiTxt"), aktiv = fHi && fKarte.echt && fHi.art === fKarte.art && fHi.g >= 0;
     hx.hidden = !aktiv;
-    if(aktiv){ var ni = Math.max(0, ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt"].indexOf(lang)), R = fKarte.K.r, NBh = fKarte.K.nb[fHi.g], nm = function(i){ return R[i].n[ni] || R[i].n[1]; };
+    if(aktiv){ var ni = Math.max(0, ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"].indexOf(lang)), R = fKarte.K.r, NBh = fKarte.K.nb[fHi.g], nm = function(i){ return R[i].n[ni] || R[i].n[1]; };
       hx.textContent = t("f_bsp_info", { c: nm(fHi.g), n: NBh.length, l: NBh.map(nm).join(lang === "ar" ? "، " : (lang === "zh" || lang === "ja") ? "、" : ", ") }) + " " + t(NBh.length % 2 ? "f_hier4" : "f_hier3"); }
     if(fKarte.echt){
       var E = fZeichnenEcht();
@@ -2133,7 +2133,7 @@
     var b = $("probe"), Z = ["U", "U′", "D", "D′", "L", "L′", "R", "R′", "F", "F′", "B", "B′"];
     b.innerHTML = absatz("rb_anl") + '<div id="rbSvg"></div><div class="chips rbKn" dir="ltr">' + Z.map(function(m){ return '<button type="button" class="chip" data-m="' + m + '">' + m + "</button>"; }).join("") + "</div>" +
       '<p><button type="button" class="knopf hell" id="rbMisch">' + esc(t("rb_mischen")) + '</button> <button type="button" class="knopf hell" id="rbReset">' + esc(t("rb_reset")) + '</button> <b id="rbZ"></b></p><p class="zeile" id="rbM"></p><p class="zeile muted">' + esc(t("rb_not")) + "</p>" +
-      karteH("rb_zahl_h") + absatz("rb_zahl") + '<ol class="weg">' + weg([{ lbl: t("rb_l1") }, "8! = " + gz(40320), { lbl: t("rb_l2") }, "3⁷ = " + gz(2187), { lbl: t("rb_l3") }, "12! = " + gz(479001600), { lbl: t("rb_l4") }, "2¹¹ = " + gz(2048), { lbl: t("rb_l5") }, "N = 8! · 3⁷ · 12! · 2¹¹ : 2", "N = " + gzS("43252003274489856000"), "N ≈ 4" + (["de", "es", "fr", "ru", "pt"].indexOf(lang) >= 0 ? "," : ".") + "3 · 10¹⁹"]) + "</ol>" +
+      karteH("rb_zahl_h") + absatz("rb_zahl") + '<ol class="weg">' + weg([{ lbl: t("rb_l1") }, "8! = " + gz(40320), { lbl: t("rb_l2") }, "3⁷ = " + gz(2187), { lbl: t("rb_l3") }, "12! = " + gz(479001600), { lbl: t("rb_l4") }, "2¹¹ = " + gz(2048), { lbl: t("rb_l5") }, "N = 8! · 3⁷ · 12! · 2¹¹ : 2", "N = " + gzS("43252003274489856000"), "N ≈ 4" + (["de", "es", "fr", "ru", "pt", "it"].indexOf(lang) >= 0 ? "," : ".") + "3 · 10¹⁹"]) + "</ol>" +
       karteH("rb_gott_h") + absatz("rb_gott") + merkeP("rb_sek");
     b.querySelectorAll("[data-m]").forEach(function(k){ k.addEventListener("click", function(){ if(rb.T) return; rbZug(k.dataset.m.replace("′", "'")); rb.z++; rb.gemischtAuto = false; rbZeichnen(); }); });
     $("rbMisch").addEventListener("click", function(){

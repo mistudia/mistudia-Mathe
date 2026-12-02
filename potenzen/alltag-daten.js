@@ -53,5 +53,11 @@ pt: [
   ["Memória do computador", "Computadores calculam com potências de dois. 1 kibibyte (KiB) são 2¹⁰ bytes. Quantos bytes são?", "$2¹⁰ = 2⁵ · 2⁵$\n$= 32 · 32$\n$= 1024$ bytes"],
   ["Distância até o Sol", "O Sol fica a cerca de 1,5 · 10⁸ km da Terra. Escreva o número sem a potência de dez.", "$10⁸$ é um 1 com 8 zeros.\n$1,5 · 10⁸ = 1,5 · 100 000 000$\n$= 150 000 000$ km"],
   ["Canteiro quadrado", "Um canteiro quadrado tem área de 49 m². Quanto mede um lado?", "Área = lado · lado, então tiramos a raiz:\n$s = √49$\n$= 7$ m, porque $7 · 7 = 49$"]
+],
+it: [
+  ["Un segreto si diffonde", "Racconti un segreto a 2 amici. Il giorno dopo ognuno di loro lo racconta a 2 persone nuove, e così via. Quante persone lo vengono a sapere di nuovo il 5° giorno?", "Ogni giorno il numero raddoppia:\n$2⁵ = 2 · 2 · 2 · 2 · 2$\n$= 32$ persone"],
+  ["Memoria del computer", "I computer calcolano con le potenze di due. 1 kibibyte (KiB) sono 2¹⁰ byte. Quanti byte sono?", "$2¹⁰ = 2⁵ · 2⁵$\n$= 32 · 32$\n$= 1024$ byte"],
+  ["Distanza dal Sole", "Il Sole dista circa 1,5 · 10⁸ km dalla Terra. Scrivi il numero senza potenza di dieci.", "$10⁸$ è un 1 seguito da 8 zeri.\n$1,5 · 10⁸ = 1,5 · 100 000 000$\n$= 150 000 000$ km"],
+  ["Aiuola quadrata", "Un’aiuola quadrata ha un’area di 49 m². Quanto è lungo un lato?", "Area = lato · lato, quindi si estrae la radice:\n$s = √49$\n$= 7$ m, perché $7 · 7 = 49$"]
 ]
 }});

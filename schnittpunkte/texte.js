@@ -98,5 +98,16 @@ pt: {
   merke: "Pontos de interseção: igualar f(x) = g(x), passar tudo para um lado e resolver. Substituindo os valores de x em uma das funções obtém-se os y. Para parábola e reta, o discriminante decide: Δ > 0 dois, Δ = 0 um, Δ < 0 nenhum.",
   u_auftrag: "Calcule os pontos de interseção dos gráficos de f e g.", u_wie: "Quantos pontos de interseção há?", u_pkt: "Ponto de interseção", pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas",
   richtig: "Certo!", nochmal: "Ainda não – tente mais uma vez.", falsch: "Não. A solução:", eingabeFehlt: "Preencha todos os campos."
+},
+it: {
+  titel: "Punti d’intersezione di grafici", tab_rechnen: "Calcolare", tab_ueben: "Allena",
+  art_gg: "Retta e retta", art_pg: "Parabola e retta", art_pp: "Parabola e parabola",
+  rechnen: "Calcolare", fehler: "Non capisco – esempio: x^2 − 2x − 3", fehlerGrad: "Solo rette e parabole (al massimo x²).",
+  s_gleich: "Uguagliare:", s_seite: "Portare tutto da una parte:", s_loesen: "Risolvere l’equazione:", s_y: "Valore y: sostituire x in g(x):", s_erg: "Risultato:",
+  n0: "Nessun punto d’intersezione.", n1: "Un punto in comune.", n2: "Due punti d’intersezione.", nInf: "I grafici coincidono – tutti i punti sono in comune.",
+  parallel: "Le rette sono parallele (stessa pendenza).", sekante: "La retta è una secante (interseca la parabola due volte).", tangente: "La retta è una tangente (tocca la parabola in un punto).", passante: "La retta è esterna (passa accanto alla parabola).", beruehr: "Le parabole si toccano in un punto.",
+  merke: "Punti d’intersezione: porre f(x) = g(x), portare tutto da una parte e risolvere l’equazione. Sostituendo i valori x in una delle due funzioni si ottengono i valori y. Per parabola e retta decide la discriminante: D > 0 due, D = 0 uno, D < 0 nessuno.",
+  u_auftrag: "Calcola i punti d’intersezione dei grafici di f e g.", u_wie: "Quanti punti d’intersezione ci sono?", u_pkt: "Punto d’intersezione", pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste",
+  richtig: "Giusto!", nochmal: "Non ancora giusto – riprova.", falsch: "Purtroppo no. La soluzione:", eingabeFehlt: "Compila tutti i campi."
 }
 };

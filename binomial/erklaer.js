@@ -307,7 +307,40 @@
       s3: "3. Qual é a probabilidade de um único caminho?", s3t: "Cada caminho tem {k} vezes ✓ (cada p = {p}) e {nk} vezes ✗ (cada q = {q}). Regra do produto – multiplica-se tudo:",
       s4: "4. Todos os caminhos juntos (regra da soma)", s4t: "Os {c} caminhos são igualmente prováveis, então:",
       s5: "E «pelo menos um sucesso»?", s5t: "O mais rápido é pelo acontecimento contrário «nenhum sucesso»:",
-      zurVert: "No separador «Distribuição» você vê todos os valores como barras." }
+      zurVert: "No separador «Distribuição» você vê todos os valores como barras." },
+    it: { tab: "Spiegazione",
+      h1: "Di che cosa si tratta?", intro: "Un esperimento casuale ha solo due esiti possibili: <b>successo</b> o <b>insuccesso</b>. Viene ripetuto più volte allo stesso modo, ad es. 5 rigori, 10 domande di test tirate a indovinare, 6 semi. La distribuzione binomiale risponde: <b>quanto sono probabili esattamente k successi?</b> «Successo» significa solo «ciò che viene contato» – può essere anche qualcosa di negativo, ad es. un pezzo difettoso.",
+      h2: "Le lettere", bspSpalte: "nell’esempio qui sotto",
+      zeichen: [
+        ["n", "Numero di prove (quante volte si ripete)"],
+        ["k", "Numero di successi di cui si chiede (0, 1, 2, … fino a n)"],
+        ["p", "Probabilità di successo in una singola prova"],
+        ["q = 1 − p", "Probabilità di insuccesso in una singola prova"],
+        ["X", "Variabile aleatoria: conta quanti successi ci sono davvero alla fine"],
+        ["P(X = k)", "Probabilità di esattamente k successi"],
+        ["(n su k)", "Coefficiente binomiale: numero di percorsi nel diagramma ad albero con esattamente k successi (calcolatrice: nCr)"],
+        ["X ~ B(n; p)", "«X ha distribuzione binomiale con i valori n e p»"],
+        ["μ = n · p", "Valore atteso: tanti successi ci sono in media"],
+        ["σ = √(n · p · q)", "Deviazione standard: quanto si disperdono tipicamente i risultati intorno a μ"],
+        ["P(X ≤ k)", "cumulata: al massimo k successi (tutte le barre da 0 a k insieme)"]
+      ],
+      h3: "Quando qualcosa ha distribuzione binomiale?",
+      bed: ["Ogni prova ha esattamente due esiti (successo / insuccesso).", "La probabilità di successo p è uguale in ogni prova.", "Le prove non si influenzano (indipendenti).", "Il numero n di prove è fissato prima."],
+      gegen: "Controesempio: da un sacchetto con 3 orsetti gommosi rossi e 2 verdi se ne mangiano 3 (senza reinserimento). Dopo ogni presa p cambia – questo <b>non</b> ha distribuzione binomiale.",
+      h4: "Esempio dalla vita quotidiana – passo per passo", wahl: "Esempio:", kL: "Successi k =",
+      f: {
+        elfmeter: ["Rigori", "Una giocatrice segna un rigore con probabilità 80 %. Tira 5 rigori.", "gol", "nessun gol"],
+        mc: ["Tirare a indovinare nel test", "Un test ha 10 domande con 4 risposte ciascuna, esattamente una è giusta. Tiri a indovinare in tutte.", "indovinata", "sbagliato"],
+        samen: ["Seminare", "Sulla bustina dei semi c’è scritto «germinabilità 90 %». Semini 6 semi.", "il seme germoglia", "non germoglia"],
+        wuerfel: ["Lanciare il dado", "Lanci il dado 4 volte. Si contano i sei.", "Sei", "non sei"],
+        akku: ["Batterie difettose", "Il 5 % delle batterie di una fornitura è difettoso. Controlli 20 batterie. Si contano quelle difettose – qui il «successo» è quindi qualcosa di negativo.", "difettosa", "a posto"]
+      },
+      s1: "1. Che cosa sono qui n, p e k?", s1t: "n = {n} prove, p = {p} (successo = {t}), q = 1 − p = {q}, si chiede: esattamente k = {k} successi.",
+      s2: "2. Quanti percorsi hanno esattamente {k} successi?", s2t: "(n su k) = ({n} su {k}) = {c} percorsi.", alle: "Ecco tutti i {c} percorsi (✓ = {t}, ✗ = {nt}):", zuviel: "Sono troppi da scrivere – un percorso ha ad esempio questo aspetto:",
+      s3: "3. Quanto è probabile un singolo percorso?", s3t: "Ognuno di questi percorsi ha {k} volte ✓ (ciascuno p = {p}) e {nk} volte ✗ (ciascuno q = {q}). Regola dei percorsi – moltiplicare tutto:",
+      s4: "4. Tutti i percorsi insieme (regola della somma)", s4t: "Tutti i {c} percorsi sono ugualmente probabili, quindi:",
+      s5: "E «almeno un successo»?", s5t: "Il modo più veloce è l’evento complementare «nessun successo»:",
+      zurVert: "Nella scheda «Distribuzione» vedi tutti i valori come barre." }
   };
   function $(id){ return document.getElementById(id); }
   var L = "de"; try { L = localStorage.getItem("msMathLang") || "de"; } catch(e){}

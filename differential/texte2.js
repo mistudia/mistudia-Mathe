@@ -153,6 +153,23 @@ pt: { oder: "ou", nav_vorg: "Processos", nav_begr: "Conceitos", nav_loes: "Resol
   f_geg: "Dados:", f_s1: "Integrar uma vez – velocidade:", f_s2: "Integrar outra vez – distância:", f_s3: "Com os teus números:", leg_sF: "distância s(t) em m", leg_vF: "velocidade v(t) em m/s",
   merkeDgl: "Lembra-te: função + derivada(s) = equação ⇒ encontrar uma função que sirva!",
   u_ord: "Qual é a ordem da equação diferencial {g}?", u_trenn: "Resolve ẏ = {k} · y com y(0) = {a}. Quanto vale y(1)?", u_char: "Para que a positivo é y = eᵃᵗ solução de {g}?", u_fall: "Uma pedra cai sem velocidade inicial (g = {g} m/s²). Quantos metros caiu ao fim de {t} s?",
-  tip_dot: "ẏ («y ponto») = primeira derivada de y em ordem ao tempo t; ÿ = segunda derivada.", tip_C: "C = constante de integração: um número qualquer que aparece ao integrar.", tip_g: "g = aceleração da gravidade (Terra ≈ 9,81 m/s²).", tip_v0: "v₀ = velocidade inicial em t = 0." }
+  tip_dot: "ẏ («y ponto») = primeira derivada de y em ordem ao tempo t; ÿ = segunda derivada.", tip_C: "C = constante de integração: um número qualquer que aparece ao integrar.", tip_g: "g = aceleração da gravidade (Terra ≈ 9,81 m/s²).", tip_v0: "v₀ = velocidade inicial em t = 0." },
+it: { oder: "oppure", nav_vorg: "Processi", nav_begr: "Concetti base", nav_loes: "Risolvere", nav_pruef: "Controlla", nav_fall: "Caduta libera",
+  b_def: "Un’equazione differenziale (ED) è un’equazione in cui compaiono una funzione cercata y(t) e le sue derivate. Non si cerca quindi un numero, ma un’intera funzione.",
+  b_schreibH: "Notazioni", b_s1: "derivata prima", b_s2: "derivata seconda", b_sn: "derivata n-esima", b_punkt: "Il punto sopra la y significa: derivata rispetto al tempo t – così si scrive in fisica. La t spesso si omette: ẏ = 2y invece di ẏ(t) = 2y(t).",
+  b_ordH: "Ordine", b_ord: "L’ordine di un’ED è la derivata più alta che vi compare.", b_ord1: "primo ordine", b_ord2: "secondo ordine",
+  b_explH: "Esplicita o implicita", b_expl: "Esplicita: risolta rispetto alla derivata più alta – che sta da sola da una parte.", b_impl: "Implicita: non risolta rispetto alla derivata più alta.",
+  b_part: "Se compare più di una variabile (per esempio posizione x e tempo t), l’equazione si chiama ED alle derivate parziali. Con queste si descrivono ad esempio onde o conduzione del calore – è materia universitaria.",
+  b_quizH: "Prova: determinare ordine e forma", b_ordL: "Ordine:", expl: "esplicita", impl: "implicita", b_alle: "Tutto giusto!",
+  l_text: "Separazione delle variabili con l’esempio ẏ = k · y: tutto ciò che ha y da una parte, tutto ciò che ha t dall’altra, poi si integrano entrambi i lati.",
+  l_s1: "Scrivere ẏ come dy/dt:", l_s2: "Separare le variabili:", l_s3: "Integrare entrambi i lati:", l_s4: "Ricavare y (soluzione generale):", l_s5: "Inserire il valore iniziale:", l_s6: "Soluzione:", l_s7: "Verifica:",
+  l_C: "C è la costante d’integrazione: ogni numero C dà una soluzione (curve grigie). Solo il valore iniziale fissa una curva precisa (blu).", y0L: "y(0) =",
+  p_text: "y = C · eᵃᵗ è una soluzione dell’ED? Derivare, sostituire e confrontare i due lati.", p_dglL: "ED:", p_s1: "Calcolare le derivate:", p_s2: "Sostituire nell’ED:", p_s3: "Confrontare (C · eᵃᵗ compare ovunque e si può semplificare):",
+  p_ja: "✓ La soluzione è giusta!", p_nein: "✗ Questa non è una soluzione.", p_tipp: "Quali a vanno bene? Dopo la semplificazione resta a² = p · a + q:", aL: "a =", cL: "C =",
+  f_text: "Un sasso cade verso il basso. La sua accelerazione è costante: s̈ = g. Integrando due volte si ottengono la velocità v(t) e lo spazio s(t).", f_ortL: "Dove?", f_erde: "Terra", f_mond: "Luna", f_mars: "Marte", v0L: "v₀ =", tL: "t =",
+  f_geg: "Dati:", f_s1: "Integrare una volta – velocità:", f_s2: "Integrare ancora – spazio:", f_s3: "Con i tuoi numeri:", leg_sF: "Spazio s(t) in m", leg_vF: "Velocità v(t) in m/s",
+  merkeDgl: "Ricorda: funzione + derivata/e = equazione ⇒ trovare una funzione adatta!",
+  u_ord: "Di che ordine è l’equazione differenziale {g}?", u_trenn: "Risolvi ẏ = {k} · y con y(0) = {a}. Quanto vale y(1)?", u_char: "Per quale a positivo y = eᵃᵗ è una soluzione di {g}?", u_fall: "Un sasso cade senza velocità iniziale (g = {g} m/s²). Quanti metri ha percorso dopo {t} s?",
+  tip_dot: "ẏ (si legge «y punto») = derivata prima di y rispetto al tempo t; ÿ = derivata seconda.", tip_C: "C = costante d’integrazione: un numero qualsiasi che si aggiunge integrando.", tip_g: "g = accelerazione di gravità (Terra ≈ 9,81 m/s²).", tip_v0: "v₀ = velocità iniziale al tempo t = 0." }
 };
 for(var l in DT2) if(DT[l]) for(var k in DT2[l]) DT[l][k] = DT2[l][k];

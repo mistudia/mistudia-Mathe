@@ -37,7 +37,11 @@
   pt: { a: "a = limite inferior: a área é medida a partir daqui.", b: "b = limite superior: a área é medida até aqui.", n: "n = número de faixas (retângulos). Quanto mais faixas, mais exato.",
     dx: "Δx = largura de uma faixa: (b − a) : n.", F: "F(x) = primitiva (antiderivada) de f: derivando F obtém-se f, ou seja F′(x) = f(x).", C: "C = constante qualquer: desaparece ao derivar, por isso há infinitas primitivas.",
     Fs: "F′(x) = derivada da primitiva – tem de dar outra vez f(x) (verificação).", int: "∫ = sinal de integral (um S alongado de «soma»). Em baixo o limite inferior a, em cima o superior b.", d: "dx indica que se integra em relação a x – as faixas são «infinitamente estreitas» na direção x.",
-    A: "A = área: sempre positiva. As partes abaixo do eixo x contam em valor absoluto.", I: "I = integral parcial entre dois zeros (ou limites). Pode ser negativa se a área estiver abaixo do eixo x.", eck: "[F(x)] de a a b significa F(b) − F(a)." }
+    A: "A = área: sempre positiva. As partes abaixo do eixo x contam em valor absoluto.", I: "I = integral parcial entre dois zeros (ou limites). Pode ser negativa se a área estiver abaixo do eixo x.", eck: "[F(x)] de a a b significa F(b) − F(a)." },
+  it: { a: "a = limite inferiore: da qui si misura l’area.", b: "b = limite superiore: fin qui si misura l’area.", n: "n = numero di strisce (rettangoli). Più strisce, più è preciso.",
+    dx: "Δx = larghezza di una striscia: (b − a) : n.", F: "F(x) = primitiva di f: derivando F si ottiene f, cioè F′(x) = f(x).", C: "C = costante qualsiasi: derivando sparisce, per questo ci sono infinite primitive.",
+    Fs: "F′(x) = derivata della primitiva – deve dare di nuovo f(x) (verifica).", int: "∫ = segno di integrale (una S allungata per «somma»). In basso c’è il limite inferiore a, in alto il limite superiore b.", d: "dx: indica che si integra rispetto a x – le strisce sono «infinitamente strette» in direzione x.",
+    A: "A = area: sempre positiva. Le parti sotto l’asse x si contano con il valore assoluto.", I: "I = integrale parziale tra due zeri (o limiti). Può essere negativo se l’area sta sotto l’asse x.", eck: "[F(x)] da a a b significa F(b) − F(a)." }
   };
   if(!window.MS_TIPP) return;
   var NB = "(?<![\\p{L}\\p{N}])", NA = "(?![\\p{L}\\p{N}])";

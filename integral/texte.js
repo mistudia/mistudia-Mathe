@@ -242,5 +242,32 @@ pt: {
   aufFl: "Calcula a área entre o gráfico de f(x) = {f} e o eixo x de x = {a} até x = {b} (com duas casas decimais).",
   eingabe: "Resposta", pruefen: "Verificar", weiter: "Próximo exercício", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}", punkte: "{p} de {n} certas",
   tippStamm: "Verificação: deriva F – tens de obter f outra vez. Ao integrar, o expoente sobe 1 e divide-se pelo novo expoente."
+},
+it: {
+  wStamm: "Trovare la primitiva (regola della potenza: xⁿ → xⁿ⁺¹ : (n + 1)):", wNst: "Calcolare gli zeri:", wAdd: "Sommare le aree (valori assoluti, perché le aree sotto l’asse x contano negative):",
+  warnungZwei: "Attenzione: {w} sarebbe sbagliato – dove g sta sopra f (rosso), l’integrale conta negativo. Per questo si divide nei punti d’intersezione e si sommano i valori assoluti.", warnNegZwei: "L’integrale è negativo perché g sta sopra f. L’area è il valore assoluto – si può anche calcolare subito «sopra meno sotto».",
+  titel: "Calcolo integrale", tab_riemann: "Approssimare l’area", tab_stamm: "Primitiva", tab_flaeche: "Aree", tab_ueben: "Allena",
+  fkt: "Funzione:", fkt2: "Seconda funzione:", von: "da a =", bis: "a b =", zieh: "Puoi trascinare gli estremi a e b anche nell’immagine.",
+  eigen: "Funzione tua (polinomio) …", eigenPh: "es. x^3 - 2x + 1",
+  fehlerParse: "Impossibile leggere la funzione – inserisci un polinomio come 2x^2 - 3x + 1.", fehlerAB: "Inserisci numeri con a < b.", fehlerDef: "{f} è definita solo per x {r} – adatta a e b.",
+  unter: "Somma inferiore", ober: "Somma superiore", mitte: "Punto medio", trapez: "Trapezi", streifen: "Strisce n:",
+  breite: "Larghezza delle strisce", summe: "Somma delle {n} strisce", exakt: "Integrale (valore esatto)", diff: "Scarto",
+  riemannErkl: "Si divide l’area in n strisce di uguale larghezza Δx = (b − a) : n e si sommano le aree dei rettangoli (sotto l’asse x contano negative, rosso). La somma inferiore prende in ogni striscia il valore più piccolo della funzione, la somma superiore il più grande. Più strisce ci sono, più la somma si avvicina all’integrale – per n → ∞ è esattamente l’integrale.",
+  stammErkl: "F è una primitiva di f se F′(x) = f(x). Poiché una costante sparisce derivando, si scrive «+ C».",
+  sPotenz: "Regola della potenza:", sKonst: "(un numero k diventa k · x)", sSumme: "Regola della somma – tutto insieme:", sGrund: "Integrale fondamentale:", sProbe: "Verifica derivando:",
+  schritteT: "Passo per passo", bestimmt: "Integrale definito da a a b",
+  legende: "Blu: f · arancione tratteggiato: la primitiva F (con C = 0). L’area sotto f da a a b è grande quanto il dislivello F(b) − F(a).",
+  hauptsatz: "Teorema fondamentale del calcolo integrale: l’integrale da a a b è F(b) − F(a). Se f sta sotto l’asse x, quel tratto conta negativo.",
+  regelnT: "Regole di integrazione", rPotenz: "Regola della potenza (n ≠ −1)", rFaktor: "Regola del fattore", rSumme: "Regola della somma", rKonst: "Costante",
+  achse: "Grafico e asse x", zwei: "Tra due grafici", schnitt: "da punto d’intersezione a punto d’intersezione",
+  keinSchnitt: "I grafici non si intersecano due volte tra −10 e 10 – scegli un intervallo senza la spunta.", schnittT: "Punti d’intersezione di f e g: x = {n}",
+  differenz: "Funzione differenza:", schnittIn: "Punti d’intersezione nell’intervallo (lì f − g cambia segno): x = {n}", keinSchnittIn: "Nessun punto d’intersezione nell’intervallo – un grafico sta sempre sopra.",
+  nullIn: "Zeri nell’intervallo: x = {n} – lì si divide.", keineNull: "Nessuno zero nell’intervallo – l’area sta tutta da una parte dell’asse x.",
+  flaecheL: "Area:", warnung: "Attenzione: {w} sarebbe sbagliato – le parti sotto l’asse x (rosso) si sottraggono. Per questo si divide negli zeri e si sommano i valori assoluti.",
+  warnNeg: "L’integrale è negativo perché l’area sta sotto l’asse x. L’area è il valore assoluto.",
+  aufStamm: "Quale funzione è una primitiva di f(x) = {f}?", aufInt: "Calcola (come frazione o numero decimale):",
+  aufFl: "Calcola l’area tra il grafico di f(x) = {f} e l’asse x da x = {a} a x = {b} (con due decimali).",
+  eingabe: "Risposta", pruefen: "Controlla", weiter: "Esercizio successivo", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}", punkte: "{p} su {n} giuste",
+  tippStamm: "Verifica: deriva F – deve tornare f. Integrando l’esponente aumenta di 1 e si divide per il nuovo esponente."
 }
 };

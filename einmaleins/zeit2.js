@@ -15,7 +15,8 @@
     ru: { lab: "⏱️ Двойное время (для тренировки – без диплома)", info: "Двойное время: всего {m} мин., {s} сек. на пример. Диплома в этом режиме нет.", fertig: "Всё верно – супер! С двойным временем диплома нет. Выключи двойное время и получи диплом!" },
     ar: { lab: "⏱️ وقت مضاعف (للتدرّب – بدون شهادة)", info: "وقت مضاعف: {m} دقيقة إجمالًا و{s} ثانية لكل مسألة. لا توجد شهادة في هذا الوضع.", fertig: "كل الإجابات صحيحة – رائع! مع الوقت المضاعف لا توجد شهادة. أوقف الوقت المضاعف واحصل على شهادتك!" },
     ja: { lab: "⏱️ 時間 2 倍（練習用――賞状なし）", info: "時間 2 倍：全部で {m} 分、1 問 {s} 秒。このモードでは賞状は出ません。", fertig: "全問正解、すごい！時間 2 倍では賞状は出ません。2 倍をオフにして賞状をもらおう！" },
-    pt: { lab: "⏱️ Tempo a dobrar (para treinar – sem diploma)", info: "Tempo a dobrar: {m} minutos no total, {s} segundos por conta. Neste modo não há diploma.", fertig: "Tudo certo – fantástico! Com tempo a dobrar não há diploma. Desliga o tempo a dobrar e ganha o teu diploma!" }
+    pt: { lab: "⏱️ Tempo a dobrar (para treinar – sem diploma)", info: "Tempo a dobrar: {m} minutos no total, {s} segundos por conta. Neste modo não há diploma.", fertig: "Tudo certo – fantástico! Com tempo a dobrar não há diploma. Desliga o tempo a dobrar e ganha o teu diploma!" },
+    it: { lab: "⏱️ Tempo doppio (per esercitarsi – senza diploma)", info: "Tempo doppio: {m} minuti in totale, {s} secondi per esercizio. Così non si ottiene il diploma.", fertig: "Tutto giusto – super! Con il tempo doppio non c’è il diploma. Disattiva il tempo doppio e prenditi il diploma!" }
   };
   function L(){ var l = (typeof aktivSprache !== "undefined" && aktivSprache) || "de"; return TX[l] ? l : "de"; }
   function T(k, v){ var s = TX[L()][k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }

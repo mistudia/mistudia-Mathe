@@ -277,7 +277,7 @@
     ["(−) 3 x² =", ["(−)", "3", "x²", "="], "tr_e3"]
   ];
   var TR_TASTEN = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", "(", ")", "+", "(−)", "x²", "C", "="];
-  function trZahl(x){ if(x == null || !isFinite(x)) return "Error"; var r = Math.round(x * 1e9) / 1e9; var s2 = String(r).replace("-", "−"); return /^(de|es|fr|ru|pt)$/.test(lang) ? s2.replace(".", ",") : s2; }
+  function trZahl(x){ if(x == null || !isFinite(x)) return "Error"; var r = Math.round(x * 1e9) / 1e9; var s2 = String(r).replace("-", "−"); return /^(de|es|fr|ru|pt|it)$/.test(lang) ? s2.replace(".", ",") : s2; }
   function trOp(a, op, b){ return op === "+" ? a + b : op === "−" ? a - b : op === "×" ? a * b : op === "÷" ? (b === 0 ? NaN : a / b) : b; }
   // einfacher Rechner: jede Operation wird sofort mit dem bisherigen Ergebnis verrechnet; keine Klammern
   function trEinfach(T){

@@ -53,5 +53,11 @@ pt: [
   ["Fatia de pizza", "Uma pizza redonda é cortada em 6 fatias iguais. Qual o ângulo na ponta de uma fatia?", "$360° : 6 = 60°$"],
   ["Manobra de skate", "Um “180” é meia volta. Quantas voltas tem um “540”?", "$540° : 360° = 1,5$\nUma volta e meia."],
   ["Cruzamento", "Duas ruas se cruzam. Um ângulo mede 65°. Quanto mede o ângulo adjacente?", "Ângulos adjacentes somam $180°$:\n$180° − 65° = 115°$"]
+],
+it: [
+  ["Lancette dell’orologio", "Quanto misura l’angolo tra le lancette alle 3?", "Giro completo $360°$, 12 ore:\n$360° : 12 = 30°$ all’ora\n$3 · 30° = 90°$ – un angolo retto."],
+  ["Fetta di pizza", "Una pizza rotonda viene tagliata in 6 fette uguali. Quanto misura l’angolo sulla punta di una fetta?", "$360° : 6 = 60°$"],
+  ["Trick con lo skateboard", "Un «180» è mezzo giro. Quanti giri sono un «540»?", "$540° : 360° = 1,5$\nUn giro e mezzo."],
+  ["Incrocio", "Due strade si incrociano. Un angolo misura 65°. Quanto misura l’angolo adiacente?", "Gli angoli adiacenti insieme fanno $180°$:\n$180° − 65° = 115°$"]
 ]
 }});

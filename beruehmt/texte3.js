@@ -353,6 +353,45 @@ pt: {
   ch_story: "Muhammad ibn Musa al-Khwarizmi trabalhou na «Casa da Sabedoria» em Bagdade. O seu livro sobre o cálculo por «al-jabr» (completar) deu nome à álgebra, e do seu próprio nome veio a palavra «algoritmo». Não resolvia equações com letras, mas com figuras: para x² + 10x = 39, juntou a um quadrado x² dois retângulos de 5 · x. Completando o canto que falta, 5 · 5 = 25, obtém-se um quadrado grande de área 39 + 25 = 64, ou seja, de lado 8. Daí x = 3.",
   ch_bsp: "Equação:", ch_fehlt: "canto em falta",
   ch_q: "Resolva como al-Khwarizmi completando o quadrado: x² + {b}x = {c}. Qual é a solução positiva x?"
+},
+it: {
+  link_koerper: "Solidi", link_quad: "1877", link_wurzel: "Pitagora",
+  fi_name: "Leonardo Fibonacci", fi_zeit: "verso il 1170–1250", fi_kurz: "Conigli, spirali e sezione aurea",
+  fi_story: "Leonardo da Pisa, detto Fibonacci, da ragazzo conobbe in Nordafrica le cifre indo-arabe e nel 1202 le portò in Europa con il suo libro di calcolo – prima qui si calcolava con i numeri romani. Nel libro c’è anche un indovinello: una coppia di conigli, dal secondo mese, ogni mese ha una nuova coppia, e ogni nuova coppia fa lo stesso. Quante coppie ci sono dopo un anno? Nasce così la successione 1, 1, 2, 3, 5, 8, 13 … – ogni numero è la somma dei due precedenti.",
+  fi_n: "Quantità di numeri:", fi_quot: "Dividendo un numero per il precedente ci si avvicina sempre di più alla sezione aurea 1,618…:",
+  fi_spirale: "Quadrati con i lati della successione formano una spirale – come nei gusci delle chiocciole e nei girasoli.",
+  fi_q1: "Continua la successione – ogni numero è la somma dei due precedenti: {f}, … Quale numero viene dopo?",
+  fi_q2: "I conigli di Fibonacci: nel 1° e nel 2° mese c’è 1 coppia, poi ogni numero è la somma dei due precedenti. Quante coppie ci sono nel {n}° mese?",
+  eu_name: "Leonhard Euler", eu_zeit: "1707–1783", eu_kurz: "I sette ponti di Königsberg",
+  eu_story: "A Königsberg (oggi Kaliningrad) sette ponti attraversavano il fiume Pregel. I cittadini si chiedevano: si può fare una passeggiata attraversando ogni ponte esattamente una volta? Nel 1736 il matematico svizzero Leonhard Euler dimostrò che è impossibile – e fondò così la teoria dei grafi. Il suo trucco: conta solo quanti ponti toccano ogni pezzo di terra. Euler trovò anche la formula dei poliedri: per ogni solido con facce piane vale vertici − spigoli + facce = 2.",
+  eu_anl: "Tocca prima un pezzo di terra (partenza), poi uno dopo l’altro i ponti. Riesci ad attraversare ogni ponte esattamente una volta?",
+  eu_weg: "Percorso:", eu_benutzt: "{k} ponti su {n} attraversati", eu_fest: "Da qui non parte più nessun ponte non usato.", eu_ok: "Fatto – ogni ponte esattamente una volta!",
+  eu_neu: "Ricomincia", eu_bau: "Costruisci l’8° ponte", eu_abriss: "Togli l’8° ponte", eu_brk: "{n} ponti",
+  eu_L: ["Isola", "Riva nord", "Riva sud", "Isola est"],
+  eu_regel: "La regola di Euler: una passeggiata così è possibile solo se al massimo 2 pezzi di terra hanno un numero dispari di ponti – e allora bisogna partire da uno di essi. A Königsberg sono 4 (5, 3, 3 e 3 ponti). Con l’8° ponte sono solo 2.",
+  eu_KP: ["Cubo", "Tetraedro", "Ottaedro", "Dodecaedro", "Icosaedro", "prisma esagonale", "piramide pentagonale"],
+  eu_qE: "Solido: {K}. Ha {Ka} spigoli e {F} facce. Quanti vertici ha?", eu_qK: "Solido: {K}. Ha {E} vertici e {F} facce. Quanti spigoli ha?", eu_qF: "Solido: {K}. Ha {E} vertici e {Ka} spigoli. Quante facce ha?",
+  pf_name: "Pascal e Fermat", pf_zeit: "1654", pf_kurz: "Come si divide la posta se una partita viene interrotta?",
+  pf_story: "Due giocatori puntano la stessa somma; chi vince per primo un certo numero di turni prende tutto. Ma la partita deve essere interrotta prima. Come si divide in modo giusto? Di questo si scrissero lettere Blaise Pascal e Pierre de Fermat nel 1654. L’idea di Fermat: si immagina che i turni restanti vengano giocati lo stesso e si contano tutti i risultati ugualmente probabili. Ognuno riceve tanto quanto corrisponde alla sua probabilità di vincere.",
+  pf_ziel: "Vince chi per primo vince tanti turni:", pf_stand: "Punteggio A : B", pf_einsatz: "Nel piatto: 100 €",
+  pf_rest: "Al massimo ancora {r} turni. Tutti gli {m} risultati possibili sono ugualmente probabili (vittorie di A evidenziate in chiaro):",
+  pf_chance: "A vince in {g} casi su {m}.", pf_teil: "Divisione giusta: A riceve {a}, B riceve {b}.", pf_fertig: "La partita è già decisa.",
+  pf_q: "Partita fino a {n} turni vinti, punteggio A : B = {a} : {b}, nel piatto ci sono {E} €. Quanti euro riceve A con una divisione giusta?",
+  pf_w1: "al massimo ancora {r} turni → {m} risultati ugualmente probabili", pf_w2: "A ne vince {g}",
+  bu_name: "Conte di Buffon", bu_zeit: "1707–1788", bu_kurz: "Determinare π lanciando aghi",
+  bu_story: "Georges-Louis Leclerc, conte di Buffon, era un naturalista francese. Nel 1777 pose una domanda sorprendente: si lancia un ago su un pavimento con linee parallele, la cui distanza è uguale alla lunghezza dell’ago. Qual è la probabilità che l’ago incroci una linea? La risposta è 2/π. Lanciando moltissimi aghi si può quindi calcolare π: π ≈ 2 · lanci : centri.",
+  bu_werfen: "Lancia aghi:", bu_stand: "{n} aghi lanciati, {k} incrociano una linea (rosso).", bu_echt: "Valore vero: π = 3,14159…", bu_reset: "Da capo",
+  bu_zufall: "Più aghi, più di solito ci si avvicina a π – ma il caso oscilla sempre un po’.",
+  bu_q: "Nell’esperimento dell’ago di Buffon sono stati lanciati {n} aghi, {k} dei quali incrociano una linea. Che valore approssimato di π dà? (con 2 decimali)",
+  he_name: "Erone di Alessandria", he_zeit: "verso il 10–70 d.C.", he_kurz: "Estrarre radici senza calcolatrice",
+  he_story: "Erone era ingegnere e matematico ad Alessandria; costruì perfino una prima piccola macchina a vapore. Descrisse un metodo per calcolare le radici quadrate sempre più precisamente. Si cerca un quadrato di area a. Si parte da un rettangolo con lati x e a : x. Come nuovo lato si prende la media dei due lati – così il rettangolo diventa passo dopo passo più quadrato. Già dopo pochi passi il risultato è molto preciso.",
+  he_a: "Numero a:", he_schritt: "Passo successivo", he_reset: "Da capo", he_regel: "Regola: x nuovo = (x + a : x) : 2",
+  he_tab: "Passo", he_seite2: "altro lato a : x",
+  he_q: "Calcola √{a} con il metodo di Erone. Valore iniziale x₀ = {x0}. Quanto vale x₁? (con 2 decimali)",
+  ch_name: "al-Khwarizmi", ch_zeit: "verso il 780–850", ch_kurz: "Risolvere equazioni di secondo grado con i quadrati",
+  ch_story: "Muhammad ibn Musa al-Khwarizmi lavorava nella «Casa della sapienza» a Baghdad. Il suo libro sul calcolo con «al-ğabr» (completamento) diede il nome all’algebra, e dal suo nome nacque la parola «algoritmo». Non risolveva le equazioni con le lettere, ma con le figure: per x² + 10x = 39 mise accanto a un quadrato x² due rettangoli 5 · x. Completando l’angolo mancante 5 · 5 = 25 si ottiene un grande quadrato di area 39 + 25 = 64, quindi di lato 8. Ne segue x = 3.",
+  ch_bsp: "Equazione:", ch_fehlt: "angolo mancante",
+  ch_q: "Risolvi come al-Khwarizmi completando il quadrato: x² + {b}x = {c}. Quanto vale la soluzione positiva x?"
 }
 };
 for(var _l3 in BA3) if(BA[_l3]) for(var _k3 in BA3[_l3]) BA[_l3][_k3] = BA3[_l3][_k3];
@@ -367,7 +406,8 @@ for(var _l3 in BA3) if(BA[_l3]) for(var _k3 in BA3[_l3]) BA[_l3][_k3] = BA3[_l3]
     ru: { f_zoom: "Масштаб: колёсико мыши, два пальца или + / −. Сдвиг: перетаскивание.", f_karten: ["Случайная карта", "Германия", "Европа", "Африка", "Азия", "Северная Америка", "США", "Южная Америка", "Мир"], f_wahl: "Карта:", f_laden: "Карта загружается…", f_klein: "Очень маленькие страны показаны точкой. Страны без соседей (острова) можно красить в любой цвет.", f_quelle: "Картографические данные: Natural Earth (общественное достояние)" },
     ar: { f_zoom: "التكبير: عجلة الفأرة أو إصبعان أو + / −. التحريك: بالسحب.", f_karten: ["خريطة عشوائية", "ألمانيا", "أوروبا", "أفريقيا", "آسيا", "أمريكا الشمالية", "الولايات المتحدة", "أمريكا الجنوبية", "العالم"], f_wahl: "الخريطة:", f_laden: "جارٍ تحميل الخريطة …", f_klein: "البلدان الصغيرة جدًا مرسومة كنقطة. البلدان بلا جيران (الجزر) يمكن أن تأخذ أي لون.", f_quelle: "بيانات الخريطة: Natural Earth (ملكية عامة)" },
     ja: { f_zoom: "ズーム：マウスホイール、２本指、または + / −。移動：ドラッグ。", f_karten: ["ランダムな地図", "ドイツ", "ヨーロッパ", "アフリカ", "アジア", "北アメリカ", "アメリカ合衆国", "南アメリカ", "世界"], f_wahl: "地図：", f_laden: "地図を読みこみ中…", f_klein: "とても小さな国は点で表しています。となりの国がない国（島国）は何色でもかまいません。", f_quelle: "地図データ：Natural Earth（パブリックドメイン）" },
-    pt: { f_zoom: "Zoom: roda do rato, dois dedos ou + / −. Mover: arrastar.", f_karten: ["Mapa aleatório", "Alemanha", "Europa", "África", "Ásia", "América do Norte", "EUA", "América do Sul", "Mundo"], f_wahl: "Mapa:", f_laden: "A carregar o mapa…", f_klein: "Os países muito pequenos aparecem como um ponto. Países sem vizinhos (ilhas) podem ter qualquer cor.", f_quelle: "Dados do mapa: Natural Earth (domínio público)" }
+    pt: { f_zoom: "Zoom: roda do rato, dois dedos ou + / −. Mover: arrastar.", f_karten: ["Mapa aleatório", "Alemanha", "Europa", "África", "Ásia", "América do Norte", "EUA", "América do Sul", "Mundo"], f_wahl: "Mapa:", f_laden: "A carregar o mapa…", f_klein: "Os países muito pequenos aparecem como um ponto. Países sem vizinhos (ilhas) podem ter qualquer cor.", f_quelle: "Dados do mapa: Natural Earth (domínio público)" },
+    it: { f_zoom: "Zoom: rotella del mouse, due dita o + / −. Spostare: trascinare.", f_karten: ["Mappa casuale", "Germania", "Europa", "Africa", "Asia", "Nord America", "USA", "Sud America", "Mondo"], f_wahl: "Mappa:", f_laden: "Carico la mappa …", f_klein: "I paesi molto piccoli sono disegnati come punti. I paesi senza vicini (isole) possono avere qualsiasi colore.", f_quelle: "Dati cartografici: Natural Earth (pubblico dominio)" }
   };
   for(var l in X) if(BA[l]) for(var k in X[l]) BA[l][k] = X[l][k];
 })();

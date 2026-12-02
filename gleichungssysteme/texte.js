@@ -134,5 +134,20 @@ pt: {
   merke3: "Método de Gauss: com a equação I elimina-se x de II e III. Depois, com a nova II, elimina-se y da nova III. Na forma escalonada a última só tem z – substituindo de volta obtêm-se y e x.",
   u_auftrag: "Resolva o sistema de equações.", pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas",
   richtig: "Certo!", nochmal: "Ainda não – tente mais uma vez.", falsch: "Não. A solução:", eingabeFehlt: "Preencha todos os campos."
+},
+it: {
+  s_rech: "Calcolare:",
+  titel: "Sistemi di equazioni lineari", tab_rechnen: "Calcolare", tab_ueben: "Allena", rechnen: "Risolvere",
+  n2: "2 incognite (x, y)", n3: "3 incognite (x, y, z)",
+  v_ein: "Metodo di sostituzione", v_gleich: "Metodo del confronto", v_add: "Metodo di riduzione", v_gauss: "Metodo di Gauss",
+  s_sys: "Il sistema di equazioni:", s_auf: "Ricavare {v} da {g}:", s_ein: "Sostituire in {g}:", s_ausm: "Sviluppare e riunire:", s_gl: "Uguagliare:",
+  s_mult: "{v} deve sparire – moltiplicare in modo adatto e sottrarre:", s_rueck: "Sostituire i valori noti in {g}:", s_stufe: "Forma a scalini:", s_tausch: "Scambiare {a} e {b} (davanti a {v} deve esserci un numero ≠ 0):",
+  s_kurz: "Semplificare:", s_loes: "Soluzione:", s_probe: "Verifica (sostituire in tutte le equazioni):",
+  keine: "Nessuna soluzione: si ottiene 0 = {c} – che è falso.", keineG: "Le rette sono parallele, non si intersecano mai.", unendl: "Infinite soluzioni: si ottiene 0 = 0 – che è sempre vero.", unendlG: "Entrambe le equazioni descrivono la stessa retta.",
+  fehler: "Inserisci un numero in ogni campo (ad es. 3, −2, 1/2 o 0,5).", graphT: "Ogni equazione è una retta. La soluzione è il loro punto d’intersezione.",
+  merke2: "Sostituzione: ricavare una variabile da un’equazione e sostituirla nell’altra. Confronto: ricavare la stessa variabile da entrambe e uguagliare. Riduzione: moltiplicare in modo che una variabile sparisca sottraendo.",
+  merke3: "Metodo di Gauss: con l’equazione I elimini x dalla II e dalla III. Poi con la nuova II elimini y dalla nuova III. Nella forma a scalini in basso resta solo z – sostituendo all’indietro si ottengono y e x.",
+  u_auftrag: "Risolvi il sistema di equazioni.", pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste",
+  richtig: "Giusto!", nochmal: "Non ancora giusto – riprova.", falsch: "Purtroppo no. La soluzione:", eingabeFehlt: "Compila tutti i campi."
 }
 };

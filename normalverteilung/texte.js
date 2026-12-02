@@ -171,5 +171,24 @@ pt: {
   sigmaRegel: "Regras dos σ: μ ± 1σ ≈ 68,3 %, μ ± 2σ ≈ 95,4 %, μ ± 3σ ≈ 99,7 %.",
   runden1: "às décimas", runden2: "às centésimas", runden4: "em decimal (4 casas) ou em %",
   pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas", richtig: "Certo!", falsch: "Não está certo. A resposta é: {l}"
+},
+it: {
+  titel: "Distribuzione normale", tab_erkl: "Spiegazione", tab_glocke: "Curva a campana", tab_naeherung: "Binomiale → normale", tab_ueben: "Allena",
+  bspL: "Esempio:", bsp_koerper: "Altezza", bsp_iq: "Test d’intelligenza", bsp_abfuell: "Quantità di riempimento", bsp_pruefung: "Punti d’esame", bsp_lampe: "Durata di una lampadina", bsp_eigen: "valori tuoi (distribuzione normale standard)",
+  bt_koerper: "L’altezza delle donne adulte è distribuita circa normalmente con μ = 170 cm e σ = 8 cm (semplificato).", bt_iq: "I valori del QI sono costruiti in modo che μ = 100 e σ = 15.", bt_abfuell: "Una macchina riempie confezioni con μ = 500 g e σ = 4 g.",
+  bt_pruefung: "Punti in un esame: μ = 60, σ = 12.", bt_lampe: "Durata di una lampadina: μ = 1000 h, σ = 80 h.", bt_eigen: "Con μ = 0 e σ = 1 si chiama distribuzione normale standard – i suoi valori sono Φ(z).",
+  e_cm: "cm", e_g: "p", e_h: "h",
+  art_hoechstens: "al massimo b", art_mindestens: "almeno a", art_zwischen: "tra a e b",
+  fehler: "Inserisci numeri, σ > 0 e a ≤ b.", standard: "Standardizzare:",
+  nMerke: "La probabilità è l’area sotto la curva a campana. L’area totale è 1. Regole di σ: circa il 68,3 % sta nell’intervallo μ ± σ, il 95,4 % in μ ± 2σ e il 99,7 % in μ ± 3σ. Per grandezze continue P(X = x) = 0 – solo gli intervalli hanno una probabilità.",
+  exakt: "Binomiale esatta:", mitKorr: "Normale con correzione di continuità:", ohneKorr: "Normale senza correzione:",
+  laplaceJa: "σ ≈ {s} > 3 – la condizione di Laplace è soddisfatta, l’approssimazione è buona.", laplaceNein: "σ ≈ {s} ≤ 3 – la condizione di Laplace non è soddisfatta, l’approssimazione è imprecisa.",
+  bnMerke: "Per n grande la distribuzione binomiale sembra una curva a campana (teorema di de Moivre-Laplace). Si prende μ = n · p e σ = √(n · p · (1 − p)). Il +0,5 (correzione di continuità) tiene conto del fatto che ogni barra va da k − 0,5 a k + 0,5.",
+  ux_koerper: "L’altezza è distribuita normalmente con μ = {mu} e σ = {s}.", ux_iq: "I valori del QI sono distribuiti normalmente con μ = {mu} e σ = {s}.", ux_abfuell: "La quantità di riempimento è distribuita normalmente con μ = {mu} e σ = {s}.", ux_pruefung: "I punti d’esame sono distribuiti normalmente con μ = {mu} e σ = {s}.", ux_lampe: "La durata è distribuita normalmente con μ = {mu} e σ = {s}.",
+  u_kleiner: "Calcola P(X ≤ {x}).", u_groesser: "Calcola P(X ≥ {x}).", u_zwischen: "Calcola P({a} ≤ X ≤ {b}).", u_sigma: "Quanto vale (secondo la regola di σ) la probabilità che X stia nell’intervallo μ ± {k}σ?",
+  u_z: "Calcola il valore z per x = {x}.", u_quantil: "Quale valore non viene superato con probabilità {q}?",
+  sigmaRegel: "Regole di σ: μ ± 1σ ≈ 68,3 %, μ ± 2σ ≈ 95,4 %, μ ± 3σ ≈ 99,7 %.",
+  runden1: "con 1 cifra decimale", runden2: "con 2 decimali", runden4: "come numero decimale (4 cifre decimali) o in %",
+  pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste", richtig: "Giusto!", falsch: "Purtroppo no. Giusto è: {l}"
 }
 };

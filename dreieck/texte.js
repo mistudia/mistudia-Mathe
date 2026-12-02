@@ -314,6 +314,41 @@ pt: {
   keinD: "Ainda não há triângulo – os três vértices precisam estar ligados por linhas.",
   richtig: "Certo! Seu triângulo está correto: {w}",
   fast: "Ainda não. Seu triângulo: {ist}. Pedido: {soll}."
+},
+it: {
+  titel: "Costruire triangoli", tabFrei: "Disegno libero", tabAufg: "Compito",
+  w_punkt: "Punto", w_lineal: "Riga", w_zirkel: "Compasso", w_geo: "Squadra goniometrica", w_messen: "Misurare", w_radieren: "Gomma", w_hand: "Sposta",
+  rueck: "Indietro", leer: "Foglio nuovo", fit: "Mostra tutto", zplus: "Ingrandisci", zminus: "Riduci", neuEinstich: "Ripunta", masse: "Mostra misure", frei: "libero",
+  fLaenge: "Lunghezza:", fRadius: "Raggio:", fWinkel: "Angolo:",
+  hPunkt: "Tocca per mettere un punto. Le intersezioni di linee e archi vengono agganciate automaticamente.",
+  hLineal: "Trascina dal punto iniziale a quello finale. Se nel campo c’è una lunghezza, il segmento sarà lungo esattamente così.",
+  hZ0: "Punta il compasso in un punto (tocca) e aprilo trascinando – oppure inserisci prima il raggio.",
+  hZ1: "Apri il compasso fino al raggio desiderato e lascia andare.",
+  hZ2: "Trascina intorno alla punta per tracciare un arco. Per un altro centro: «Ripunta».",
+  hG0: "Tocca il punto in cui deve trovarsi l’angolo (vertice).",
+  hG1: "Tocca un secondo punto – fissa il primo lato.",
+  hG2: "Trascina verso il lato in cui deve trovarsi l’angolo. Con un angolo inserito sarà esattamente di quell’ampiezza.",
+  hGeoPunkt: "Tocca esattamente un punto.",
+  hMessen: "Tocca due punti per una lunghezza o tre punti per un angolo (quello centrale è il vertice).",
+  hRad: "Tocca un punto, una linea o un arco per cancellarlo.",
+  hHand: "Trascina il foglio. Lo zoom funziona con due dita, la rotellina del mouse o + / −.",
+  messL: "Lunghezza {p}: {v} cm", messW: "Angolo {p}: {v}°",
+  auftrag: "Costruisci il triangolo ABC con", schritte: "Passi di costruzione (suggerimento)",
+  typSSS: "LLL – tre lati", typSWS: "LAL – due lati e l’angolo compreso", typWSW: "ALA – un lato e i due angoli adiacenti", typSsW: "LLA – due lati e l’angolo opposto al maggiore",
+  s1: "Con la riga disegna il segmento c = {c} cm con gli estremi A e B.",
+  sssA: "Punta il compasso in A e traccia un arco con raggio b = {b} cm.",
+  sssB: "Punta il compasso in B e traccia un arco con raggio a = {a} cm.",
+  sssC: "Nell’intersezione dei due archi metti il punto C.",
+  verbAB: "Collega C con A e con B.",
+  wA: "Con la squadra goniometrica riporta in A l’angolo α = {al}° (primo lato: AB).",
+  wB: "Con la squadra goniometrica riporta in B l’angolo β = {be}° (primo lato: BA).",
+  zA: "Punta il compasso in A e traccia un arco con raggio b = {b} cm. Dove interseca il lato si trova C – metti lì un punto.",
+  wswC: "Nell’intersezione dei due lati metti il punto C.",
+  verbB: "Collega C con B.", verbA: "Collega C con A.",
+  pruefen: "Controlla", neueAufg: "Nuovo esercizio",
+  keinD: "Nessun triangolo trovato – i tre vertici devono essere collegati da linee.",
+  richtig: "Giusto! Il tuo triangolo è corretto: {w}",
+  fast: "Non ancora del tutto. Il tuo triangolo: {ist}. Richiesto: {soll}."
 }
 };
 
@@ -463,7 +498,23 @@ pt: {
     hKopie: "Toca dentro de um triângulo e arrasta a cópia para outro sítio – é congruente. Um vértice encaixa num ponto quando fica por cima dele.",
     hKopieNix: "Aqui não há triângulo – toca dentro de um triângulo já feito.",
     hGeo: "Esquadro: move-o pela cruz e roda-o pela seta redonda (encaixa paralelo ou perpendicular às retas). Com a régua podes desenhar ao longo do lado comprido.",
-    fertig: "Concluído", bemLaenge: "Comprimento", bemWinkel: "Ângulo", spiegeln: "Refletir", drehen: "Rodar", kongruent: "△{a} ≅ △{b}: congruentes" }
+    fertig: "Concluído", bemLaenge: "Comprimento", bemWinkel: "Ângulo", spiegeln: "Refletir", drehen: "Rodar", kongruent: "△{a} ≅ △{b}: congruentes" },
+  it: { w_geo: "Angoli", w_kreis: "Cerchio", w_rechteck: "Rettangolo", w_vieleck: "Poligono", w_bemassung: "Quotatura", w_text: "Testo", w_kopieren: "Copia",
+    geoEin: "Mostra squadra goniometrica", hilfen: "Aiuti di aggancio",
+    hilfenTitel: "Disegnando la direzione si aggancia: — orizzontale, | verticale, || parallela, ⊥ perpendicolare, = stessa lunghezza, ⌒ tangente, ◎ concentrico",
+    fMasse: "Misure:", fText: "Testo:", frei2: "ad es. 6×4", textPh: "Inserisci testo",
+    hKreis0: "Tocca il centro e apri il cerchio trascinando – oppure inserisci prima il raggio.",
+    hKreis1: "Trascina fino al raggio desiderato e lascia andare. ⌒ = tocca una linea o un cerchio (tangente).",
+    hRechteck: "Trascina da un angolo a quello opposto. Con le misure nel campo (ad es. 6×4) sarà esattamente di quella grandezza.",
+    hVieleck: "Tocca i vertici uno dopo l’altro. Tocca il primo punto per chiudere il poligono.",
+    hBemL: "Tocca due punti – la lunghezza viene disegnata come quota.",
+    hBemW: "Tocca tre punti (quello centrale è il vertice) – l’angolo viene disegnato.",
+    hText: "Scrivi il testo nel campo e poi tocca il punto del foglio.",
+    hTextLeer: "Scrivi prima un testo nel campo.",
+    hKopie: "Tocca dentro un triangolo e trascina la copia in un altro punto – è congruente (sovrapponibile). Se un vertice è su un punto, si aggancia.",
+    hKopieNix: "Qui non c’è un triangolo – tocca dentro un triangolo finito.",
+    hGeo: "Squadra goniometrica: spostala dalla croce, ruotala dalla freccia circolare (si aggancia parallela o perpendicolare alle linee). Con la riga si disegna lungo il bordo lungo.",
+    fertig: "Fatto", bemLaenge: "Lunghezza", bemWinkel: "Angoli", spiegeln: "Rifletti", drehen: "Ruota", kongruent: "△{a} ≅ △{b}: congruenti (sovrapponibili)" }
   };
   for(var l in X) for(var k in X[l]) DT[l][k] = X[l][k];
 })();
@@ -632,7 +683,25 @@ pt: {
     hTrim: "Toca no pedaço de linha ou arco que queres tirar – é cortado até às interseções mais próximas.",
     hTrimNix: "Aqui não há linha nem arco.",
     loeschen: "Apagar ({n})", aufheben: "Anular seleção", alle: "Selecionar tudo",
-    umfang: "△{n}: perímetro = {u} cm, área = {a} cm²" }
+    umfang: "△{n}: perímetro = {u} cm, área = {a} cm²" },
+  it: { rueck: "Annulla (Ctrl+Z)", vor: "Ripeti (Ctrl+Y)", k_zeichnen: "Disegnare", k_konstr: "Costruire", k_messen: "Misurare e testo", k_bearb: "Modificare",
+    w_mitte: "Punto medio", w_lot: "Perpendicolare", w_parallele: "Parallela", w_msenk: "Asse del segmento", w_whalb: "Bisettrice", w_kreis3: "Cerchio per 3 punti", w_auswahl: "Scegli", w_trimmen: "Taglia",
+    bild: "Salva come immagine", raster: "Aggancia alla quadrettatura",
+    hMitte: "Tocca un segmento – o due punti. Viene disegnato il punto medio.",
+    hLot0: "Tocca la linea rispetto alla quale disegnare la perpendicolare.",
+    hLot1: "Tocca il punto per cui deve passare la perpendicolare (ad es. per un’altezza nel triangolo).",
+    hPar0: "Tocca la linea rispetto alla quale disegnare la parallela.",
+    hPar1: "Tocca il punto per cui deve passare la parallela.",
+    hMsenk: "Tocca un segmento o due punti – l’asse del segmento viene disegnato come linea ausiliaria. Nel triangolo i tre assi si intersecano nel circocentro.",
+    hWhalb: "Tocca tre punti (quello centrale è il vertice) – viene disegnata la bisettrice. Nel triangolo le tre bisettrici si intersecano nell’incentro.",
+    hKreis3: "Tocca tre punti – il cerchio passa per tutti e tre (per i vertici di un triangolo: la circonferenza circoscritta).",
+    hKollinear: "I tre punti stanno su una retta – non c’è un cerchio che passi per loro.",
+    hLinieWaehlen: "Tocca esattamente una linea.",
+    hAuswahl: "Trascina un riquadro: verso destra = solo ciò che sta tutto dentro, verso sinistra = tutto ciò che viene toccato. Sposta o cancella la selezione (Canc). Un punto puoi trascinarlo direttamente – le linee collegate lo seguono.",
+    hTrim: "Tocca il pezzo di una linea o di un arco da togliere – viene tagliato fino alle intersezioni più vicine.",
+    hTrimNix: "Qui non c’è nessuna linea né arco.",
+    loeschen: "Cancella ({n})", aufheben: "Annulla selezione", alle: "Seleziona tutto",
+    umfang: "△{n}: perimetro u = {u} cm, area A = {a} cm²" }
   };
   for(var l in X) for(var k in X[l]) DT[l][k] = X[l][k];
 })();
@@ -766,6 +835,20 @@ pt: {
   "gestrichelt": "tracejada",
   "durchgezogen": "contínua",
   "hAuswahlDreieck": "Dica: tocar dentro de um triângulo seleciona-o – depois escolhe a cor ou o tipo de linha."
+ },
+ "it": {
+  "w_lineal": "Linea",
+  "hLineal": "Linea: tocca punto per punto (o trascina) – la linea continua senza interruzioni. Per finire: tocca il punto iniziale (chiusa), tocca di nuovo l’ultimo punto, Esc o «Termina linea». Se nel campo c’è una lunghezza, ogni segmento sarà lungo esattamente così.",
+  "linieEnde": "Termina linea",
+  "massWert": "Nuovo valore",
+  "uebernehmen": "Applica",
+  "hMassEdit": "Digita il nuovo valore e premi Invio – la figura si adatta.",
+  "hMassTipp": "Consiglio: tocca una misura (lunghezza o angolo) per modificarla.",
+  "hMassFehler": "Questo valore non va bene (angolo tra 0° e 180°, lunghezza maggiore di 0).",
+  "farbe": "Colore",
+  "gestrichelt": "tratteggiata",
+  "durchgezogen": "continua",
+  "hAuswahlDreieck": "Consiglio: toccare dentro un triangolo lo seleziona – poi scegli colore o tipo di linea."
  }
 };
   for(var l in X) for(var k in X[l]) DT[l][k] = X[l][k];
@@ -782,7 +865,8 @@ pt: {
   ru: { hRad: "Нажми на точку, линию или дугу – или проведи по ним, чтобы удалить сразу несколько.", drehL: "Повернуть против часовой стрелки", drehR: "Повернуть по часовой стрелке", hDrehGriff: "Тяни за круглую ручку, чтобы свободно поворачивать (шаг 5°).", hAuswahlKurz: "Совет: растяни рамку, чтобы выделить всё внутри, – затем «Удалить» или поверни." },
   ar: { hRad: "اضغط على نقطة أو خط أو قوس – أو مرّر إصبعك فوق عدة عناصر لحذفها معًا.", drehL: "تدوير عكس عقارب الساعة", drehR: "تدوير مع عقارب الساعة", hDrehGriff: "اسحب المقبض الدائري للتدوير بحرية (بخطوات 5°).", hAuswahlKurz: "نصيحة: اسحب إطارًا لتحديد كل ما بداخله – ثم «حذف» أو تدوير." },
   ja: { hRad: "点・線・弧をタップ――またはなぞると、まとめて消せます。", drehL: "左回りに回転", drehR: "右回りに回転", hDrehGriff: "丸いハンドルを引くと自由に回転（5°ごとに止まる）。", hAuswahlKurz: "ヒント：わくを引くと中のものをすべて選べます。そのあと「削除」か回転。" },
-  pt: { hRad: "Toque num ponto, numa linha ou num arco – ou passe o dedo por cima para apagar vários de uma vez.", drehL: "Rodar no sentido anti-horário", drehR: "Rodar no sentido horário", hDrehGriff: "Arraste a pega redonda para rodar livremente (passos de 5°).", hAuswahlKurz: "Dica: arraste uma moldura para marcar tudo o que está dentro – depois «Apagar» ou rodar." }
+  pt: { hRad: "Toque num ponto, numa linha ou num arco – ou passe o dedo por cima para apagar vários de uma vez.", drehL: "Rodar no sentido anti-horário", drehR: "Rodar no sentido horário", hDrehGriff: "Arraste a pega redonda para rodar livremente (passos de 5°).", hAuswahlKurz: "Dica: arraste uma moldura para marcar tudo o que está dentro – depois «Apagar» ou rodar." },
+  it: { hRad: "Tocca un punto, una linea o un arco – oppure passaci sopra con il dito per cancellarne diversi in una volta.", drehL: "Ruota in senso antiorario", drehR: "Ruota in senso orario", hDrehGriff: "Trascina la maniglia rotonda = ruota liberamente (si aggancia a passi di 5°).", hAuswahlKurz: "Consiglio: tracciare un riquadro seleziona tutto ciò che contiene – poi «Cancella» o ruota." }
   };
   for(var l in X) for(var k in X[l]) DT[l][k] = X[l][k];
 })();

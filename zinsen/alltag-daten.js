@@ -53,5 +53,11 @@ pt: [
   ["Liquidação", "Uma jaqueta custa 80 reais com 30 % de desconto. Quanto você paga?", "Você paga $100 % − 30 % = 70 %$.\n$80 · 0,7 = 56$ reais"],
   ["Imposto", "Uma bicicleta custa 400 reais sem imposto. Somam-se 18 % de imposto. Qual é o preço?", "$400 · 1,18 = 472$ reais"],
   ["Juros compostos", "1000 reais ficam 3 anos a 5 %, e os juros também rendem juros. Quanto há no final?", "$M = 1000 · 1,05³$\n$= 1157,63$ reais"]
+],
+it: [
+  ["Libretto di risparmio", "Depositi 500 € per un anno al 2 % di interesse. Quanti interessi ricevi?", "$Z = 500 € · 2 : 100 = 10 €$"],
+  ["Giacca in saldo", "Una giacca costa 80 €, c’è il 30 % di sconto. Quanto paghi?", "Paghi $100 % − 30 % = 70 %$.\n$80 € · 0,7 = 56 €$"],
+  ["IVA", "Una bici costa 400 € senza tasse. Si aggiunge il 19 % di IVA. Quanto costa?", "$400 € · 1,19 = 476 €$"],
+  ["Interesse composto", "1000 € restano depositati 3 anni al 5 % – gli interessi ogni anno producono a loro volta interessi. Quanto c’è alla fine?", "$K = 1000 € · 1,05³$\n$= 1157,63 €$"]
 ]
 }});
