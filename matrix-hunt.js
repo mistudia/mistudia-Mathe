@@ -25,6 +25,8 @@
 //   night()        true = Nachtmodus
 //   say(text, cell) richtige Lösung vorlesen (01.12.: nach jeder Antwort, abschaltbar über den Lautsprecher-Knopf);
 //                  cell.sayQ = Aufgabe, die beim Erscheinen vorgelesen wird; cell.say = vorgelesene Lösung (sonst answer)
+//   busy()         läuft noch eine Vorlese-Ausgabe? (02.12.: Aufgabe wartet darauf; sonst speechSynthesis.speaking)
+//   cell.head      (02.12.) große Zeile über der Frage, z. B. das Verb
 //   errSound()     eigener Fehlerton (sonst ein kurzer erzeugter Doppelton)
 //   sync           { pull() → Promise<bundle|null>, push(bundle) → Promise } (optional, 01.12.: Rekorde, „Ich“-Verlauf
 //                  und Fehler-Matrix mit dem Konto abgleichen – SQL matrix_hunt.sql: get/save_matrix_hunt_sync)
@@ -136,6 +138,15 @@
     try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
     try { cfg.say(c.say || c.answer, c); } catch(e){}
   }
+  function busy(){ try { return cfg.busy ? cfg.busy() : !!(window.speechSynthesis && (speechSynthesis.speaking || speechSynthesis.pending)); } catch(e){ return false; } }
+  function sayAsk(c){
+    var t0 = now();
+    (function go(){
+      if(!G || !G.playing || G.cell !== c || G.lock) return;
+      if(busy() && now() - t0 < 3000){ setTimeout(go, 120); return; }
+      try { cfg.say(c.sayQ, c); } catch(e){}
+    })();
+  }
   var actx = null;
   function errSound(){
     if(cfg && cfg.errSound){ try { cfg.errSound(); return; } catch(e){} }   // z. B. Konjugation: derselbe Ton wie Multiple Choice
@@ -159,7 +170,15 @@
     var s = document.createElement("style"); s.id = "mhCss";
     s.textContent =
       ".mh-ov{position:fixed;inset:0;z-index:2147482000;background:rgba(11,30,63,.55);overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:10px;box-sizing:border-box;font-family:Inter,system-ui,sans-serif}" +
-      ".mh-card{width:100%;max-width:520px;margin:auto 0;background:#F4F7FC;color:#0B1E3F;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}" +
+      ".mh-card{width:100%;max-width:760px;margin:auto 0;background:#F4F7FC;color:#0B1E3F;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}" +
+      // 🆕 02.12.2026 (Wunsch Markus): Spielfenster fast so groß wie der Bildschirm, am PC Matrix links und Frage rechts
+      ".mh-card.play{max-width:1180px;min-height:calc(100vh - 20px);min-height:calc(100dvh - 20px);display:flex;flex-direction:column}.mh-card.play .mh-body{flex:1}" +
+      ".mh-side{display:flex;flex-direction:column;gap:12px;min-width:0}" +
+      "@media (min-width:900px){.mh-card.play .mh-body{flex-direction:row;align-items:flex-start;gap:16px;padding:16px 18px 18px}.mh-card.play .mh-body>.mh-box{flex:1.25;min-width:0}.mh-card.play .mh-side{flex:1}" +
+        ".mh-card.play .mh-grid{font-size:16px;gap:6px}.mh-card.play .mh-gh{font-size:14px}.mh-card.play .mh-c{padding:10px 4px;min-height:22px}.mh-card.play .mh-grid.compact{max-width:420px;gap:4px}.mh-card.play .mh-grid.compact .mh-c{padding:0}" +
+        ".mh-card.play .mh-opt{min-height:68px;font-size:22px}.mh-card.play .mh-q-t{font-size:26px}.mh-card.play .mh-q-t.big{font-size:52px}.mh-card.play .mh-mx-h b{font-size:24px}}" +
+      ".mh-gwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}" +
+      ".mh-q-v{font-family:Fredoka,Inter,sans-serif;font-size:38px;font-weight:600;line-height:1.1;color:#1E6FE8;overflow-wrap:anywhere}.mh-ov.night .mh-q-v{color:#9CC3FF}" +
       ".mh-head{background:#0B1E3F;color:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:10px}" +
       ".mh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
       ".mh-title{font-family:Fredoka,Inter,sans-serif;font-size:19px;font-weight:600}.mh-title span{color:#F5A623}" +
@@ -204,7 +223,8 @@
       ".mh-ov.night .mh-opt,.mh-ov.night .mh-chip,.mh-ov.night .mh-type input,.mh-ov.night .mh-btn.sec{background:#141C2F;color:#EEF2FF;border-color:#9CC3FF}.mh-ov.night .mh-chip.on{background:#1E6FE8;color:#fff}" +
       ".mh-ov.night .mh-bar{background:#26344C}.mh-ov.night .mh-lb-row.me{background:#4A3510;color:#FFE9B8}.mh-ov.night .mh-fb{background:#4A1D22;color:#FFC2C6}" +
       "html.mh-open .vb-zl,html.mh-open .ms-zl,html.mh-open .ms-home-btn{display:none!important}" +
-      "@media (max-width:420px){.mh-ov{padding:0}.mh-card{border-radius:0;min-height:100%}.mh-opt{font-size:17px}.mh-grid{font-size:11.5px}}" +
+      "@media (max-width:420px){.mh-ov{padding:0}.mh-card,.mh-card.play{border-radius:0;min-height:100vh;min-height:100dvh}.mh-opt{font-size:17px}.mh-grid{font-size:11.5px}.mh-q-v{font-size:32px}" +
+        ".mh-gwrap .mh-grid{gap:3px;font-size:10.5px}.mh-gwrap .mh-gh{font-size:9.5px;overflow-wrap:break-word;hyphens:auto}.mh-gwrap .mh-c{padding:5px 2px;border-radius:6px}.mh-gwrap .mh-rl{font-size:11px}}" +
       "@media (prefers-reduced-motion:no-preference){.mh-gain{animation:mhPop .9s ease-out forwards}@keyframes mhPop{0%{transform:translateY(6px);opacity:0}20%{transform:none;opacity:1}80%{opacity:1}100%{opacity:0}}}";
     document.head.appendChild(s);
   }
@@ -292,7 +312,8 @@
     render();
     startTick();
     // 🆕 01.12.2026: Aufgabe vorlesen, falls das Spiel eine Vorlese-Fassung liefert (Einmaleins: „7 mal 8“)
-    if(c.sayQ && spkOn() && cfg.say){ try { if(window.speechSynthesis) speechSynthesis.cancel(); cfg.say(c.sayQ, c); } catch(e){} }
+    // 02.12.: erst wenn die vorgelesene Lösung der letzten Frage fertig ist (höchstens 3 s warten), sonst würde sie abgeschnitten
+    if(c.sayQ && spkOn() && cfg.say) sayAsk(c);
   }
   function cellHtml(c){
     var txt = c.st === "ok" || c.st === "bad" ? c.answer : (c.st === "cur" ? "?" : "·");
@@ -306,19 +327,20 @@
       for(var r = 0; r < m.rows.length; r++) for(var k = 0; k < m.cols.length; k++){ var c = cellAt(r, k); h += c ? cellHtml(c) : '<div class="mh-c"></div>'; }
       return h + "</div></div>";
     }
-    h += '<div class="mh-grid" style="grid-template-columns:minmax(58px,auto) repeat(' + m.cols.length + ',minmax(0,1fr))"><div></div>';
+    h += '<div class="mh-gwrap"><div class="mh-grid" style="grid-template-columns:minmax(58px,auto) repeat(' + m.cols.length + ',minmax(0,1fr))"><div></div>';
     m.cols.forEach(function(cn){ h += '<div class="mh-gh">' + esc(cn) + "</div>"; });
     m.rows.forEach(function(rn, r){
       h += '<div class="mh-rl">' + esc(rn) + "</div>";
       for(var k = 0; k < m.cols.length; k++){ var c = cellAt(r, k); h += c ? cellHtml(c) : '<div class="mh-c" style="visibility:hidden"></div>'; }
     });
-    return h + "</div></div>";
+    return h + "</div></div></div>";
   }
   function cellAt(r, k){ var m = G.mx; if(!m._idx){ m._idx = {}; m.cells.forEach(function(c){ m._idx[c.r + "," + c.c] = c; }); } return m._idx[r + "," + k]; }
   function render(){
     var e = shell(), c = G.cell;
-    var h = '<div class="mh-card">' + head() + '<div class="mh-body">' + matrixHtml();
+    var h = '<div class="mh-card play">' + head() + '<div class="mh-body">' + matrixHtml() + '<div class="mh-side">';
     h += '<div class="mh-q">' + (G.gain ? '<div class="mh-gain">' + esc(G.gain) + "</div>" : "") +
+      (c.head ? '<div class="mh-q-v" dir="auto">' + esc(c.head) + "</div>" : "") +
       (cfg.askBig ? "" : '<div class="mh-q-l">' + esc(cfg.askLabel ? cfg.askLabel(L()) : "") + "</div>") +
       '<div class="mh-q-t' + (cfg.askBig ? " big" : "") + '" dir="auto">' + esc(c.ask) + "</div>" +
       '<div class="mh-bar" role="img" aria-label="' + esc(t("left", { n: G.max })) + '"><i id="mhBar" style="width:100%"></i></div>' +
@@ -329,9 +351,12 @@
     } else {
       h += '<div class="mh-type"><input class="mh-in" type="text" inputmode="' + (cfg.numeric ? "numeric" : "text") + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + esc(t("ph")) + '" placeholder="' + esc(t("ph")) + '" dir="auto"><button type="button" data-a="type">' + esc(t("ok")) + "</button></div>";
     }
-    h += '<p class="mh-note">' + esc(t("legend")) + "</p></div></div>";
+    h += '<p class="mh-note">' + esc(t("legend")) + "</p></div></div></div>";
     e.innerHTML = h;
     var inp = e.querySelector(".mh-in"); if(inp) inp.focus();
+    // bei vielen Zeitformen auf schmalen Bildschirmen: gefragtes Feld in den sichtbaren Bereich schieben
+    var gw = e.querySelector(".mh-gwrap"), cu = gw && gw.querySelector(".mh-c.cur");
+    if(gw && cu && gw.scrollWidth > gw.clientWidth + 2){ var gr = gw.getBoundingClientRect(), cr = cu.getBoundingClientRect(); gw.scrollLeft += (cr.left + cr.width / 2) - (gr.left + gr.width / 2); }
   }
   function startTick(){
     stopTick();
