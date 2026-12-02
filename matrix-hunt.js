@@ -164,7 +164,7 @@
       ".mh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
       ".mh-title{font-family:Fredoka,Inter,sans-serif;font-size:19px;font-weight:600}.mh-title span{color:#F5A623}" +
       ".mh-x{width:44px;height:44px;border-radius:12px;border:2px solid #5B6F93;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;box-shadow:none}" +
-      ".mh-btns{display:flex;gap:6px}.mh-spk.off{color:#9AA8C2;border-color:#3B5683}.mh-x:focus-visible{outline:3px solid #F5A623;outline-offset:2px}" +
+      ".mh-tr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.mh-btns{display:flex;gap:6px}.mh-spk.off{color:#9AA8C2;border-color:#3B5683}.mh-x:focus-visible{outline:3px solid #F5A623;outline-offset:2px}" +
       ".mh-hearts{display:flex;gap:3px}.mh-hearts svg{fill:#E5484D}.mh-hearts .lost svg{fill:none;stroke:#7F93B5;stroke-width:2}" +
       ".mh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}" +
       ".mh-stat{background:#142B55;border-radius:12px;padding:6px 8px;text-align:center}.mh-stat small{display:block;font-size:11px;color:#C3D0E6;font-weight:600}" +
@@ -234,8 +234,9 @@
     return h + "</div>";
   }
   function head(){
-    return '<div class="mh-head"><div class="mh-top"><span class="mh-btns"><button type="button" class="mh-x" data-a="close" aria-label="' + esc(t("close")) + '">' + X + '</button>' + (cfg.say ? spkBtn() : "") + '</span>' +
-      '<div class="mh-title">' + esc(t("name")) + ' · <span>' + esc(cfg.title) + "</span></div>" + (G && G.playing ? hearts() : '<span></span>') + "</div>" +
+    // Titel links, rechts oben: (Herzen) · Vorlesen · Schließen – Kreuz immer ganz rechts
+    return '<div class="mh-head"><div class="mh-top"><div class="mh-title">' + esc(t("name")) + ' · <span>' + esc(cfg.title) + "</span></div>" +
+      '<span class="mh-tr">' + (G && G.playing ? hearts() : "") + '<span class="mh-btns">' + (cfg.say ? spkBtn() : "") + '<button type="button" class="mh-x" data-a="close" aria-label="' + esc(t("close")) + '">' + X + "</button></span></span></div>" +
       (G && G.playing ? '<div class="mh-stats"><div class="mh-stat"><small>' + esc(t("pts")) + '</small><b id="mhPts">' + num(G.pts) + '</b></div>' +
         '<div class="mh-stat mh-st-s"><small>' + esc(t("streak")) + "</small><b>" + FLAME + num(G.combo) + '</b></div>' +
         '<div class="mh-stat mh-st-r"><small>' + esc(t("rec")) + "</small><b>" + num(Math.max(rec(), G.pts)) + "</b></div></div>" : "") + "</div>";
