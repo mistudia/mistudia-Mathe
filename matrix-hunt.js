@@ -488,6 +488,10 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   }
   function close(){
     stopTick();
+    // 03.12.2026: beim Schließen auch das Vorlesen beenden (hier, in VocabBoss und im Fenster darüber)
+    try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+    try { if(typeof window.vbStopSpeech === "function") window.vbStopSpeech(); } catch(e){}
+    try { if(window.parent !== window && typeof window.parent.vbStopSpeech === "function") window.parent.vbStopSpeech(); } catch(e){}
     var wasPlaying = G && G.playing;
     G = null;
     if(el){ el.remove(); el = null; }
