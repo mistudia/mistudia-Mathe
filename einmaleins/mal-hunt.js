@@ -40,17 +40,27 @@
     var given = false;
     return { next: function(){
       if(given) return null; given = true;
-      var rows = [], cols = [], cells = [];
-      for(var i = 1; i <= 10; i++){ rows.push(String(i)); cols.push(String(i)); }
-      for(var a = 1; a <= 10; a++) for(var b = 1; b <= 10; b++){
+      var rows = [], cols = [], cells = [], sel = selRows();
+      for(var i = 1; i <= 10; i++){ cols.push(String(i)); }
+      sel.forEach(function(x){ rows.push(String(x)); });
+      // 03.12.2026: nur die gewählten Reihen (Startseite einmaleins/start.js) – Zeile = Reihe
+      sel.forEach(function(a, ri){ for(var b = 1; b <= 10; b++){
         var r = a * b, pool = [], add = function(x){ if(x > 0 && x !== r && pool.indexOf(x) < 0) pool.push(x); };
         add((a + 1) * b); add((a - 1) * b); add(a * (b + 1)); add(a * (b - 1)); add(r + 10); add(r - 10); add(r + 1); add(r - 1); add(r + 2);
         var w = SAY[ui()] || SAY.de;
         // 01.12.: erst die Aufgabe vorlesen („7 mal 8“), nach der Antwort nur das Ergebnis („56“)
-        cells.push({ r: a - 1, c: b - 1, ask: a + " × " + b + " = ?", answer: String(r), pool: pool.map(String), sayQ: a + " " + w[0] + " " + b, say: String(r) });
-      }
+        cells.push({ r: ri, c: b - 1, ask: a + " × " + b + " = ?", answer: String(r), pool: pool.map(String), sayQ: a + " " + w[0] + " " + b, say: String(r) });
+      } });
       return { name: mt("name"), rows: rows, cols: cols, cells: cells };
     } };
+  }
+  // 03.12.2026: Reihen-Auswahl + doppelte Antwortzeit (gesetzt von einmaleins/start.js)
+  function selRows(){ var r = null; try { r = window.EE_ROWS ? window.EE_ROWS() : null; } catch(e){} return (r && r.length) ? r.slice().sort(function(a, b){ return a - b; }) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; }
+  function doppelt(){ try { return localStorage.getItem("msEEDoppelt") === "1"; } catch(e){ return false; } }
+  function variant(){
+    var sel = selRows(), all = sel.length === 10, key = all ? "1-10" : "r" + sel.join("."), lab = all ? mt("lab") : mt("title") + " " + sel.join(", ");
+    if(doppelt()){ key += "-x2"; lab += " · ⏱ ×2"; }
+    return { key: key, label: lab };
   }
   var HKEY = "mhHist:mal";
   function hist(){ try { return JSON.parse(localStorage.getItem(HKEY) || "[]") || []; } catch(e){ return []; } }
@@ -96,7 +106,7 @@
   };
   var cfg = {
     app: "mal", ui: ui, title: "", compact: true, askBig: true, numeric: true,
-    variant: function(){ return { key: "1-10", label: mt("lab") }; },
+    variant: variant, timeFactor: function(){ return doppelt() ? 2 : 1; },
     newRound: source,
     check: function(i, a){ return String(i).replace(/\s+/g, "") === String(a); },
     onCorrect: function(){ try { if(window.msRichtig) window.msRichtig(); } catch(e){} },
@@ -105,6 +115,12 @@
   };
   function open(){ cfg.title = mt("title"); MatrixHunt.open(cfg); }
   window.malHuntOpen = open;
+  // 03.12.2026: für die Startseite (einmaleins/start.js): Rekord + Bestenliste der aktuellen Variante
+  window.malHuntInfo = function(){
+    var v = variant(), m = "choice"; try { m = localStorage.getItem("mhMode:mal") === "type" ? "type" : "choice"; } catch(e){}
+    var rec = 0; try { rec = parseInt(localStorage.getItem("mhRec:mal:" + v.key + ":" + m), 10) || 0; } catch(e){}
+    return { variant: v, mode: m, rec: rec, top: function(){ return Promise.resolve(board.top("global", { variant: v.key, mode: m })); } };
+  };
   function texts(){ var b = document.getElementById("mhMalEntry"); if(!b) return; b.querySelector("span").textContent = mt("play"); b.querySelector(".mh-entry-sub").textContent = mt("sub"); }
   function mount(){
     if(document.getElementById("mhMalEntry")) return;

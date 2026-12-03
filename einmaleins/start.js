@@ -1,0 +1,192 @@
+// ============================================================
+// einmaleins/start.js – 🆕 03.12.2026 (Wunsch Markus): Startseite statt Sofort-Countdown
+//  • Beim Öffnen (Kachel) läuft noch KEIN Countdown – erst eine Auswahl:
+//      Diplom-Test  ·  Matrix-Jagd (mal-hunt.js)
+//  • Reihen wählen (kleines Einmaleins, Malnehmen/Geteilt): mit einzelnen Reihen = Übung ohne Diplom
+//  • „Doppelte Zeit“ (zeit2.js) gilt für Test UND Jagd (Jagd: eigene Bestenliste „×2“)
+//  • Bestwerte gleich sichtbar: eigene Bestzeit (Diplom), eigener Jagd-Rekord, Top 5 der Jagd
+// Muss NACH zeit2.js und mal-hunt.js geladen werden (umhüllt neueAufgaben/modus/zeigeDiplom).
+// ============================================================
+(function(){
+  var TX = {
+    de: { h: "Wie möchtest du üben?", dip: "Diplom-Test", prac: "Üben (ohne Diplom)", dipGo: "Test starten", hunt: "Matrix-Jagd", huntSub: "Punkte, Herzen, Countdown – wie weit kommst du?", huntGo: "Jagd starten", rows: "Reihen", all: "Alle", rowsHint: "Mit einzelnen Reihen übst du ohne Diplom.", best: "Deine Bestzeit (Diplom): {t}", noBest: "Noch keine Bestzeit – hol dir das erste Diplom!", rec: "Dein Jagd-Rekord: {n} Punkte", top: "Bestenliste Matrix-Jagd", topLogin: "Mit einem VocabBoss-Konto (E-Mail) kommst du in die Bestenliste.", topEmpty: "Noch keine Einträge – sei die/der Erste!", back: "Übersicht", pracInfo: "Übung: Reihen {r} – {n} Aufgaben in {m} Minuten. Ein Diplom gibt es nur mit allen Reihen.", pracDone: "Alles richtig – super! Für das Diplom übe alle Reihen auf einmal.", you: "du" },
+    en: { h: "How do you want to practise?", dip: "Diploma test", prac: "Practice (no diploma)", dipGo: "Start test", hunt: "Matrix Hunt", huntSub: "Points, hearts, countdown – how far can you get?", huntGo: "Start hunt", rows: "Tables", all: "All", rowsHint: "With single tables you practise without a diploma.", best: "Your best time (diploma): {t}", noBest: "No best time yet – earn your first diploma!", rec: "Your hunt record: {n} points", top: "Matrix Hunt leaderboard", topLogin: "With a VocabBoss account (email) you get onto the leaderboard.", topEmpty: "No entries yet – be the first!", back: "Overview", pracInfo: "Practice: tables {r} – {n} tasks in {m} minutes. A diploma needs all tables.", pracDone: "All correct – great! For the diploma, practise all tables at once.", you: "you" },
+    es: { h: "¿Cómo quieres practicar?", dip: "Prueba de diploma", prac: "Practicar (sin diploma)", dipGo: "Empezar prueba", hunt: "Caza de la matriz", huntSub: "Puntos, corazones, cuenta atrás – ¿hasta dónde llegas?", huntGo: "Empezar la caza", rows: "Tablas", all: "Todas", rowsHint: "Con tablas sueltas practicas sin diploma.", best: "Tu mejor tiempo (diploma): {t}", noBest: "Aún no hay mejor tiempo: ¡consigue tu primer diploma!", rec: "Tu récord en la caza: {n} puntos", top: "Clasificación de la caza", topLogin: "Con una cuenta de VocabBoss (correo) entras en la clasificación.", topEmpty: "Aún no hay entradas: ¡sé el primero!", back: "Resumen", pracInfo: "Práctica: tablas {r} – {n} tareas en {m} minutos. El diploma solo con todas las tablas.", pracDone: "¡Todo correcto, genial! Para el diploma practica todas las tablas a la vez.", you: "tú" },
+    zh: { h: "你想怎么练习？", dip: "证书测试", prac: "练习（不发证书）", dipGo: "开始测试", hunt: "矩阵追击", huntSub: "分数、红心、倒计时——你能走多远？", huntGo: "开始追击", rows: "乘法表", all: "全部", rowsHint: "只练某几行时不发证书。", best: "你的最佳用时（证书）：{t}", noBest: "还没有最佳用时——去拿第一张证书吧！", rec: "你的追击纪录：{n} 分", top: "矩阵追击排行榜", topLogin: "用 VocabBoss 账号（邮箱）登录即可进入排行榜。", topEmpty: "还没有记录——来当第一名吧！", back: "概览", pracInfo: "练习：{r} 的乘法表——{n} 道题，{m} 分钟。只有练全部乘法表才发证书。", pracDone: "全部正确，太棒了！想拿证书就一起练全部乘法表。", you: "你" },
+    fr: { h: "Comment veux-tu t’entraîner ?", dip: "Test du diplôme", prac: "S’entraîner (sans diplôme)", dipGo: "Lancer le test", hunt: "Chasse à la matrice", huntSub: "Points, cœurs, compte à rebours – jusqu’où iras-tu ?", huntGo: "Lancer la chasse", rows: "Tables", all: "Toutes", rowsHint: "Avec quelques tables seulement, tu t’entraînes sans diplôme.", best: "Ton meilleur temps (diplôme) : {t}", noBest: "Pas encore de meilleur temps – décroche ton premier diplôme !", rec: "Ton record à la chasse : {n} points", top: "Classement de la chasse", topLogin: "Avec un compte VocabBoss (e-mail), tu entres dans le classement.", topEmpty: "Pas encore d’entrée – sois le premier !", back: "Vue d’ensemble", pracInfo: "Entraînement : tables {r} – {n} calculs en {m} minutes. Le diplôme seulement avec toutes les tables.", pracDone: "Tout est juste – bravo ! Pour le diplôme, entraîne-toi sur toutes les tables à la fois.", you: "toi" },
+    ru: { h: "Как будешь тренироваться?", dip: "Тест на диплом", prac: "Тренировка (без диплома)", dipGo: "Начать тест", hunt: "Охота по матрице", huntSub: "Очки, сердца, отсчёт – как далеко пройдёшь?", huntGo: "Начать охоту", rows: "Ряды", all: "Все", rowsHint: "С отдельными рядами тренировка идёт без диплома.", best: "Твоё лучшее время (диплом): {t}", noBest: "Лучшего времени пока нет – получи первый диплом!", rec: "Твой рекорд охоты: {n} очков", top: "Таблица лидеров охоты", topLogin: "С аккаунтом VocabBoss (e-mail) ты попадёшь в таблицу лидеров.", topEmpty: "Пока нет записей – будь первым!", back: "Обзор", pracInfo: "Тренировка: ряды {r} – {n} примеров за {m} мин. Диплом только со всеми рядами.", pracDone: "Всё верно – супер! Для диплома тренируй все ряды сразу.", you: "ты" },
+    ar: { h: "كيف تريد أن تتدرّب؟", dip: "اختبار الشهادة", prac: "تدريب (بدون شهادة)", dipGo: "ابدأ الاختبار", hunt: "مطاردة المصفوفة", huntSub: "نقاط وقلوب وعد تنازلي – إلى أي مدى ستصل؟", huntGo: "ابدأ المطاردة", rows: "الجداول", all: "الكل", rowsHint: "مع جداول مفردة تتدرّب بدون شهادة.", best: "أفضل وقت لك (الشهادة): {t}", noBest: "لا يوجد أفضل وقت بعد – احصل على شهادتك الأولى!", rec: "رقمك القياسي في المطاردة: {n} نقطة", top: "قائمة المتصدرين في المطاردة", topLogin: "بحساب VocabBoss (بريد إلكتروني) تدخل قائمة المتصدرين.", topEmpty: "لا توجد نتائج بعد – كن الأول!", back: "نظرة عامة", pracInfo: "تدريب: الجداول {r} – {n} مسألة في {m} دقائق. الشهادة فقط مع كل الجداول.", pracDone: "كل الإجابات صحيحة – رائع! للشهادة تدرّب على كل الجداول معًا.", you: "أنت" },
+    ja: { h: "どうやって練習する？", dip: "賞状テスト", prac: "練習（賞状なし）", dipGo: "テストを始める", hunt: "マトリックス・ハント", huntSub: "ポイント・ハート・カウントダウン――どこまで行ける？", huntGo: "ハントを始める", rows: "段", all: "すべて", rowsHint: "一部の段だけのときは賞状なしの練習になります。", best: "あなたのベストタイム（賞状）：{t}", noBest: "まだベストタイムはありません――最初の賞状をもらおう！", rec: "あなたのハント記録：{n} 点", top: "ハントのランキング", topLogin: "VocabBoss アカウント（メール）でランキングに入れます。", topEmpty: "まだ記録がありません――最初の一人になろう！", back: "一覧", pracInfo: "練習：{r} の段――{n} 問を {m} 分で。賞状はすべての段のときだけです。", pracDone: "全問正解、すごい！賞状がほしいときは全部の段をいっしょに練習しよう。", you: "あなた" },
+    pt: { h: "Como queres praticar?", dip: "Teste do diploma", prac: "Praticar (sem diploma)", dipGo: "Começar teste", hunt: "Caça à matriz", huntSub: "Pontos, corações, contagem decrescente – até onde chegas?", huntGo: "Começar caça", rows: "Tabuadas", all: "Todas", rowsHint: "Com tabuadas soltas praticas sem diploma.", best: "O teu melhor tempo (diploma): {t}", noBest: "Ainda sem melhor tempo – ganha o teu primeiro diploma!", rec: "O teu recorde na caça: {n} pontos", top: "Classificação da caça", topLogin: "Com uma conta VocabBoss (e-mail) entras na classificação.", topEmpty: "Ainda sem resultados – sê o primeiro!", back: "Resumo", pracInfo: "Prática: tabuadas {r} – {n} contas em {m} minutos. O diploma só com todas as tabuadas.", pracDone: "Tudo certo – fantástico! Para o diploma pratica todas as tabuadas de uma vez.", you: "tu" },
+    it: { h: "Come vuoi esercitarti?", dip: "Test del diploma", prac: "Esercizio (senza diploma)", dipGo: "Inizia il test", hunt: "Caccia alla matrice", huntSub: "Punti, cuori, conto alla rovescia – fin dove arrivi?", huntGo: "Inizia la caccia", rows: "Tabelline", all: "Tutte", rowsHint: "Con singole tabelline ti eserciti senza diploma.", best: "Il tuo tempo migliore (diploma): {t}", noBest: "Ancora nessun tempo migliore – prendi il tuo primo diploma!", rec: "Il tuo record nella caccia: {n} punti", top: "Classifica della caccia", topLogin: "Con un account VocabBoss (e-mail) entri in classifica.", topEmpty: "Ancora nessun risultato – sii il primo!", back: "Panoramica", pracInfo: "Esercizio: tabelline {r} – {n} esercizi in {m} minuti. Il diploma solo con tutte le tabelline.", pracDone: "Tutto giusto – super! Per il diploma esercitati con tutte le tabelline insieme.", you: "tu" }
+  };
+  function L(){ var l = (typeof aktivSprache !== "undefined" && aktivSprache) || "de"; return TX[l] ? l : "de"; }
+  function T(k, v){ var s = TX[L()][k] || TX.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var GROSS = !!window.MS_GROSS;
+  var sel = null;   // null = alle Reihen (Diplom), sonst z. B. [3, 7]
+  try { var r = JSON.parse(localStorage.getItem("msEERows") || "null"); if(Array.isArray(r) && r.length && r.length < 10) sel = r.map(Number).filter(function(x){ return x >= 1 && x <= 10; }); } catch(e){}
+  if(sel && !sel.length) sel = null;
+  window.EE_ROWS = function(){ return GROSS ? null : sel; };
+  function rowsOk(){ return !GROSS && (aktivModus === "mal" || aktivModus === "geteilt"); }
+  function practice(){ return rowsOk() && !!sel; }
+
+  var offen = true;   // Startseite sichtbar → keine Uhr
+  function halt(){
+    try { clearInterval(timerInterval); } catch(e){}
+    try { stoppeFragenTimer(); } catch(e){}
+    try { stoppeZuhoeren(); } catch(e){}
+    try { testAktiv = false; } catch(e){}
+  }
+
+  // Aufgaben für gewählte Reihen (nach dem Original + zeit2.js)
+  var origNeu = neueAufgaben;
+  neueAufgaben = function(){
+    origNeu.apply(this, arguments);
+    if(practice()){
+      var A = [];
+      sel.forEach(function(a){ for(var b = 1; b <= 10; b++){
+        if(aktivModus === "geteilt") A.push({ typ: "geteilt", x: a * b, y: a, ergebnis: b });
+        else if(Math.random() < 0.5) A.push({ typ: "mal", x: a, y: b, ergebnis: a * b });
+        else A.push({ typ: "mal", x: b, y: a, ergebnis: a * b });
+      } });
+      aufgaben = mische(A);
+      GESAMTZEIT = Math.max(60, Math.round(GESAMTZEIT * A.length / 45 / 10) * 10);
+      timerSekunden = GESAMTZEIT;
+      aktuellerIndex = 0; richtigCount = 0; falscheAufgaben = [];
+      try { aktualisiereTimerAnzeige(); renderAufgabe(); } catch(e){}
+      var an = document.getElementById("anleitung");
+      if(an) an.textContent = T("pracInfo", { r: sel.join(", "), n: A.length, m: Math.round(GESAMTZEIT / 60) });
+    }
+    if(offen) halt();
+  };
+  var origDiplom = zeigeDiplom;
+  zeigeDiplom = function(){
+    if(!practice()) return origDiplom.apply(this, arguments);
+    var msg = document.getElementById("ergebnisMsg");
+    if(msg){ msg.textContent = T("pracDone"); msg.className = "gut"; }
+  };
+  var origModus = modus;
+  modus = function(){ origModus.apply(this, arguments); zeige(); };
+
+  // ---------- Startseite ----------
+  var box = null;
+  function fmt(s){ s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function bestzeit(){
+    try { var o = JSON.parse(localStorage.getItem("msFS") || "null"); var z = o && o.zt && o.zt[(GROSS ? "ge-" : "ee-") + aktivModus]; return z > 0 ? z : 0; } catch(e){ return 0; }
+  }
+  function bauen(){
+    if(box) return;
+    box = document.createElement("section"); box.id = "eeStart"; box.className = "ee-start";
+    var main = document.querySelector("main"); if(!main) return;
+    main.insertBefore(box, main.firstChild);
+    var back = document.createElement("button"); back.type = "button"; back.id = "eeBackBtn"; back.className = "ee-back";
+    back.addEventListener("click", zeige);
+    var tb = document.querySelector(".toolbar-aktionen"); if(tb) tb.appendChild(back);
+  }
+  function render(){
+    if(!box) return;
+    var hunt = !GROSS && typeof window.malHuntOpen === "function";
+    var rowsHtml = "";
+    if(rowsOk()){
+      rowsHtml = '<div class="ee-rows"><div class="ee-rows-h">' + esc(T("rows")) + '</div><div class="ee-chips" role="group">' +
+        '<button type="button" class="ee-chip' + (!sel ? " on" : "") + '" data-r="all" aria-pressed="' + !sel + '">' + esc(T("all")) + "</button>";
+      for(var i = 1; i <= 10; i++){ var on = !sel || sel.indexOf(i) >= 0; rowsHtml += '<button type="button" class="ee-chip ee-n' + (on && sel ? " on" : "") + (!sel && i >= 2 ? " soft" : "") + '" data-r="' + i + '" aria-pressed="' + !!(sel && on) + '">' + i + "</button>"; }
+      rowsHtml += "</div>" + (sel ? '<p class="ee-hint">' + esc(T("rowsHint")) + "</p>" : "") + "</div>";
+    }
+    var bz = bestzeit();
+    var info = hunt ? window.malHuntInfo() : null;
+    box.innerHTML = '<h2 class="ee-h">' + esc(T("h")) + "</h2>" + rowsHtml + '<div class="ee-opt" id="eeOptHost"></div>' +
+      '<div class="ee-cards">' +
+        '<div class="ee-card"><h3>' + esc(practice() ? T("prac") : T("dip")) + '</h3><p id="eeDipSub"></p>' +
+          '<p class="ee-best">' + esc(practice() ? "" : (bz ? T("best", { t: fmt(bz) }) : T("noBest"))) + "</p>" +
+          '<button type="button" class="ee-go" data-a="test"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> ' + esc(T("dipGo")) + "</button></div>" +
+        (hunt ? '<div class="ee-card ee-hunt"><h3>' + esc(T("hunt")) + "</h3><p>" + esc(T("huntSub")) + '</p><p class="ee-best">' + esc(info.rec ? T("rec", { n: info.rec }) : "") + "</p>" +
+          '<button type="button" class="ee-go ee-go-h" data-a="hunt"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> ' + esc(T("huntGo")) + "</button>" +
+          '<div class="ee-top"><b>' + esc(T("top")) + ' · <span class="ee-top-v">' + esc(info.variant.label) + '</span></b><ol id="eeTop"><li class="ee-top-x">…</li></ol></div></div>' : "") +
+      "</div>";
+    // Text der Diplom-Karte = aktuelle Anleitung
+    var an = document.getElementById("anleitung"), ds = box.querySelector("#eeDipSub"); if(an && ds) ds.textContent = an.textContent;
+    // „Doppelte Zeit“ (zeit2.js) hier anzeigen
+    var z2 = document.querySelector(".ee2"), host = box.querySelector("#eeOptHost"); if(z2 && host) host.appendChild(z2);
+    box.querySelectorAll("[data-r]").forEach(function(b){ b.addEventListener("click", function(){ wahl(b.dataset.r); }); });
+    box.querySelector('[data-a="test"]').addEventListener("click", starteTest);
+    var hb = box.querySelector('[data-a="hunt"]'); if(hb) hb.addEventListener("click", function(){ window.malHuntOpen(); });
+    if(hunt) ladeTop(info);
+    var bb = document.getElementById("eeBackBtn"); if(bb) bb.textContent = "← " + T("back");
+  }
+  function ladeTop(info){
+    var ol = document.getElementById("eeTop"); if(!ol) return;
+    var put = function(h){ if(document.getElementById("eeTop") === ol) ol.innerHTML = h; };
+    var r; try { r = info.top(); } catch(e){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); return; }
+    Promise.resolve(r).then(function(list){
+      if(list === "login" || !list){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); return; }
+      if(!list.length){ put('<li class="ee-top-x">' + esc(T("topEmpty")) + "</li>"); return; }
+      put(list.slice(0, 5).map(function(x, i){ return '<li class="' + (x.me ? "me" : "") + '"><span>' + (x.rank || i + 1) + ".</span><span class=\"n\">" + esc(x.name) + (x.me ? " (" + esc(T("you")) + ")" : "") + "</span><b>" + esc(x.score) + "</b></li>"; }).join(""));
+    }, function(){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); });
+  }
+  function wahl(v){
+    if(v === "all") sel = null;
+    else {
+      var n = Number(v), cur = sel ? sel.slice() : [];
+      var i = cur.indexOf(n); if(i >= 0) cur.splice(i, 1); else cur.push(n);
+      cur.sort(function(a, b){ return a - b; });
+      sel = (cur.length === 0 || cur.length === 10) ? null : cur;
+    }
+    try { localStorage.setItem("msEERows", JSON.stringify(sel || [])); } catch(e){}
+    neueAufgaben();   // Anleitung/Zeit passend neu (Uhr bleibt aus, solange die Startseite offen ist)
+    render();
+  }
+  function zeige(){
+    offen = true; halt();
+    document.body.classList.add("ee-start-on");
+    render();
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch(e){}
+  }
+  function starteTest(){
+    offen = false;
+    document.body.classList.remove("ee-start-on");
+    neueAufgaben();
+    try { document.getElementById("aktuelleEingabe").focus(); } catch(e){}
+  }
+  // Sprache wechselt ohne Neuladen
+  var origSprache = sprache;
+  sprache = function(){ var r = origSprache.apply(this, arguments); if(offen) setTimeout(render, 0); var bb = document.getElementById("eeBackBtn"); if(bb) bb.textContent = "← " + T("back"); return r; };
+  // Jagd geschlossen → Rekord/Bestenliste neu
+  document.addEventListener("click", function(e){ if(offen && e.target && e.target.closest && e.target.closest(".mh-x, [data-a=\"close\"]")) setTimeout(render, 300); }, true);
+
+  var css = document.createElement("style");
+  css.textContent =
+    "body.ee-start-on .statusZeile,body.ee-start-on .progressBar,body.ee-start-on .fragenZeitZeile,body.ee-start-on #aufgabeBereich,body.ee-start-on .toolbar-aktionen," +
+    "body.ee-start-on #pauseHinweis,body.ee-start-on #anleitung,body.ee-start-on #mhMalEntry,body.ee-start-on #ergebnisMsg,body.ee-start-on #wiederholungBereich,body.ee-start-on #diplomAussenBereich{display:none!important}" +
+    "#mhMalEntry{display:none!important}.ee-start{display:none}body.ee-start-on .ee-start{display:block}" +
+    ".ee-start{max-width:820px;margin:10px auto 18px;padding:0 10px;box-sizing:border-box;font-family:system-ui,sans-serif;color:#1a2233}" +
+    ".ee-h{text-align:center;margin:4px 0 12px;font-size:24px}" +
+    ".ee-rows{text-align:center;margin:0 0 10px}.ee-rows-h{font-weight:800;margin-bottom:6px}" +
+    ".ee-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}" +
+    ".ee-chip{min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #b0b0b8;background:#fff;color:#1a2233;font:800 17px system-ui,sans-serif;cursor:pointer}" +
+    ".ee-chip.on{background:#1565c0;border-color:#1565c0;color:#fff}.ee-chip.soft{background:#e8f0fd;border-color:#8fb5f0}" +
+    ".ee-hint{margin:6px 0 0;font-size:14px;font-weight:600;color:#7c2d12}" +
+    ".ee-opt .ee2{margin:4px auto 12px}" +
+    ".ee-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}" +
+    ".ee-card{border:2px solid #b0b0b8;border-radius:18px;background:#fff;padding:16px;text-align:center;display:flex;flex-direction:column;gap:8px}" +
+    ".ee-card h3{margin:0;font-size:21px}.ee-card p{margin:0;font-size:15px;line-height:1.4;color:#334155}.ee-card .ee-best{font-weight:800;color:#14532d}.ee-card .ee-best:empty{display:none}" +
+    ".ee-hunt{border-color:#F5A623;background:#FFF8EA}" +
+    ".ee-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;margin-top:auto;padding:0 20px;border-radius:14px;border:0;background:#16a34a;color:#fff;font:800 19px system-ui,sans-serif;cursor:pointer}" +
+    ".ee-go-h{background:#0B1E3F}.ee-go-h svg{color:#F5A623}" +
+    ".ee-top{text-align:start;margin-top:6px;font-size:14px}.ee-top b{display:block;margin-bottom:4px}.ee-top-v{font-weight:600;color:#7c5a12}" +
+    ".ee-top ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}.ee-top li{display:flex;gap:8px;padding:4px 8px;border-radius:8px;background:#fff}" +
+    ".ee-top li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ee-top li.me{background:#dbeafe;font-weight:800}.ee-top li.ee-top-x{background:none;color:#475569}" +
+    ".ee-back{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid #b0b0b8;background:#fff;color:#1a2233;font:700 16px system-ui,sans-serif;cursor:pointer}" +
+    "body.nacht .ee-start,html.nacht .ee-start{color:#e6e9f0}body.nacht .ee-card{background:#1e2430;border-color:#4a5262}body.nacht .ee-card p{color:#c8d0de}" +
+    "body.nacht .ee-hunt{background:#2b2416;border-color:#a87a20}body.nacht .ee-chip{background:#1e2430;color:#fff;border-color:#4a5262}body.nacht .ee-chip.soft{background:#24324f;border-color:#4a6ea8}" +
+    "body.nacht .ee-chip.on{background:#1565c0;border-color:#5b9bf0}body.nacht .ee-top li{background:#141821}body.nacht .ee-top li.me{background:#1c2a48}body.nacht .ee-top li.ee-top-x{background:none;color:#b8bfcc}" +
+    "body.nacht .ee-card .ee-best{color:#86efac}body.nacht .ee-hint{color:#fdba74}body.nacht .ee-back{background:#1e2430;color:#fff;border-color:#4a5262}body.nacht .ee-top-v{color:#f5c56b}" +
+    "@media print{.ee-start,.ee-back{display:none!important}}";
+  document.head.appendChild(css);
+
+  function init(){ bauen(); zeige();
+    document.addEventListener("change", function(e){ if(e.target && e.target.id === "ee2Box") setTimeout(function(){ if(offen) render(); }, 30); }, true); }
+  // nach zeit2.js (baut seinen Schalter per setTimeout 0 ein)
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(init, 10); }); else setTimeout(init, 10);
+})();

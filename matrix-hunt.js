@@ -278,7 +278,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     e.innerHTML = '<div class="mh-card">' + head() + '<div class="mh-body">' +
       '<div class="mh-box" style="text-align:center"><div class="mh-q-l">' + esc(v.label) + "</div>" +
       '<div class="mh-q-t" style="margin:4px 0">' + esc(t("recIs", { n: num(rec()) })) + "</div>" +
-      '<p class="mh-note">' + esc(t("rules", { s: m === "type" ? 12 : 8 })) + "</p></div>" +
+      '<p class="mh-note">' + esc(t("rules", { s: (m === "type" ? 12 : 8) * tf() })) + "</p></div>" +
       '<div class="mh-chips" role="group"><button type="button" class="mh-chip' + (m === "choice" ? " on" : "") + '" data-a="mode" data-m="choice" aria-pressed="' + (m === "choice") + '">' + esc(t("choice")) + "</button>" +
       '<button type="button" class="mh-chip' + (m === "type" ? " on" : "") + '" data-a="mode" data-m="type" aria-pressed="' + (m === "type") + '">' + esc(t("type")) + "</button></div>" +
       '<button type="button" class="mh-btn" data-a="go" style="min-height:56px;font-size:19px">' + esc(t("go")) + " ▶</button>" +
@@ -301,9 +301,11 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     G.mx = m; G.order = shuffle(m.cells.slice()); G.pos = 0;
     return true;
   }
+  // 03.12.2026: cfg.timeFactor() (z. B. 2 = doppelte Antwortzeit, Einmaleins)
+  function tf(){ try { var f = cfg.timeFactor ? Number(cfg.timeFactor()) : 1; return f > 0 ? f : 1; } catch(e){ return 1; } }
   function limit(c){
-    if(G.mode !== "type") return 8;
-    return Math.min(30, 12 + Math.floor(String(c.answer).length / 10));
+    if(G.mode !== "type") return 8 * tf();
+    return Math.min(30, 12 + Math.floor(String(c.answer).length / 10)) * tf();
   }
   function ask(){
     if(G.pos >= G.order.length){ if(!nextMatrix()){ end(); return; } }

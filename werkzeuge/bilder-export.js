@@ -70,6 +70,8 @@ function slug(s){
     liste[k] = liste[k] || { bsp: [] }; liste[k].graph = f.replace(/\.png$/, ".webp");
   }
   await b.close();
+  // 🆕 03.12.2026: von Hand/regel-bilder.js ergänzte Übersichtsbilder („extra“) beim Neuerzeugen behalten
+  try { const alt = fs.readFileSync(path.join(__dirname, "..", "beispiel-bilder.js"), "utf8").match(/var MS_BB = (\{[\s\S]*\});/); if(alt){ const A = JSON.parse(alt[1]); Object.keys(A).forEach(k => { if(A[k].extra){ liste[k] = liste[k] || { bsp: [] }; liste[k].extra = A[k].extra; } }); } } catch(e){ console.warn("extra nicht übernommen", e.message); }
   fs.writeFileSync(path.join(__dirname, "..", "beispiel-bilder.js"),
     "// beispiel-bilder.js – automatisch erzeugt von werkzeuge/bilder-export.js (nicht von Hand ändern)\n" +
     "// Je Kachel: graph = Grundansicht des Koordinatensystems, bsp = Alltags-Zeichnungen (i = Nummer des Beispiels)\n" +
