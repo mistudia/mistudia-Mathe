@@ -1,11 +1,11 @@
 // ============================================================
 // 🆕 01.12.2026 – Matrix-Jagd (Wunsch Markus)
-// Spielmodus für Matrizen (Konjugation in VocabBoss, Einmaleins in der Mathe-App):
+// Spielmodus für Matrizen (Konjugation in vocabBoss, Einmaleins in der Mathe-App):
 // eine Zelle der Matrix leuchtet auf, man wählt aus 4 Vorschlägen oder tippt selbst.
-// Punkte genau wie Multiple Choice in VocabBoss (gameEngine.js):
+// Punkte genau wie Multiple Choice in vocabBoss (gameEngine.js):
 //   richtig = 1 + Zeitbonus (Rest > 7 s: 3, > 4 s: 2, > 2 s: 1) + Serie ÷ 2 (abgerundet) + ab 25er-Serie 5
 //   falsch / Zeit um = 1 Herz weg, Serie 0; 3 Herzen; 8 s je Frage (Tippen 12 s + 1 s je 10 Zeichen, max. 30 s)
-// Dieselbe Datei liegt in beiden Repos (VocabBoss /matrix-hunt.js, Mathe /matrix-hunt.js) – bei Änderungen beide pflegen.
+// Dieselbe Datei liegt in beiden Repos (vocabBoss /matrix-hunt.js, Mathe /matrix-hunt.js) – bei Änderungen beide pflegen.
 //
 // MatrixHunt.open(cfg) – cfg:
 //   app            "konj" | "mal"         (Schlüssel für Rekord und Bestenliste)
@@ -124,6 +124,23 @@
   Object.assign(TX.ja, {"spkOn": "読み上げオン – タップでオフ", "spkOff": "読み上げオフ – タップでオン", "best": "ランキング"});
   Object.assign(TX.pt, {"spkOn": "Leitura em voz alta ligada – toque para desligar", "spkOff": "Leitura em voz alta desligada – toque para ligar", "best": "Ranking"});
 Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per disattivarla", "spkOff": "La lettura ad alta voce è disattivata – tocca per attivarla", "best": "Classifica"});
+  // 05.12.2026 (Wunsch Markus): Pause mit Punktabzug (wie Multiple Choice im Standardwortschatz: −3), doppelte Zeit mit
+  // halben Punkten, Ende wenn alle Felder gefragt sind (mit Konfetti-Elefant, jubel.js)
+  var TX2 = {
+    de: { dbl: "Doppelte Zeit (½ Punkte)", pause: "Pause (−3 Punkte)", paused: "Pause – 3 Punkte abgezogen. Die Frage ist so lange verdeckt.", resume: "Weiter", allDone: "Alle Felder geschafft!", half: " · ½" },
+    en: { dbl: "Double time (½ points)", pause: "Pause (−3 points)", paused: "Paused – 3 points deducted. The question is hidden meanwhile.", resume: "Continue", allDone: "All cells done!", half: " · ½" },
+    es: { dbl: "Tiempo doble (½ puntos)", pause: "Pausa (−3 puntos)", paused: "Pausa – se restan 3 puntos. La pregunta queda oculta.", resume: "Seguir", allDone: "¡Todas las casillas hechas!", half: " · ½" },
+    zh: { dbl: "双倍时间（½ 分）", pause: "暂停（−3 分）", paused: "已暂停——扣 3 分。暂停期间题目被遮住。", resume: "继续", allDone: "所有格子都完成了！", half: " · ½" },
+    fr: { dbl: "Temps doublé (½ points)", pause: "Pause (−3 points)", paused: "Pause – 3 points retirés. La question est cachée pendant ce temps.", resume: "Continuer", allDone: "Toutes les cases faites !", half: " · ½" },
+    ru: { dbl: "Двойное время (½ очков)", pause: "Пауза (−3 очка)", paused: "Пауза – минус 3 очка. Вопрос пока скрыт.", resume: "Дальше", allDone: "Все клетки пройдены!", half: " · ½" },
+    ar: { dbl: "وقت مضاعف (½ النقاط)", pause: "إيقاف مؤقت (−3 نقاط)", paused: "إيقاف مؤقت – خُصمت 3 نقاط. السؤال مخفي خلال ذلك.", resume: "متابعة", allDone: "أنجزت كل الخانات!", half: " · ½" },
+    ja: { dbl: "時間2倍（ポイント½）", pause: "一時停止（−3ポイント）", paused: "一時停止中――3ポイント減点。問題はその間かくれています。", resume: "つづける", allDone: "全部のマスをクリア！", half: " · ½" },
+    pt: { dbl: "Tempo dobrado (½ pontos)", pause: "Pausa (−3 pontos)", paused: "Pausa – 3 pontos descontados. A pergunta fica escondida.", resume: "Continuar", allDone: "Todas as casas feitas!", half: " · ½" },
+    it: { dbl: "Tempo doppio (½ punti)", pause: "Pausa (−3 punti)", paused: "Pausa – 3 punti in meno. La domanda resta nascosta.", resume: "Continua", allDone: "Tutte le caselle fatte!", half: " · ½" }
+  };
+  Object.keys(TX2).forEach(function(l){ if(TX[l]) Object.keys(TX2[l]).forEach(function(k){ TX[l][k] = TX2[l][k]; }); });
+  var PAUSE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  var PLAY_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   var HEART = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 3 5 6.6 5c2.1 0 3.6 1.2 4.4 2.5C11.8 6.2 13.3 5 15.4 5 19 5 21.1 8.6 19.6 11.9 17.5 16.4 12 21 12 21z"/></svg>';
   var FLAME = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>';
   var SPK_ON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
@@ -171,7 +188,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       });
     } catch(e){}
   }
-  function recKey(){ return "mhRec:" + cfg.app + ":" + cfg.variant().key + ":" + mode(); }
+  function recKey(){ return "mhRec:" + cfg.app + ":" + cfg.variant().key + ":" + mode() + (tf() >= 2 ? ":d" : ""); }   // doppelte Zeit (eigener Schalter oder Einmaleins-Einstellung): eigener Rekord, halbe Punkte
   function rec(){ try { return parseInt(localStorage.getItem(recKey()), 10) || 0; } catch(e){ return 0; } }
 
   function css(){
@@ -231,13 +248,15 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       ".mh-ov.night .mh-rl{color:#EEF2FF}.mh-ov.night .mh-c{background:#1F2A3D;color:#AEB9CF}.mh-ov.night .mh-c.ok{background:#173D27;color:#A8F0C1}.mh-ov.night .mh-c.bad{background:#4A1D22;color:#FFC2C6}.mh-ov.night .mh-c.cur{background:#4A3510;color:#FFD98A}" +
       ".mh-ov.night .mh-opt,.mh-ov.night .mh-chip,.mh-ov.night .mh-type input,.mh-ov.night .mh-btn.sec{background:#141C2F;color:#EEF2FF;border-color:#9CC3FF}.mh-ov.night .mh-chip.on{background:#1E6FE8;color:#fff}" +
       ".mh-ov.night .mh-bar{background:#26344C}.mh-ov.night .mh-lb-row.me{background:#4A3510;color:#FFE9B8}.mh-ov.night .mh-fb{background:#4A1D22;color:#FFC2C6}" +
-      "html.mh-open .vb-zl,html.mh-open .ms-zl,html.mh-open .ms-home-btn{display:none!important}" +
+      "html.mh-open .ms-home-btn{display:none!important}" +
+      "@media (min-width:421px){.mh-ov{padding-right:58px}}" +
+      ".mh-pause.on{color:#F5C54A}.mh-paused{text-align:center;border-color:#F5A623}.mh-paused .mh-btn{display:inline-flex;align-items:center;gap:6px;justify-content:center}" +
       "@media (max-width:420px){.mh-ov{padding:0}.mh-card,.mh-card.play{border-radius:0;min-height:100vh;min-height:100dvh}.mh-opt{font-size:17px}.mh-grid{font-size:11.5px}.mh-q-v{font-size:32px}" +
         ".mh-gwrap .mh-grid{gap:3px;font-size:10.5px}.mh-gwrap .mh-gh{font-size:9.5px;overflow-wrap:break-word;hyphens:auto}.mh-gwrap .mh-c{padding:5px 2px;border-radius:6px}.mh-gwrap .mh-rl{font-size:11px}}" +
       "@media (prefers-reduced-motion:no-preference){.mh-gain{animation:mhPop .9s ease-out forwards}@keyframes mhPop{0%{transform:translateY(6px);opacity:0}20%{transform:none;opacity:1}80%{opacity:1}100%{opacity:0}}}";
     document.head.appendChild(s);
   }
-  // auch im Fenster darüber (Konjugation läuft in VocabBoss in einem iframe – dort liegt die Zoomleiste der Hauptseite)
+  // auch im Fenster darüber (Konjugation läuft in vocabBoss in einem iframe – dort liegt die Zoomleiste der Hauptseite)
   function openFlag(on){
     document.documentElement.classList.toggle("mh-open", on);
     try { if(window.parent !== window && window.parent.document) window.parent.document.documentElement.classList.toggle("mh-open", on); } catch(e){}
@@ -265,7 +284,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   function head(){
     // Titel links, rechts oben: (Herzen) · Vorlesen · Schließen – Kreuz immer ganz rechts
     return '<div class="mh-head"><div class="mh-top"><div class="mh-title">' + esc(t("name")) + ' · <span>' + esc(cfg.title) + "</span></div>" +
-      '<span class="mh-tr">' + (G && G.playing ? hearts() : "") + '<span class="mh-btns">' + (cfg.say ? spkBtn() : "") + '<button type="button" class="mh-x" data-a="close" aria-label="' + esc(t("close")) + '">' + X + "</button></span></span></div>" +
+      '<span class="mh-tr">' + (G && G.playing ? hearts() : "") + '<span class="mh-btns">' + (G && G.playing ? '<button type="button" class="mh-x mh-pause' + (G.paused ? " on" : "") + '" data-a="pause" title="' + esc(G.paused ? t("resume") : t("pause")) + '" aria-label="' + esc(G.paused ? t("resume") : t("pause")) + '" aria-pressed="' + !!G.paused + '">' + (G.paused ? PLAY_SVG : PAUSE_SVG) + "</button>" : "") + (cfg.say ? spkBtn() : "") + '<button type="button" class="mh-x" data-a="close" aria-label="' + esc(t("close")) + '">' + X + "</button></span></span></div>" +
       (G && G.playing ? '<div class="mh-stats"><div class="mh-stat"><small>' + esc(t("pts")) + '</small><b id="mhPts">' + num(G.pts) + '</b></div>' +
         '<div class="mh-stat mh-st-s"><small>' + esc(t("streak")) + "</small><b>" + FLAME + num(G.combo) + '</b></div>' +
         '<div class="mh-stat mh-st-r"><small>' + esc(t("rec")) + "</small><b>" + num(Math.max(rec(), G.pts)) + "</b></div></div>" : "") + "</div>";
@@ -281,6 +300,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       '<p class="mh-note">' + esc(t("rules", { s: (m === "type" ? 12 : 8) * tf() })) + "</p></div>" +
       '<div class="mh-chips" role="group"><button type="button" class="mh-chip' + (m === "choice" ? " on" : "") + '" data-a="mode" data-m="choice" aria-pressed="' + (m === "choice") + '">' + esc(t("choice")) + "</button>" +
       '<button type="button" class="mh-chip' + (m === "type" ? " on" : "") + '" data-a="mode" data-m="type" aria-pressed="' + (m === "type") + '">' + esc(t("type")) + "</button></div>" +
+      (dblOk() ? '<div class="mh-chips" role="group"><button type="button" class="mh-chip' + (dbl() ? " on" : "") + '" data-a="dbl" aria-pressed="' + dbl() + '">⏱ ' + esc(t("dbl")) + "</button></div>" : "") +
       '<button type="button" class="mh-btn" data-a="go" style="min-height:56px;font-size:19px">' + esc(t("go")) + " ▶</button>" +
       '<p class="mh-note">' + esc(t("legend")) + "</p>" +
       // 🆕 01.12.2026: Bestenliste schon vor dem Spiel
@@ -290,7 +310,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   }
   function begin(weak){
     var src = cfg.newRound(!!weak);
-    G = { src: src, weak: !!weak, mode: mode(), pts: 0, combo: 0, best: 0, right: 0, lives: 3, playing: true, mx: null, order: [], pos: 0, cell: null, lock: false, sent: 0 };
+    G = { src: src, weak: !!weak, mode: mode(), dbl: tf() >= 2, paused: false, complete: false, pts: 0, combo: 0, best: 0, right: 0, lives: 3, playing: true, mx: null, order: [], pos: 0, cell: null, lock: false, sent: 0 };
     if(!nextMatrix()){ G = null; startScreen(); var e = el.querySelector(".mh-note"); if(e) e.textContent = t("none"); return; }
     ask();
   }
@@ -302,13 +322,15 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     return true;
   }
   // 03.12.2026: cfg.timeFactor() (z. B. 2 = doppelte Antwortzeit, Einmaleins)
-  function tf(){ try { var f = cfg.timeFactor ? Number(cfg.timeFactor()) : 1; return f > 0 ? f : 1; } catch(e){ return 1; } }
+  function dblOk(){ return !cfg.timeFactor; }   // Spiele mit eigener Zeit-Einstellung (Einmaleins) zeigen den Schalter nicht
+  function dbl(){ if(!dblOk()) return false; try { return localStorage.getItem("mhDbl:" + cfg.app) === "1"; } catch(e){ return false; } }
+  function tf(){ var b = 1; try { var f = cfg.timeFactor ? Number(cfg.timeFactor()) : 1; b = f > 0 ? f : 1; } catch(e){} return b * (dbl() ? 2 : 1); }
   function limit(c){
     if(G.mode !== "type") return 8 * tf();
     return Math.min(30, 12 + Math.floor(String(c.answer).length / 10)) * tf();
   }
   function ask(){
-    if(G.pos >= G.order.length){ if(!nextMatrix()){ end(); return; } }
+    if(G.pos >= G.order.length){ if(!nextMatrix()){ G.complete = true; end(); return; } }
     var c = G.order[G.pos];
     G.cell = c; c.st = "cur"; G.lock = false;
     G.max = limit(c); G.t0 = now(); G.fb = "";
@@ -327,7 +349,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     if(c.sayQ && spkOn() && cfg.say) sayAsk(c);
   }
   function cellHtml(c){
-    var txt = c.st === "ok" || c.st === "bad" ? c.answer : (c.st === "cur" ? "?" : "·");
+    var txt = c.st === "ok" || c.st === "bad" ? c.answer : (c.st === "cur" ? "?" : "");   // 05.12.: leere Felder ohne Punkt
     return '<div class="mh-c ' + c.st + '">' + (cfg.compact ? "" : esc(txt)) + "</div>";
   }
   function matrixHtml(){
@@ -349,6 +371,12 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   function cellAt(r, k){ var m = G.mx; if(!m._idx){ m._idx = {}; m.cells.forEach(function(c){ m._idx[c.r + "," + c.c] = c; }); } return m._idx[r + "," + k]; }
   function render(){
     var e = shell(), c = G.cell;
+    if(G.paused){
+      e.innerHTML = '<div class="mh-card play">' + head() + '<div class="mh-body">' + matrixHtml() + '<div class="mh-side"><div class="mh-q mh-paused"><div class="mh-q-t">' + esc(t("paused")) + '</div>' +
+        '<button type="button" class="mh-btn" data-a="pause" style="margin-top:12px">' + PLAY_SVG + " " + esc(t("resume")) + "</button></div></div></div></div>";
+      var rb = e.querySelector('.mh-q [data-a="pause"]'); if(rb) rb.focus();
+      return;
+    }
     var h = '<div class="mh-card play">' + head() + '<div class="mh-body">' + matrixHtml() + '<div class="mh-side">';
     h += '<div class="mh-q">' + (G.gain ? '<div class="mh-gain">' + esc(G.gain) + "</div>" : "") +
       (c.head ? '<div class="mh-q-v" dir="auto">' + esc(c.head) + "</div>" : "") +
@@ -372,7 +400,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   function startTick(){
     stopTick();
     tick = setInterval(function(){
-      if(!G || !G.playing || G.lock) return;
+      if(!G || !G.playing || G.lock || G.paused) return;
       var left = G.max - (now() - G.t0) / 1000;
       var bar = document.getElementById("mhBar"), lt = document.getElementById("mhLeft");
       if(bar){ bar.style.width = Math.max(0, left / G.max * 100) + "%"; bar.classList.toggle("low", left < 2.5); }
@@ -390,8 +418,9 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       var bonus = left > 7 ? 3 : left > 4 ? 2 : left > 2 ? 1 : 0;
       G.combo++; G.best = Math.max(G.best, G.combo);
       var cb = Math.floor(G.combo / 2), mega = G.combo >= 25 ? 5 : 0, p = 1 + bonus + cb + mega;
+      if(G.dbl) p = Math.ceil(p / 2);   // doppelte Zeit = halbe Punkte
       G.pts += p; G.right++;
-      G.gain = t("gain", { p: p, z: bonus, s: cb }) + (mega ? t("mega") : "");
+      G.gain = t("gain", { p: p, z: bonus, s: cb }) + (mega ? t("mega") : "") + (G.dbl ? t("half") : "");
       c.st = "ok"; G.fb = "";
       if(cfg.onCorrect) try { cfg.onCorrect(1); } catch(e){}
     } else {
@@ -415,6 +444,21 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       ask();
     }, wait);
   }
+  function togglePause(){
+    if(!G || !G.playing) return;
+    if(!G.paused){
+      if(G.lock) return;
+      G.paused = true; G.pauseLeft = G.max - (now() - G.t0) / 1000;
+      stopTick();
+      G.pts = Math.max(0, G.pts - 3);   // wie Pause im Standardwortschatz (game.js)
+      try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+      render();
+    } else {
+      G.paused = false;
+      G.t0 = now() - (G.max - G.pauseLeft) * 1000;
+      render(); startTick();
+    }
+  }
   function submitType(){ var i = el && el.querySelector(".mh-in"); if(i && String(i.value).trim()) answer(i.value, false); }
 
   // ---------- Ende ----------
@@ -423,13 +467,13 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     if(!G) return;
     G.playing = false;
     var old = rec(), isRec = !G.weak && G.pts > old;
-    // 02.12.2026: längste Serie über alle Runden (VocabBoss: Sammel-Elefant „Matrix-Jäger“ ab 25)
+    // 02.12.2026: längste Serie über alle Runden (vocabBoss: Sammel-Elefant „Matrix-Jäger“ ab 25)
     try { if(G.best > (parseInt(localStorage.getItem("mhBestStreak"), 10) || 0)) localStorage.setItem("mhBestStreak", String(G.best)); } catch(e){}
     if(isRec) try { localStorage.setItem(recKey(), String(G.pts)); } catch(e){}
     var v = cfg.variant(), wk = cfg.weakCount ? cfg.weakCount() : 0;
     var h = '<div class="mh-card"><div class="mh-end-h"><small>' + esc(t("over") + " · " + v.label) + "</small>" +
       '<div class="mh-big">' + num(G.pts) + " <span>" + esc(t("pts")) + "</span></div>" +
-      '<div class="mh-badges">' + (isRec ? '<span class="gold">' + esc(t("newRec")) + "</span>" : "") + "<span>" + esc(t("sum", { c: num(G.right), s: num(G.best) })) + "</span></div></div>" +
+      '<div class="mh-badges">' + (G.complete ? '<span class="gold">★ ' + esc(t("allDone")) + "</span>" : "") + (isRec ? '<span class="gold">' + esc(t("newRec")) + "</span>" : "") + "<span>" + esc(t("sum", { c: num(G.right), s: num(G.best) })) + "</span></div></div>" +
       '<div class="mh-body"><div class="mh-acts">' +
       (wk ? '<button type="button" class="mh-btn red" data-a="weak">' + esc(t("weak", { n: wk })) + "</button>" : "") +
       '<div class="mh-acts2"><button type="button" class="mh-btn teal" data-a="again">' + esc(t("again")) + '</button><button type="button" class="mh-btn sec" data-a="close">' + esc(t("other")) + "</button></div></div>";
@@ -437,6 +481,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     if(cfg.endHtml) try { h += cfg.endHtml(); } catch(e){}
     h += "</div></div>";
     var e = shell(); e.innerHTML = h; e.scrollTop = 0;
+    if(G.complete) jubel();
     var a = e.querySelector('[data-a="again"]'); if(a) a.focus();
     // Abgleich erst nach dem Eintragen in den Verlauf (board.submit schreibt mhHist)
     setTimeout(syncPush, 1500);
@@ -481,6 +526,8 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       if(!on) try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
       b.outerHTML = spkBtn(); return;
     }
+    if(a === "dbl"){ try { localStorage.setItem("mhDbl:" + cfg.app, dbl() ? "0" : "1"); } catch(e){} return startScreen(); }
+    if(a === "pause") return togglePause();
     if(a === "go") return begin(false);
     if(a === "again") return begin(G && G.weak);
     if(a === "weak") return begin(true);
@@ -488,9 +535,15 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     if(a === "type") return submitType();
     if(a === "scope") return loadBoard(b.dataset.s);
   }
+  // Konfetti-Elefant (jubel.js; wird bei Bedarf nachgeladen)
+  function jubel(){
+    function go(){ try { window.vbJubel({ img: cfg.jubelImg }); } catch(e){} }
+    if(window.vbJubel) return go();
+    var sc = document.createElement("script"); sc.src = "/jubel.js?v=20261205a"; sc.onload = go; document.head.appendChild(sc);
+  }
   function close(){
     stopTick();
-    // 03.12.2026: beim Schließen auch das Vorlesen beenden (hier, in VocabBoss und im Fenster darüber)
+    // 03.12.2026: beim Schließen auch das Vorlesen beenden (hier, in vocabBoss und im Fenster darüber)
     try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
     try { if(typeof window.vbStopSpeech === "function") window.vbStopSpeech(); } catch(e){}
     try { if(window.parent !== window && typeof window.parent.vbStopSpeech === "function") window.parent.vbStopSpeech(); } catch(e){}
