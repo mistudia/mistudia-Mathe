@@ -21,18 +21,24 @@
       "@media (max-width:520px){.vb-jubel{width:120px;right:10px;bottom:10px}}";
     (document.head || document.documentElement).appendChild(s);
   }
+  // 06.12.2026: Konfetti kommt aus der Rüsselspitze (Bild 240×240: Spitze bei ca. 29 % / 31 %) und fliegt nach oben/außen.
+  // Position erst nach der Einflug-Animation messen (vorher ist das Bild verschoben und verkleinert).
   function burst(img){
-    var r = img.getBoundingClientRect(), rtl = !!img.closest("[dir=rtl]") || document.documentElement.dir === "rtl";
-    var x0 = rtl ? r.right - 20 : r.left + 20, y0 = r.top + r.height * 0.3;
-    for(var i = 0; i < 34; i++){
+    var r = img.getBoundingClientRect(); if(!r.width) return;
+    var rtl = !!img.closest("[dir=rtl]") || document.documentElement.dir === "rtl";
+    var x0 = rtl ? r.right - r.width * 0.29 : r.left + r.width * 0.29, y0 = r.top + r.height * 0.31;
+    for(var i = 0; i < 30; i++){
       var k = document.createElement("div"); k.className = "vb-konf";
-      k.style.left = x0 + "px"; k.style.top = y0 + "px";
+      k.style.left = (x0 - 4) + "px"; k.style.top = (y0 - 4) + "px";
       k.style.background = "hsl(" + Math.floor(Math.random() * 360) + ",95%,55%)";
       if(Math.random() < 0.4){ k.style.borderRadius = "2px"; k.style.width = "6px"; k.style.height = "12px"; }
       document.body.appendChild(k);
-      var dx = (rtl ? 1 : -1) * (110 + Math.random() * 260), dy = Math.random() * 200 - 120;
-      try { k.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 }, { transform: "translate(" + dx + "px," + (dy + 120) + "px) rotate(" + (Math.random() * 540) + "deg)", opacity: 0 }], { duration: 1200 + Math.random() * 600, easing: "cubic-bezier(.2,.6,.4,1)" }); } catch(e){}
-      (function(n){ setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); }, 1900); })(k);
+      var dx = (rtl ? 1 : -1) * (50 + Math.random() * 190), up = 40 + Math.random() * 110, rot = Math.random() * 540;
+      try { k.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 },
+        { transform: "translate(" + (dx * 0.35) + "px," + (-up) + "px) rotate(" + (rot / 3) + "deg)", opacity: 1, offset: 0.3, easing: "ease-in" },
+        { transform: "translate(" + dx + "px," + (-up + 170 + Math.random() * 110) + "px) rotate(" + rot + "deg)", opacity: 0 }],
+        { duration: 1200 + Math.random() * 400, easing: "linear", fill: "forwards" }); } catch(e){}
+      (function(n){ setTimeout(function(){ if(n.parentNode) n.parentNode.removeChild(n); }, 2000); })(k);
     }
   }
   window.vbJubel = function(o){
@@ -44,8 +50,8 @@
     img.src = o.img || "/assets/jubelelefant-s.webp";
     document.body.appendChild(img);
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var iv = reduce ? 0 : setInterval(function(){ burst(img); }, 320);
-    if(!reduce) setTimeout(function(){ burst(img); }, 250);
+    var iv = 0;
+    if(!reduce) setTimeout(function(){ burst(img); iv = setInterval(function(){ burst(img); }, 340); }, 650);
     setTimeout(function(){
       clearInterval(iv); img.classList.add("out");
       setTimeout(function(){ if(img.parentNode) img.parentNode.removeChild(img); busy = false; }, 420);

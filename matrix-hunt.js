@@ -563,7 +563,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   function jubel(){
     function go(){ try { window.vbJubel({ img: cfg.jubelImg }); } catch(e){} }
     if(window.vbJubel) return go();
-    var sc = document.createElement("script"); sc.src = "/jubel.js?v=20261205a"; sc.onload = go; document.head.appendChild(sc);
+    var sc = document.createElement("script"); sc.src = "/jubel.js?v=20261206zv1"; sc.onload = go; document.head.appendChild(sc);
   }
   function close(){
     stopTick();
