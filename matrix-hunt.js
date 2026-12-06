@@ -123,6 +123,17 @@
   Object.assign(TX.ar, {"spkOn": "القراءة بصوت عالٍ مفعّلة – اضغط للإيقاف", "spkOff": "القراءة بصوت عالٍ متوقفة – اضغط للتشغيل", "best": "قائمة المتصدرين"});
   Object.assign(TX.ja, {"spkOn": "読み上げオン – タップでオフ", "spkOff": "読み上げオフ – タップでオン", "best": "ランキング"});
   Object.assign(TX.pt, {"spkOn": "Leitura em voz alta ligada – toque para desligar", "spkOff": "Leitura em voz alta desligada – toque para ligar", "best": "Ranking"});
+// 06.12.2026: Vorlesen in drei Stufen (Aus · Nur Aufgabe · Aufgabe + Lösung)
+Object.assign(TX.de, {"spkL": "Vorlesen", "spkX": "Aus", "spkQ": "Nur Aufgabe", "spkB": "Aufgabe + Lösung"});
+Object.assign(TX.en, {"spkL": "Read aloud", "spkX": "Off", "spkQ": "Task only", "spkB": "Task + answer"});
+Object.assign(TX.es, {"spkL": "Leer en voz alta", "spkX": "No", "spkQ": "Solo la tarea", "spkB": "Tarea + solución"});
+Object.assign(TX.zh, {"spkL": "朗读", "spkX": "关", "spkQ": "只读题目", "spkB": "题目 + 答案"});
+Object.assign(TX.fr, {"spkL": "Lire à voix haute", "spkX": "Non", "spkQ": "Seulement la consigne", "spkB": "Consigne + solution"});
+Object.assign(TX.ru, {"spkL": "Озвучка", "spkX": "Выкл.", "spkQ": "Только задание", "spkB": "Задание + ответ"});
+Object.assign(TX.ar, {"spkL": "القراءة بصوت", "spkX": "إيقاف", "spkQ": "المهمة فقط", "spkB": "المهمة + الحل"});
+Object.assign(TX.ja, {"spkL": "読み上げ", "spkX": "オフ", "spkQ": "問題だけ", "spkB": "問題＋答え"});
+Object.assign(TX.pt, {"spkL": "Ler em voz alta", "spkX": "Não", "spkQ": "Só a tarefa", "spkB": "Tarefa + solução"});
+Object.assign(TX.it, {"spkL": "Leggi ad alta voce", "spkX": "Off", "spkQ": "Solo il compito", "spkB": "Compito + soluzione"});
 Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per disattivarla", "spkOff": "La lettura ad alta voce è disattivata – tocca per attivarla", "best": "Classifica"});
   // 05.12.2026 (Wunsch Markus): Pause mit Punktabzug (wie Multiple Choice im Standardwortschatz: −3), doppelte Zeit mit
   // halben Punkten, Ende wenn alle Felder gefragt sind (mit Konfetti-Elefant, jubel.js)
@@ -158,9 +169,20 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   function setMode(m){ try { localStorage.setItem("mhMode:" + cfg.app, m); } catch(e){} }
   // 🆕 01.12.2026: Vorlesen der richtigen Lösung (an/aus je Spiel auf diesem Gerät) und Fehlerton
   function spkOn(){ try { return localStorage.getItem("mhSpeak:" + cfg.app) !== "0"; } catch(e){ return true; } }
-  function spkBtn(){ var on = spkOn(), tl = esc(t(on ? "spkOn" : "spkOff")); return '<button type="button" class="mh-x mh-spk' + (on ? "" : " off") + '" data-a="spk" aria-pressed="' + on + '" title="' + tl + '" aria-label="' + tl + '">' + (on ? SPK_ON : SPK_OFF) + "</button>"; }
+  // 06.12.2026: drei Stufen – "both" (Aufgabe + Lösung, Standard), "q" (nur Aufgabe), aus = mhSpeak "0"
+  function spkMode(){ if(!spkOn()) return "off"; try { return localStorage.getItem("mhSpeakMode:" + cfg.app) === "q" ? "q" : "both"; } catch(e){ return "both"; } }
+  function spkBtn(){
+    var m = spkMode(), o = function(v, k){ return '<option value="' + v + '"' + (m === v ? " selected" : "") + ">" + esc(t(k)) + "</option>"; };
+    return '<label class="mh-x mh-spk mh-spksel' + (m === "off" ? " off" : "") + '" title="' + esc(t("spkL")) + '">' + (m === "off" ? SPK_OFF : SPK_ON) +
+      '<select data-spk="1" aria-label="' + esc(t("spkL")) + '">' + o("off", "spkX") + (cfg.sayQAny === false ? "" : o("q", "spkQ")) + o("both", "spkB") + "</select></label>";
+  }
+  function spkSet(m){
+    try { localStorage.setItem("mhSpeak:" + cfg.app, m === "off" ? "0" : "1"); if(m !== "off") localStorage.setItem("mhSpeakMode:" + cfg.app, m); } catch(e){}
+    if(m === "off") try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
+    var w = el && el.querySelector(".mh-spksel"); if(w) w.outerHTML = spkBtn();
+  }
   function sayRight(c){
-    if(!spkOn() || !cfg.say) return;
+    if(spkMode() !== "both" || !cfg.say) return;
     try { if(window.speechSynthesis) speechSynthesis.cancel(); } catch(e){}
     try { cfg.say(c.say || c.answer, c); } catch(e){}
   }
@@ -208,6 +230,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       ".mh-head{background:#0B1E3F;color:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:10px}" +
       ".mh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}" +
       ".mh-title{font-family:Fredoka,Inter,sans-serif;font-size:19px;font-weight:600}.mh-title span{color:#F5A623}" +
+      ".mh-spksel{width:auto!important;gap:4px;padding:0 4px 0 8px!important}.mh-spksel select{border:0!important;background:transparent!important;color:#fff!important;font:600 13px Inter,system-ui,sans-serif!important;cursor:pointer;max-width:130px;outline:none;box-shadow:none!important;padding:2px 0!important;margin:0!important;height:auto!important;min-height:0!important;width:auto!important;-webkit-appearance:menulist;appearance:auto}.mh-spksel select option{color:#14213d;background:#fff}" +
       ".mh-x{width:44px;height:44px;border-radius:12px;border:2px solid #5B6F93;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;box-shadow:none}" +
       ".mh-tr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.mh-btns{display:flex;gap:6px}.mh-spk.off{color:#9AA8C2;border-color:#3B5683}.mh-x:focus-visible{outline:3px solid #F5A623;outline-offset:2px}" +
       ".mh-hearts{display:flex;gap:3px}.mh-hearts svg{fill:#E5484D}.mh-hearts .lost svg{fill:none;stroke:#7F93B5;stroke-width:2}" +
@@ -269,6 +292,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
       document.body.appendChild(el);
       openFlag(true);   // Zoomleiste/Haus-Knopf ausblenden, solange offen
       el.addEventListener("click", onClick);
+      el.addEventListener("change", function(e){ if(e.target && e.target.matches && e.target.matches("select[data-spk]")){ spkSet(e.target.value); try { e.target.blur(); } catch(x){} } });
       el.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target.classList.contains("mh-in")){ e.preventDefault(); submitType(); } if(e.key === "Escape") close(); });
     }
     el.classList.toggle("night", !!(cfg.night && cfg.night()));
