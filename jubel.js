@@ -4,7 +4,7 @@
 // Deklinationstrainer (ganze Tabelle richtig), Matrix-Jagd (ganze Matrix geschafft),
 // Mathe-App. Aufruf: window.vbJubel({ ms: 3500, img: "/assets/jubelelefant-s.webp" }).
 // Respektiert prefers-reduced-motion (dann nur der Elefant, kein Konfetti).
-// Dieselbe Datei liegt auch im Mathe-Repo (/jubel.js) – bei Änderungen beide pflegen.
+// Stand 07.12.2026 (Zoom-Korrektur). Dieselbe Datei liegt auch im Mathe-Repo (/jubel.js) – bei Änderungen beide pflegen.
 // ============================================================
 (function(){
   if(window.vbJubel) return;
@@ -23,6 +23,10 @@
   }
   // 06.12.2026: Konfetti kommt aus der Rüsselspitze (Bild 240×240: Spitze bei ca. 29 % / 31 %) und fliegt nach oben/außen.
   // Position erst nach der Einflug-Animation messen (vorher ist das Bild verschoben und verkleinert).
+  // 07.12.2026: Elefant + Konfetti hängen an <html> statt <body> – vb-zoom.js setzt body.style.zoom (z. B. 120 %),
+  // dann landeten die Konfetti-Koordinaten um den Zoomfaktor verschoben rechts unten außerhalb des Bildes.
+  // Zusätzlich wird ein evtl. vorhandener Zoom am Elternelement herausgerechnet (currentCSSZoom).
+  function host(){ return document.documentElement; }
   function burst(img){
     var r = img.getBoundingClientRect(); if(!r.width) return;
     var rtl = !!img.closest("[dir=rtl]") || document.documentElement.dir === "rtl";
@@ -32,7 +36,8 @@
       k.style.left = (x0 - 4) + "px"; k.style.top = (y0 - 4) + "px";
       k.style.background = "hsl(" + Math.floor(Math.random() * 360) + ",95%,55%)";
       if(Math.random() < 0.4){ k.style.borderRadius = "2px"; k.style.width = "6px"; k.style.height = "12px"; }
-      document.body.appendChild(k);
+      host().appendChild(k);
+      var z = k.currentCSSZoom || 1; if(z !== 1){ k.style.left = ((x0 - 4) / z) + "px"; k.style.top = ((y0 - 4) / z) + "px"; }
       var dx = (rtl ? 1 : -1) * (50 + Math.random() * 190), up = 40 + Math.random() * 110, rot = Math.random() * 540;
       try { k.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 },
         { transform: "translate(" + (dx * 0.35) + "px," + (-up) + "px) rotate(" + (rot / 3) + "deg)", opacity: 1, offset: 0.3, easing: "ease-in" },
@@ -48,7 +53,7 @@
     var img = document.createElement("img");
     img.className = "vb-jubel"; img.alt = ""; img.setAttribute("aria-hidden", "true");
     img.src = o.img || "/assets/jubelelefant-s.webp";
-    document.body.appendChild(img);
+    host().appendChild(img);
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var iv = 0;
     if(!reduce) setTimeout(function(){ burst(img); iv = setInterval(function(){ burst(img); }, 340); }, 650);
