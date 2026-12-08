@@ -4,7 +4,7 @@
 // gespeicherte Fassung. Bilder und Schriften: zuerst Zwischenspeicher.
 // Jede besuchte Unter-App ist danach auch ohne Netz startbar.
 // ============================================================
-const CACHE = "ms-mathe-v1";
+const CACHE = "ms-mathe-v2";   // 08.12.2026: neue gelbe Symbole
 const CORE = ["/", "/manifest.webmanifest", "/home-button.css", "/home-button.js", "/icons/icon-192.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
