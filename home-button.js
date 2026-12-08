@@ -263,7 +263,8 @@
     }
     var r = f.getBoundingClientRect();
     blase.textContent = LEER[sprache()]; blase.hidden = false;
-    blase.style.left = Math.max(4, r.left + window.scrollX) + "px"; blase.style.top = (r.bottom + window.scrollY + 8) + "px";
+    var z = blase.currentCSSZoom || 1;   // 08.12.2026 Zoom-Korrektur (body.zoom)
+    blase.style.left = (Math.max(4, r.left + window.scrollX) / z) + "px"; blase.style.top = ((r.bottom + window.scrollY + 8) / z) + "px";
     f.classList.add("ms-leer-feld"); try { f.focus(); } catch(x){}
     clearTimeout(timer); timer = setTimeout(function(){ blase.hidden = true; f.classList.remove("ms-leer-feld"); }, 2600);
     f.addEventListener("input", function weg(){ blase.hidden = true; f.classList.remove("ms-leer-feld"); f.removeEventListener("input", weg); });

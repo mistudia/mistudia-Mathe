@@ -1659,7 +1659,7 @@ function konfettiAusRuessel(){
         k.style.background = "hsl(" + (Math.random()*360) + ",100%,50%)";
         k.style.zIndex = "10001";
 
-        document.body.appendChild(k);
+        document.documentElement.appendChild(k); { const zf = k.currentCSSZoom || 1; if(zf !== 1){ k.style.left = (startX / zf) + "px"; k.style.top = (startY / zf) + "px"; } }   /* 08.12.2026 Zoom-Korrektur: Konfetti am Rüssel auch bei Seitenzoom */
 
         const x = -(120 + Math.random()*260);
         const y = Math.random()*180 - 90;
@@ -2240,7 +2240,7 @@ sprache("de");
 <script src="tabelle.js"></script>
 <script src="zeit2.js"></script>
 <script src="/home-button.js"></script>
-<script src="/matrix-hunt.js?v=20261206zv1"></script>
+<script src="/matrix-hunt.js?v=20261208b"></script>
 <script src="mal-hunt.js?v=20261203st"></script>
 <script src="start.js?v=20261203st"></script>
 </body>

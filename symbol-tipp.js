@@ -35,7 +35,8 @@
     var r = e.getBoundingClientRect(), b = blase.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var x = r.left + r.width / 2 - b.width / 2; x = Math.max(8, Math.min(x, vw - b.width - 8));
     var y = r.top - b.height - 8; if(y < 8) y = r.bottom + 8; if(y + b.height > vh - 8) y = Math.max(8, vh - b.height - 8);
-    blase.style.left = x + "px"; blase.style.top = y + "px";
+    var z = blase.currentCSSZoom || 1;   // 08.12.2026 Zoom-Korrektur (body.zoom)
+    blase.style.left = (x / z) + "px"; blase.style.top = (y / z) + "px";
   }
   function weg(){ if(offen) offen.classList.remove("offen"); offen = null; fest = false; blase.hidden = true; }
   function symVon(t){ return t && t.closest ? t.closest(".sym") : null; }

@@ -975,7 +975,7 @@ const startY = rect.top + 70;
 
         k.style.zIndex="10001";
 
-        document.body.appendChild(k);
+        document.documentElement.appendChild(k); { const zf = k.currentCSSZoom || 1; if(zf !== 1){ k.style.left = (startX / zf) + "px"; k.style.top = (startY / zf) + "px"; } }   /* 08.12.2026 Zoom-Korrektur: Konfetti am Rüssel auch bei Seitenzoom */
 
 const x = -(120 + Math.random()*260);
 const y = Math.random()*180 - 90;

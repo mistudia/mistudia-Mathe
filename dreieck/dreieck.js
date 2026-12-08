@@ -582,10 +582,10 @@
     var pt = svg.createSVGPoint(); pt.x = m.x; pt.y = m.y; pt = pt.matrixTransform(ctm);
     var rs = svg.getBoundingClientRect();
     P.hidden = !(pt.x >= rs.left - 20 && pt.x <= rs.right + 20 && pt.y >= rs.top - 20 && pt.y <= rs.bottom + 20);
-    var w = P.offsetWidth || 220, h = P.offsetHeight || 110;
+    var pz = P.currentCSSZoom || 1, w = (P.offsetWidth || 220) * pz, h = (P.offsetHeight || 110) * pz;   // 08.12.2026 Zoom-Korrektur
     var x = Math.max(8, Math.min(window.innerWidth - w - 8, pt.x - w / 2));
     var y = pt.y + 22; if(y + h > window.innerHeight - 8) y = pt.y - h - 22;
-    P.style.left = x + "px"; P.style.top = Math.max(8, y) + "px";
+    P.style.left = (x / pz) + "px"; P.style.top = (Math.max(8, y) / pz) + "px";
   }
   function massPopOeffnen(m){
     var P = massPopBauen(), fe = P.querySelector(".mp-feld");

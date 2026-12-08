@@ -51,9 +51,10 @@
     }
     clearTimeout(hideT);
     t.style.display = "block";
-    var w = t.offsetWidth, hh = t.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    var zz = t.currentCSSZoom || 1, w = t.offsetWidth * zz, hh = t.offsetHeight * zz, vw = window.innerWidth, vh = window.innerHeight;
     var lx = Math.min(vw - w - 8, Math.max(8, x + 14)), ly = y + 18 + hh > vh - 8 ? y - hh - 14 : y + 18;
-    t.style.left = lx + "px"; t.style.top = Math.max(8, ly) + "px";
+    var z = t.currentCSSZoom || 1;   // 08.12.2026 Zoom-Korrektur (body.zoom)
+    t.style.left = (lx / z) + "px"; t.style.top = (Math.max(8, ly) / z) + "px";
   }
   function verstecken(ms){
     clearTimeout(hideT);

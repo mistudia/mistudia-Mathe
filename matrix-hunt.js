@@ -419,7 +419,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
     var inp = e.querySelector(".mh-in"); if(inp) inp.focus();
     // bei vielen Zeitformen auf schmalen Bildschirmen: gefragtes Feld in den sichtbaren Bereich schieben
     var gw = e.querySelector(".mh-gwrap"), cu = gw && gw.querySelector(".mh-c.cur");
-    if(gw && cu && gw.scrollWidth > gw.clientWidth + 2){ var gr = gw.getBoundingClientRect(), cr = cu.getBoundingClientRect(); gw.scrollLeft += (cr.left + cr.width / 2) - (gr.left + gr.width / 2); }
+    if(gw && cu && gw.scrollWidth > gw.clientWidth + 2){ var gr = gw.getBoundingClientRect(), cr = cu.getBoundingClientRect(); gw.scrollLeft += ((cr.left + cr.width / 2) - (gr.left + gr.width / 2)) / (gw.currentCSSZoom || 1); }   /* 08.12.2026 Zoom-Korrektur */
   }
   function startTick(){
     stopTick();

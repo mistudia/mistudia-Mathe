@@ -518,7 +518,7 @@
         k.style.position = 'fixed'; k.style.left = startX + 'px'; k.style.top = startY + 'px';
         k.style.width = '8px'; k.style.height = '8px'; k.style.borderRadius = '50%';
         k.style.background = `hsl(${Math.random() * 360},100%,50%)`; k.style.zIndex = '10001';
-        document.body.appendChild(k);
+        document.documentElement.appendChild(k); { const zf = k.currentCSSZoom || 1; if(zf !== 1){ k.style.left = (startX / zf) + "px"; k.style.top = (startY / zf) + "px"; } }   /* 08.12.2026 Zoom-Korrektur: Konfetti am Rüssel auch bei Seitenzoom */
         const x = -(120 + Math.random() * 260), y = Math.random() * 180 - 90;
         k.animate([{ transform: 'translate(0,0)', opacity: 1 }, { transform: `translate(${x}px,${y}px)`, opacity: 0 }], { duration: 1200 + Math.random() * 500, easing: 'ease-out' });
         setTimeout(() => k.remove(), 1700);
