@@ -135,6 +135,9 @@
   /* Eigene Aufgabe: Namen der beiden Größen */
   input.name { width: 150px; padding: 8px 10px; font-size: 16px; border: 2px solid #b0b0b8; border-radius: 10px; background: #ffffff; color: #1a2233; }
   #eigBtn[aria-pressed="true"] { box-shadow: 0 0 0 3px #99f6e4; }
+  /* 09.12.2026: Lösungsweg Proportionalitätsfaktor – eine Gleichung pro Zeile */
+  .kweg { font-size: 20px; line-height: 1.6; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  .kweg div:last-child { font-weight: 800; color: var(--blue); }
 </style>
 </head>
 <body>
@@ -197,12 +200,14 @@
 
   <section id="s_ueben" hidden>
     <div class="karte">
+      <div class="reihe"><div class="wahl" id="uModus"><button type="button" data-m="alle" aria-pressed="true"></button><button type="button" data-m="k" aria-pressed="false"></button></div></div>
       <span class="punkte" id="punkte"></span>
       <p class="auftrag" id="auftrag"></p>
       <div class="tabwrap"><table class="wt" id="uTab" hidden></table></div>
       <div class="antwortzeile" id="antwortzeile"></div>
       <p class="meldung" id="meldung"></p>
       <div class="drei" id="uLoes" hidden></div>
+      <div id="kLoes" hidden></div>
       <p><button type="button" class="knopf hell" id="weiter"></button></p>
     </div>
   </section>

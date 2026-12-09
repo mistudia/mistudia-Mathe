@@ -171,11 +171,17 @@
   $("pruefBtn").addEventListener("click", pruefeTabelle);
 
   // ---------- Üben ----------
-  var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false;
+  var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, modus = "alle";
+  // 09.12.2026 (Wunsch Markus): Übungen zum Proportionalitätsfaktor k = y : x (k1 Tabelle, k2 Wertepaar mit Einheiten,
+  // k3 y aus k und x, k4 x aus k und y) – eigener Modus „Proportionalitätsfaktor k“, k1/k2 auch im gemischten Modus
+  var KS = [0.5, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 1.2, 0.8, 12];
   function neueAufgabe(){
     beantwortet = false; zweiterV = false;
-    var typ = wahl(["text", "text", "text", "erk", "luecke"]);
-    if(typ === "text"){ var V = erzeuge(wahl(VORLAGEN)); auf = { typ: typ, V: V, l: V.r }; }
+    var typ = modus === "k" ? wahl(["k1", "k2", "k3", "k4"]) : wahl(["text", "text", "text", "erk", "luecke", "k1", "k2"]);
+    if(typ === "k1"){ var kk = wahl(KS), x0 = zuf(1, 3), xs1 = [x0, x0 * 2, x0 * 3, x0 * 5]; if(kk === 0.5 || kk === 1.5 || kk === 2.5) xs1 = xs1.map(function(v){ return v * 2; }); auf = { typ: typ, xs: xs1, ys: xs1.map(function(v){ return kk * v; }), l: kk }; }
+    else if(typ === "k2"){ var V2 = erzeuge(wahl(["tP1", "tP2", "tP3", "tP4"])); auf = { typ: typ, V: V2, l: V2.b / V2.a }; }
+    else if(typ === "k3" || typ === "k4"){ var k5 = wahl(KS), x5 = zuf(2, 15); auf = { typ: typ, k: k5, x: x5, y: k5 * x5, l: typ === "k3" ? k5 * x5 : x5 }; }
+    else if(typ === "text"){ var V = erzeuge(wahl(VORLAGEN)); auf = { typ: typ, V: V, l: V.r }; }
     else if(typ === "erk"){
       var art = wahl(["p", "a", "k"]), k = zuf(2, 9), xs, ys;
       if(art === "p"){ var b0 = zuf(1, 3); xs = [b0, b0 * 2, b0 * 3, b0 * 5]; ys = xs.map(function(x){ return k * x; }); }
@@ -193,15 +199,31 @@
     return "<tr><th>x</th>" + xs.map(function(x){ return "<td>" + z(x) + "</td>"; }).join("") + "</tr><tr><th>y</th>" + ys.map(function(y, i){ return "<td>" + (i === luecke ? "<b>?</b>" : z(y)) + "</td>"; }).join("") + "</tr>";
   }
   function auftragText(){
+    if(auf.typ === "k1") return t("aufK1");
+    if(auf.typ === "k2") return t("aufK2", { p: bdi(kX(auf.V, auf.V.a)) + " → " + bdi(vor(auf.V.tpl)[3] + ": " + yZelle(auf.V, auf.V.b)) });
+    if(auf.typ === "k3") return t("aufK3", { k: bdi(z(auf.k)), x: bdi(z(auf.x)) });
+    if(auf.typ === "k4") return t("aufK4", { k: bdi(z(auf.k)), y: bdi(z(auf.y)) });
     if(auf.typ === "text") return problemText(auf.V);
     if(auf.typ === "erk") return t("aufErk");
     return t("aufLuecke", { art: "<b>" + t(auf.art === "p" ? "prop" : "anti") + "</b>" });
   }
+  // x-Wert mit Größe (z. B. „3 (Hefte)“ bzw. „250 km“)
+  function kX(V, v){ var vo = vor(V.tpl); return vo[2] ? vo[1] + ": " + xZelle(V, v) : z(v) + " (" + vo[1] + ")"; }
+  // Lösungsweg zum Faktor k – eine Gleichung pro Zeile
+  function kWeg(){
+    var Z = [];
+    if(auf.typ === "k1"){ Z.push("k = y : x"); auf.xs.forEach(function(x, i){ Z.push(z(auf.ys[i]) + " : " + z(x) + " = " + z(auf.l)); }); Z.push("k = " + z(auf.l)); Z.push("y = " + z(auf.l) + " · x"); }
+    else if(auf.typ === "k2"){ var V = auf.V; Z.push("k = y : x"); Z.push("k = " + z(V.b) + " : " + z(V.a)); Z.push("k = " + z(auf.l)); Z.push(t("kBed", { x: kX(V, 1), y: yZelle(V, auf.l) })); }
+    else if(auf.typ === "k3"){ Z.push("y = k · x"); Z.push("y = " + z(auf.k) + " · " + z(auf.x)); Z.push("y = " + z(auf.y)); }
+    else { Z.push("x = y : k"); Z.push("x = " + z(auf.y) + " : " + z(auf.k)); Z.push("x = " + z(auf.x)); }
+    return '<div class="kweg">' + Z.map(function(l){ return "<div>" + bdi(l) + "</div>"; }).join("") + '</div><p class="merke">' + t("merkK") + "</p>";
+  }
   function zeige(){
     $("auftrag").innerHTML = auftragText();
-    var tb = $("uTab"); tb.hidden = auf.typ === "text";
-    if(auf.typ !== "text") tb.innerHTML = tabelleHTML(auf.xs, auf.ys, auf.typ === "luecke" ? auf.i : -1);
-    $("meldung").textContent = ""; $("meldung").className = "meldung"; $("uLoes").hidden = true;
+    var mitTab = auf.typ === "erk" || auf.typ === "luecke" || auf.typ === "k1";
+    var tb = $("uTab"); tb.hidden = !mitTab;
+    if(mitTab) tb.innerHTML = tabelleHTML(auf.xs, auf.ys, auf.typ === "luecke" ? auf.i : -1);
+    $("meldung").textContent = ""; $("meldung").className = "meldung"; $("uLoes").hidden = true; $("kLoes").hidden = true;
     var z2 = $("antwortzeile"); z2.innerHTML = "";
     if(auf.typ === "erk"){
       [["p", "prop"], ["a", "anti"], ["k", "keine"]].forEach(function(w){ var b = document.createElement("button"); b.type = "button"; b.className = "knopf hell"; b.dataset.w = w[0]; b.textContent = t(w[1]); b.addEventListener("click", function(){ pruefe(w[0]); }); z2.appendChild(b); });
@@ -210,6 +232,7 @@
       inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(inp.value); });
       var ein = document.createElement("span"); ein.id = "einheit";
       if(auf.typ === "text"){ var e = vor(auf.V.tpl)[4]; ein.textContent = e === "geld" ? t("geldFmt", { v: "" }).trim() : e; }
+      if(/^k/.test(auf.typ)){ var vorn = document.createElement("b"); vorn.style.fontSize = "20px"; vorn.textContent = (auf.typ === "k3" ? "y" : auf.typ === "k4" ? "x" : "k") + " ="; z2.appendChild(vorn); }
       var pb = document.createElement("button"); pb.type = "button"; pb.className = "knopf"; pb.id = "pruefen"; pb.textContent = t("pruefen");
       pb.addEventListener("click", function(){ pruefe(inp.value); });
       z2.appendChild(inp); z2.appendChild(ein); z2.appendChild(pb);
@@ -226,6 +249,7 @@
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.innerHTML = ok ? t("richtig") + " " + bdi(ltxt) : t("falsch", { l: bdi(ltxt) });
     if(auf.typ === "text"){ $("uLoes").innerHTML = dreisatzHTML(auf.V); $("uLoes").hidden = false; }
+    else if(/^k/.test(auf.typ)){ $("kLoes").innerHTML = kWeg(); $("kLoes").hidden = false; }
     else {
       var K = klassifiziere(auf.xs.map(function(x, i){ return [x, auf.ys[i]]; }));
       var erkl = auf.typ === "luecke" ? (auf.art === "p" ? t("quot", { k: bdi(z(K.q[0])) }) : t("prod", { k: bdi(z(K.p[0])) }))
@@ -239,6 +263,7 @@
     $("weiter").focus();
   }
   $("weiter").addEventListener("click", neueAufgabe);
+  $("uModus").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ modus = b.dataset.m; $("uModus").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); neueAufgabe(); }); });
 
   // ---------- Reiter ----------
   function zeigeTab(k){
@@ -268,6 +293,7 @@
     $("eigBtn").textContent = t("eigBtn"); $("tEN1").textContent = t("eN1"); $("tEN2").textContent = t("eN2");
     $("eN1").placeholder = t("eN1ph"); $("eN2").placeholder = t("eN2ph");
     $("tZuo").textContent = t("tZuo"); $("tK").textContent = t("kL"); $("tTab").textContent = t("tTab"); $("tGraph").textContent = t("tGraph");
+    $("uModus").querySelectorAll("button").forEach(function(b){ b.textContent = t(b.dataset.m === "k" ? "mK" : "mAlle"); });
     $("tPruef").textContent = t("tPruef"); $("pruefH").textContent = t("pruefH"); $("pruefBtn").textContent = t("pruefBtn");
     if($("pErg").textContent) pruefeTabelle();
     dreisatz(); zuordnung();

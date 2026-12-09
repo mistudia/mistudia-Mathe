@@ -1,0 +1,160 @@
+// ============================================================
+// gleichungen/gen.js – Aufgaben-Generator für lineare Gleichungen (MS_GL)
+// 09.12.2026 (Wunsch Markus): gemeinsam genutzt von /gleichungen/ (Üben mit Lösungsweg)
+// und /waage/ (Knopf „Neue Aufgabe“). Jede Aufgabe hat eine ganzzahlige Lösung.
+//   MS_GL.neu(stufe)   → { stufe, x, zeilen: [{ L, R, op }], wl, wr }
+//       zeilen: Lösungsweg, eine Gleichung pro Zeile (L = R), op = Umformung zur nächsten Zeile
+//       wl / wr: linke/rechte Seite in Waage-Schreibweise (z. B. "3x+2", "1/4(x+3)")
+//   MS_GL.stufen()     → Namen der Stufen in der Sprache (1–5, dazu „gemischt“ = 0)
+//   MS_GL.t(key)       → kurze gemeinsame Texte
+// Stufen: 1 ein Schritt · 2 zwei Schritte · 3 x auf beiden Seiten · 4 Klammern · 5 Brüche
+// ============================================================
+(function(){
+  "use strict";
+  var T = {
+    de: { ta: "Seiten tauschen", s0: "Gemischt", s1: "1 · Ein Schritt", s2: "2 · Zwei Schritte", s3: "3 · x auf beiden Seiten", s4: "4 · Klammern", s5: "5 · Brüche", kl: "Klammer auflösen" },
+    en: { ta: "swap sides", s0: "Mixed", s1: "1 · One step", s2: "2 · Two steps", s3: "3 · x on both sides", s4: "4 · Brackets", s5: "5 · Fractions", kl: "expand the brackets" },
+    es: { ta: "cambiar los lados", s0: "Mezcla", s1: "1 · Un paso", s2: "2 · Dos pasos", s3: "3 · x a ambos lados", s4: "4 · Paréntesis", s5: "5 · Fracciones", kl: "quitar paréntesis" },
+    zh: { ta: "交换两边", s0: "混合", s1: "1 · 一步", s2: "2 · 两步", s3: "3 · 两边都有 x", s4: "4 · 括号", s5: "5 · 分数", kl: "去括号" },
+    fr: { ta: "échanger les côtés", s0: "Mélangé", s1: "1 · Une étape", s2: "2 · Deux étapes", s3: "3 · x des deux côtés", s4: "4 · Parenthèses", s5: "5 · Fractions", kl: "développer" },
+    ru: { ta: "поменять стороны местами", s0: "Вперемешку", s1: "1 · Один шаг", s2: "2 · Два шага", s3: "3 · x с обеих сторон", s4: "4 · Скобки", s5: "5 · Дроби", kl: "раскрыть скобки" },
+    ar: { ta: "تبديل الطرفين", s0: "مختلطة", s1: "1 · خطوة واحدة", s2: "2 · خطوتان", s3: "3 · x في الطرفين", s4: "4 · أقواس", s5: "5 · كسور", kl: "فكّ الأقواس" },
+    ja: { ta: "左右を入れかえる", s0: "ミックス", s1: "1 · 1ステップ", s2: "2 · 2ステップ", s3: "3 · 両辺に x", s4: "4 · かっこ", s5: "5 · 分数", kl: "かっこをはずす" },
+    pt: { ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
+    it: { ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
+  };
+  function lang(){ return window.MS_MATH_LANG && T[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de"; }
+  function t(k){ return T[lang()][k] || T.de[k] || k; }
+  function zuf(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  function wahl(L){ return L[Math.floor(Math.random() * L.length)]; }
+  function ohne0(a, b){ var v; do { v = zuf(a, b); } while(v === 0); return v; }
+
+  // ---------- Schreibweise ----------
+  var M = "−";
+  function n(v){ return v < 0 ? M + Math.abs(v) : String(v); }
+  function np(v){ return v < 0 ? "(" + M + Math.abs(v) + ")" : String(v); }            // negative Zahl in Klammern (für · und :)
+  function lin(a, b){                                                                  // a·x + b als HTML
+    var s = "";
+    if(a !== 0) s = (a === 1 ? "" : a === -1 ? M : n(a)) + "x";
+    if(b !== 0) s += s ? (b > 0 ? " + " + b : " " + M + " " + Math.abs(b)) : n(b);
+    return s || "0";
+  }
+  function w(a, b){                                                                    // a·x + b in Waage-Schreibweise
+    var s = "";
+    if(a !== 0) s = (a === 1 ? "" : a === -1 ? "-" : String(a)) + "x";
+    if(b !== 0) s += s ? (b > 0 ? "+" + b : String(b)) : String(b);
+    return s || "0";
+  }
+  function fr(o, u){ return '<span class="gl-fr"><span>' + o + "</span><span>" + u + "</span></span>"; }
+  function plusOp(v){ return v >= 0 ? "| " + M + " " + v : "| + " + Math.abs(v); }      // v auf beiden Seiten abziehen
+  function z(L, R, op){ return { L: L, R: R, op: op || "" }; }
+
+  // a·x = c  →  x = c : a  →  x = Lösung   (an zeilen anhängen; Lösung steht immer links: x = …)
+  function teilen(Z, a, c){
+    if(a === 1) return;
+    if(a === -1){ Z[Z.length - 1].op = "| · (" + M + "1)"; Z.push(z("x", n(-c))); return; }
+    Z[Z.length - 1].op = "| : " + np(a);
+    Z.push(z("x", np(c) + " : " + np(a)));
+    Z.push(z("x", n(c / a)));
+  }
+
+  // ---------- Stufen ----------
+  function stufe1(){
+    var x = zuf(1, 20), typ = wahl(["plus", "minus", "mal", "durch", "vorn"]), Z = [];
+    if(typ === "plus"){ var a = zuf(2, 25); Z.push(z("x + " + a, String(x + a), "| " + M + " " + a)); Z.push(z("x", (x + a) + " " + M + " " + a)); Z.push(z("x", String(x))); return { x: x, Z: Z, wl: "x+" + a, wr: String(x + a) }; }
+    if(typ === "vorn"){ var a2 = zuf(2, 25); Z.push(z(a2 + " + x", String(x + a2), "| " + M + " " + a2)); Z.push(z("x", (x + a2) + " " + M + " " + a2)); Z.push(z("x", String(x))); return { x: x, Z: Z, wl: a2 + "+x", wr: String(x + a2) }; }
+    if(typ === "minus"){ var b = zuf(2, 15); x = b + zuf(1, 15); var r = x - b; Z.push(z("x " + M + " " + b, n(r), "| + " + b)); Z.push(z("x", n(r) + " + " + b)); Z.push(z("x", String(x))); return { x: x, Z: Z, wl: "x-" + b, wr: String(r) }; }
+    if(typ === "mal"){ var c = zuf(2, 10); x = zuf(1, 12); Z.push(z(c + "x", String(c * x))); teilen(Z, c, c * x); return { x: x, Z: Z, wl: c + "x", wr: String(c * x) }; }
+    var d = zuf(2, 9), e = zuf(2, 10); x = d * e;
+    Z.push(z(fr("x", d), String(e), "| · " + d)); Z.push(z("x", e + " · " + d)); Z.push(z("x", String(x)));
+    return { x: x, Z: Z, wl: "x/" + d, wr: String(e) };
+  }
+  function stufe2(){
+    var x = ohne0(-6, 12), a = zuf(2, 9), b = ohne0(-20, 20), c = a * x + b, Z = [];
+    if(Math.random() < 0.3){ // b + a·x = c
+      Z.push(z(n(b) + (b ? " + " : "") + a + "x", n(c), plusOp(b)));
+    } else Z.push(z(lin(a, b), n(c), plusOp(b)));
+    Z.push(z(a + "x", n(c) + (b >= 0 ? " " + M + " " + b : " + " + Math.abs(b))));
+    Z.push(z(a + "x", n(c - b)));
+    teilen(Z, a, c - b);
+    return { x: x, Z: Z, wl: w(a, b), wr: String(c) };
+  }
+  // a·x + b = c·x + d  (Lösungsweg ab einer beliebigen ersten Zeile)
+  function beideSeiten(Z, a, b, c, d){
+    if(a > c){
+      Z[Z.length - 1].op = "| " + M + " " + (c === 1 ? "" : c) + "x";
+      if(c < 0) Z[Z.length - 1].op = "| + " + (c === -1 ? "" : Math.abs(c)) + "x";
+      Z.push(z(lin(a - c, b), n(d), plusOp(b)));
+      Z.push(z(lin(a - c, 0), n(d) + (b >= 0 ? " " + M + " " + b : " + " + Math.abs(b))));
+      Z.push(z(lin(a - c, 0), n(d - b)));
+      teilen(Z, a - c, d - b);
+    } else { // x-Term links abziehen → x rechts; danach Seiten tauschen
+      Z[Z.length - 1].op = a < 0 ? "| + " + (a === -1 ? "" : Math.abs(a)) + "x" : "| " + M + " " + (a === 1 ? "" : a) + "x";
+      Z.push(z(n(b), lin(c - a, d), plusOp(d)));
+      Z.push(z(n(b) + (d >= 0 ? " " + M + " " + d : " + " + Math.abs(d)), lin(c - a, 0)));
+      Z.push(z(n(b - d), lin(c - a, 0), "#tausch"));
+      Z.push(z(lin(c - a, 0), n(b - d)));
+      teilen(Z, c - a, b - d);
+    }
+  }
+  function stufe3(){
+    var x = ohne0(-8, 10), a, c;
+    do { a = zuf(1, 9); c = zuf(1, 9); } while(a === c);
+    var b = ohne0(-15, 15), d = (a - c) * x + b, Z = [];
+    if(d === 0) d = 0;
+    Z.push(z(lin(a, b), lin(c, d)));
+    beideSeiten(Z, a, b, c, d);
+    return { x: x, Z: Z, wl: w(a, b), wr: w(c, d) };
+  }
+  function stufe4(){
+    var x = ohne0(-6, 10), a = zuf(2, 6), b = ohne0(-9, 9), Z = [], innen = lin(1, b);
+    var L = a + "(" + innen + ")", wl = a + "(" + w(1, b) + ")";
+    if(Math.random() < 0.5){ // a(x + b) = c
+      var c0 = a * (x + b);
+      Z.push(z(L, n(c0), "#kl"));
+      Z.push(z(lin(a, a * b), n(c0), plusOp(a * b)));
+      Z.push(z(a + "x", n(c0) + (a * b >= 0 ? " " + M + " " + a * b : " + " + Math.abs(a * b))));
+      Z.push(z(a + "x", n(c0 - a * b)));
+      teilen(Z, a, c0 - a * b);
+      return { x: x, Z: Z, wl: wl, wr: String(c0) };
+    }
+    var c; do { c = zuf(1, 8); } while(c === a);
+    var d = a * (x + b) - c * x;
+    Z.push(z(L, lin(c, d), "#kl"));
+    Z.push(z(lin(a, a * b), lin(c, d)));
+    beideSeiten(Z, a, a * b, c, d);
+    return { x: x, Z: Z, wl: wl, wr: w(c, d) };
+  }
+  function stufe5(){
+    var a = zuf(2, 8), Z = [];
+    if(Math.random() < 0.5){ // x/a + b = c
+      var q = ohne0(-6, 10), x = a * q, b = ohne0(-12, 12), c = q + b;
+      Z.push(z(fr("x", a) + (b > 0 ? " + " + b : " " + M + " " + Math.abs(b)), n(c), plusOp(b)));
+      Z.push(z(fr("x", a), n(c) + (b >= 0 ? " " + M + " " + b : " + " + Math.abs(b))));
+      Z.push(z(fr("x", a), n(q), "| · " + a));
+      Z.push(z("x", np(q) + " · " + a));
+      Z.push(z("x", n(x)));
+      return { x: x, Z: Z, wl: "x/" + a + (b > 0 ? "+" + b : String(b)), wr: String(c) };
+    }
+    // (x + b)/a = c
+    var c2 = ohne0(-6, 9), b2 = ohne0(-10, 10), x2 = a * c2 - b2;
+    Z.push(z(fr(lin(1, b2), a), n(c2), "| · " + a));
+    Z.push(z(lin(1, b2), np(c2) + " · " + a));
+    Z.push(z(lin(1, b2), n(a * c2), plusOp(b2)));
+    Z.push(z("x", n(a * c2) + (b2 >= 0 ? " " + M + " " + b2 : " + " + Math.abs(b2))));
+    Z.push(z("x", n(x2)));
+    return { x: x2, Z: Z, wl: "1/" + a + "(" + w(1, b2) + ")", wr: String(c2) };
+  }
+  var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5];
+  function neu(s){
+    s = +s || 0; var st = s >= 1 && s <= 5 ? s : zuf(1, 5);
+    var r = F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
+    return r;
+  }
+  window.MS_GL = {
+    neu: neu, t: t,
+    op: function(o){ return o === "#kl" ? t("kl") : o === "#tausch" ? "⇄ " + t("ta") : o; },
+    stufen: function(){ return [0, 1, 2, 3, 4, 5].map(function(i){ return [i, t("s" + i)]; }); },
+    css: ".gl-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .1em}.gl-fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.gl-fr>span:last-child{padding:0 .2em}"
+  };
+})();

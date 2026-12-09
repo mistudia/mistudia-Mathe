@@ -770,6 +770,13 @@ h1{
 
 
 
+/* 09.12.2026: mittlere Breiten (Tablet, kleines Fenster) – große Gleichung nicht mehr über Eingabefeld und Zeichen-Legende legen */
+@media (max-width: 1100px){
+    .equationRow{ flex-direction:column; align-items:center; }
+    .equationCenter{ position:static; left:auto; transform:none; width:100%; }
+    .commandBarWrap{ margin-left:0; max-width:100%; align-items:center; }
+    .commandBarHint{ text-align:center; }
+}
 /* Handy (ans Ende verschoben, damit es greift) */
 @media (max-width: 640px){
     body{ padding:10px; }
@@ -2662,6 +2669,67 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
   var basis = window.MS_LANG && window.MS_LANG.apply;
   window.MS_LANG = window.MS_LANG || {};
   window.MS_LANG.apply = function(l){ document.documentElement.lang = l; if(basis) basis(l); FA.texte(); };
+})();
+</script>
+<!-- 09.12.2026 (Wunsch Markus): Verbindung mit „Gleichungen lösen“ – Gleichung per Link (?l=…&r=…), Knopf „Neue Aufgabe“
+     mit Stufe (Generator /gleichungen/gen.js), Meldung „Geschafft!“ + Konfetti-Elefant, sobald x allein auf einer Seite steht. -->
+<script src="/gleichungen/gen.js?v=20261209a"></script>
+<script src="/jubel.js"></script>
+<script>
+(function(){
+  var css = document.createElement("style");
+  css.textContent = ".glBar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;margin:-12px 0 16px}" +
+    ".glBar a{color:#1565c0;font-weight:700;text-decoration:none;font-size:16px}.glBar a:hover{text-decoration:underline}" +
+    ".glBar select{font:600 16px system-ui,sans-serif;padding:7px 10px;border:2px solid #b0b0b8;border-radius:10px;background:#fff;color:#1a2233;max-width:260px}" +
+    ".glBar .glNeu{font:700 16px system-ui,sans-serif;padding:9px 16px;border-radius:12px;border:2px solid #f59e0b;background:#fef3c7;color:#7c2d12;cursor:pointer;width:auto;min-width:0;box-shadow:none}" +
+    "#glSolved{display:none;margin:0 auto 14px;max-width:620px;text-align:center;font:800 22px system-ui,sans-serif;color:#15803d;background:#ecfdf3;border:2px solid #86efac;border-radius:14px;padding:10px 14px}" +
+    "#glSolved.an{display:block}#glSolved a{display:inline-block;margin-top:6px;font-size:16px;color:#1565c0}" +
+    (window.MS_GL ? MS_GL.css.replace(/\.gl-fr/g, "#glSolved .gl-fr") : "");
+  document.head.appendChild(css);
+  var P = new URLSearchParams(location.search), vonGl = P.get("von") === "gl", st = +(P.get("stufe") || 0);
+  var top = document.querySelector(".top"), bar = document.createElement("div"); bar.className = "glBar";
+  bar.innerHTML = '<a id="glBack" href="/gleichungen/?stufe=' + st + '"' + (vonGl ? "" : " hidden") + "></a>" +
+    '<select id="glStufe" aria-label=""></select><button type="button" class="glNeu" id="glNeu"></button>';
+  top.parentNode.insertBefore(bar, top.nextSibling);
+  var ok = document.createElement("div"); ok.id = "glSolved"; ok.setAttribute("role", "status");
+  bar.parentNode.insertBefore(ok, bar.nextSibling);
+  function texte(){
+    document.getElementById("glBack").textContent = msW("glBack", "← Zurück zu „Gleichungen lösen“");
+    document.getElementById("glNeu").textContent = msW("glNeu", "🎲 Neue Aufgabe");
+    var sel = document.getElementById("glStufe"), w = sel.value || String(st);
+    sel.setAttribute("aria-label", msW("glStufe", "Stufe"));
+    if(window.MS_GL) sel.innerHTML = MS_GL.stufen().slice(1).concat([MS_GL.stufen()[0]]).map(function(s){ return '<option value="' + s[0] + '">' + s[1] + "</option>"; }).join("");
+    sel.value = w; if(!sel.value) sel.value = "1";
+    if(ok.classList.contains("an")) zeigeOk();
+  }
+  // Gleichung aus dem Link laden
+  var L = P.get("l"), R = P.get("r");
+  if(L && R){ document.getElementById("leftEquationInput").value = L; document.getElementById("rightEquationInput").value = R; loadEquation(); }
+  document.getElementById("glNeu").addEventListener("click", function(){
+    if(!window.MS_GL) return;
+    var A = MS_GL.neu(+document.getElementById("glStufe").value);
+    document.getElementById("leftEquationInput").value = A.wl; document.getElementById("rightEquationInput").value = A.wr;
+    loadEquation(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  // „Geschafft!“: x allein auf einer Seite, nach mindestens einem Schritt – einmal pro geladener Gleichung
+  var gefeiert = null, wert = null;
+  function zeigeOk(){
+    ok.innerHTML = msW("glSolved", "✓ Geschafft! {x}").replace("{x}", '<bdi dir="ltr">x = ' + fracHtml(wert).replace(/^-/, "−") + "</bdi>") +
+      (vonGl ? '<br><a href="/gleichungen/?stufe=' + st + '">' + msW("glBack", "← Zurück zu „Gleichungen lösen“") + "</a>" : "");
+    ok.classList.add("an");
+  }
+  var basisRedraw = redraw;
+  redraw = function(){
+    basisRedraw();
+    var l = equation.left, r = equation.right, key = originalInputs ? originalInputs.left + "=" + originalInputs.right : "";
+    var geloest = !rawDisplay && undoStack.length > 0 && ((l.x === 1 && l.c === 0 && r.x === 0) || (r.x === 1 && r.c === 0 && l.x === 0));
+    if(geloest){ wert = l.x === 1 ? r.c : l.c; zeigeOk(); if(gefeiert !== key){ gefeiert = key; if(window.vbJubel) window.vbJubel(); } }
+    else ok.classList.remove("an");
+  };
+  var basis = window.MS_LANG && window.MS_LANG.apply;
+  window.MS_LANG = window.MS_LANG || {};
+  window.MS_LANG.apply = function(l){ if(basis) basis(l); texte(); };
+  texte();
 })();
 </script>
 <script src="/home-button.js"></script>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     gleichungen/index.html – Gleichungen lösen (miStudia Mathe)
+     09.12.2026 (Wunsch Markus): lineare Gleichungen in 5 Stufen (ein Schritt, zwei Schritte,
+     x auf beiden Seiten, Klammern, Brüche) mit Lösungsweg (eine Gleichung pro Zeile) und Probe;
+     jede Aufgabe lässt sich auf der Mathe-Waage (/waage/) lösen.
+     Logik: app.js, Generator: gen.js (auch von der Waage genutzt), Texte: texte.js (10 Sprachen).
+     ============================================================ -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>miStudia – Gleichungen lösen</title>
+<!-- SEO -->
+<meta name="description" content="Schritt für Schritt – von einfach bis Klammern und Brüche, auch auf der Waage – Klasse 6–8. Kostenlos üben mit miStudia, in 10 Sprachen.">
+<link rel="alternate" hreflang="de" href="https://math.mistudia.com/gleichungen/?lang=de">
+<link rel="alternate" hreflang="en" href="https://math.mistudia.com/gleichungen/?lang=en">
+<link rel="alternate" hreflang="es" href="https://math.mistudia.com/gleichungen/?lang=es">
+<link rel="alternate" hreflang="zh" href="https://math.mistudia.com/gleichungen/?lang=zh">
+<link rel="alternate" hreflang="fr" href="https://math.mistudia.com/gleichungen/?lang=fr">
+<link rel="alternate" hreflang="ru" href="https://math.mistudia.com/gleichungen/?lang=ru">
+<link rel="alternate" hreflang="ar" href="https://math.mistudia.com/gleichungen/?lang=ar">
+<link rel="alternate" hreflang="ja" href="https://math.mistudia.com/gleichungen/?lang=ja">
+<link rel="alternate" hreflang="pt" href="https://math.mistudia.com/gleichungen/?lang=pt">
+<link rel="alternate" hreflang="it" href="https://math.mistudia.com/gleichungen/?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://math.mistudia.com/gleichungen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="miStudia Mathe">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Gleichungen lösen – miStudia Mathe">
+<meta property="og:description" content="Schritt für Schritt – von einfach bis Klammern und Brüche, auch auf der Waage – Klasse 6–8. Kostenlos üben mit miStudia, in 10 Sprachen.">
+<meta property="og:url" content="https://math.mistudia.com/gleichungen/">
+<meta property="og:image" content="https://math.mistudia.com/img/og-mathe.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>var MS_SEO = {"de":["Gleichungen lösen – miStudia Mathe","Schritt für Schritt – von einfach bis Klammern und Brüche, auch auf der Waage – Klasse 6–8. Kostenlos üben mit miStudia, in 10 Sprachen."],"en":["Solving Equations – miStudia Mathe","Step by step – from easy to brackets and fractions, also on the balance – Grade 6–8. Free practice with miStudia, in 10 languages."],"es":["Resolver ecuaciones – miStudia Mathe","Paso a paso: de fáciles a paréntesis y fracciones, también en la balanza – Curso 6–8. Practica gratis con miStudia, en 10 idiomas."],"zh":["解方程 – miStudia Mathe","一步一步：从简单到括号和分数，也可以用天平 – 6–8年级. 用 miStudia 免费练习，支持 10 种语言。"],"fr":["Résoudre des équations – miStudia Mathe","Pas à pas – du plus simple aux parenthèses et fractions, aussi sur la balance – 6e–4e. S’entraîner gratuitement avec miStudia, en 10 langues."],"ru":["Решение уравнений – miStudia Mathe","Шаг за шагом – от простых до скобок и дробей, и на весах – 6–8 класс. Бесплатные упражнения с miStudia на 10 языках."],"ar":["حل المعادلات – miStudia Mathe","خطوة بخطوة – من السهل إلى الأقواس والكسور، وعلى الميزان أيضًا – الصف 6–8. تدرّب مجانًا مع miStudia بعشر لغات."],"ja":["方程式を解く – miStudia Mathe","1ステップずつ――かんたんな式からかっこ・分数まで、てんびんでも – 小6〜中2. miStudia で無料練習（10か国語）。"],"pt":["Resolver equações – miStudia Mathe","Passo a passo – do fácil aos parênteses e frações, também na balança – 6º–8º ano. Pratique grátis com o miStudia, em 10 idiomas."],"it":["Risolvere equazioni – miStudia Mathe","Passo dopo passo – dalle facili alle parentesi e frazioni, anche sulla bilancia – Classi 6–8. Esercizi gratis con miStudia, in 10 lingue."]};</script>
+<script src="/sprache-url.js"></script>
+<!-- /SEO -->
+<link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
+<link rel="stylesheet" href="/home-button.css">
+<style>
+  :root { --blue: #1565c0; --text: #1a2233; --muted: #4f5b6e; --line: #b0b0b8; --gut: #15803d; --schlecht: #b91c1c; --op: #c2410c; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #eef5ff; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .app { max-width: 1000px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.10); }
+  #logoOben { display: block; margin: 0 auto 10px; max-width: 320px; width: 100%; height: auto; }
+  h1 { text-align: center; color: var(--blue); margin: 0 0 10px; font-size: 28px; }
+  h2 { color: var(--blue); font-size: 19px; margin: 16px 0 8px; }
+  h3 { color: #0d9488; font-size: 17px; margin: 14px 0 6px; }
+  .tabs { display: flex; gap: 4px; justify-content: center; margin: 0 auto 14px; background: #e3eefc; border-radius: 999px; padding: 4px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+  .tabs button { font: 700 15px system-ui, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--blue); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--blue); color: #ffffff; }
+  .karte { border: 2px solid #c9dcf2; border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #ffffff; }
+  .zeile { margin: 6px 0; font-size: 17px; line-height: 1.5; }
+  .muted { color: var(--muted); }
+  .merke { border-inline-start: 5px solid var(--blue); background: #f4f8ff; padding: 8px 12px; border-radius: 8px; font-size: 16px; line-height: 1.45; font-weight: 600; }
+  ol.reihe { font-size: 17px; line-height: 1.55; padding-inline-start: 24px; margin: 4px 0; }
+  .knopf { font: 700 16px system-ui, sans-serif; padding: 10px 18px; border-radius: 12px; border: 0; background: var(--blue); color: #ffffff; cursor: pointer; text-decoration: none; display: inline-block; }
+  .knopf.hell { background: #e3eefc; color: var(--blue); }
+  .knopf.waage { background: #fef3c7; color: #7c2d12; border: 2px solid #f59e0b; }
+  .knopfreihe { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0 0; }
+  .wahl { display: inline-flex; background: #e3eefc; border-radius: 12px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+  .wahl button { font: 700 15px system-ui, sans-serif; padding: 7px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--blue); cursor: pointer; }
+  .wahl button[aria-pressed="true"] { background: var(--blue); color: #ffffff; }
+  .reihe2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+  .reihe2 label { font-weight: 700; }
+  .gleichung { font-size: 30px; font-weight: 800; text-align: center; margin: 10px 0 14px; color: var(--text); font-variant-numeric: tabular-nums; }
+  .antwortzeile { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
+  input.zahl { width: 110px; font: 22px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; color: var(--text); background: #ffffff; text-align: center; }
+  input.zahl:focus { outline: none; border-color: var(--blue); }
+  .meldung { font-weight: 700; font-size: 18px; margin: 12px 0 0; text-align: center; }
+  .meldung.gut { color: var(--gut); } .meldung.schlecht { color: var(--schlecht); }
+  .punkte { float: inline-end; font-weight: 700; color: var(--muted); }
+  /* Lösungsweg: eine Gleichung pro Zeile, am „=“ ausgerichtet; Umformung hinter dem Strich */
+  .wegwrap { overflow-x: auto; }
+  table.weg { border-collapse: collapse; font-size: 21px; margin: 6px auto; font-variant-numeric: tabular-nums; }
+  table.weg td { padding: 3px 4px; white-space: nowrap; vertical-align: middle; }
+  table.weg td.l { text-align: right; }
+  table.weg td.g { text-align: center; padding: 3px 8px; }
+  table.weg td.r { text-align: left; }
+  table.weg td.o { text-align: left; color: var(--op); font-weight: 700; font-size: 18px; padding-inline-start: 18px; }
+  table.weg tr.end td.l, table.weg tr.end td.r { font-weight: 800; }
+  table.weg tr.end td { border-top: 2px solid #c9dcf2; }
+  .probe { background: #f4f8ff; border-radius: 12px; padding: 8px 12px; margin: 8px auto; max-width: 560px; font-size: 18px; line-height: 1.6; }
+  .probe b { color: var(--blue); }
+  .bsp { border-top: 1px dashed #c9dcf2; padding-top: 6px; }
+  .links a { color: var(--blue); font-weight: 700; margin-inline-end: 16px; }
+  .gl-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.15; margin: 0 .1em; }
+  .gl-fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .2em; }
+  .gl-fr > span:last-child { padding: 0 .2em; }
+  .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; } .footer a { color: var(--blue); }
+  @media (max-width: 600px) {
+    body { padding: 6px; } #logoOben { max-width: 210px; } .app { padding: 10px; border-radius: 14px; } h1 { font-size: 22px; }
+    .tabs button { padding: 8px 12px; font-size: 14px; } .gleichung { font-size: 25px; } table.weg { font-size: 18px; } table.weg td.o { font-size: 15px; padding-inline-start: 10px; }
+    .wahl button { padding: 7px 9px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game">
+  <h1 id="titel">Gleichungen lösen</h1>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="erkl" aria-selected="true"></button>
+    <button type="button" role="tab" data-tab="ueben" aria-selected="false"></button>
+  </div>
+
+  <section id="s_erkl">
+    <div class="karte">
+      <h2 id="erklH"></h2>
+      <div id="erkl"></div>
+      <p class="merke" id="merke"></p>
+      <h2 id="reiheH"></h2>
+      <ol class="reihe" id="reihe"></ol>
+    </div>
+    <div class="karte">
+      <h2 id="bspH"></h2>
+      <div id="bsps"></div>
+      <div class="knopfreihe"><button type="button" class="knopf hell" id="neuBsp"></button></div>
+    </div>
+    <p class="zeile links"><a href="/waage/" id="waageLink"></a> <a href="/terme/" id="termeLink"></a></p>
+  </section>
+
+  <section id="s_ueben" hidden>
+    <div class="karte">
+      <div class="reihe2"><label id="tStufe"></label><div class="wahl" id="stufen"></div></div>
+      <span class="punkte" id="punkte"></span>
+      <p class="zeile" id="auftrag"></p>
+      <div class="gleichung" id="gleichung"></div>
+      <div class="antwortzeile" dir="ltr"><span>x =</span><input class="zahl" id="antwort" inputmode="text" autocomplete="off" spellcheck="false"><button type="button" class="knopf" id="pruefen"></button></div>
+      <p class="meldung" id="meldung"></p>
+      <div id="loesung" hidden>
+        <h3 id="wegH"></h3>
+        <div class="wegwrap" id="weg"></div>
+        <div class="probe" id="probe"></div>
+      </div>
+      <div class="knopfreihe">
+        <button type="button" class="knopf hell" id="loesBtn"></button>
+        <a class="knopf waage" id="waageBtn" href="/waage/"></a>
+        <button type="button" class="knopf" id="weiter"></button>
+      </div>
+    </div>
+  </section>
+  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
+</div>
+<script src="gen.js?v=20261209a"></script>
+<script src="texte.js?v=20261209a"></script>
+<script src="app.js?v=20261209a"></script>
+<script src="/jubel.js"></script>
+<script src="/home-button.js"></script>
+</body>
+</html>

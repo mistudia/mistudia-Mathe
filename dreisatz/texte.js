@@ -3,6 +3,7 @@
 // „Aufgabentext|Kopf x|Einheit x|Kopf y|Einheit y“; Einheit „geld“ = Währung (geldFmt).
 var DS = {
 de: {
+  mAlle: "Alle Aufgaben", mK: "Proportionalitätsfaktor k", aufK1: "Die Zuordnung ist proportional. Berechne den Proportionalitätsfaktor k.", aufK2: "Proportionale Zuordnung: {p}. Berechne den Proportionalitätsfaktor k = y : x.", aufK3: "Proportionale Zuordnung mit k = {k}. Welcher y-Wert gehört zu x = {x}?", aufK4: "Proportionale Zuordnung mit k = {k}. Welcher x-Wert gehört zu y = {y}?", kBed: "Das heißt: {x} → {y}", merkK: "Merke: Den Proportionalitätsfaktor k erhältst du, wenn du einen y-Wert durch den zugehörigen x-Wert teilst: k = y : x. Er ist für jedes Wertepaar gleich. Damit gilt y = k · x und x = y : k.",
   titel: "Dreisatz & Zuordnungen", tab_drei: "Dreisatz", tab_zuo: "Zuordnungen", tab_ueben: "Üben",
   bsp: "Beispiel:", eigene: "Eigene Werte", neueZahlen: "Neue Zahlen", prop: "proportional", anti: "antiproportional", keine: "weder noch",
   propL: "je mehr, desto mehr – im gleichen Verhältnis (doppelt so viel → doppelt so viel).",
@@ -35,6 +36,7 @@ de: {
   eigBtn: "✏️ Eigene Aufgabe", eN1: "Größe 1:", eN2: "Größe 2:", eN1ph: "z. B. Äpfel", eN2ph: "z. B. Euro", eigFrage: "{a} ≙ {b}. Wie viel {n2} gehören zu {c}?"
 },
 en: {
+  mAlle: "All tasks", mK: "Proportionality factor k", aufK1: "The relationship is proportional. Work out the proportionality factor k.", aufK2: "Proportional relationship: {p}. Work out the proportionality factor k = y : x.", aufK3: "Proportional relationship with k = {k}. Which y-value belongs to x = {x}?", aufK4: "Proportional relationship with k = {k}. Which x-value belongs to y = {y}?", kBed: "This means: {x} → {y}", merkK: "Remember: you get the proportionality factor k by dividing a y-value by its x-value: k = y : x. It is the same for every pair of values. So y = k · x and x = y : k.",
   titel: "Rule of Three & Proportions", tab_drei: "Rule of three", tab_zuo: "Proportions", tab_ueben: "Practice",
   bsp: "Example:", eigene: "Own values", neueZahlen: "New numbers", prop: "proportional", anti: "inversely proportional", keine: "neither",
   propL: "the more, the more – in the same ratio (twice as much → twice as much).",
@@ -67,6 +69,7 @@ en: {
   eigBtn: "✏️ Own exercise", eN1: "Quantity 1:", eN2: "Quantity 2:", eN1ph: "e.g. apples", eN2ph: "e.g. dollars", eigFrage: "{a} ≙ {b}. How much {n2} for {c}?"
 },
 es: {
+  mAlle: "Todos los ejercicios", mK: "Constante de proporcionalidad k", aufK1: "La relación es directamente proporcional. Calcula la constante de proporcionalidad k.", aufK2: "Relación directamente proporcional: {p}. Calcula la constante de proporcionalidad k = y : x.", aufK3: "Relación proporcional con k = {k}. ¿Qué valor de y corresponde a x = {x}?", aufK4: "Relación proporcional con k = {k}. ¿Qué valor de x corresponde a y = {y}?", kBed: "Es decir: {x} → {y}", merkK: "Recuerda: la constante de proporcionalidad k se obtiene dividiendo un valor de y entre su valor de x: k = y : x. Es la misma para cada par de valores. Así, y = k · x y x = y : k.",
   titel: "Regla de tres y proporcionalidad", tab_drei: "Regla de tres", tab_zuo: "Proporcionalidad", tab_ueben: "Practicar",
   bsp: "Ejemplo:", eigene: "Valores propios", neueZahlen: "Nuevos números", prop: "directamente proporcional", anti: "inversamente proporcional", keine: "ninguna de las dos",
   propL: "cuanto más, más – en la misma razón (el doble → el doble).",
@@ -99,6 +102,7 @@ es: {
   eigBtn: "✏️ Ejercicio propio", eN1: "Magnitud 1:", eN2: "Magnitud 2:", eN1ph: "p. ej. manzanas", eN2ph: "p. ej. euros", eigFrage: "{a} ≙ {b}. ¿Cuánto {n2} corresponde a {c}?"
 },
 zh: {
+  mAlle: "全部题目", mK: "比例系数 k", aufK1: "这是正比例关系。求比例系数 k。", aufK2: "正比例关系：{p}。求比例系数 k = y : x。", aufK3: "正比例关系，k = {k}。x = {x} 时 y 是多少？", aufK4: "正比例关系，k = {k}。y = {y} 时 x 是多少？", kBed: "也就是说：{x} → {y}", merkK: "记住：用一个 y 值除以对应的 x 值，就得到比例系数 k：k = y : x。每一组数值的 k 都一样。所以 y = k · x，x = y : k。",
   titel: "比例与反比例", tab_drei: "三步算法", tab_zuo: "对应关系", tab_ueben: "练习",
   bsp: "例子：", eigene: "自己输入数值", neueZahlen: "换一组数", prop: "成正比例", anti: "成反比例", keine: "都不是",
   propL: "一个越多，另一个也越多——比值不变（变成 2 倍 → 也变成 2 倍）。",
@@ -131,6 +135,7 @@ zh: {
   eigBtn: "✏️ 自己出题", eN1: "量 1：", eN2: "量 2：", eN1ph: "例如 苹果", eN2ph: "例如 元", eigFrage: "{a} ≙ {b}。{c} 对应多少 {n2}？"
 },
 fr: {
+  mAlle: "Tous les exercices", mK: "Coefficient de proportionnalité k", aufK1: "La relation est proportionnelle. Calcule le coefficient de proportionnalité k.", aufK2: "Relation proportionnelle : {p}. Calcule le coefficient de proportionnalité k = y : x.", aufK3: "Relation proportionnelle avec k = {k}. Quelle valeur de y correspond à x = {x} ?", aufK4: "Relation proportionnelle avec k = {k}. Quelle valeur de x correspond à y = {y} ?", kBed: "Cela veut dire : {x} → {y}", merkK: "Retiens : on obtient le coefficient de proportionnalité k en divisant une valeur de y par la valeur de x correspondante : k = y : x. Il est le même pour chaque couple de valeurs. Donc y = k · x et x = y : k.",
   titel: "Règle de trois et proportionnalité", tab_drei: "Règle de trois", tab_zuo: "Proportionnalité", tab_ueben: "S’entraîner",
   bsp: "Exemple :", eigene: "Mes valeurs", neueZahlen: "Nouveaux nombres", prop: "proportionnelle", anti: "inversement proportionnelle", keine: "ni l’un ni l’autre",
   propL: "plus il y en a, plus il y en a – dans le même rapport (deux fois plus → deux fois plus).",
@@ -163,6 +168,7 @@ fr: {
   eigBtn: "✏️ Exercice perso", eN1: "Grandeur 1 :", eN2: "Grandeur 2 :", eN1ph: "p. ex. pommes", eN2ph: "p. ex. euros", eigFrage: "{a} ≙ {b}. Combien de {n2} pour {c} ?"
 },
 ru: {
+  mAlle: "Все задания", mK: "Коэффициент пропорциональности k", aufK1: "Зависимость прямо пропорциональна. Найди коэффициент пропорциональности k.", aufK2: "Прямая пропорциональность: {p}. Найди коэффициент пропорциональности k = y : x.", aufK3: "Прямая пропорциональность, k = {k}. Какое значение y соответствует x = {x}?", aufK4: "Прямая пропорциональность, k = {k}. Какое значение x соответствует y = {y}?", kBed: "Это значит: {x} → {y}", merkK: "Запомни: коэффициент пропорциональности k получают, деля значение y на соответствующее значение x: k = y : x. Он одинаков для каждой пары значений. Поэтому y = k · x и x = y : k.",
   titel: "Пропорции и тройное правило", tab_drei: "Тройное правило", tab_zuo: "Зависимости", tab_ueben: "Тренировка",
   bsp: "Пример:", eigene: "Свои значения", neueZahlen: "Новые числа", prop: "прямая пропорциональность", anti: "обратная пропорциональность", keine: "ни то, ни другое",
   propL: "чем больше одно, тем больше другое – в том же отношении (вдвое больше → вдвое больше).",
@@ -195,6 +201,7 @@ ru: {
   eigBtn: "✏️ Своё задание", eN1: "Величина 1:", eN2: "Величина 2:", eN1ph: "напр. яблоки", eN2ph: "напр. рубли", eigFrage: "{a} ≙ {b}. Сколько {n2} приходится на {c}?"
 },
 ar: {
+  mAlle: "كل التمارين", mK: "ثابت التناسب k", aufK1: "العلاقة تناسب طردي. احسب ثابت التناسب k.", aufK2: "علاقة تناسب طردي: {p}. احسب ثابت التناسب k = y : x.", aufK3: "تناسب طردي مع k = {k}. ما قيمة y التي تقابل x = {x}؟", aufK4: "تناسب طردي مع k = {k}. ما قيمة x التي تقابل y = {y}؟", kBed: "أي: {x} → {y}", merkK: "تذكّر: تحصل على ثابت التناسب k بقسمة قيمة y على قيمة x المقابلة لها: k = y : x. وهو نفسه لكل زوج من القيم. إذن y = k · x و x = y : k.",
   titel: "القاعدة الثلاثية والتناسب", tab_drei: "القاعدة الثلاثية", tab_zuo: "التناسب", tab_ueben: "تمرين",
   bsp: "مثال:", eigene: "قيم خاصة", neueZahlen: "أعداد جديدة", prop: "تناسب طردي", anti: "تناسب عكسي", keine: "لا هذا ولا ذاك",
   propL: "كلما زاد الأول زاد الثاني – بالنسبة نفسها (الضعف ← الضعف).",
@@ -227,6 +234,7 @@ ar: {
   eigBtn: "✏️ تمرين خاص", eN1: "الكمية 1:", eN2: "الكمية 2:", eN1ph: "مثلًا تفاح", eN2ph: "مثلًا ريال", eigFrage: "{a} ≙ {b}. كم {n2} يقابل {c}؟"
 },
 ja: {
+  mAlle: "すべての問題", mK: "比例定数 k", aufK1: "この関係は比例です。比例定数 k を求めよう。", aufK2: "比例の関係：{p}。比例定数 k = y : x を求めよう。", aufK3: "k = {k} の比例。x = {x} のとき y はいくつ？", aufK4: "k = {k} の比例。y = {y} のとき x はいくつ？", kBed: "つまり：{x} → {y}", merkK: "ポイント：比例定数 k は、y の値を対応する x の値でわると求められます：k = y : x。どの値の組でも同じです。だから y = k · x、x = y : k。",
   titel: "比例・反比例", tab_drei: "単位量で考える", tab_zuo: "比例と反比例", tab_ueben: "練習",
   bsp: "例：", eigene: "自分で数を入れる", neueZahlen: "数をかえる", prop: "比例", anti: "反比例", keine: "どちらでもない",
   propL: "一方がふえると、もう一方も同じ割合でふえる（2倍 → 2倍）。",
@@ -259,6 +267,7 @@ ja: {
   eigBtn: "✏️ 自分で問題", eN1: "量 1：", eN2: "量 2：", eN1ph: "例：りんご", eN2ph: "例：円", eigFrage: "{a} ≙ {b}。{c} のとき {n2} はいくつ？"
 },
 pt: {
+  mAlle: "Todos os exercícios", mK: "Constante de proporcionalidade k", aufK1: "A relação é diretamente proporcional. Calcula a constante de proporcionalidade k.", aufK2: "Relação diretamente proporcional: {p}. Calcula a constante de proporcionalidade k = y : x.", aufK3: "Proporcionalidade direta com k = {k}. Que valor de y corresponde a x = {x}?", aufK4: "Proporcionalidade direta com k = {k}. Que valor de x corresponde a y = {y}?", kBed: "Ou seja: {x} → {y}", merkK: "Lembra-te: obténs a constante de proporcionalidade k dividindo um valor de y pelo valor de x correspondente: k = y : x. É a mesma para cada par de valores. Assim, y = k · x e x = y : k.",
   titel: "Regra de três e proporcionalidade", tab_drei: "Regra de três", tab_zuo: "Proporcionalidade", tab_ueben: "Praticar",
   bsp: "Exemplo:", eigene: "Valores próprios", neueZahlen: "Novos números", prop: "diretamente proporcional", anti: "inversamente proporcional", keine: "nem uma nem outra",
   propL: "quanto mais, mais – na mesma razão (o dobro → o dobro).",
@@ -291,6 +300,7 @@ pt: {
   eigBtn: "✏️ Exercício próprio", eN1: "Grandeza 1:", eN2: "Grandeza 2:", eN1ph: "ex.: maçãs", eN2ph: "ex.: reais", eigFrage: "{a} ≙ {b}. Quanto de {n2} para {c}?"
 },
 it: {
+  mAlle: "Tutti gli esercizi", mK: "Costante di proporzionalità k", aufK1: "La relazione è direttamente proporzionale. Calcola la costante di proporzionalità k.", aufK2: "Relazione direttamente proporzionale: {p}. Calcola la costante di proporzionalità k = y : x.", aufK3: "Proporzionalità diretta con k = {k}. Quale valore di y corrisponde a x = {x}?", aufK4: "Proporzionalità diretta con k = {k}. Quale valore di x corrisponde a y = {y}?", kBed: "Cioè: {x} → {y}", merkK: "Ricorda: ottieni la costante di proporzionalità k dividendo un valore di y per il valore di x corrispondente: k = y : x. È la stessa per ogni coppia di valori. Quindi y = k · x e x = y : k.",
   titel: "Proporzioni e corrispondenze", tab_drei: "Regola del tre", tab_zuo: "Corrispondenze", tab_ueben: "Allena",
   bsp: "Esempio:", eigene: "Valori tuoi", neueZahlen: "Nuovi numeri", prop: "direttamente proporzionale", anti: "inversamente proporzionale", keine: "né l’una né l’altra",
   propL: "più ce n’è, più ce n’è – nello stesso rapporto (il doppio → il doppio).",
