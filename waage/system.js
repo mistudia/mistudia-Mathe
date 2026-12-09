@@ -551,61 +551,113 @@
     it: { aufst: "Prima imposta le due equazioni (con x e y) – poi vanno sulle bilance:", ph: "es. 2x + y = 14", pruef: "Controlla", zeigen: "Mostra le equazioni", leer: "Scrivi due equazioni con «=».", richtig: "Impostate bene!", dasselbe: "Le due equazioni dicono la stessa cosa – ti servono due dati diversi dal testo.", beide: "Nessuna delle due equazioni corrisponde ancora al testo. Rileggi i dati.", eine: "L’equazione {n} non corrisponde ancora al testo.", gezeigt: "Ecco le equazioni." }
   };
   Object.keys(TA_X).forEach(function(l){ if(TA_T[l]) for(var k in TA_X[l]) TA_T[l][k] = TA_X[l][k]; });
+  // 10.12.2026 (Wunsch Markus): Textaufgaben mit drei Unbekannten (x, y, z)
+  var TA_GEN3 = {
+    eintritt: function(){ var x, y, z; do { x = zuf(5, 7); y = zuf(2, 4); z = zuf(3, 5); } while(2 * x + y > 18 || x + 2 * y + z > 20 || y + 2 * z > 14 || z === y);
+      return { p: { a: 2 * x + y, b: x + 2 * y + z, c: y + 2 * z }, x: x, y: y, z: z, G: ["2x + y = " + (2 * x + y), "x + 2y + z = " + (x + 2 * y + z), "y + 2z = " + (y + 2 * z)] }; },
+    zahlen3: function(){ var y, d; do { y = zuf(1, 4); d = zuf(1, 5); } while(4 * y + d > 20);
+      return { p: { s: 4 * y + d, d: d }, x: y + d, y: y, z: 2 * y, G: ["x + y + z = " + (4 * y + d), "x = y + " + d, "z = 2y"] }; },
+    alter3: function(){ var y, d, e; do { y = zuf(4, 7); d = zuf(2, 4); e = zuf(2, 3); } while(3 * y + d - e > 20);
+      return { p: { s: 3 * y + d - e, d: d, e: e }, x: y + d, y: y, z: y - e, G: ["x + y + z = " + (3 * y + d - e), "x = y + " + d, "z = y − " + e] }; }
+  };
+  var TA_T3 = {
+    de: { eintritt: ["Im Zoo kosten die Eintrittskarten für Erwachsene, Kinder und Senioren unterschiedlich viel. Zwei Erwachsene und ein Kind zahlen zusammen {a} €. Ein Erwachsener, zwei Kinder und eine Seniorin zahlen zusammen {b} €. Ein Kind und zwei Senioren zahlen zusammen {c} €. Was kostet jede Karte?", "x = Preis für Erwachsene, y = Preis für Kinder, z = Preis für Senioren (in €)", "Erwachsene zahlen {x} €, Kinder {y} € und Senioren {z} €."],
+      zahlen3: ["Drei Zahlen ergeben zusammen {s}. Die erste Zahl ist um {d} größer als die zweite. Die dritte Zahl ist doppelt so groß wie die zweite. Wie heißen die drei Zahlen?", "x = erste Zahl, y = zweite Zahl, z = dritte Zahl", "Die Zahlen heißen {x}, {y} und {z}."],
+      alter3: ["Anna, Ben und Carla sind zusammen {s} Jahre alt. Anna ist {d} Jahre älter als Ben. Carla ist {e} Jahre jünger als Ben. Wie alt sind die drei?", "x = Alter von Anna, y = Alter von Ben, z = Alter von Carla", "Anna ist {x}, Ben {y} und Carla {z} Jahre alt."],
+      aufst3: "Stelle zuerst die drei Gleichungen auf (mit x, y und z) – dann kommen sie auf die Waagen:", leer3: "Bitte drei Gleichungen mit „=“ eingeben.", dasselbe3: "Zwei Gleichungen sagen dasselbe – du brauchst drei verschiedene Angaben aus dem Text.", mehr: "Gleichungen {n} passen noch nicht zum Text." },
+    en: { eintritt: ["At the zoo, tickets for adults, children and seniors cost different amounts. Two adults and one child pay €{a} together. One adult, two children and one senior pay €{b} together. One child and two seniors pay €{c} together. How much is each ticket?", "x = adult price, y = child price, z = senior price (in €)", "Adults pay €{x}, children €{y} and seniors €{z}."],
+      zahlen3: ["Three numbers add up to {s}. The first number is {d} more than the second. The third number is twice the second. What are the three numbers?", "x = first number, y = second number, z = third number", "The numbers are {x}, {y} and {z}."],
+      alter3: ["Anna, Ben and Carla are {s} years old altogether. Anna is {d} years older than Ben. Carla is {e} years younger than Ben. How old are the three of them?", "x = Anna’s age, y = Ben’s age, z = Carla’s age", "Anna is {x}, Ben {y} and Carla {z} years old."],
+      aufst3: "First set up the three equations (with x, y and z) – then they go onto the balances:", leer3: "Please enter three equations with “=”.", dasselbe3: "Two equations say the same – you need three different facts from the text.", mehr: "Equations {n} don’t fit the text yet." },
+    es: { eintritt: ["En el zoo, las entradas de adultos, niños y jubilados cuestan distinto. Dos adultos y un niño pagan {a} € en total. Un adulto, dos niños y una jubilada pagan {b} € en total. Un niño y dos jubilados pagan {c} € en total. ¿Cuánto cuesta cada entrada?", "x = precio adulto, y = precio niño, z = precio jubilado (en €)", "Los adultos pagan {x} €, los niños {y} € y los jubilados {z} €."],
+      zahlen3: ["Tres números suman {s}. El primero es {d} más que el segundo. El tercero es el doble del segundo. ¿Cuáles son los tres números?", "x = primer número, y = segundo número, z = tercer número", "Los números son {x}, {y} y {z}."],
+      alter3: ["Anna, Ben y Carla tienen {s} años entre los tres. Anna tiene {d} años más que Ben. Carla tiene {e} años menos que Ben. ¿Cuántos años tiene cada uno?", "x = edad de Anna, y = edad de Ben, z = edad de Carla", "Anna tiene {x} años, Ben {y} y Carla {z}."],
+      aufst3: "Primero plantea las tres ecuaciones (con x, y y z); después van a las balanzas:", leer3: "Escribe tres ecuaciones con «=».", dasselbe3: "Dos ecuaciones dicen lo mismo: necesitas tres datos distintos del texto.", mehr: "Las ecuaciones {n} todavía no encajan con el texto." },
+    zh: { eintritt: ["动物园里成人票、儿童票和老人票的价格不同。两个大人和一个孩子一共付 {a} 欧元。一个大人、两个孩子和一位老人一共付 {b} 欧元。一个孩子和两位老人一共付 {c} 欧元。每种票各多少钱？", "x = 成人票价，y = 儿童票价，z = 老人票价（欧元）", "成人票 {x} 欧元，儿童票 {y} 欧元，老人票 {z} 欧元。"],
+      zahlen3: ["三个数的和是 {s}。第一个数比第二个数大 {d}。第三个数是第二个数的两倍。这三个数各是多少？", "x = 第一个数，y = 第二个数，z = 第三个数", "这三个数是 {x}、{y} 和 {z}。"],
+      alter3: ["安娜、本和卡拉三人的年龄加起来是 {s} 岁。安娜比本大 {d} 岁。卡拉比本小 {e} 岁。他们各几岁？", "x = 安娜的年龄，y = 本的年龄，z = 卡拉的年龄", "安娜 {x} 岁，本 {y} 岁，卡拉 {z} 岁。"],
+      aufst3: "先列出三个方程（用 x、y 和 z）——然后再放到天平上：", leer3: "请输入三个带“=”的方程。", dasselbe3: "有两个方程说的是同一件事——你需要题目中三个不同的条件。", mehr: "方程 {n} 还不符合题意。" },
+    fr: { eintritt: ["Au zoo, les billets adulte, enfant et senior n’ont pas le même prix. Deux adultes et un enfant paient {a} € en tout. Un adulte, deux enfants et une senior paient {b} € en tout. Un enfant et deux seniors paient {c} € en tout. Combien coûte chaque billet ?", "x = prix adulte, y = prix enfant, z = prix senior (en €)", "Les adultes paient {x} €, les enfants {y} € et les seniors {z} €."],
+      zahlen3: ["Trois nombres ont pour somme {s}. Le premier dépasse le deuxième de {d}. Le troisième est le double du deuxième. Quels sont ces trois nombres ?", "x = premier nombre, y = deuxième nombre, z = troisième nombre", "Les nombres sont {x}, {y} et {z}."],
+      alter3: ["Anna, Ben et Carla ont {s} ans à eux trois. Anna a {d} ans de plus que Ben. Carla a {e} ans de moins que Ben. Quel âge a chacun ?", "x = âge d’Anna, y = âge de Ben, z = âge de Carla", "Anna a {x} ans, Ben {y} ans et Carla {z} ans."],
+      aufst3: "Pose d’abord les trois équations (avec x, y et z) – ensuite elles vont sur les balances :", leer3: "Écris trois équations avec « = ».", dasselbe3: "Deux équations disent la même chose – il te faut trois informations différentes du texte.", mehr: "Les équations {n} ne correspondent pas encore au texte." },
+    ru: { eintritt: ["В зоопарке билеты для взрослых, детей и пенсионеров стоят по-разному. Двое взрослых и один ребёнок платят вместе {a} евро. Один взрослый, двое детей и одна пенсионерка платят вместе {b} евро. Один ребёнок и двое пенсионеров платят вместе {c} евро. Сколько стоит каждый билет?", "x = цена взрослого билета, y = цена детского билета, z = цена билета для пенсионера (в евро)", "Взрослый билет стоит {x} евро, детский — {y} евро, для пенсионера — {z} евро."],
+      zahlen3: ["Сумма трёх чисел равна {s}. Первое число на {d} больше второго. Третье число в два раза больше второго. Что это за числа?", "x = первое число, y = второе число, z = третье число", "Это числа {x}, {y} и {z}."],
+      alter3: ["Анне, Бену и Карле вместе {s} лет. Анна старше Бена на {d} года. Карла младше Бена на {e} года. Сколько лет каждому?", "x = возраст Анны, y = возраст Бена, z = возраст Карлы", "Возраст Анны — {x}, Бена — {y}, Карлы — {z}."],
+      aufst3: "Сначала составь три уравнения (с x, y и z) – потом они попадут на весы:", leer3: "Введи три уравнения со знаком «=».", dasselbe3: "Два уравнения говорят одно и то же – нужны три разных условия из текста.", mehr: "Уравнения {n} пока не подходят к тексту." },
+    ar: { eintritt: ["في حديقة الحيوان تختلف أسعار تذاكر الكبار والأطفال وكبار السن. يدفع بالغان وطفل واحد معًا {a} يورو. ويدفع بالغ واحد وطفلان ومسنّة واحدة معًا {b} يورو. ويدفع طفل واحد ومسنّان معًا {c} يورو. كم ثمن كل تذكرة؟", "x = ثمن تذكرة الكبار، y = ثمن تذكرة الأطفال، z = ثمن تذكرة كبار السن (باليورو)", "تذكرة الكبار {x} يورو، والأطفال {y} يورو، وكبار السن {z} يورو."],
+      zahlen3: ["مجموع ثلاثة أعداد {s}. العدد الأول يزيد على الثاني بمقدار {d}، والعدد الثالث ضعف العدد الثاني. ما هذه الأعداد؟", "x = العدد الأول، y = العدد الثاني، z = العدد الثالث", "الأعداد هي {x} و{y} و{z}."],
+      alter3: ["مجموع أعمار آنا وبن وكارلا {s} (بالسنوات). عمر آنا يزيد على عمر بن بمقدار {d}، وعمر كارلا ينقص عن عمر بن بمقدار {e}. كم عمر كل منهم؟", "x = عمر آنا، y = عمر بن، z = عمر كارلا", "عمر آنا: {x}، وعمر بن: {y}، وعمر كارلا: {z}."],
+      aufst3: "كوّن أولًا المعادلات الثلاث (بـ x و y و z) – ثم توضع على الموازين:", leer3: "اكتب ثلاث معادلات فيها «=».", dasselbe3: "معادلتان تقولان الشيء نفسه – تحتاج ثلاث معلومات مختلفة من النص.", mehr: "المعادلات {n} لا تناسب النص بعد." },
+    ja: { eintritt: ["動物園の入場券は、大人・子ども・シニアで値段がちがいます。大人 2 人と子ども 1 人で合わせて {a} ユーロです。大人 1 人、子ども 2 人、シニア 1 人で合わせて {b} ユーロです。子ども 1 人とシニア 2 人で合わせて {c} ユーロです。それぞれの入場券はいくらですか。", "x = 大人の料金、y = 子どもの料金、z = シニアの料金（ユーロ）", "大人は {x} ユーロ、子どもは {y} ユーロ、シニアは {z} ユーロです。"],
+      zahlen3: ["3 つの数の和は {s} です。1 番目の数は 2 番目の数より {d} 大きく、3 番目の数は 2 番目の数の 2 倍です。3 つの数を求めましょう。", "x = 1 番目の数、y = 2 番目の数、z = 3 番目の数", "3 つの数は {x}、{y}、{z} です。"],
+      alter3: ["アンナ・ベン・カーラの年齢の和は {s} 歳です。アンナはベンより {d} 歳年上で、カーラはベンより {e} 歳年下です。それぞれ何歳ですか。", "x = アンナの年齢、y = ベンの年齢、z = カーラの年齢", "アンナは {x} 歳、ベンは {y} 歳、カーラは {z} 歳です。"],
+      aufst3: "まず式を 3 つ立てよう（x・y・z を使う）――それから天びんにのせます：", leer3: "「=」のある式を 3 つ入力しよう。", dasselbe3: "2 つの式が同じことを表しています――文章の中のちがう条件を 3 つ使おう。", mehr: "式 {n} がまだ文章に合っていません。" },
+    pt: { eintritt: ["No jardim zoológico, os bilhetes de adulto, criança e sénior têm preços diferentes. Dois adultos e uma criança pagam {a} € no total. Um adulto, duas crianças e uma sénior pagam {b} € no total. Uma criança e dois seniores pagam {c} € no total. Quanto custa cada bilhete?", "x = preço de adulto, y = preço de criança, z = preço de sénior (em €)", "Os adultos pagam {x} €, as crianças {y} € e os seniores {z} €."],
+      zahlen3: ["Três números somam {s}. O primeiro é {d} unidades maior do que o segundo. O terceiro é o dobro do segundo. Quais são os três números?", "x = primeiro número, y = segundo número, z = terceiro número", "Os números são {x}, {y} e {z}."],
+      alter3: ["A Anna, o Ben e a Carla têm juntos {s} anos. A Anna é {d} anos mais velha do que o Ben. A Carla é {e} anos mais nova do que o Ben. Que idade tem cada um?", "x = idade da Anna, y = idade do Ben, z = idade da Carla", "A Anna tem {x} anos, o Ben {y} e a Carla {z}."],
+      aufst3: "Primeiro escreve as três equações (com x, y e z) – depois vão para as balanças:", leer3: "Escreve três equações com «=».", dasselbe3: "Duas equações dizem o mesmo – precisas de três dados diferentes do texto.", mehr: "As equações {n} ainda não correspondem ao texto." },
+    it: { eintritt: ["Allo zoo i biglietti per adulti, bambini e anziani hanno prezzi diversi. Due adulti e un bambino pagano in tutto {a} €. Un adulto, due bambini e un’anziana pagano in tutto {b} €. Un bambino e due anziani pagano in tutto {c} €. Quanto costa ogni biglietto?", "x = prezzo adulti, y = prezzo bambini, z = prezzo anziani (in €)", "Gli adulti pagano {x} €, i bambini {y} € e gli anziani {z} €."],
+      zahlen3: ["Tre numeri hanno somma {s}. Il primo supera il secondo di {d}. Il terzo è il doppio del secondo. Quali sono i tre numeri?", "x = primo numero, y = secondo numero, z = terzo numero", "I numeri sono {x}, {y} e {z}."],
+      alter3: ["Anna, Ben e Carla hanno in tutto {s} anni. Anna ha {d} anni più di Ben. Carla ha {e} anni meno di Ben. Quanti anni ha ciascuno?", "x = età di Anna, y = età di Ben, z = età di Carla", "Anna ha {x} anni, Ben {y} e Carla {z}."],
+      aufst3: "Prima imposta le tre equazioni (con x, y e z) – poi vanno sulle bilance:", leer3: "Scrivi tre equazioni con «=».", dasselbe3: "Due equazioni dicono la stessa cosa – ti servono tre dati diversi dal testo.", mehr: "Le equazioni {n} non corrispondono ancora al testo." }
+  };
+  Object.keys(TA_T3).forEach(function(l){ if(TA_T[l]){ for(var k in TA_T3[l]) TA_T[l][k] = TA_T3[l][k]; TA_T[l].ph3 = TA_T[l].ph.replace("2x + y = 14", "x + 2y + z = 12"); } });
   var textAuf = null, taLetzte = "";
   function taT(){ return TA_T[lang] || TA_T.de; }
   function taFuell(s, p){ for(var k in p) s = s.split("{" + k + "}").join(p[k]); return s; }
-  // 09.12.2026 (Wunsch Markus): erst die Gleichungen selbst aufstellen (Felder I und II, Prüfen) – dann erst auf die Waagen
+  // 09.12.2026 (Wunsch Markus): erst die Gleichungen selbst aufstellen (Felder I, II [, III], Prüfen) – dann erst auf die Waagen
   function textAufgabe(){
-    var ids = Object.keys(TA_GEN).filter(function(k){ return k !== taLetzte; }), id = ids[zuf(0, ids.length - 1)], g = TA_GEN[id]();
-    taLetzte = id; if(N !== 2) setzeN(2);
-    textAuf = { id: id, g: g, phase: "auf", vers: 0, u: ["", ""], ok: [null, null], msg: "" };
+    var GEN = N === 3 ? TA_GEN3 : TA_GEN, ids = Object.keys(GEN).filter(function(k){ return k !== taLetzte; }), id = ids[zuf(0, ids.length - 1)], g = GEN[id]();
+    if(!g.G) g.G = [g.I, g.II];
+    taLetzte = id;
+    textAuf = { id: id, g: g, n: N, phase: "auf", vers: 0, u: g.G.map(function(){ return ""; }), ok: g.G.map(function(){ return null; }), msg: "" };
     document.body.classList.add("ta-auf"); E = null; $("sysOk").className = ""; $("sysOk").textContent = "";
     zeigeText(); var f = $("taIn0"); if(f) f.focus();
   }
-  function vektor(e){ return [e.L.x - e.R.x, e.L.y - e.R.y, e.R.c - e.L.c, e.L.z - e.R.z]; }
+  function vektor(e){ return [e.L.x - e.R.x, e.L.y - e.R.y, e.L.z - e.R.z, e.R.c - e.L.c]; }
   function proport(u, v){ // u ~ v (Vielfaches, nicht 0)?
-    if(Math.abs(u[3]) > 1e-12) return false;
     if(u.slice(0, 3).every(function(a){ return Math.abs(a) < 1e-12; })) return false;
-    for(var i = 0; i < 3; i++) for(var j = 0; j < 3; j++) if(Math.abs(u[i] * v[j] - u[j] * v[i]) > 1e-9) return false;
+    for(var i = 0; i < 4; i++) for(var j = 0; j < 4; j++) if(Math.abs(u[i] * v[j] - u[j] * v[i]) > 1e-9) return false;
     return true;
   }
   function taPruefen(){
-    var T2 = taT(), A = textAuf; A.u = [$("taIn0").value, $("taIn1").value];
-    var Z = [A.g.I, A.g.II].map(function(s){ return vektor(parseGl(s.replace(/−/g, "-"))); });
+    var T2 = taT(), A = textAuf, n = A.n; A.u = A.u.map(function(x, i){ return $("taIn" + i).value; });
+    var Z = A.g.G.map(function(s){ return vektor(parseGl(s.replace(/−/g, "-"))); });
     var P = A.u.map(function(s){ var e = parseGl(s); return e ? vektor(e) : null; });
-    if(!P[0] || !P[1]){ A.ok = P.map(function(p){ return p ? null : false; }); A.msg = T2.leer; zeigeText(); return; }
-    var pass = P.map(function(p){ return Z.map(function(z){ return proport(p, z); }); });
-    A.ok = pass.map(function(r){ return r[0] || r[1]; });
-    var gleich = proport(P[0], P[1]);
-    if(A.ok[0] && A.ok[1] && !gleich){
+    if(P.some(function(p){ return !p; })){ A.ok = P.map(function(p){ return p ? null : false; }); A.msg = n === 3 ? T2.leer3 : T2.leer; zeigeText(); return; }
+    A.ok = P.map(function(p){ return Z.some(function(z){ return proport(p, z); }); });
+    var gleich = false; for(var i = 0; i < n; i++) for(var j = i + 1; j < n; j++) if(proport(P[i], P[j])) gleich = true;
+    var alle = A.ok.every(Boolean);
+    if(alle && !gleich){
       A.phase = "los"; A.msg = T2.richtig; document.body.classList.remove("ta-auf");
-      $("ein0").value = A.u[0]; $("ein1").value = A.u[1]; laden(A.u.slice()); zeigeText(); return;
+      A.u.forEach(function(v, i){ $("ein" + i).value = v; }); laden(A.u.slice()); zeigeText(); return;
     }
     A.vers++;
-    A.msg = A.ok[0] && A.ok[1] && gleich ? T2.dasselbe : !A.ok[0] && !A.ok[1] ? T2.beide : taFuell(T2.eine, { n: A.ok[0] ? "II" : "I" });
+    var falsch = A.ok.map(function(o, i){ return o ? null : NR[i]; }).filter(Boolean);
+    A.msg = alle && gleich ? (n === 3 ? T2.dasselbe3 : T2.dasselbe) : falsch.length === n && n === 2 ? T2.beide : falsch.length === 1 ? taFuell(T2.eine, { n: falsch[0] }) : taFuell(T2.mehr, { n: falsch.join(", ") });
     zeigeText();
   }
   function taZeigen(){ var A = textAuf; A.phase = "los"; A.msg = taT().gezeigt; document.body.classList.remove("ta-auf");
-    $("ein0").value = A.g.I; $("ein1").value = A.g.II; laden([A.g.I, A.g.II]); zeigeText(); }
+    A.g.G.forEach(function(v, i){ $("ein" + i).value = v; }); laden(A.g.G.slice()); zeigeText(); }
   function zeigeText(){
     var box = $("sysText"); if(!box) return;
     if(!textAuf){ box.style.display = "none"; box.innerHTML = ""; document.body.classList.remove("ta-auf"); return; }
     var T2 = taT(), v = T2[textAuf.id], A = textAuf, h = '<div class="taQ">' + taFuell(v[0], A.g.p) + '</div><div class="taL">' + v[1] + "</div>";
     if(A.phase === "auf"){
       var cls = function(i){ return A.ok[i] === true ? " gut" : A.ok[i] === false ? " schlecht" : ""; };
-      h += '<div class="taH">' + T2.aufst + '</div><div class="taForm" dir="ltr">' +
-        '<label>I <input id="taIn0" class="taIn' + cls(0) + '" autocomplete="off" spellcheck="false" placeholder="' + T2.ph + '" value="' + A.u[0].replace(/"/g, "&quot;") + '"></label>' +
-        '<label>II <input id="taIn1" class="taIn' + cls(1) + '" autocomplete="off" spellcheck="false" placeholder="' + T2.ph + '" value="' + A.u[1].replace(/"/g, "&quot;") + '"></label>' +
+      h += '<div class="taH">' + (A.n === 3 ? T2.aufst3 : T2.aufst) + '</div><div class="taForm" dir="ltr">' +
+        A.u.map(function(u, i){ return '<label>' + NR[i] + ' <input id="taIn' + i + '" class="taIn' + cls(i) + '" autocomplete="off" spellcheck="false" placeholder="' + (A.n === 3 ? T2.ph3 : T2.ph) + '" value="' + u.replace(/"/g, "&quot;") + '"></label>'; }).join("") +
         '<button type="button" class="knopf" id="taPruef">' + T2.pruef + "</button>" + (A.vers ? '<button type="button" class="knopf hell" id="taZeig">' + T2.zeigen + "</button>" : "") + "</div>" +
-        (A.msg ? '<div class="taMsg' + (A.ok[0] && A.ok[1] ? "" : " schlecht") + '">' + A.msg + "</div>" : "");
+        (A.msg ? '<div class="taMsg schlecht">' + A.msg + "</div>" : "");
     } else h += '<div class="taH">' + (A.msg ? A.msg + " " : "") + T2.hin + "</div>";
     box.innerHTML = h; box.style.display = "block";
     if(A.phase === "auf"){
       $("taPruef").onclick = taPruefen; if($("taZeig")) $("taZeig").onclick = taZeigen;
-      ["taIn0", "taIn1"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); taPruefen(); } }); $(id).addEventListener("input", function(){ A.u[+id.slice(-1)] = this.value; }); });
+      A.u.forEach(function(x, i){ var f = $("taIn" + i); f.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); taPruefen(); } }); f.addEventListener("input", function(){ A.u[i] = this.value; }); });
     }
   }
-  function textAntwort(){ if(!textAuf || textAuf.phase !== "los") return ""; var T2 = taT(); return '<div class="taA">' + T2.ant + " " + taFuell(T2[textAuf.id][2], { x: textAuf.g.x, y: textAuf.g.y }) + "</div>"; }
+  function textAntwort(){ if(!textAuf || textAuf.phase !== "los") return ""; var T2 = taT(); return '<div class="taA">' + T2.ant + " " + taFuell(T2[textAuf.id][2], { x: textAuf.g.x, y: textAuf.g.y, z: textAuf.g.z }) + "</div>"; }
   function kopfTexte(){
     document.title = "miStudia – " + tk("titel");
     $("sysTitel").textContent = tk("titel"); $("sysSub").textContent = tk("sub"); $("sysIntro").textContent = tk("intro");

@@ -108,6 +108,17 @@ body.ta-auf .waagen,body.ta-auf .mitte,body.ta-auf .unten,body.ta-auf #sysInfo,b
 body.night #modus{border-color:#9cc3ff}body.night #modus button{background:#1e293b;color:#9cc3ff}body.night #modus button[aria-pressed="true"]{background:#9cc3ff;color:#0f172a}
 body.night .taForm label{color:#f1f5f9}body.night .taIn{background:#1e293b;color:#f1f5f9;border-color:#6b7080}body.night .taIn.gut{border-color:#86efac;background:#12301f}body.night .taIn.schlecht{border-color:#fcd34d;background:#2a1f0a}
 body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
+/* 10.12.2026: drei Gleichungen am PC – Verbinden/Einsetzen/Lösung rechts neben den Waagen (mitlaufend) */
+@media (min-width:1100px){
+  body.drei .haupt{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+  body.drei .seite{position:sticky;top:10px;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto}
+  body.drei .seite .mitte{margin-top:0}
+  body.drei .seite .unten{grid-template-columns:1fr}
+  body.drei .waagen{max-width:none}
+  body.drei .seite #hist{max-height:220px}
+  body.drei .seite .kombi button{padding:6px 10px;font-size:14px}
+  body.drei .seite .kRow{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -128,8 +139,12 @@ body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
   </div>
   <div id="sysText" role="region" aria-live="polite"></div>
   <div id="sysOk" role="status"></div>
+  <div class="haupt">
+  <div class="links">
   <div class="waagen" id="waagen"></div>
   <p id="sysInfo"></p>
+  </div>
+  <aside class="seite">
   <div class="mitte">
     <h3 id="verbT"></h3>
     <div class="kombi" id="kombi"></div>
@@ -140,9 +155,11 @@ body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
     <div class="aktionen"><button id="sysUndo"></button><button id="sysReset"></button><button id="sysLoes"></button><button id="sysProbe"></button></div>
     <div class="histBox"><div id="histT"></div><div id="hist"></div></div>
   </div>
+  </aside>
+  </div>
 </div>
 <div id="sysModal"><div id="sysModalIn"></div></div>
-<script src="system.js?v=20261209f"></script>
+<script src="system.js?v=20261210a"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>

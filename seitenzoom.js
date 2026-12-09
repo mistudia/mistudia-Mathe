@@ -9,16 +9,16 @@
 (function(){
   if(window.MS_SEITENZOOM) return; window.MS_SEITENZOOM = true;
   var TX = {
-    de: ["Seite vergrößern oder verkleinern", "Mit der Tastatur: Strg und + (größer), Strg und − (kleiner), Strg und 0 (normal). Am Mac ⌘ statt Strg. Oder Strg gedrückt halten und am Mausrad drehen.", "Normal (100 %)", "Schließen", "größer", "kleiner"],
-    en: ["Make the page bigger or smaller", "With the keyboard: Ctrl and + (bigger), Ctrl and − (smaller), Ctrl and 0 (normal). On a Mac use ⌘ instead of Ctrl. Or hold Ctrl and turn the mouse wheel.", "Normal (100 %)", "Close", "bigger", "smaller"],
-    es: ["Agrandar o reducir la página", "Con el teclado: Ctrl y + (más grande), Ctrl y − (más pequeño), Ctrl y 0 (normal). En Mac, ⌘ en lugar de Ctrl. O mantén pulsado Ctrl y gira la rueda del ratón.", "Normal (100 %)", "Cerrar", "más grande", "más pequeño"],
-    zh: ["放大或缩小页面", "键盘：Ctrl 和 +（放大），Ctrl 和 −（缩小），Ctrl 和 0（正常）。Mac 上用 ⌘ 代替 Ctrl。也可以按住 Ctrl 转动鼠标滚轮。", "正常（100 %）", "关闭", "放大", "缩小"],
-    fr: ["Agrandir ou réduire la page", "Au clavier : Ctrl et + (plus grand), Ctrl et − (plus petit), Ctrl et 0 (normal). Sur Mac, ⌘ au lieu de Ctrl. Ou maintenir Ctrl et tourner la molette de la souris.", "Normal (100 %)", "Fermer", "plus grand", "plus petit"],
-    ru: ["Увеличить или уменьшить страницу", "С клавиатуры: Ctrl и + (больше), Ctrl и − (меньше), Ctrl и 0 (обычный размер). На Mac ⌘ вместо Ctrl. Или удерживать Ctrl и крутить колёсико мыши.", "Обычно (100 %)", "Закрыть", "больше", "меньше"],
-    ar: ["تكبير الصفحة أو تصغيرها", "بلوحة المفاتيح: Ctrl و+ (تكبير)، Ctrl و− (تصغير)، Ctrl و0 (الحجم العادي). على Mac استخدم ⌘ بدل Ctrl. أو اضغط Ctrl مع تدوير عجلة الفأرة.", "عادي (100 %)", "إغلاق", "تكبير", "تصغير"],
-    ja: ["ページを大きく・小さくする", "キーボード：Ctrl と +（大きく）、Ctrl と −（小さく）、Ctrl と 0（元にもどす）。Mac では Ctrl のかわりに ⌘。Ctrl をおしたままマウスホイールを回してもできます。", "標準（100 %）", "閉じる", "大きく", "小さく"],
-    pt: ["Aumentar ou diminuir a página", "Com o teclado: Ctrl e + (maior), Ctrl e − (menor), Ctrl e 0 (normal). No Mac, ⌘ em vez de Ctrl. Ou mantenha Ctrl premido e rode a roda do rato.", "Normal (100 %)", "Fechar", "maior", "menor"],
-    it: ["Ingrandisci o riduci la pagina", "Con la tastiera: Ctrl e + (più grande), Ctrl e − (più piccolo), Ctrl e 0 (normale). Su Mac ⌘ invece di Ctrl. Oppure tieni premuto Ctrl e gira la rotella del mouse.", "Normale (100 %)", "Chiudi", "più grande", "più piccolo"]
+    de: ["Seite vergrößern oder verkleinern", "Mit der Tastatur: Strg und + (größer), Strg und − (kleiner), Strg und 0 (normal). Am Mac ⌘ statt Strg. Oder Strg gedrückt halten und am Mausrad drehen.", "Normal (100 %)", "Schließen", "größer", "kleiner", "Zoomleiste einklappen", "Zoomleiste ausklappen"],
+    en: ["Make the page bigger or smaller", "With the keyboard: Ctrl and + (bigger), Ctrl and − (smaller), Ctrl and 0 (normal). On a Mac use ⌘ instead of Ctrl. Or hold Ctrl and turn the mouse wheel.", "Normal (100 %)", "Close", "bigger", "smaller", "Collapse zoom bar", "Expand zoom bar"],
+    es: ["Agrandar o reducir la página", "Con el teclado: Ctrl y + (más grande), Ctrl y − (más pequeño), Ctrl y 0 (normal). En Mac, ⌘ en lugar de Ctrl. O mantén pulsado Ctrl y gira la rueda del ratón.", "Normal (100 %)", "Cerrar", "más grande", "más pequeño", "Plegar la barra de zoom", "Desplegar la barra de zoom"],
+    zh: ["放大或缩小页面", "键盘：Ctrl 和 +（放大），Ctrl 和 −（缩小），Ctrl 和 0（正常）。Mac 上用 ⌘ 代替 Ctrl。也可以按住 Ctrl 转动鼠标滚轮。", "正常（100 %）", "关闭", "放大", "缩小", "收起缩放栏", "展开缩放栏"],
+    fr: ["Agrandir ou réduire la page", "Au clavier : Ctrl et + (plus grand), Ctrl et − (plus petit), Ctrl et 0 (normal). Sur Mac, ⌘ au lieu de Ctrl. Ou maintenir Ctrl et tourner la molette de la souris.", "Normal (100 %)", "Fermer", "plus grand", "plus petit", "Replier la barre de zoom", "Déplier la barre de zoom"],
+    ru: ["Увеличить или уменьшить страницу", "С клавиатуры: Ctrl и + (больше), Ctrl и − (меньше), Ctrl и 0 (обычный размер). На Mac ⌘ вместо Ctrl. Или удерживать Ctrl и крутить колёсико мыши.", "Обычно (100 %)", "Закрыть", "больше", "меньше", "Свернуть панель масштаба", "Развернуть панель масштаба"],
+    ar: ["تكبير الصفحة أو تصغيرها", "بلوحة المفاتيح: Ctrl و+ (تكبير)، Ctrl و− (تصغير)، Ctrl و0 (الحجم العادي). على Mac استخدم ⌘ بدل Ctrl. أو اضغط Ctrl مع تدوير عجلة الفأرة.", "عادي (100 %)", "إغلاق", "تكبير", "تصغير", "طيّ شريط التكبير", "فتح شريط التكبير"],
+    ja: ["ページを大きく・小さくする", "キーボード：Ctrl と +（大きく）、Ctrl と −（小さく）、Ctrl と 0（元にもどす）。Mac では Ctrl のかわりに ⌘。Ctrl をおしたままマウスホイールを回してもできます。", "標準（100 %）", "閉じる", "大きく", "小さく", "ズームバーをたたむ", "ズームバーを開く"],
+    pt: ["Aumentar ou diminuir a página", "Com o teclado: Ctrl e + (maior), Ctrl e − (menor), Ctrl e 0 (normal). No Mac, ⌘ em vez de Ctrl. Ou mantenha Ctrl premido e rode a roda do rato.", "Normal (100 %)", "Fechar", "maior", "menor", "Recolher a barra de zoom", "Abrir a barra de zoom"],
+    it: ["Ingrandisci o riduci la pagina", "Con la tastiera: Ctrl e + (più grande), Ctrl e − (più piccolo), Ctrl e 0 (normale). Su Mac ⌘ invece di Ctrl. Oppure tieni premuto Ctrl e gira la rotella del mouse.", "Normale (100 %)", "Chiudi", "più grande", "più piccolo", "Chiudi la barra dello zoom", "Apri la barra dello zoom"]
   };
   function sprache(){ var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
   var stufe = 100; try { stufe = +localStorage.getItem("msZoom") || 100; } catch(e){}
@@ -39,7 +39,9 @@
     ".ms-zl b{font:700 10px system-ui,sans-serif;color:#1a2233}" +
     "@media (hover:none) and (pointer:coarse){.ms-zl .ms-zl-kb{display:none}}@media (max-height:420px){.ms-zl input{height:70px}}@media print{.ms-zl{display:none!important}}" +
     // 🆕 01.12.2026: auf schmalen Handys rechts Platz für die Leiste lassen (sonst lag sie über Werkzeugknöpfen, z. B. Dreiecke konstruieren)
-    "@media (max-width:1300px){html.ms-zl-an body{padding-right:44px!important}}" +
+    "@media (max-width:1300px){html.ms-zl-an:not(.ms-zl-zu) body{padding-right:44px!important}}" +
+    // 🆕 10.12.2026 (Wunsch Markus): einklappbar – eingeklappt bleibt nur ein kleiner Griff mit Lupe (localStorage msZoomZu)
+    ".ms-zl .ms-zl-tg{order:99;border-color:#b0b0b8;color:#475569}.ms-zl.zu{padding:4px 3px;width:34px}.ms-zl.zu>*:not(.ms-zl-tg){display:none!important}.ms-zl.zu .ms-zl-tg{border-color:#1565c0;color:#1565c0}" +
     ".ms-zoom-ov{position:fixed;inset:0;z-index:2147483100;background:rgba(15,23,42,.35);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:70px 12px 20px}" +
     ".ms-zoom-k{background:#fff;color:#1a2233;border-radius:14px;max-width:420px;width:100%;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.3);font:16px/1.45 system-ui,sans-serif;max-height:90vh;max-height:90dvh;overflow-y:auto}" +
     ".ms-zoom-k h2{margin:0 0 8px;font-size:19px;color:#1565c0}.ms-zoom-k p{margin:6px 0}.ms-zoom-k kbd{display:inline-block;border:1px solid #b0b0b8;border-bottom-width:2px;border-radius:5px;padding:0 5px;font:600 14px system-ui,sans-serif;background:#f8fafc}" +
@@ -64,14 +66,27 @@
     ov.addEventListener("click", function(e){ var t = e.target.closest ? (e.target.closest("button") || e.target) : e.target; if(t === ov || t.getAttribute("data-x")) ov.remove(); else if(t.getAttribute("data-n")) setze(100); else if(t.getAttribute("data-d")) setze(stufe + +t.getAttribute("data-d")); var z2 = document.getElementById("msZoomZ2"); if(z2) z2.textContent = stufe + " %"; });
     document.addEventListener("keydown", function weg(e){ if(e.key === "Escape"){ ov.remove(); document.removeEventListener("keydown", weg); } });
   }
+  function klappen(an, ohneMerken){
+    if(!leiste) return; leiste.classList.toggle("zu", an); document.documentElement.classList.toggle("ms-zl-zu", an);
+    var tg = leiste.querySelector(".ms-zl-tg"), T = TX[sprache()];
+    if(tg){ tg.title = an ? T[7] : T[6]; tg.setAttribute("aria-label", tg.title); tg.setAttribute("aria-expanded", an ? "false" : "true");
+      // eingeklappt: Lupe mit Pfeil nach links (aufklappen), sonst Pfeil nach rechts (einklappen) – einfärbbare SVG-Symbole
+      tg.innerHTML = an ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17 14l4 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7 7l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
+    if(!ohneMerken){ try { localStorage.setItem("msZoomZu", an ? "1" : "0"); } catch(e){} }
+  }
   function bauen(){
     var T = TX[sprache()];
     leiste = document.createElement("div"); leiste.className = "ms-zl"; leiste.setAttribute("role", "group"); leiste.setAttribute("aria-label", T[0]);
     leiste.innerHTML = '<button type="button" data-d="10" title="' + esc(T[4]) + '" aria-label="' + esc(T[4]) + '">+</button><input type="range" id="msZoomR" min="50" max="200" step="10" aria-label="' + esc(T[0]) + '" data-nofit data-nonav><button type="button" data-d="-10" title="' + esc(T[5]) + '" aria-label="' + esc(T[5]) + '">−</button><b id="msZoomZ"></b>' +
       '<button type="button" data-h="z" title="' + esc(T[2]) + '" aria-label="' + esc(T[2]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
       '<button type="button" data-h="1" class="ms-zl-kb" title="' + esc(TKT[sprache()] || TKT.de) + '" aria-label="' + esc(TKT[sprache()] || TKT.de) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h1.6M9.2 10h1.6M12.4 10h1.6M15.6 10h2.4M6 13.4h2M16 13.4h2M9.4 13.4h5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>';
+    // Griff zum Ein-/Ausklappen (immer als letzter Knopf, auch wenn später weitere Knöpfe dazukommen)
+    var tg = document.createElement("button"); tg.type = "button"; tg.className = "ms-zl-tg"; leiste.appendChild(tg);
+    var zu = null; try { zu = localStorage.getItem("msZoomZu"); } catch(e){}
+    klappen(zu === null ? window.innerWidth < 700 : zu === "1", true);
     document.body.appendChild(leiste); document.documentElement.classList.add("ms-zl-an");
-    leiste.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; if(b.getAttribute("data-h") === "z") setze(100); else if(b.getAttribute("data-h")) hilfe(); else setze(stufe + +b.getAttribute("data-d")); });
+    leiste.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; if(b === tg){ klappen(!leiste.classList.contains("zu")); return; } if(b.getAttribute("data-h") === "z") setze(100); else if(b.getAttribute("data-h")) hilfe(); else setze(stufe + +b.getAttribute("data-d")); });
     document.getElementById("msZoomR").addEventListener("input", function(){ setze(+this.value); });
     setze(stufe);
   }
