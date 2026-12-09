@@ -93,6 +93,21 @@ body.night #sysNacht{background:#1e293b;color:#fcd34d;border-color:#6b7080}body.
 body.night .knopf.hell{background:#1e3a5f;color:#e0f2fe}
 body.night #sysText{background:#1f1a0e;border-color:#b45309;color:#f1f5f9}body.night #sysText .taQ{color:#f1f5f9}body.night #sysText .taL{color:#fcd34d}body.night #sysText .taH{color:#cbd5e1}body.night #sysOk .taA{color:#e2e8f0}
 body.night .knopf.neu{background:#3a2a0a;color:#fde68a;border-color:#b45309}
+/* 09.12.2026: 3 Gleichungen (Waagen untereinander), Umschalter, Textaufgabe selbst aufstellen */
+#modus{display:flex;justify-content:center;gap:0;margin:0 auto 12px;width:fit-content;border:2px solid #1565c0;border-radius:999px;overflow:hidden}
+#modus button{font:700 15px Arial,sans-serif;padding:7px 16px;border:0;background:#fff;color:#1565c0;cursor:pointer}#modus button[aria-pressed="true"]{background:#1565c0;color:#fff}
+body.drei .waagen{grid-template-columns:1fr;max-width:720px;margin:0 auto}
+.bzp{background:#fb923c;color:#431407!important}.bzn{background:#9a3412}
+.kRow{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+body.ta-auf .waagen,body.ta-auf .mitte,body.ta-auf .unten,body.ta-auf #sysInfo,body.ta-auf #sysOk{display:none!important}
+.taForm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:10px}
+.taForm label{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px;color:#1e293b}
+.taIn{width:220px;font-size:19px;padding:9px 10px;border:2px solid #b0b0b8;border-radius:10px;text-align:center;color:#1e293b;background:#fff}
+.taIn.gut{border-color:#15803d;background:#ecfdf3}.taIn.schlecht{border-color:#b45309;background:#fff7ed}
+.taMsg{margin-top:8px;text-align:center;font-weight:700;color:#15803d}.taMsg.schlecht{color:#9a3412}
+body.night #modus{border-color:#9cc3ff}body.night #modus button{background:#1e293b;color:#9cc3ff}body.night #modus button[aria-pressed="true"]{background:#9cc3ff;color:#0f172a}
+body.night .taForm label{color:#f1f5f9}body.night .taIn{background:#1e293b;color:#f1f5f9;border-color:#6b7080}body.night .taIn.gut{border-color:#86efac;background:#12301f}body.night .taIn.schlecht{border-color:#fcd34d;background:#2a1f0a}
+body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
 </style>
 </head>
 <body>
@@ -102,33 +117,22 @@ body.night .knopf.neu{background:#3a2a0a;color:#fde68a;border-color:#b45309}
     <div style="display:flex;gap:12px;align-items:center"><a id="zurW" href="/waage/"></a><button type="button" id="sysNacht">☾</button></div>
   </div>
   <p id="sysIntro"></p>
+  <div id="modus" role="group"><button type="button" data-n="2" aria-pressed="true"></button><button type="button" data-n="3" aria-pressed="false"></button></div>
   <div class="eingabe">
     <label>I <input id="ein0" autocomplete="off" spellcheck="false"></label>
     <label>II <input id="ein1" autocomplete="off" spellcheck="false"></label>
+    <label id="lab2" style="display:none">III <input id="ein2" autocomplete="off" spellcheck="false"></label>
     <button type="button" class="knopf" id="laden"></button>
     <button type="button" class="knopf neu" id="sysNeu"></button>
     <button type="button" class="knopf neu" id="sysTextBtn"></button>
   </div>
   <div id="sysText" role="region" aria-live="polite"></div>
   <div id="sysOk" role="status"></div>
-  <div class="waagen">
-    <div class="waage1" data-i="0">
-      <div class="glz" id="gl0"></div>
-      <canvas id="cv0" width="600" height="400"></canvas>
-      <div class="ctl"><button class="b1p" data-k="+1">+1</button><button class="b1n" data-k="-1">−1</button><button class="bxp" data-k="+x">+x</button><button class="bxn" data-k="-x">−x</button><button class="byp" data-k="+y">+y</button><button class="byn" data-k="-y">−y</button><button class="bmd" data-k="·2">·2</button><button class="bmd" data-k="÷2">÷2</button><button class="bmd" data-k="·-1">·(−1)</button><button class="bor" data-k="ordnen"></button><button class="bts" data-k="tausch">⇄</button></div>
-      <div class="cmd"><input class="cmdIn" autocomplete="off"><button class="knopf" data-k="ok">OK</button></div>
-    </div>
-    <div class="waage1" data-i="1">
-      <div class="glz" id="gl1"></div>
-      <canvas id="cv1" width="600" height="400"></canvas>
-      <div class="ctl"><button class="b1p" data-k="+1">+1</button><button class="b1n" data-k="-1">−1</button><button class="bxp" data-k="+x">+x</button><button class="bxn" data-k="-x">−x</button><button class="byp" data-k="+y">+y</button><button class="byn" data-k="-y">−y</button><button class="bmd" data-k="·2">·2</button><button class="bmd" data-k="÷2">÷2</button><button class="bmd" data-k="·-1">·(−1)</button><button class="bor" data-k="ordnen"></button><button class="bts" data-k="tausch">⇄</button></div>
-      <div class="cmd"><input class="cmdIn" autocomplete="off"><button class="knopf" data-k="ok">OK</button></div>
-    </div>
-  </div>
+  <div class="waagen" id="waagen"></div>
   <p id="sysInfo"></p>
   <div class="mitte">
     <h3 id="verbT"></h3>
-    <div class="kombi"><button data-kombi="0,1"></button><button data-kombi="0,-1"></button><button data-kombi="1,1"></button><button data-kombi="1,-1"></button></div>
+    <div class="kombi" id="kombi"></div>
     <h3 id="verf2T" style="margin-top:12px"></h3>
     <div id="verf2"></div>
   </div>
@@ -138,7 +142,7 @@ body.night .knopf.neu{background:#3a2a0a;color:#fde68a;border-color:#b45309}
   </div>
 </div>
 <div id="sysModal"><div id="sysModalIn"></div></div>
-<script src="system.js?v=20261209e"></script>
+<script src="system.js?v=20261209f"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>

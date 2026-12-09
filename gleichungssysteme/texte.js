@@ -2,7 +2,7 @@
 var LG = {
 de: {
   s_rech: "Ausrechnen:",
-  titel: "Lineare Gleichungssysteme", aufWaagen: "⚖ Auf zwei Waagen lösen", aufWaagenT: "Lädt diese Aufgabe in die zwei Waagen.", zweiWaagen: "⚖ ⚖ Mit zwei Waagen ausprobieren", tab_rechnen: "Rechnen", tab_ueben: "Üben", rechnen: "Lösen",
+  titel: "Lineare Gleichungssysteme", aufWaagen3: "⚖ Auf drei Waagen lösen", aufWaagen: "⚖ Auf zwei Waagen lösen", aufWaagenT: "Lädt diese Aufgabe in die zwei Waagen.", zweiWaagen: "⚖ ⚖ Mit zwei Waagen ausprobieren", tab_rechnen: "Rechnen", tab_ueben: "Üben", rechnen: "Lösen",
   n2: "2 Unbekannte (x, y)", n3: "3 Unbekannte (x, y, z)",
   v_ein: "Einsetzungsverfahren", v_gleich: "Gleichsetzungsverfahren", v_add: "Additionsverfahren", v_gauss: "Gauß-Verfahren",
   s_sys: "Das Gleichungssystem:", s_auf: "{g} nach {v} auflösen:", s_ein: "In {g} einsetzen:", s_ausm: "Ausmultiplizieren und zusammenfassen:", s_gl: "Gleichsetzen:",
@@ -17,7 +17,7 @@ de: {
 },
 en: {
   s_rech: "Work it out:",
-  titel: "Systems of linear equations", aufWaagen: "⚖ Solve on two balances", aufWaagenT: "Loads this task onto the two balances.", zweiWaagen: "⚖ ⚖ Try it with two balances", tab_rechnen: "Calculate", tab_ueben: "Practice", rechnen: "Solve",
+  titel: "Systems of linear equations", aufWaagen3: "⚖ Solve on three balances", aufWaagen: "⚖ Solve on two balances", aufWaagenT: "Loads this task onto the two balances.", zweiWaagen: "⚖ ⚖ Try it with two balances", tab_rechnen: "Calculate", tab_ueben: "Practice", rechnen: "Solve",
   n2: "2 unknowns (x, y)", n3: "3 unknowns (x, y, z)",
   v_ein: "Substitution", v_gleich: "Equating", v_add: "Elimination", v_gauss: "Gaussian elimination",
   s_sys: "The system:", s_auf: "Solve {g} for {v}:", s_ein: "Substitute into {g}:", s_ausm: "Multiply out and simplify:", s_gl: "Set equal:",
@@ -32,7 +32,7 @@ en: {
 },
 es: {
   s_rech: "Calcular:",
-  titel: "Sistemas de ecuaciones lineales", aufWaagen: "⚖ Resolver en dos balanzas", aufWaagenT: "Carga este ejercicio en las dos balanzas.", zweiWaagen: "⚖ ⚖ Pruébalo con dos balanzas", tab_rechnen: "Calcular", tab_ueben: "Practicar", rechnen: "Resolver",
+  titel: "Sistemas de ecuaciones lineales", aufWaagen3: "⚖ Resolver en tres balanzas", aufWaagen: "⚖ Resolver en dos balanzas", aufWaagenT: "Carga este ejercicio en las dos balanzas.", zweiWaagen: "⚖ ⚖ Pruébalo con dos balanzas", tab_rechnen: "Calcular", tab_ueben: "Practicar", rechnen: "Resolver",
   n2: "2 incógnitas (x, y)", n3: "3 incógnitas (x, y, z)",
   v_ein: "Sustitución", v_gleich: "Igualación", v_add: "Reducción", v_gauss: "Método de Gauss",
   s_sys: "El sistema:", s_auf: "Despejar {v} en {g}:", s_ein: "Sustituir en {g}:", s_ausm: "Multiplicar y simplificar:", s_gl: "Igualar:",
@@ -47,7 +47,7 @@ es: {
 },
 zh: {
   s_rech: "计算：",
-  titel: "线性方程组", aufWaagen: "⚖ 在两架天平上解", aufWaagenT: "把这道题放到两架天平上。", zweiWaagen: "⚖ ⚖ 用两架天平试试", tab_rechnen: "计算", tab_ueben: "练习", rechnen: "求解",
+  titel: "线性方程组", aufWaagen3: "⚖ 在三架天平上解", aufWaagen: "⚖ 在两架天平上解", aufWaagenT: "把这道题放到两架天平上。", zweiWaagen: "⚖ ⚖ 用两架天平试试", tab_rechnen: "计算", tab_ueben: "练习", rechnen: "求解",
   n2: "2 个未知数（x, y）", n3: "3 个未知数（x, y, z）",
   v_ein: "代入法", v_gleich: "等值法", v_add: "加减消元法", v_gauss: "高斯消元法",
   s_sys: "方程组：", s_auf: "由 {g} 解出 {v}：", s_ein: "代入 {g}：", s_ausm: "展开并合并：", s_gl: "令两式相等：",
@@ -62,7 +62,7 @@ zh: {
 },
 fr: {
   s_rech: "Calculer :",
-  titel: "Systèmes d’équations linéaires", aufWaagen: "⚖ Résoudre sur deux balances", aufWaagenT: "Charge cet exercice sur les deux balances.", zweiWaagen: "⚖ ⚖ Essayer avec deux balances", tab_rechnen: "Calculer", tab_ueben: "S’entraîner", rechnen: "Résoudre",
+  titel: "Systèmes d’équations linéaires", aufWaagen3: "⚖ Résoudre sur trois balances", aufWaagen: "⚖ Résoudre sur deux balances", aufWaagenT: "Charge cet exercice sur les deux balances.", zweiWaagen: "⚖ ⚖ Essayer avec deux balances", tab_rechnen: "Calculer", tab_ueben: "S’entraîner", rechnen: "Résoudre",
   n2: "2 inconnues (x, y)", n3: "3 inconnues (x, y, z)",
   v_ein: "Substitution", v_gleich: "Égalisation", v_add: "Combinaison", v_gauss: "Pivot de Gauss",
   s_sys: "Le système :", s_auf: "Isoler {v} dans {g} :", s_ein: "Remplacer dans {g} :", s_ausm: "Développer et réduire :", s_gl: "Égaler :",
@@ -77,7 +77,7 @@ fr: {
 },
 ru: {
   s_rech: "Вычисляем:",
-  titel: "Системы линейных уравнений", aufWaagen: "⚖ Решить на двух весах", aufWaagenT: "Загружает это задание на двое весов.", zweiWaagen: "⚖ ⚖ Попробовать на двух весах", tab_rechnen: "Вычислить", tab_ueben: "Упражнения", rechnen: "Решить",
+  titel: "Системы линейных уравнений", aufWaagen3: "⚖ Решить на трёх весах", aufWaagen: "⚖ Решить на двух весах", aufWaagenT: "Загружает это задание на двое весов.", zweiWaagen: "⚖ ⚖ Попробовать на двух весах", tab_rechnen: "Вычислить", tab_ueben: "Упражнения", rechnen: "Решить",
   n2: "2 неизвестных (x, y)", n3: "3 неизвестных (x, y, z)",
   v_ein: "Подстановка", v_gleich: "Приравнивание", v_add: "Сложение (вычитание)", v_gauss: "Метод Гаусса",
   s_sys: "Система:", s_auf: "Выражаем {v} из {g}:", s_ein: "Подставляем в {g}:", s_ausm: "Раскрываем скобки и приводим:", s_gl: "Приравниваем:",
@@ -92,7 +92,7 @@ ru: {
 },
 ar: {
   s_rech: "الحساب:",
-  titel: "أنظمة المعادلات الخطية", aufWaagen: "⚖ حلّها على ميزانين", aufWaagenT: "يضع هذه المسألة على الميزانين.", zweiWaagen: "⚖ ⚖ جرّبها بميزانين", tab_rechnen: "حساب", tab_ueben: "تمرين", rechnen: "حل",
+  titel: "أنظمة المعادلات الخطية", aufWaagen3: "⚖ حلّها على ثلاثة موازين", aufWaagen: "⚖ حلّها على ميزانين", aufWaagenT: "يضع هذه المسألة على الميزانين.", zweiWaagen: "⚖ ⚖ جرّبها بميزانين", tab_rechnen: "حساب", tab_ueben: "تمرين", rechnen: "حل",
   n2: "مجهولان (x, y)", n3: "3 مجاهيل (x, y, z)",
   v_ein: "التعويض", v_gleich: "المساواة", v_add: "الحذف بالجمع", v_gauss: "طريقة غاوس",
   s_sys: "النظام:", s_auf: "إيجاد {v} من {g}:", s_ein: "التعويض في {g}:", s_ausm: "فك الأقواس والتبسيط:", s_gl: "المساواة:",
@@ -107,7 +107,7 @@ ar: {
 },
 ja: {
   s_rech: "計算：",
-  titel: "連立一次方程式", aufWaagen: "⚖ 2 つの天びんで解く", aufWaagenT: "この問題を 2 つの天びんにのせます。", zweiWaagen: "⚖ ⚖ 2 つの天びんでためす", tab_rechnen: "計算", tab_ueben: "練習", rechnen: "解く",
+  titel: "連立一次方程式", aufWaagen3: "⚖ 3 つの天びんで解く", aufWaagen: "⚖ 2 つの天びんで解く", aufWaagenT: "この問題を 2 つの天びんにのせます。", zweiWaagen: "⚖ ⚖ 2 つの天びんでためす", tab_rechnen: "計算", tab_ueben: "練習", rechnen: "解く",
   n2: "未知数 2 つ（x, y）", n3: "未知数 3 つ（x, y, z）",
   v_ein: "代入法", v_gleich: "等置法", v_add: "加減法", v_gauss: "ガウスの消去法",
   s_sys: "連立方程式：", s_auf: "{g} を {v} について解く：", s_ein: "{g} に代入：", s_ausm: "かっこをはずして整理：", s_gl: "等しいとおく：",
@@ -122,7 +122,7 @@ ja: {
 },
 pt: {
   s_rech: "Calcular:",
-  titel: "Sistemas de equações lineares", aufWaagen: "⚖ Resolver em duas balanças", aufWaagenT: "Carrega este exercício nas duas balanças.", zweiWaagen: "⚖ ⚖ Experimenta com duas balanças", tab_rechnen: "Calcular", tab_ueben: "Praticar", rechnen: "Resolver",
+  titel: "Sistemas de equações lineares", aufWaagen3: "⚖ Resolver em três balanças", aufWaagen: "⚖ Resolver em duas balanças", aufWaagenT: "Carrega este exercício nas duas balanças.", zweiWaagen: "⚖ ⚖ Experimenta com duas balanças", tab_rechnen: "Calcular", tab_ueben: "Praticar", rechnen: "Resolver",
   n2: "2 incógnitas (x, y)", n3: "3 incógnitas (x, y, z)",
   v_ein: "Substituição", v_gleich: "Igualação", v_add: "Adição", v_gauss: "Método de Gauss",
   s_sys: "O sistema:", s_auf: "Isolar {v} em {g}:", s_ein: "Substituir em {g}:", s_ausm: "Multiplicar e simplificar:", s_gl: "Igualar:",
@@ -137,7 +137,7 @@ pt: {
 },
 it: {
   s_rech: "Calcolare:",
-  titel: "Sistemi di equazioni lineari", aufWaagen: "⚖ Risolvi su due bilance", aufWaagenT: "Carica questo esercizio sulle due bilance.", zweiWaagen: "⚖ ⚖ Prova con due bilance", tab_rechnen: "Calcolare", tab_ueben: "Allena", rechnen: "Risolvere",
+  titel: "Sistemi di equazioni lineari", aufWaagen3: "⚖ Risolvi su tre bilance", aufWaagen: "⚖ Risolvi su due bilance", aufWaagenT: "Carica questo esercizio sulle due bilance.", zweiWaagen: "⚖ ⚖ Prova con due bilance", tab_rechnen: "Calcolare", tab_ueben: "Allena", rechnen: "Risolvere",
   n2: "2 incognite (x, y)", n3: "3 incognite (x, y, z)",
   v_ein: "Metodo di sostituzione", v_gleich: "Metodo del confronto", v_add: "Metodo di riduzione", v_gauss: "Metodo di Gauss",
   s_sys: "Il sistema di equazioni:", s_auf: "Ricavare {v} da {g}:", s_ein: "Sostituire in {g}:", s_ausm: "Sviluppare e riunire:", s_gl: "Uguagliare:",

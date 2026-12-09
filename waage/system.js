@@ -108,12 +108,12 @@
   function parseSeite(str){
     var s = String(str || "").replace(/\s+/g, "").replace(/[−–—]/g, "-").replace(/[·×⋅∙*]/g, "").replace(/[:÷]/g, "/").replace(/,/g, ".");
     if(!s) return null;
-    var r = { x: 0, y: 0, c: 0 };
+    var r = { x: 0, y: 0, z: 0, c: 0 };
     var teile = s.replace(/-/g, "+-").split("+").filter(function(z){ return z !== ""; });
     for(var i = 0; i < teile.length; i++){
       var z = teile[i], v = "c";
-      if(/[xy]$/.test(z)){ v = z.slice(-1); z = z.slice(0, -1); }
-      else if(/[xy]\/\d+$/.test(z)){ var m = /^(.*)([xy])\/(\d+)$/.exec(z); v = m[2]; z = (m[1] === "" ? "1" : m[1] === "-" ? "-1" : m[1]) + "/" + m[3]; }
+      if(/[xyz]$/.test(z)){ v = z.slice(-1); z = z.slice(0, -1); }
+      else if(/[xyz]\/\d+$/.test(z)){ var m = /^(.*)([xyz])\/(\d+)$/.exec(z); v = m[2]; z = (m[1] === "" ? "1" : m[1] === "-" ? "-1" : m[1]) + "/" + m[3]; }
       if(z === "" || z === "-") z += "1";
       var k;
       if(z.indexOf("/") >= 0){ var q = z.split("/"); if(q.length !== 2 || !q[1]) return null; k = Number(q[0]) / Number(q[1]); }
@@ -125,83 +125,94 @@
   }
 
   // ---------- Zustand ----------
+  // 09.12.2026 (Wunsch Markus): 2 oder 3 Gleichungen (x, y bzw. x, y, z) – N Waagen; bei 3 untereinander
+  var N = 2, NR = ["I", "II", "III"], VARS = ["x", "y"], K = ["x", "y", "z", "c"];
   var E = null, START = null, START_TXT = null, undo = [], hist = [], gefeiert = "";
-  function kopie(e){ return e.map(function(g){ return { L: { x: g.L.x, y: g.L.y, c: g.L.c }, R: { x: g.R.x, y: g.R.y, c: g.R.c } }; }); }
-  function einrasten(){ E.forEach(function(g){ ["L", "R"].forEach(function(s){ ["x", "y", "c"].forEach(function(k){ g[s][k] = rat(g[s][k]); }); }); }); }
+  function kopS(s){ return { x: s.x || 0, y: s.y || 0, z: s.z || 0, c: s.c || 0 }; }
+  function kopie(e){ return e.map(function(g){ return { L: kopS(g.L), R: kopS(g.R) }; }); }
+  function einrasten(){ E.forEach(function(g){ ["L", "R"].forEach(function(s){ K.forEach(function(k){ g[s][k] = rat(g[s][k] || 0); }); }); }); }
   function seiteTxt(s){
     var teile = [];
-    [["x", "x"], ["y", "y"], ["c", ""]].forEach(function(d){ var v = s[d[0]]; if(!v) return; var a = Math.abs(v), n = d[1] && a === 1 ? "" : zh(a); teile.push({ neg: v < 0, t: n + d[1] }); });
+    [["x", "x"], ["y", "y"], ["z", "z"], ["c", ""]].forEach(function(d){ var v = s[d[0]]; if(!v) return; var a = Math.abs(v), n = d[1] && a === 1 ? "" : zh(a); teile.push({ neg: v < 0, t: n + d[1] }); });
     if(!teile.length) return "0";
     return teile.map(function(p, i){ return i ? (p.neg ? " − " : " + ") + p.t : (p.neg ? "−" : "") + p.t; }).join("");
   }
   function glTxt(g){ return seiteTxt(g.L) + " = " + seiteTxt(g.R); }
+  function alleTxt(){ return E.map(function(g, i){ return NR[i] + ": " + glTxt(g); }).join("<br>"); }
   function schritt(label){ undo.push({ E: kopie(E), hist: hist.slice() }); return label; }
-  function fertig(label){ einrasten(); hist.push(label + "<br>I: " + glTxt(E[0]) + "<br>II: " + glTxt(E[1])); render(); }
-
-  function laden(a, b){
-    var g = [a, b].map(function(s){ var p = String(s).split("="); if(p.length !== 2) return null; var L = parseSeite(p[0]), R = parseSeite(p[1]); return L && R ? { L: L, R: R } : null; });
-    if(!g[0] || !g[1]){ alert(t("ungueltig")); return; }
-    E = g; einrasten(); START = kopie(E); START_TXT = [a, b]; undo = []; gefeiert = "";
-    hist = [t("start") + "<br>I: " + glTxt(E[0]) + "<br>II: " + glTxt(E[1])];
-    render();
+  function fertig(label){ einrasten(); hist.push(label + "<br>" + alleTxt()); render(); }
+  function tk(k3){ return t(N === 3 && T.de[k3 + "3"] ? k3 + "3" : k3); }
+  function parseGl(s){ var p = String(s || "").split("="); if(p.length !== 2) return null; var L = parseSeite(p[0]), R = parseSeite(p[1]); return L && R ? { L: L, R: R } : null; }
+  function laden(arr){
+    var g = arr.map(parseGl);
+    if(g.some(function(x){ return !x; })){ alert(t(arr.length === 3 ? "ungueltig3" : "ungueltig")); return false; }
+    if(g.length !== N) setzeN(g.length);
+    E = g; einrasten(); START = kopie(E); START_TXT = arr.slice(); undo = []; gefeiert = "";
+    hist = [t("start") + "<br>" + alleTxt()];
+    render(); return true;
   }
+  function eingaben(){ var a = []; for(var i = 0; i < N; i++) a.push($("ein" + i).value); return a; }
 
   // ---------- Umformungen ----------
-  function addBeide(i, k, w, label){ schritt(); E[i].L[k] += w; E[i].R[k] += w; fertig((i ? "II" : "I") + " &nbsp;| " + label); }
-  function malBeide(i, f, label){ if(!f || !isFinite(f)) return; schritt(); ["L", "R"].forEach(function(s){ ["x", "y", "c"].forEach(function(k){ E[i][s][k] *= f; }); }); fertig((i ? "II" : "I") + " &nbsp;| " + label); }
-  function tausch(i){ schritt(); var L = E[i].L; E[i].L = E[i].R; E[i].R = L; fertig((i ? "II" : "I") + ": ⇄"); }
-  function ordnen(i){ // x und y nach links, Zahl nach rechts
+  function addBeide(i, k, w, label){ schritt(); E[i].L[k] += w; E[i].R[k] += w; fertig(NR[i] + " &nbsp;| " + label); }
+  function malBeide(i, f, label){ if(!f || !isFinite(f)) return; schritt(); ["L", "R"].forEach(function(s){ K.forEach(function(k){ E[i][s][k] *= f; }); }); fertig(NR[i] + " &nbsp;| " + label); }
+  function tausch(i){ schritt(); var L = E[i].L; E[i].L = E[i].R; E[i].R = L; fertig(NR[i] + ": ⇄"); }
+  function ordnen(i){ // Unbekannte nach links, Zahl nach rechts
     schritt(); var g = E[i];
-    E[i] = { L: { x: g.L.x - g.R.x, y: g.L.y - g.R.y, c: 0 }, R: { x: 0, y: 0, c: g.R.c - g.L.c } };
-    fertig((i ? "II" : "I") + ": " + t("ordnen").replace(/^\S+\s/, ""));
+    E[i] = { L: { x: g.L.x - g.R.x, y: g.L.y - g.R.y, z: g.L.z - g.R.z, c: 0 }, R: { x: 0, y: 0, z: 0, c: g.R.c - g.L.c } };
+    fertig(NR[i] + ": " + t("ordnen").replace(/^\S+\s/, ""));
   }
   function befehl(i, txt){
     var s = String(txt || "").trim().replace(/[−–—]/g, "-").replace(/\s+/g, "").replace(/,/g, ".");
     if(!s) return;
-    var m = /^([+\-])(.*?)([xy]?)$/.exec(s);
+    var m = /^([+\-])(.*?)([xyz]?)$/.exec(s);
     var num = function(z){ if(z === "") return 1; if(z.indexOf("/") >= 0){ var q = z.split("/"); return Number(q[0]) / Number(q[1]); } return Number(z); };
     if(/^[·*×]/.test(s)){ var f = num(s.slice(1).replace(/^\((.*)\)$/, "$1")); if(isFinite(f) && f !== 0) malBeide(i, f, "· " + (f < 0 ? "(" + zt(f) + ")" : zt(f))); return; }
     if(/^[÷:\/]/.test(s)){ var d = num(s.slice(1).replace(/^\((.*)\)$/, "$1")); if(isFinite(d) && d !== 0) malBeide(i, 1 / d, ": " + (d < 0 ? "(" + zt(d) + ")" : zt(d))); return; }
-    if(m){ var w = num(m[2]); if(!isFinite(w)) return; var k = m[3] || "c"; addBeide(i, k, m[1] === "-" ? -w : w, (m[1] === "-" ? "− " : "+ ") + (m[3] && w === 1 ? "" : zt(w)) + m[3]); }
+    if(m){ if(m[3] === "z" && N < 3) return; var w = num(m[2]); if(!isFinite(w)) return; var k = m[3] || "c"; addBeide(i, k, m[1] === "-" ? -w : w, (m[1] === "-" ? "− " : "+ ") + (m[3] && w === 1 ? "" : zt(w)) + m[3]); }
   }
-  function kombi(ziel, vz){ // ziel := ziel ± andere
-    var a = E[ziel], b = E[1 - ziel]; schritt();
-    ["L", "R"].forEach(function(s){ ["x", "y", "c"].forEach(function(k){ a[s][k] += vz * b[s][k]; }); });
-    var n = ziel ? "II" : "I", o = ziel ? "I" : "II";
-    fertig(n + " " + (vz > 0 ? "+" : "−") + " " + o + " → " + n);
+  function kombi(ziel, quelle, vz){ // ziel := ziel ± quelle
+    var a = E[ziel], b = E[quelle]; schritt();
+    ["L", "R"].forEach(function(s){ K.forEach(function(k){ a[s][k] += vz * b[s][k]; }); });
+    fertig(NR[ziel] + " " + (vz > 0 ? "+" : "−") + " " + NR[quelle] + " → " + NR[ziel]);
   }
-  // Ist Gleichung g nach v aufgelöst (v allein auf einer Seite, Faktor 1, auf der anderen Seite kein v)? → { aus: Seite mit Rest }
+  // Ist Gleichung g nach v aufgelöst (v allein auf einer Seite, Faktor 1, auf der anderen Seite kein v)? → Seite mit dem Rest
   function aufgeloest(g, v){
-    var w = v === "x" ? "y" : "x";
-    var allein = function(s){ return Math.abs(s[v] - 1) < 1e-12 && !s[w] && !s.c; };
+    var allein = function(s){ return Math.abs(s[v] - 1) < 1e-12 && K.every(function(k){ return k === v || !s[k]; }); };
     if(allein(g.L) && !g.R[v]) return g.R;
     if(allein(g.R) && !g.L[v]) return g.L;
     return null;
   }
-  function einsetzen(von, v){
+  function einsetzen(von, v, ziel){
     var rest = aufgeloest(E[von], v); if(!rest) return;
-    var w = v === "x" ? "y" : "x", ziel = E[1 - von]; schritt();
-    ["L", "R"].forEach(function(s){ var f = ziel[s][v]; if(!f) return; ziel[s][v] = 0; ziel[s][w] += f * rest[w]; ziel[s].c += f * rest.c; });
-    fertig(t(v === "x" ? "einsX" : "einsY", { a: von ? "II" : "I", b: von ? "I" : "II" }));
+    var Z = E[ziel]; schritt();
+    ["L", "R"].forEach(function(s){ var f = Z[s][v]; if(!f) return; Z[s][v] = 0; K.forEach(function(k){ if(k !== v) Z[s][k] += f * rest[k]; }); });
+    fertig(t("eins" + v.toUpperCase(), { a: NR[von], b: NR[ziel] }));
   }
-  function gleichsetzen(v){
-    var r1 = aufgeloest(E[0], v), r2 = aufgeloest(E[1], v); if(!r1 || !r2) return; schritt();
-    E[1] = { L: { x: r1.x, y: r1.y, c: r1.c }, R: { x: r2.x, y: r2.y, c: r2.c } };
-    fertig(t(v === "x" ? "gleichX" : "gleichY") + " → II");
+  function gleichsetzen(v, a, b){
+    var r1 = aufgeloest(E[a], v), r2 = aufgeloest(E[b], v); if(!r1 || !r2) return; schritt();
+    E[b] = { L: kopS(r1), R: kopS(r2) };
+    fertig(t("gleich" + v.toUpperCase()) + " " + NR[a] + " = " + NR[b] + " → " + NR[b]);
   }
   function zurueck(){ var u = undo.pop(); if(!u) return; E = u.E; hist = u.hist; render(); }
 
   // ---------- Lösung ----------
+  function zeileV(e){ return { a: VARS.map(function(v){ return e.L[v] - e.R[v]; }), c: e.R.c - e.L.c }; }
   function loesung(){
-    var g = START || E;
-    var n = function(e){ return { a: e.L.x - e.R.x, b: e.L.y - e.R.y, c: e.R.c - e.L.c }; };
-    var p = n(g[0]), q = n(g[1]), D = rat(p.a * q.b - q.a * p.b);
-    if(Math.abs(D) < 1e-12) return null;
-    return { x: rat((p.c * q.b - q.c * p.b) / D), y: rat((p.a * q.c - q.a * p.c) / D), p: p, q: q, D: D };
+    var g = START || E, M = g.map(zeileV), n = N;
+    var A = M.map(function(r){ return r.a.concat([r.c]); });
+    for(var c = 0; c < n; c++){
+      var p = -1; for(var r = c; r < n; r++) if(Math.abs(A[r][c]) > 1e-12){ p = r; break; }
+      if(p < 0) return null; var tmp = A[c]; A[c] = A[p]; A[p] = tmp;
+      for(var r2 = 0; r2 < n; r2++){ if(r2 === c) continue; var f = A[r2][c] / A[c][c]; for(var k = c; k <= n; k++) A[r2][k] -= f * A[c][k]; }
+    }
+    var w = {}; VARS.forEach(function(v, i){ w[v] = rat(A[i][n] / A[i][i]); });
+    if(n === 2){ var P = M[0], Q = M[1]; w.p = { a: P.a[0], b: P.a[1], c: P.c }; w.q = { a: Q.a[0], b: Q.a[1], c: Q.c }; }
+    return w;
   }
-  function geloest(){ // x = Zahl und y = Zahl (in beliebiger Gleichung/Reihenfolge)
+  function geloest(){ // jede Unbekannte = Zahl (in beliebiger Gleichung)
     var w = {};
-    E.forEach(function(g){ ["x", "y"].forEach(function(v){ var r = aufgeloest(g, v); if(r && !r.x && !r.y) w[v] = r.c; }); });
+    E.forEach(function(g){ VARS.forEach(function(v){ var r = aufgeloest(g, v); if(r && K.every(function(k){ return k === "c" || !r[k]; })) w[v] = r.c; }); });
     return w;
   }
 
@@ -209,8 +220,8 @@
   var CV = [], HITS = [[], []], drag = null;
   function nacht(){ return document.body.classList.contains("night"); }
   function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
-  var FARBE = { x: ["#84cc16", "#3f6212", "#1a2e05"], y: ["#22d3ee", "#0e7490", "#083344"], c: ["#0ea5e9", "#075985", "#ffffff"] };
-  var BALLON = { x: ["#7c3aed", "#4c1d95"], y: ["#155e75", "#083344"], c: ["#e11d48", "#881337"] };
+  var FARBE = { x: ["#84cc16", "#3f6212", "#1a2e05"], y: ["#22d3ee", "#0e7490", "#083344"], z: ["#fb923c", "#9a3412", "#431407"], c: ["#0ea5e9", "#075985", "#ffffff"] };
+  var BALLON = { x: ["#7c3aed", "#4c1d95"], y: ["#155e75", "#083344"], z: ["#9a3412", "#431407"], c: ["#e11d48", "#881337"] };
   function stueck(ctx, it, x, y, s){
     if(it.neg){
       var w = s * 0.5, h = s * 0.62, f = BALLON[it.k];
@@ -229,7 +240,7 @@
   function zeichne(i){
     var c = CV[i]; if(!c) return; var ctx = c.getContext("2d"), g = E[i];
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c.width, c.height); HITS[i] = [];
-    var leer = function(s){ return !s.x && !s.y; };
+    var leer = function(s){ return !s.x && !s.y && !s.z; };
     var ang = 0;
     if(leer(g.L) && leer(g.R)){ if(g.L.c > g.R.c + 1e-12) ang = -0.12; else if(g.R.c > g.L.c + 1e-12) ang = 0.12; }
     // Ständer
@@ -244,7 +255,7 @@
     ctx.beginPath(); ctx.arc(300, 290, 24, 0, Math.PI * 2); ctx.fillStyle = "#e2e8f0"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#64748b"; ctx.stroke();
     [["L", 150], ["R", 450]].forEach(function(sd){
       var s = g[sd[0]], it = [];
-      ["x", "y", "c"].forEach(function(k){ var v = s[k], a = Math.abs(v), ganz = Math.floor(a + 1e-9), rest = a - ganz, neg = v < 0, nm = k === "c" ? "" : k;
+      ["x", "y", "z", "c"].forEach(function(k){ var v = s[k] || 0, a = Math.abs(v), ganz = Math.floor(a + 1e-9), rest = a - ganz, neg = v < 0, nm = k === "c" ? "" : k;
         for(var j = 0; j < ganz; j++) it.push({ k: k, neg: neg, amt: neg ? -1 : 1, lab: (neg ? "−" : "") + (k === "c" ? "1" : nm) });
         if(rest > 0.001) it.push({ k: k, neg: neg, amt: neg ? -rest : rest, lab: (neg ? "−" : "") + zt(rest) + nm }); });
       var mehr = 0; if(it.length > 60){ mehr = it.length - 60; it = it.slice(0, 60); }
@@ -272,58 +283,116 @@
     c.addEventListener("pointerdown", function(e){ var p = pt(e), h = hit(p); if(!h) return; drag = { i: i, h: h, x: p.x, y: p.y }; try { c.setPointerCapture(e.pointerId); } catch(x){} e.preventDefault(); zeichne(i); });
     c.addEventListener("pointermove", function(e){ var p = pt(e); if(!drag || drag.i !== i){ c.style.cursor = hit(p) ? "grab" : ""; return; } drag.x = p.x; drag.y = p.y; zeichne(i); });
     var ende = function(abbr){ if(!drag || drag.i !== i) return; var d = drag, weit = Math.hypot(d.x - d.h.x, d.y - d.h.y) > 60; drag = null;
-      if(!abbr && weit){ var z = d.h.z, lab = (z.amt < 0 ? "+ " : "− ") + z.lab.replace(/^−/, ""); addBeide(i, z.k, -z.amt, lab); $("sysInfo").textContent = t("dragDone", { g: i ? "II" : "I", t: lab }); }
+      if(!abbr && weit){ var z = d.h.z, lab = (z.amt < 0 ? "+ " : "− ") + z.lab.replace(/^−/, ""); addBeide(i, z.k, -z.amt, lab); $("sysInfo").textContent = t("dragDone", { g: NR[i], t: lab }); }
       else zeichne(i); };
     c.addEventListener("pointerup", function(){ ende(false); });
     c.addEventListener("pointercancel", function(){ ende(true); });
   }
 
   // ---------- Oberfläche ----------
+  // Waagen-Blöcke je nach N bauen (bei 3 Gleichungen untereinander, mit +z/−z)
+  function bauWaagen(){
+    var box = $("waagen"), h = "";
+    for(var i = 0; i < N; i++){
+      h += '<div class="waage1" data-i="' + i + '"><div class="glz" id="gl' + i + '"></div><canvas id="cv' + i + '" width="600" height="400"></canvas>' +
+        '<div class="ctl"><button class="b1p" data-k="+1">+1</button><button class="b1n" data-k="-1">−1</button><button class="bxp" data-k="+x">+x</button><button class="bxn" data-k="-x">−x</button><button class="byp" data-k="+y">+y</button><button class="byn" data-k="-y">−y</button>' +
+        (N === 3 ? '<button class="bzp" data-k="+z">+z</button><button class="bzn" data-k="-z">−z</button>' : "") +
+        '<button class="bmd" data-k="·2">·2</button><button class="bmd" data-k="÷2">÷2</button><button class="bmd" data-k="·-1">·(−1)</button><button class="bor" data-k="ordnen">' + t("ordnen") + '</button><button class="bts" data-k="tausch">⇄</button></div>' +
+        '<div class="cmd"><input class="cmdIn" autocomplete="off" placeholder="' + t("cmd") + '"><button class="knopf" data-k="ok">OK</button></div></div>';
+    }
+    box.innerHTML = h; CV = []; HITS = [];
+    for(var j = 0; j < N; j++){ CV.push($("cv" + j)); HITS.push([]); ziehenEinbauen(j); }
+    box.querySelectorAll(".waage1").forEach(function(w){
+      var i = +w.dataset.i;
+      w.addEventListener("click", function(e){
+        var b = e.target.closest("button"); if(!b) return;
+        var k = b.dataset.k;
+        if(k === "ordnen") ordnen(i); else if(k === "tausch") tausch(i); else if(k === "ok") { var c = w.querySelector(".cmdIn"); befehl(i, c.value); c.value = ""; }
+        else if(k) befehl(i, k);
+      });
+      w.querySelector(".cmdIn").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); befehl(i, this.value); this.value = ""; } });
+    });
+    $("lab2").style.display = N === 3 ? "" : "none";
+    document.querySelectorAll("#modus button").forEach(function(b){ b.setAttribute("aria-pressed", +b.dataset.n === N ? "true" : "false"); });
+  }
+  function setzeN(n){ N = n; VARS = n === 3 ? ["x", "y", "z"] : ["x", "y"]; document.body.classList.toggle("drei", n === 3); bauWaagen(); kopfTexte(); }
   function render(){
     if(!E) return;
-    ["I", "II"].forEach(function(n, i){ $("gl" + i).innerHTML = '<span class="nr">' + n + ":</span> " + glTxt(E[i]); zeichne(i); });
-    // Verfahren-Knöpfe
+    E.forEach(function(g, i){ $("gl" + i).innerHTML = '<span class="nr">' + NR[i] + ":</span> " + glTxt(g); zeichne(i); });
+    // Additionsverfahren: Ziel ± Quelle → Ziel (je Ziel eine Zeile)
+    var k = "";
+    for(var z = 0; z < N; z++){ var row = "";
+      for(var q = 0; q < N; q++){ if(q === z) continue; [1, -1].forEach(function(vz){ row += '<button type="button" data-kombi="' + z + "," + q + "," + vz + '">' + NR[z] + (vz > 0 ? " + " : " − ") + NR[q] + " → " + NR[z] + "</button>"; }); }
+      k += N === 3 ? '<div class="kRow">' + row + "</div>" : row; }
+    $("kombi").innerHTML = k;
+    // Einsetzen / Gleichsetzen
     var v = "";
-    [0, 1].forEach(function(von){ ["x", "y"].forEach(function(w){ if(aufgeloest(E[von], w) && E[1 - von].L[w] + 0 !== 0 || aufgeloest(E[von], w) && E[1 - von].R[w] !== 0) v += '<button type="button" data-eins="' + von + w + '">' + t(w === "x" ? "einsX" : "einsY", { a: von ? "II" : "I", b: von ? "I" : "II" }) + "</button>"; }); });
-    ["x", "y"].forEach(function(w){ if(aufgeloest(E[0], w) && aufgeloest(E[1], w)) v += '<button type="button" data-gleich="' + w + '">' + t(w === "x" ? "gleichX" : "gleichY") + "</button>"; });
-    $("verf2").innerHTML = v || '<span class="hinweis">' + t("keinVerf") + "</span>";
+    for(var von = 0; von < N; von++) VARS.forEach(function(w){ if(!aufgeloest(E[von], w)) return;
+      for(var ziel = 0; ziel < N; ziel++){ if(ziel === von) continue; if(E[ziel].L[w] || E[ziel].R[w]) v += '<button type="button" data-eins="' + von + "," + w + "," + ziel + '">' + t("eins" + w.toUpperCase(), { a: NR[von], b: NR[ziel] }) + "</button>"; } });
+    VARS.forEach(function(w){ for(var a = 0; a < N; a++) for(var b = a + 1; b < N; b++) if(aufgeloest(E[a], w) && aufgeloest(E[b], w))
+      v += '<button type="button" data-gleich="' + w + "," + a + "," + b + '">' + t("gleich" + w.toUpperCase()) + (N === 3 ? " " + NR[a] + ", " + NR[b] : "") + "</button>"; });
+    $("verf2").innerHTML = v || '<span class="hinweis">' + tk("keinVerf") + "</span>";
     $("hist").innerHTML = hist.map(function(h){ return '<div class="hStep">' + h + "</div>"; }).join("");
     $("hist").scrollTop = $("hist").scrollHeight;
     // geschafft?
-    var w = geloest(), msg = $("sysOk");
-    if(w.x != null && w.y != null){
-      msg.innerHTML = t("geschafft", { x: zh(w.x), y: zh(w.y) }) + textAntwort(); msg.className = "an";
+    var w = geloest(), msg = $("sysOk"), bek = VARS.filter(function(x){ return w[x] != null; });
+    if(bek.length === N){
+      msg.innerHTML = t(N === 3 ? "geschafft3" : "geschafft", { x: zh(w.x), y: zh(w.y), z: N === 3 ? zh(w.z) : "" }) + textAntwort(); msg.className = "an";
       var key = START_TXT ? START_TXT.join("|") : ""; if(gefeiert !== key){ gefeiert = key; if(window.vbJubel) window.vbJubel(); }
-    } else if(w.x != null || w.y != null){ msg.textContent = t("tippEins", { v: w.x != null ? "x" : "y" }); msg.className = "an tipp"; }
+    } else if(bek.length){ msg.textContent = t(N === 3 ? "tippEins3" : "tippEins", { v: bek.join(", ") }); msg.className = "an tipp"; }
     else { msg.className = ""; msg.textContent = ""; }
   }
   function modal(h){ $("sysModalIn").innerHTML = '<button type="button" id="sysModalX" aria-label="✕">✕</button>' + h; $("sysModal").style.display = "flex"; }
+  function zeile(l, r, o){ return "<tr><td class='l'>" + l + "</td><td>=</td><td class='r'>" + r + "</td><td class='o'>" + (o || "") + "</td></tr>"; }
   function zeigeLoesung(){
-    var L = loesung(); if(!L){ modal('<h2>' + t("loesT") + "</h2><p>" + t("keineEind") + "</p>"); return; }
-    var p = L.p, q = L.q, zeile = function(l, r, o){ return "<tr><td class='l'>" + l + "</td><td>=</td><td class='r'>" + r + "</td><td class='o'>" + (o || "") + "</td></tr>"; };
-    var gl = function(e){ return seiteTxt({ x: e.a, y: e.b, c: 0 }); };
-    var h = "<h2>" + t("loesT") + '</h2><p class="erg">x = ' + zh(L.x) + " &nbsp; y = " + zh(L.y) + "</p><h3>" + t("wegT") + "</h3><table class='weg'>";
-    var mal = function(f){ return f === 1 ? "" : "| · " + (f < 0 ? "(" + zh(f) + ")" : zh(f)); };
-    h += zeile("I: " + gl(p), zh(p.c), mal(q.b)) + zeile("II: " + gl(q), zh(q.c), mal(p.b));
-    var A = { a: p.a * q.b, b: p.b * q.b, c: p.c * q.b }, B = { a: q.a * p.b, b: q.b * p.b, c: q.c * p.b };
-    h += zeile("I: " + gl(A), zh(A.c), "") + zeile("II: " + gl(B), zh(B.c), "I − II");
-    h += zeile(seiteTxt({ x: rat(A.a - B.a), y: 0, c: 0 }), zh(rat(A.c - B.c)), "| : " + (A.a - B.a < 0 ? "(" + zh(rat(A.a - B.a)) + ")" : zh(rat(A.a - B.a)))) + zeile("x", zh(L.x), "");
-    h += zeile("y", zh(L.y), "x → I") + "</table>";
+    var L = loesung(); if(!L){ modal('<h2>' + t("loesT") + "</h2><p>" + tk("keineEind") + "</p>"); return; }
+    var erg = VARS.map(function(v){ return v + " = " + zh(L[v]); }).join(" &nbsp; ");
+    var h = "<h2>" + t("loesT") + '</h2><p class="erg">' + erg + "</p><h3>" + tk("wegT") + "</h3><table class='weg'>";
+    if(N === 2){
+      var p = L.p, q = L.q;
+      var gl = function(e){ return seiteTxt({ x: e.a, y: e.b, z: 0, c: 0 }); };
+      var mal = function(f){ return f === 1 ? "" : "| · " + (f < 0 ? "(" + zh(f) + ")" : zh(f)); };
+      h += zeile("I: " + gl(p), zh(p.c), mal(q.b)) + zeile("II: " + gl(q), zh(q.c), mal(p.b));
+      var A = { a: p.a * q.b, b: p.b * q.b, c: p.c * q.b }, B = { a: q.a * p.b, b: q.b * p.b, c: q.c * p.b };
+      h += zeile("I: " + gl(A), zh(A.c), "") + zeile("II: " + gl(B), zh(B.c), "I − II");
+      h += zeile(seiteTxt({ x: rat(A.a - B.a), y: 0, z: 0, c: 0 }), zh(rat(A.c - B.c)), "| : " + (A.a - B.a < 0 ? "(" + zh(rat(A.a - B.a)) + ")" : zh(rat(A.a - B.a)))) + zeile("x", zh(L.x), "");
+      h += zeile("y", zh(L.y), "x → I") + "</table>";
+    } else {
+      // Additionsverfahren (Gauß): x aus II und III entfernen, dann y aus III, dann rückwärts einsetzen – ganze Zahlen bleiben ganz
+      var R = (START || E).map(zeileV), nm = NR.slice(), gt = function(r){ return seiteTxt({ x: r.a[0], y: r.a[1], z: r.a[2], c: 0 }); };
+      var ggt = function(a, b){ a = Math.abs(a); b = Math.abs(b); while(b > 1e-9){ var t2 = a % b; a = b; b = t2; } return a; };
+      var kurz = function(r){ if(![r.c].concat(r.a).every(function(v){ return Math.abs(v - Math.round(v)) < 1e-9; })) return r; var g = [r.c].concat(r.a).reduce(function(s, v){ return v ? ggt(s, v) : s; }, 0); if(g > 1){ r.a = r.a.map(function(v){ return v / g; }); r.c /= g; } return r; };
+      R.forEach(function(r, i){ h += zeile(nm[i] + ": " + gt(r), zh(r.c), ""); });
+      for(var c = 0; c < 2; c++){
+        var p0 = -1; for(var r0 = c; r0 < 3; r0++) if(Math.abs(R[r0].a[c]) > 1e-12){ p0 = r0; break; }
+        if(p0 < 0) break;
+        if(p0 !== c){ var tr = R[c]; R[c] = R[p0]; R[p0] = tr; var tn = nm[c]; nm[c] = nm[p0]; nm[p0] = tn; h += zeile(nm[c] + " ⇄ " + nm[p0], "", ""); }
+        for(var j = c + 1; j < 3; j++){
+          var aj = R[j].a[c], ai = R[c].a[c]; if(Math.abs(aj) < 1e-12) continue;
+          var op = (ai === 1 ? "" : (ai < 0 ? "(" + zh(ai) + ")" : zh(ai)) + "·") + nm[j] + " − " + (aj === 1 ? "" : (aj < 0 ? "(" + zh(aj) + ")" : zh(aj)) + "·") + nm[c];
+          R[j] = kurz({ a: R[j].a.map(function(v, k){ return rat(ai * v - aj * R[c].a[k]); }), c: rat(ai * R[j].c - aj * R[c].c) });
+          h += zeile(nm[j] + ": " + gt(R[j]), zh(R[j].c), op);
+        }
+      }
+      h += zeile("z", zh(L.z), "") + zeile("y", zh(L.y), "z → " + nm[1]) + zeile("x", zh(L.x), "y, z → " + nm[0]) + "</table>";
+    }
     modal(h);
   }
   function zeigeProbe(){
-    var L = loesung(); if(!L){ modal("<p>" + t("keineEind") + "</p>"); return; }
-    var g = START || E, h = "<h2>" + t("probeT") + "</h2>";
+    var L = loesung(); if(!L){ modal("<p>" + tk("keineEind") + "</p>"); return; }
+    var g = START || E, h = "<h2>" + tk("probeT") + "</h2>";
     g.forEach(function(e, i){
-      var w = function(s){ return rat(s.x * L.x + s.y * L.y + s.c); }, l = w(e.L), r = w(e.R);
-      h += "<p><b>" + (i ? "II" : "I") + ":</b> " + glTxt(e) + "<br>" + t("links") + ": " + zh(l) + " · " + t("rechts") + ": " + zh(r) + " → " + (Math.abs(l - r) < 1e-9 ? "✓ " + t("stimmt") : "✗") + "</p>";
+      var w = function(s){ return rat(s.x * L.x + s.y * L.y + (N === 3 ? s.z * L.z : 0) + s.c); }, l = w(e.L), r = w(e.R);
+      h += "<p><b>" + NR[i] + ":</b> " + glTxt(e) + "<br>" + t("links") + ": " + zh(l) + " · " + t("rechts") + ": " + zh(r) + " → " + (Math.abs(l - r) < 1e-9 ? "✓ " + t("stimmt") : "✗") + "</p>";
     });
     modal(h);
   }
   function zuf(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
   function ohne0(a, b){ var v; do { v = zuf(a, b); } while(!v); return v; }
-  function term(a, b){ var s = ""; if(a) s += (a === 1 ? "" : a === -1 ? "-" : a) + "x"; if(b) s += (s && b > 0 ? "+" : "") + (b === 1 ? "" : b === -1 ? "-" : b) + "y"; return s || "0"; }
+  function term(a, b, c){ var s = ""; [[a, "x"], [b, "y"], [c || 0, "z"]].forEach(function(p){ var v = p[0]; if(!v) return; s += (s && v > 0 ? "+" : "") + (v === 1 ? "" : v === -1 ? "-" : v) + p[1]; }); return s || "0"; }
+  function schoen(s){ return s.replace(/\+/g, " + ").replace(/(\w)-/g, "$1 − ").replace(/=/, " = ").replace(/^-/, "−").replace(/= -/, "= −"); }
   function neueAufgabe(){
+    if(N === 3) return neueAufgabe3();
     // kleine Zahlen, damit die Waagen übersichtlich bleiben (höchstens 14 Kugeln bzw. Ballons je Seite)
     var x, y, a1, b1, a2, b2, art = zuf(0, 3), n = 0;
     do {
@@ -333,9 +402,21 @@
     } while((a1 * b2 - a2 * b1 === 0 || Math.abs(a1 * x + b1 * y) > 14 || Math.abs(a2 * x + b2 * y) > 14 || Math.abs(a2 * x - y) > 14) && ++n < 500);
     var I = term(a1, b1) + "=" + (a1 * x + b1 * y), II = term(a2, b2) + "=" + (a2 * x + b2 * y);
     if(art === 2){ II = "y=" + term(a2, 0) + (a2 * x - y > 0 ? "-" : "+") + Math.abs(a2 * x - y); if(II.slice(-2) === "+0" || II.slice(-2) === "-0") II = II.slice(0, -2); }
-    $("ein0").value = I.replace(/\+/g, " + ").replace(/=/, " = "); $("ein1").value = II.replace(/\+/g, " + ").replace(/=/, " = ");
-    laden(I, II);
+    $("ein0").value = schoen(I); $("ein1").value = schoen(II);
+    laden([I, II]);
   }
+  // 09.12.2026: drei Gleichungen mit kleinen ganzen Lösungen, je Zeile höchstens 12 Kugeln/Ballons rechts
+  function neueAufgabe3(){
+    var W, A, n = 0, det = function(M){ return M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]); };
+    do {
+      W = [ohne0(-3, 4), ohne0(-3, 4), ohne0(-3, 4)];
+      A = [0, 1, 2].map(function(){ return [0, 1, 2].map(function(){ return Math.random() < 0.2 ? 0 : zuf(-2, 2); }); });
+    } while((det(A) === 0 || A.some(function(r){ return r.filter(function(v){ return v; }).length < 2 || Math.abs(r[0] * W[0] + r[1] * W[1] + r[2] * W[2]) > 12; })) && ++n < 2000);
+    var G = A.map(function(r){ return term(r[0], r[1], r[2]) + "=" + (r[0] * W[0] + r[1] * W[1] + r[2] * W[2]); });
+    G.forEach(function(g, i){ $("ein" + i).value = schoen(g); });
+    laden(G);
+  }
+
   // ---------- 🆕 09.12.2026 (Wunsch Markus): Textaufgaben („Zwei Hefte und ein Stift kosten …“) ----------
   // Jede Vorlage erzeugt kleine ganze Zahlen (höchstens 18 Kugeln je Seite) und die passenden zwei Gleichungen.
   var TA_GEN = {
@@ -412,63 +493,162 @@
       kino: ["Un biglietto del cinema per adulti costa {d} € più di uno per bambini. Due adulti e un bambino pagano in tutto {c} €. Quanto costa ogni biglietto?", "x = prezzo per adulti in €, y = prezzo per bambini in €", "Gli adulti pagano {x} €, i bambini {y} €."],
       btn: "✎ Problema", hin: "Le equazioni sono già sulle bilance: risolvile!", ant: "Risposta:" }
   };
+  // 09.12.2026: Texte für 3 Gleichungen (x, y, z) und Umschalter
+  var T3 = {
+    de: { titel3: "Gleichungssysteme mit drei Waagen", sub3: "Drei Gleichungen, drei Unbekannte x, y und z", intro3: "Forme die drei Gleichungen um wie auf der Waage. Mit dem Additionsverfahren entfernst du zuerst x aus zwei Gleichungen, dann y aus einer – oder du setzt ein. Ziel: x = Zahl, y = Zahl und z = Zahl.",
+      geschafft3: "Geschafft! x = {x}, y = {y}, z = {z}", tippEins3: "Bekannt: {v} – setze das in die anderen Gleichungen ein.", ungueltig3: "Bitte drei gültige Gleichungen mit x, y und z eingeben, z. B. x + y + z = 6", probeT3: "Probe – x, y und z in alle drei Gleichungen einsetzen",
+      wegT3: "Lösungsweg (Additionsverfahren)", keinVerf3: "Löse zuerst eine Gleichung nach x, y oder z auf (z. B. z = 2x + 1), dann erscheinen hier die Knöpfe.", keineEind3: "Keine eindeutige Lösung: Die Gleichungen widersprechen sich oder eine sagt dasselbe wie die anderen.",
+      einsZ: "z aus {a} in {b} einsetzen", gleichZ: "Gleichsetzen (z = …)", modus2: "2 Gleichungen", modus3: "3 Gleichungen" },
+    en: { titel3: "Systems of equations with three balances", sub3: "Three equations, three unknowns x, y and z", intro3: "Transform the three equations like on the balance. With elimination you first remove x from two equations, then y from one – or you substitute. Goal: x = number, y = number and z = number.",
+      geschafft3: "Solved! x = {x}, y = {y}, z = {z}", tippEins3: "Known: {v} – substitute it into the other equations.", ungueltig3: "Please enter three valid equations with x, y and z, e.g. x + y + z = 6", probeT3: "Check – put x, y and z into all three equations",
+      wegT3: "Steps (elimination)", keinVerf3: "First solve one equation for x, y or z (e.g. z = 2x + 1), then the buttons appear here.", keineEind3: "No unique solution: the equations contradict each other or one says the same as the others.",
+      einsZ: "substitute z from {a} into {b}", gleichZ: "Set equal (z = …)", modus2: "2 equations", modus3: "3 equations" },
+    es: { titel3: "Sistemas de ecuaciones con tres balanzas", sub3: "Tres ecuaciones, tres incógnitas x, y y z", intro3: "Transforma las tres ecuaciones como en la balanza. Con la reducción quitas primero x de dos ecuaciones y luego y de una, o sustituyes. Objetivo: x = número, y = número y z = número.",
+      geschafft3: "¡Resuelto! x = {x}, y = {y}, z = {z}", tippEins3: "Ya se conoce: {v} – sustitúyelo en las otras ecuaciones.", ungueltig3: "Escribe tres ecuaciones válidas con x, y y z, p. ej. x + y + z = 6", probeT3: "Comprobación: sustituye x, y y z en las tres ecuaciones",
+      wegT3: "Pasos (reducción)", keinVerf3: "Primero despeja x, y o z en una ecuación (p. ej. z = 2x + 1); entonces aparecen aquí los botones.", keineEind3: "No hay solución única: las ecuaciones se contradicen o una dice lo mismo que las otras.",
+      einsZ: "sustituir z de {a} en {b}", gleichZ: "Igualar (z = …)", modus2: "2 ecuaciones", modus3: "3 ecuaciones" },
+    zh: { titel3: "用三架天平解方程组", sub3: "三个方程，三个未知数 x、y 和 z", intro3: "像在天平上一样变形这三个方程。用加减消元法先从两个方程中消去 x，再从一个方程中消去 y——或者用代入法。目标：x = 数，y = 数，z = 数。",
+      geschafft3: "完成！x = {x}，y = {y}，z = {z}", tippEins3: "已知：{v}——把它代入其他方程。", ungueltig3: "请输入三个含 x、y、z 的有效方程，例如 x + y + z = 6", probeT3: "检验——把 x、y、z 代入三个方程",
+      wegT3: "解题步骤（加减消元）", keinVerf3: "先把一个方程解成 x = …、y = … 或 z = …（例如 z = 2x + 1），这里就会出现按钮。", keineEind3: "没有唯一解：方程互相矛盾，或者其中一个与其他方程表达的是同一件事。",
+      einsZ: "把 {a} 中的 z 代入 {b}", gleichZ: "等值（z = …）", modus2: "2 个方程", modus3: "3 个方程" },
+    fr: { titel3: "Systèmes d’équations avec trois balances", sub3: "Trois équations, trois inconnues x, y et z", intro3: "Transforme les trois équations comme sur la balance. Par combinaison, tu élimines d’abord x de deux équations, puis y d’une équation – ou tu substitues. But : x = nombre, y = nombre et z = nombre.",
+      geschafft3: "Réussi ! x = {x}, y = {y}, z = {z}", tippEins3: "Connu : {v} – remplace-le dans les autres équations.", ungueltig3: "Écris trois équations valides avec x, y et z, p. ex. x + y + z = 6", probeT3: "Vérification – remplacer x, y et z dans les trois équations",
+      wegT3: "Étapes (combinaison)", keinVerf3: "Isole d’abord x, y ou z dans une équation (p. ex. z = 2x + 1), puis les boutons apparaissent ici.", keineEind3: "Pas de solution unique : les équations se contredisent ou l’une dit la même chose que les autres.",
+      einsZ: "remplacer z de {a} dans {b}", gleichZ: "Égaler (z = …)", modus2: "2 équations", modus3: "3 équations" },
+    ru: { titel3: "Системы уравнений на трёх весах", sub3: "Три уравнения, три неизвестных x, y и z", intro3: "Преобразуй три уравнения, как на весах. Способом сложения сначала убери x из двух уравнений, потом y из одного – или используй подстановку. Цель: x = число, y = число и z = число.",
+      geschafft3: "Готово! x = {x}, y = {y}, z = {z}", tippEins3: "Известно: {v} – подставь это в другие уравнения.", ungueltig3: "Введи три правильных уравнения с x, y и z, напр. x + y + z = 6", probeT3: "Проверка – подставь x, y и z во все три уравнения",
+      wegT3: "Ход решения (сложение)", keinVerf3: "Сначала вырази x, y или z из одного уравнения (напр. z = 2x + 1), тогда здесь появятся кнопки.", keineEind3: "Нет единственного решения: уравнения противоречат друг другу или одно повторяет другие.",
+      einsZ: "подставить z из {a} в {b}", gleichZ: "Приравнять (z = …)", modus2: "2 уравнения", modus3: "3 уравнения" },
+    ar: { titel3: "أنظمة المعادلات بثلاثة موازين", sub3: "ثلاث معادلات وثلاثة مجاهيل x و y و z", intro3: "حوّل المعادلات الثلاث كما على الميزان. بطريقة الحذف تزيل أولًا x من معادلتين ثم y من معادلة واحدة – أو تعوّض. الهدف: x = عدد و y = عدد و z = عدد.",
+      geschafft3: "تم! x = {x}، y = {y}، z = {z}", tippEins3: "معروف: {v} – عوّضه في المعادلات الأخرى.", ungueltig3: "اكتب ثلاث معادلات صحيحة فيها x و y و z، مثل x + y + z = 6", probeT3: "التحقق – عوّض x و y و z في المعادلات الثلاث",
+      wegT3: "خطوات الحل (الحذف)", keinVerf3: "اعزل أولًا x أو y أو z في معادلة (مثل z = 2x + 1) فتظهر الأزرار هنا.", keineEind3: "لا يوجد حل وحيد: المعادلات متناقضة أو إحداها تقول ما تقوله الأخريات.",
+      einsZ: "عوّض z من {a} في {b}", gleichZ: "المساواة (z = …)", modus2: "معادلتان", modus3: "3 معادلات" },
+    ja: { titel3: "3 つの天びんで連立方程式", sub3: "3 つの方程式、3 つの未知数 x・y・z", intro3: "天びんと同じように 3 つの式を変形しよう。加減法で、まず 2 つの式から x を消し、次に 1 つの式から y を消す――または代入しよう。目標：x = 数、y = 数、z = 数。",
+      geschafft3: "できた！x = {x}、y = {y}、z = {z}", tippEins3: "わかった：{v} – ほかの式に代入しよう。", ungueltig3: "x・y・z をふくむ正しい式を 3 つ入力しよう（例 x + y + z = 6）", probeT3: "たしかめ – x・y・z を 3 つの式すべてに代入",
+      wegT3: "解き方（加減法）", keinVerf3: "まず 1 つの式を x = …、y = …、z = … の形にしよう（例 z = 2x + 1）。するとここにボタンが出ます。", keineEind3: "解が 1 つに決まりません：式が矛盾しているか、ある式がほかと同じことを表しています。",
+      einsZ: "{a} の z を {b} に代入", gleichZ: "等しいとおく（z = …）", modus2: "式 2 つ", modus3: "式 3 つ" },
+    pt: { titel3: "Sistemas de equações com três balanças", sub3: "Três equações, três incógnitas x, y e z", intro3: "Transforma as três equações como na balança. Com a adição ordenada tiras primeiro x de duas equações e depois y de uma – ou substituis. Objetivo: x = número, y = número e z = número.",
+      geschafft3: "Feito! x = {x}, y = {y}, z = {z}", tippEins3: "Já conhecido: {v} – substitui nas outras equações.", ungueltig3: "Escreve três equações válidas com x, y e z, p. ex. x + y + z = 6", probeT3: "Verificação – substituir x, y e z nas três equações",
+      wegT3: "Resolução (adição ordenada)", keinVerf3: "Primeiro resolve uma equação em ordem a x, y ou z (p. ex. z = 2x + 1); depois os botões aparecem aqui.", keineEind3: "Não há solução única: as equações contradizem-se ou uma diz o mesmo que as outras.",
+      einsZ: "substituir z de {a} em {b}", gleichZ: "Igualar (z = …)", modus2: "2 equações", modus3: "3 equações" },
+    it: { titel3: "Sistemi di equazioni con tre bilance", sub3: "Tre equazioni, tre incognite x, y e z", intro3: "Trasforma le tre equazioni come sulla bilancia. Con la riduzione togli prima x da due equazioni, poi y da una – oppure sostituisci. Obiettivo: x = numero, y = numero e z = numero.",
+      geschafft3: "Fatto! x = {x}, y = {y}, z = {z}", tippEins3: "Noto: {v} – sostituiscilo nelle altre equazioni.", ungueltig3: "Scrivi tre equazioni valide con x, y e z, es. x + y + z = 6", probeT3: "Verifica – sostituisci x, y e z in tutte e tre le equazioni",
+      wegT3: "Passaggi (riduzione)", keinVerf3: "Prima ricava x, y o z da un’equazione (es. z = 2x + 1); poi qui compaiono i pulsanti.", keineEind3: "Nessuna soluzione unica: le equazioni si contraddicono o una dice la stessa cosa delle altre.",
+      einsZ: "sostituire z da {a} in {b}", gleichZ: "Uguagliare (z = …)", modus2: "2 equazioni", modus3: "3 equazioni" }
+  };
+  Object.keys(T3).forEach(function(l){ if(T[l]) for(var k in T3[l]) T[l][k] = T3[l][k]; });
+  // Textaufgaben: Gleichungen selbst aufstellen
+  var TA_X = {
+    de: { aufst: "Stelle zuerst die zwei Gleichungen auf (mit x und y) – dann kommen sie auf die Waagen:", ph: "z. B. 2x + y = 14", pruef: "Prüfen", zeigen: "Gleichungen zeigen", leer: "Bitte zwei Gleichungen mit „=“ eingeben.", richtig: "Richtig aufgestellt!", dasselbe: "Beide Gleichungen sagen dasselbe – du brauchst zwei verschiedene Angaben aus dem Text.", beide: "Beide Gleichungen passen noch nicht zum Text. Lies die Angaben noch einmal.", eine: "Gleichung {n} passt noch nicht zum Text.", gezeigt: "So lauten die Gleichungen." },
+    en: { aufst: "First set up the two equations (with x and y) – then they go onto the balances:", ph: "e.g. 2x + y = 14", pruef: "Check", zeigen: "Show equations", leer: "Please enter two equations with “=”.", richtig: "Set up correctly!", dasselbe: "Both equations say the same – you need two different facts from the text.", beide: "Neither equation fits the text yet. Read the facts again.", eine: "Equation {n} doesn’t fit the text yet.", gezeigt: "These are the equations." },
+    es: { aufst: "Primero plantea las dos ecuaciones (con x e y); después van a las balanzas:", ph: "p. ej. 2x + y = 14", pruef: "Comprobar", zeigen: "Mostrar ecuaciones", leer: "Escribe dos ecuaciones con «=».", richtig: "¡Bien planteado!", dasselbe: "Las dos ecuaciones dicen lo mismo: necesitas dos datos distintos del texto.", beide: "Ninguna ecuación encaja todavía con el texto. Vuelve a leer los datos.", eine: "La ecuación {n} todavía no encaja con el texto.", gezeigt: "Estas son las ecuaciones." },
+    zh: { aufst: "先列出两个方程（用 x 和 y）——然后再放到天平上：", ph: "例如 2x + y = 14", pruef: "检查", zeigen: "显示方程", leer: "请输入两个带“=”的方程。", richtig: "列得对！", dasselbe: "两个方程说的是同一件事——你需要题目中两个不同的条件。", beide: "两个方程都还不符合题意。再读一遍条件。", eine: "方程 {n} 还不符合题意。", gezeigt: "方程是这样的。" },
+    fr: { aufst: "Pose d’abord les deux équations (avec x et y) – ensuite elles vont sur les balances :", ph: "p. ex. 2x + y = 14", pruef: "Vérifier", zeigen: "Montrer les équations", leer: "Écris deux équations avec « = ».", richtig: "Bien posé !", dasselbe: "Les deux équations disent la même chose – il te faut deux informations différentes du texte.", beide: "Aucune des deux équations ne correspond encore au texte. Relis les informations.", eine: "L’équation {n} ne correspond pas encore au texte.", gezeigt: "Voici les équations." },
+    ru: { aufst: "Сначала составь два уравнения (с x и y) – потом они попадут на весы:", ph: "напр. 2x + y = 14", pruef: "Проверить", zeigen: "Показать уравнения", leer: "Введи два уравнения со знаком «=».", richtig: "Составлено верно!", dasselbe: "Оба уравнения говорят одно и то же – нужны два разных условия из текста.", beide: "Оба уравнения пока не подходят к тексту. Прочитай условия ещё раз.", eine: "Уравнение {n} пока не подходит к тексту.", gezeigt: "Вот уравнения." },
+    ar: { aufst: "كوّن أولًا المعادلتين (بـ x و y) – ثم توضعان على الميزانين:", ph: "مثلًا 2x + y = 14", pruef: "تحقق", zeigen: "أظهر المعادلتين", leer: "اكتب معادلتين فيهما «=».", richtig: "تكوين صحيح!", dasselbe: "المعادلتان تقولان الشيء نفسه – تحتاج معلومتين مختلفتين من النص.", beide: "المعادلتان لا تناسبان النص بعد. اقرأ المعطيات مرة أخرى.", eine: "المعادلة {n} لا تناسب النص بعد.", gezeigt: "هذه هي المعادلتان." },
+    ja: { aufst: "まず式を 2 つ立てよう（x と y を使う）――それから天びんにのせます：", ph: "例 2x + y = 14", pruef: "チェック", zeigen: "式を見る", leer: "「=」のある式を 2 つ入力しよう。", richtig: "正しく立てられた！", dasselbe: "2 つの式が同じことを表しています――文章の中のちがう条件を 2 つ使おう。", beide: "どちらの式もまだ文章に合っていません。条件をもう一度読もう。", eine: "式 {n} がまだ文章に合っていません。", gezeigt: "式はこうなります。" },
+    pt: { aufst: "Primeiro escreve as duas equações (com x e y) – depois vão para as balanças:", ph: "p. ex. 2x + y = 14", pruef: "Verificar", zeigen: "Mostrar equações", leer: "Escreve duas equações com «=».", richtig: "Bem escritas!", dasselbe: "As duas equações dizem o mesmo – precisas de dois dados diferentes do texto.", beide: "Nenhuma das equações corresponde ainda ao texto. Lê outra vez os dados.", eine: "A equação {n} ainda não corresponde ao texto.", gezeigt: "Estas são as equações." },
+    it: { aufst: "Prima imposta le due equazioni (con x e y) – poi vanno sulle bilance:", ph: "es. 2x + y = 14", pruef: "Controlla", zeigen: "Mostra le equazioni", leer: "Scrivi due equazioni con «=».", richtig: "Impostate bene!", dasselbe: "Le due equazioni dicono la stessa cosa – ti servono due dati diversi dal testo.", beide: "Nessuna delle due equazioni corrisponde ancora al testo. Rileggi i dati.", eine: "L’equazione {n} non corrisponde ancora al testo.", gezeigt: "Ecco le equazioni." }
+  };
+  Object.keys(TA_X).forEach(function(l){ if(TA_T[l]) for(var k in TA_X[l]) TA_T[l][k] = TA_X[l][k]; });
   var textAuf = null, taLetzte = "";
   function taT(){ return TA_T[lang] || TA_T.de; }
   function taFuell(s, p){ for(var k in p) s = s.split("{" + k + "}").join(p[k]); return s; }
+  // 09.12.2026 (Wunsch Markus): erst die Gleichungen selbst aufstellen (Felder I und II, Prüfen) – dann erst auf die Waagen
   function textAufgabe(){
     var ids = Object.keys(TA_GEN).filter(function(k){ return k !== taLetzte; }), id = ids[zuf(0, ids.length - 1)], g = TA_GEN[id]();
-    taLetzte = id; textAuf = { id: id, g: g };
-    $("ein0").value = g.I; $("ein1").value = g.II; laden(g.I, g.II); zeigeText();
+    taLetzte = id; if(N !== 2) setzeN(2);
+    textAuf = { id: id, g: g, phase: "auf", vers: 0, u: ["", ""], ok: [null, null], msg: "" };
+    document.body.classList.add("ta-auf"); E = null; $("sysOk").className = ""; $("sysOk").textContent = "";
+    zeigeText(); var f = $("taIn0"); if(f) f.focus();
   }
+  function vektor(e){ return [e.L.x - e.R.x, e.L.y - e.R.y, e.R.c - e.L.c, e.L.z - e.R.z]; }
+  function proport(u, v){ // u ~ v (Vielfaches, nicht 0)?
+    if(Math.abs(u[3]) > 1e-12) return false;
+    if(u.slice(0, 3).every(function(a){ return Math.abs(a) < 1e-12; })) return false;
+    for(var i = 0; i < 3; i++) for(var j = 0; j < 3; j++) if(Math.abs(u[i] * v[j] - u[j] * v[i]) > 1e-9) return false;
+    return true;
+  }
+  function taPruefen(){
+    var T2 = taT(), A = textAuf; A.u = [$("taIn0").value, $("taIn1").value];
+    var Z = [A.g.I, A.g.II].map(function(s){ return vektor(parseGl(s.replace(/−/g, "-"))); });
+    var P = A.u.map(function(s){ var e = parseGl(s); return e ? vektor(e) : null; });
+    if(!P[0] || !P[1]){ A.ok = P.map(function(p){ return p ? null : false; }); A.msg = T2.leer; zeigeText(); return; }
+    var pass = P.map(function(p){ return Z.map(function(z){ return proport(p, z); }); });
+    A.ok = pass.map(function(r){ return r[0] || r[1]; });
+    var gleich = proport(P[0], P[1]);
+    if(A.ok[0] && A.ok[1] && !gleich){
+      A.phase = "los"; A.msg = T2.richtig; document.body.classList.remove("ta-auf");
+      $("ein0").value = A.u[0]; $("ein1").value = A.u[1]; laden(A.u.slice()); zeigeText(); return;
+    }
+    A.vers++;
+    A.msg = A.ok[0] && A.ok[1] && gleich ? T2.dasselbe : !A.ok[0] && !A.ok[1] ? T2.beide : taFuell(T2.eine, { n: A.ok[0] ? "II" : "I" });
+    zeigeText();
+  }
+  function taZeigen(){ var A = textAuf; A.phase = "los"; A.msg = taT().gezeigt; document.body.classList.remove("ta-auf");
+    $("ein0").value = A.g.I; $("ein1").value = A.g.II; laden([A.g.I, A.g.II]); zeigeText(); }
   function zeigeText(){
     var box = $("sysText"); if(!box) return;
-    if(!textAuf){ box.style.display = "none"; box.innerHTML = ""; return; }
-    var T2 = taT(), v = T2[textAuf.id];
-    box.innerHTML = '<div class="taQ">' + taFuell(v[0], textAuf.g.p) + '</div><div class="taL">' + v[1] + '</div><div class="taH">' + T2.hin + "</div>";
-    box.style.display = "block";
+    if(!textAuf){ box.style.display = "none"; box.innerHTML = ""; document.body.classList.remove("ta-auf"); return; }
+    var T2 = taT(), v = T2[textAuf.id], A = textAuf, h = '<div class="taQ">' + taFuell(v[0], A.g.p) + '</div><div class="taL">' + v[1] + "</div>";
+    if(A.phase === "auf"){
+      var cls = function(i){ return A.ok[i] === true ? " gut" : A.ok[i] === false ? " schlecht" : ""; };
+      h += '<div class="taH">' + T2.aufst + '</div><div class="taForm" dir="ltr">' +
+        '<label>I <input id="taIn0" class="taIn' + cls(0) + '" autocomplete="off" spellcheck="false" placeholder="' + T2.ph + '" value="' + A.u[0].replace(/"/g, "&quot;") + '"></label>' +
+        '<label>II <input id="taIn1" class="taIn' + cls(1) + '" autocomplete="off" spellcheck="false" placeholder="' + T2.ph + '" value="' + A.u[1].replace(/"/g, "&quot;") + '"></label>' +
+        '<button type="button" class="knopf" id="taPruef">' + T2.pruef + "</button>" + (A.vers ? '<button type="button" class="knopf hell" id="taZeig">' + T2.zeigen + "</button>" : "") + "</div>" +
+        (A.msg ? '<div class="taMsg' + (A.ok[0] && A.ok[1] ? "" : " schlecht") + '">' + A.msg + "</div>" : "");
+    } else h += '<div class="taH">' + (A.msg ? A.msg + " " : "") + T2.hin + "</div>";
+    box.innerHTML = h; box.style.display = "block";
+    if(A.phase === "auf"){
+      $("taPruef").onclick = taPruefen; if($("taZeig")) $("taZeig").onclick = taZeigen;
+      ["taIn0", "taIn1"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); taPruefen(); } }); $(id).addEventListener("input", function(){ A.u[+id.slice(-1)] = this.value; }); });
+    }
   }
-  function textAntwort(){ if(!textAuf) return ""; var T2 = taT(); return '<div class="taA">' + T2.ant + " " + taFuell(T2[textAuf.id][2], { x: textAuf.g.x, y: textAuf.g.y }) + "</div>"; }
+  function textAntwort(){ if(!textAuf || textAuf.phase !== "los") return ""; var T2 = taT(); return '<div class="taA">' + T2.ant + " " + taFuell(T2[textAuf.id][2], { x: textAuf.g.x, y: textAuf.g.y }) + "</div>"; }
+  function kopfTexte(){
+    document.title = "miStudia – " + tk("titel");
+    $("sysTitel").textContent = tk("titel"); $("sysSub").textContent = tk("sub"); $("sysIntro").textContent = tk("intro");
+  }
   function texte(){
-    document.title = "miStudia – " + t("titel");
-    $("sysTitel").textContent = t("titel"); $("sysSub").textContent = t("sub"); $("sysIntro").textContent = t("intro");
+    kopfTexte();
+    document.querySelectorAll("#modus button").forEach(function(b){ b.textContent = t("modus" + b.dataset.n); });
     $("laden").textContent = t("laden"); $("sysNeu").textContent = t("neu"); $("sysTextBtn").textContent = taT().btn; zeigeText(); if(textAuf) render(); var vonG = /[?&]von=gls\b/.test(location.search); $("zurW").textContent = t(vonG ? "zurueckGls" : "zurueckW"); $("zurW").setAttribute("href", vonG ? "/gleichungssysteme/" + (window.MS_URL_LANG ? "?lang=" + window.MS_URL_LANG : "") : "/waage/");
     $("verbT").textContent = t("verbinden"); $("verf2T").textContent = t("verfahren2"); $("histT").textContent = t("hist");
     $("sysUndo").textContent = t("undo"); $("sysReset").textContent = t("reset"); $("sysLoes").textContent = t("loes"); $("sysProbe").textContent = t("probe");
     document.querySelectorAll("[data-k='ordnen']").forEach(function(b){ b.textContent = t("ordnen"); });
     document.querySelectorAll(".cmdIn").forEach(function(c){ c.placeholder = t("cmd"); });
     $("sysNacht").title = t("nacht"); $("sysNacht").setAttribute("aria-label", t("nacht"));
-    document.querySelectorAll("[data-kombi]").forEach(function(b){ var d = b.dataset.kombi.split(","), z = +d[0], vz = +d[1]; b.textContent = (z ? "II" : "I") + (vz > 0 ? " + " : " − ") + (z ? "I" : "II") + " → " + (z ? "II" : "I"); });
     // 09.12.2026: auch zurück auf ltr (vorher blieb nach Arabisch → Deutsch alles rechtsbündig)
     document.querySelectorAll("#sysIntro,#sysSub,.hinweis,#sysText").forEach(function(e){ e.dir = lang === "ar" ? "rtl" : "ltr"; });
     render();
   }
   function start(){
-    CV = [$("cv0"), $("cv1")]; ziehenEinbauen(0); ziehenEinbauen(1);
-    document.querySelectorAll(".waage1").forEach(function(box){
-      var i = +box.dataset.i;
-      box.addEventListener("click", function(e){
-        var b = e.target.closest("button"); if(!b) return;
-        var k = b.dataset.k;
-        if(k === "ordnen") ordnen(i); else if(k === "tausch") tausch(i); else if(k === "ok") { var c = box.querySelector(".cmdIn"); befehl(i, c.value); c.value = ""; }
-        else if(k) befehl(i, k);
-      });
-      box.querySelector(".cmdIn").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); befehl(i, this.value); this.value = ""; } });
+    document.addEventListener("click", function(e){
+      var b = e.target.closest && e.target.closest("[data-kombi]"); if(b){ var d = b.dataset.kombi.split(","); kombi(+d[0], +d[1], +d[2]); return; }
+      b = e.target.closest && e.target.closest("#verf2 button"); if(!b) return;
+      if(b.dataset.eins){ var p = b.dataset.eins.split(","); einsetzen(+p[0], p[1], +p[2]); }
+      if(b.dataset.gleich){ var q = b.dataset.gleich.split(","); gleichsetzen(q[0], +q[1], +q[2]); }
     });
-    document.querySelector(".kombi").addEventListener("click", function(e){ var b = e.target.closest("[data-kombi]"); if(!b) return; var d = b.dataset.kombi.split(","); kombi(+d[0], +d[1]); });
-    $("verf2").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; if(b.dataset.eins) einsetzen(+b.dataset.eins[0], b.dataset.eins[1]); if(b.dataset.gleich) gleichsetzen(b.dataset.gleich); });
-    $("laden").addEventListener("click", function(){ textAuf = null; zeigeText(); laden($("ein0").value, $("ein1").value); });
+    var neuLaden = function(){ textAuf = null; zeigeText(); laden(eingaben()); };
+    $("laden").addEventListener("click", neuLaden);
     $("sysTextBtn").addEventListener("click", textAufgabe);
-    ["ein0", "ein1"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key === "Enter") laden($("ein0").value, $("ein1").value); }); });
+    ["ein0", "ein1", "ein2"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key === "Enter") neuLaden(); }); });
     $("sysNeu").addEventListener("click", function(){ textAuf = null; zeigeText(); neueAufgabe(); });
+    // 09.12.2026: Umschalter 2 / 3 Gleichungen
+    $("modus").addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b || +b.dataset.n === N) return; textAuf = null; zeigeText(); setzeN(+b.dataset.n); neueAufgabe(); texte(); });
     $("sysUndo").addEventListener("click", zurueck);
-    $("sysReset").addEventListener("click", function(){ if(START_TXT) laden(START_TXT[0], START_TXT[1]); });
+    $("sysReset").addEventListener("click", function(){ if(START_TXT) laden(START_TXT); });
     $("sysLoes").addEventListener("click", zeigeLoesung);
     $("sysProbe").addEventListener("click", zeigeProbe);
     $("sysModal").addEventListener("click", function(e){ if(e.target === this || e.target.id === "sysModalX") this.style.display = "none"; });
     $("sysNacht").addEventListener("click", function(){ var an = !document.body.classList.contains("night"); document.body.classList.toggle("night", an); try { localStorage.setItem("msWaageNacht", an ? "1" : "0"); } catch(x){} render(); });
     try { if(localStorage.getItem("msWaageNacht") === "1") document.body.classList.add("night"); } catch(x){}
     var P = new URLSearchParams(location.search);
-    if(P.get("I") && P.get("II")){ $("ein0").value = P.get("I"); $("ein1").value = P.get("II"); laden(P.get("I"), P.get("II")); } else neueAufgabe();
+    if(P.get("I") && P.get("II")){
+      var arr = [P.get("I"), P.get("II")].concat(P.get("III") ? [P.get("III")] : []);
+      setzeN(arr.length); arr.forEach(function(v, i){ $("ein" + i).value = v; }); laden(arr);
+    } else { setzeN(P.get("n") === "3" ? 3 : 2); neueAufgabe(); }
     texte();
   }
   window.MS_LANG = { apply: function(l){ if(T[l]){ lang = l; texte(); } } };

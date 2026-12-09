@@ -297,7 +297,7 @@
     negativ: [{ in: "#s_entd", k: "gradC" }, { in: "#s_rech", k: "ab_bel" }],
     dreisatz: [{ in: "#s_zuo", k: "xZ yZ kZ" }],
     zinsen: [{ in: "#s_prozent", k: "W G p" }, { in: "#s_zins", k: "Z K p tJ" }, { in: "#s_zz", k: "K0 Kn nJ p q approx" }, { in: "#s_ueben", k: "W G p Z K tJ K0 Kn q" }],
-    waage: [{ in: ".equationRow", k: "xUnb", nach: true }, { in: "#wqPanel", k: "abcQ pqN diskr wurzel pm uvV xLoes Lmenge", ende: true }],
+    waage: [{ in: ".controls", k: "xUnb", nach: true }, { in: "#wqPanel", k: "abcQ pqN diskr wurzel pm uvV xLoes Lmenge", ende: true }],
     gleichungen: [{ in: "#s_erkl", k: "xUnb glStrich glTausch" }, { in: "#s_ueben", k: "xUnb glStrich glTausch" }],
     terme: [{ in: "#s_grund", k: "var kKl" }, { in: "#s_einfach", k: "var" }, { in: "#s_mult", k: "var" }, { in: "#s_klammer", k: "var ggT" }, { in: "#s_ueben", k: "var ggT" }],
     linear: [{ in: "#erkunden", k: FUNK_E, ende: true }, { in: "#ueben", k: "fx m t P12", ende: true }],

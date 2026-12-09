@@ -1,0 +1,79 @@
+/* waage/layout.css – 10.12.2026 (Wunsch Markus): neues Layout der Mathe-Waage (zusammen mit layout.js; alles unter body.wl) */
+/* 1. Kopf kompakt: Logo klein, Titel und Nachtmodus in einer Zeile */
+body.wl .header{display:flex!important;align-items:center;gap:16px;margin-bottom:10px}
+body.wl .leftHeader{flex:none;width:auto!important;max-width:none!important}
+body.wl .logo{width:96px!important;margin:0!important}
+body.wl .centerHeader{flex:1;text-align:start}
+body.wl .centerHeader h1{font-size:30px;margin:0;line-height:1.15}
+body.wl .subtitle{font-size:15px;margin-top:2px}
+body.wl .rightHeader{flex:none;margin-inline-start:auto}
+/* Werkzeugzeile */
+#wlTools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:0 0 10px}
+#wlTools .glBar{margin:0!important}
+#wlTools .alltag-knopf{margin:0!important}
+#wlEdit{font:700 15px system-ui,sans-serif;padding:9px 15px;border-radius:12px;border:2px solid #b0b0b8;background:#fff;color:#1e293b;cursor:pointer}
+#wlEdit[aria-expanded="true"]{border-color:#7c2d12;background:#fef3c7;color:#7c2d12}
+/* 2. Eingabefelder nur über „Eigene Gleichung“ */
+body.wl .top{display:none!important}
+body.wl.wl-edit .top{display:flex!important;margin-bottom:12px}
+body.wl .info{display:none}
+/* große Gleichung direkt über der Waage */
+body.wl .equationRow{display:block!important;min-height:0!important;margin:2px 0 4px!important}
+body.wl .equationCenter{position:static!important;transform:none!important;width:100%!important;text-align:center}
+/* 6. Einstieg */
+#wlIntro{max-width:820px;margin:0 auto 10px;background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:10px 16px 12px;color:#1e293b;font:15.5px/1.5 system-ui,sans-serif}
+#wlIntro b{color:#7c2d12}#wlIntro ol{margin:4px 0 6px 22px;padding:0}#wlIntro li{margin:2px 0}
+#wlIntroOk{font:700 15px system-ui,sans-serif;padding:7px 16px;border-radius:10px;border:2px solid #b45309;background:#fff;color:#7c2d12;cursor:pointer}
+/* 5. Zwischenschritte als Leiste, ganze Liste aufklappbar */
+#wlHist{display:flex;align-items:center;gap:8px;width:100%;max-width:1000px;margin:0 auto 6px;padding:6px 12px;border-radius:10px;border:1.5px solid #b0b0b8;background:#f8fafc;color:#1e293b;font:14.5px system-ui,sans-serif;cursor:pointer;text-align:start}
+#wlHist b{color:#334155;flex:none}#wlHist .wlL{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}#wlHist .wlPf{margin-inline-start:auto;flex:none;transition:transform .2s}
+body.wl-hist #wlHist .wlPf{transform:rotate(180deg)}
+body.wl .historyPanel{display:none!important}
+body.wl.wl-hist .historyPanel{display:flex!important;width:100%!important;max-width:1000px;margin:0 auto 8px;flex:none!important;max-height:240px}
+body.wl .historyTitle{display:none}
+/* Waage über die ganze Breite */
+body.wl .bottomArea{display:block!important;margin:0}
+body.wl .waageWrap{max-width:1000px;margin:0 auto}
+/* 3. Knöpfe nach Bedeutung: Umformen direkt unter der Waage, Hilfen ruhiger darunter */
+body.wl .controls{display:flex!important;flex-direction:column;align-items:center;gap:10px;margin:8px 0 14px!important}
+#wlUmf{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center}
+#wlHilfe{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:center;align-items:center}
+body.wl #wlUmf .controlGroup,body.wl #wlHilfe .controlGroup{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body.wl .group-multdiv button.btn-negate,body.wl .group-multdiv button.btn-swap{margin-left:0!important}
+body.wl .group-multdiv button.btn-negate{background:#0f766e!important}
+body.wl .group-multdiv button.btn-swap{background:#475569!important}
+body.wl #wlHilfe .commandBarWrap{margin:0!important;max-width:380px;align-items:center}
+body.wl #wlHilfe .commandBarHint{font-size:12.5px;text-align:center}
+body.wl .group-special button{background:#fff!important;color:#1e293b!important;border:2px solid #b0b0b8!important;font-size:15px!important;padding:8px 13px!important;box-shadow:none!important}
+body.wl .group-special button:hover{border-color:#7c2d12!important;background:#fffbeb!important}
+/* 7. Beispiele in Bildern eingeklappt */
+section.msbb.wl-zu .msbb-grid{display:none}
+section.msbb h2[role="button"]{cursor:pointer;user-select:none}
+section.msbb h2[role="button"]::after{content:" ▾";font-size:.8em}
+section.msbb:not(.wl-zu) h2[role="button"]::after{content:" ▴"}
+/* 4. Handy: Umformen-Knöpfe als feste Leiste unten */
+@media (max-width:700px){
+  body.wl .header{gap:10px}
+  body.wl .leftHeader{display:none!important}
+  body.wl .header{padding-inline-start:44px}
+  #wlTools{gap:8px}
+  #wlTools .glBar{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+  #wlTools .glBar select{width:auto!important;max-width:60%}
+  #wlTools #wlEdit,#wlTools .alltag-knopf{font-size:14px!important;padding:7px 12px!important}
+  body.wl .centerHeader h1{font-size:22px}
+  body.wl .subtitle{display:none}
+  body.wl{padding-bottom:84px!important}
+  body.wl #wlUmf{position:fixed;left:0;right:0;bottom:0;z-index:900;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:2px solid #b0b0b8;box-shadow:0 -4px 12px rgba(0,0,0,.08)}
+  body.wl #wlUmf .controlGroup,body.wl #wlUmf .groupButtons{flex:none;flex-wrap:nowrap;gap:6px}
+  body.wl #wlUmf button{font-size:17px!important;padding:10px 12px!important;min-width:48px!important;white-space:nowrap}
+  #wlHist{font-size:13.5px}
+}
+/* Nachtmodus */
+body.night #wlEdit{background:#1e293b;color:#f1f5f9;border-color:#6b7080}body.night #wlEdit[aria-expanded="true"]{background:#3a2a0a;color:#fde68a;border-color:#b45309}
+body.night #wlIntro{background:#1f1a0e;border-color:#b45309;color:#f1f5f9}body.night #wlIntro b{color:#fcd34d}body.night #wlIntroOk{background:#1e293b;color:#fde68a;border-color:#b45309}
+body.night #wlHist{background:#16213a;border-color:#6b7080;color:#f1f5f9}body.night #wlHist b{color:#cbd5e1}body.night #wlHist .wlL{color:#cbd5e1}
+body.night.wl .group-special button{background:#1e293b!important;color:#f1f5f9!important;border-color:#6b7080!important}
+body.night.wl .group-special button:hover{background:#2a2410!important;border-color:#fcd34d!important}
+@media (max-width:700px){ body.night.wl #wlUmf{background:rgba(15,23,42,.97);border-top-color:#6b7080} }
+body.night .glBar .glNeu{background:#3a2a0a!important;color:#fde68a!important;border-color:#b45309!important}
+body.night #wlTools .alltag-knopf{background:#0f2a2a!important;color:#5eead4!important}
