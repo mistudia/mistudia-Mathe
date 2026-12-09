@@ -28,7 +28,7 @@ sm += smUrl("/", []);
 APPS.forEach(function(A){
   const k = A.slug, f = path.join(W, k, "index.html"); if(!fs.existsSync(f)) return;
   const B = BB[k] || {}, bilder = (B.graph ? [B.graph] : []).concat((B.bsp || []).map(x => x.f));
-  sm += smUrl("/" + k + "/", bilder);
+  sm += smUrl("/" + k + "/", bilder.concat((B.extra || []).map(x => x.f)));   // 🆕 09.12.2026: auch Übersichtsbilder (extra) in die Bild-Sitemap
   // Kopfzeilen der Kachel
   let h = fs.readFileSync(f, "utf8");
   h = h.replace(/\n?<!-- SEO -->[\s\S]*?<!-- \/SEO -->/, "");

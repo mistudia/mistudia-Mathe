@@ -177,10 +177,15 @@
   var KS = [0.5, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 1.2, 0.8, 12];
   function neueAufgabe(){
     beantwortet = false; zweiterV = false;
-    var typ = modus === "k" ? wahl(["k1", "k2", "k3", "k4", "a1", "a2", "a3", "a4"]) : wahl(["text", "text", "text", "erk", "luecke", "k1", "k2", "a1"]);
+    var typ = modus === "k" ? wahl(["k1", "k2", "k3", "k4", "a1", "a2", "a3", "a4", "ek", "ek", "ek"]) : wahl(["text", "text", "text", "erk", "luecke", "k1", "k2", "a1", "ek"]);
+    // 09.12.2026: „Erst entscheiden, dann k berechnen“ – Tabelle proportional oder antiproportional, danach k
+    if(typ === "ek") typ = wahl(["k1", "a1"]) + "ek";
     // 09.12.2026: antiproportional – k = x · y (a1 Tabelle, a2 Wertepaar, a3 y = k : x, a4 x = k : y)
     var KA = [12, 24, 36, 48, 60, 72, 120];
     function teiler(k){ var d = []; for(var i = 2; i < k; i++) if(k % i === 0 && i <= 20) d.push(i); return d; }
+    var ek = /ek$/.test(typ); if(ek) typ = typ.slice(0, 2);
+    if(typ === "a1" && ek){ var kz = wahl(KA), xz = teiler(kz).sort(function(){ return Math.random() - 0.5; }).slice(0, 4).sort(function(p, q){ return p - q; }); auf = { typ: "a1", ek: true, art: "a", gew: null, xs: xz, ys: xz.map(function(v){ return kz / v; }), l: kz }; zeige(); return; }
+    if(typ === "k1" && ek){ var kp = wahl(KS), x0e = zuf(1, 3), xe = [x0e, x0e * 2, x0e * 3, x0e * 5]; if(kp === 0.5 || kp === 1.5 || kp === 2.5) xe = xe.map(function(v){ return v * 2; }); auf = { typ: "k1", ek: true, art: "p", gew: null, xs: xe, ys: xe.map(function(v){ return kp * v; }), l: kp }; zeige(); return; }
     if(typ === "a1"){ var ka = wahl(KA), xsA = teiler(ka).sort(function(){ return Math.random() - 0.5; }).slice(0, 4).sort(function(p, q){ return p - q; }); auf = { typ: typ, xs: xsA, ys: xsA.map(function(v){ return ka / v; }), l: ka }; zeige(); return; }
     if(typ === "a2"){ var VA = erzeuge(wahl(["tA1", "tA2", "tA3", "tA4"])); auf = { typ: typ, V: VA, l: VA.a * VA.b }; zeige(); return; }
     if(typ === "a3" || typ === "a4"){ var kb = wahl(KA), xb = wahl(teiler(kb)); auf = { typ: typ, k: kb, x: xb, y: kb / xb, l: typ === "a3" ? kb / xb : xb }; zeige(); return; }
@@ -233,13 +238,15 @@
     return '<div class="kweg">' + Z.map(function(l){ return "<div>" + bdi(l) + "</div>"; }).join("") + '</div><p class="merke">' + t(/^a/.test(auf.typ) ? "merkA" : "merkK") + "</p>";
   }
   function zeige(){
-    $("auftrag").innerHTML = auftragText();
+    $("auftrag").innerHTML = auf.ek ? (auf.gew == null ? t("aufEk") : '<span class="' + (auf.gew === auf.art ? "ekOk" : "ekNein") + '">' + t(auf.gew === auf.art ? "ekOk" : "ekFalsch", { art: "<b>" + t(auf.art === "p" ? "prop" : "anti") + "</b>" }) + "</span><br>" + auftragText()) : auftragText();
     var mitTab = auf.typ === "erk" || auf.typ === "luecke" || auf.typ === "k1" || auf.typ === "a1";
     var tb = $("uTab"); tb.hidden = !mitTab;
     if(mitTab) tb.innerHTML = tabelleHTML(auf.xs, auf.ys, auf.typ === "luecke" ? auf.i : -1);
     $("meldung").textContent = ""; $("meldung").className = "meldung"; $("uLoes").hidden = true; $("kLoes").hidden = true;
     var z2 = $("antwortzeile"); z2.innerHTML = "";
-    if(auf.typ === "erk"){
+    if(auf.ek && auf.gew == null){
+      [["p", "prop"], ["a", "anti"]].forEach(function(w){ var b = document.createElement("button"); b.type = "button"; b.className = "knopf hell"; b.textContent = t(w[1]); b.addEventListener("click", function(){ auf.gew = w[0]; zeige(); var i = $("uAntwort"); if(i) i.focus(); }); z2.appendChild(b); });
+    } else if(auf.typ === "erk"){
       [["p", "prop"], ["a", "anti"], ["k", "keine"]].forEach(function(w){ var b = document.createElement("button"); b.type = "button"; b.className = "knopf hell"; b.dataset.w = w[0]; b.textContent = t(w[1]); b.addEventListener("click", function(){ pruefe(w[0]); }); z2.appendChild(b); });
     } else {
       var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "uAntwort"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("autocomplete", "off"); inp.placeholder = t("eingabe");
@@ -259,7 +266,9 @@
     var ok, ltxt;
     if(auf.typ === "erk"){ ok = eingabe === auf.l; ltxt = t(auf.l === "p" ? "prop" : auf.l === "a" ? "anti" : "keine"); }
     else { var v = lies(eingabe); if(!isFinite(v)) return; ok = Math.abs(v - auf.l) <= 0.005 * Math.max(1, Math.abs(auf.l)); ltxt = auf.typ === "text" ? yZelle(auf.V, auf.l) : z(auf.l); }
-    if(!ok && !zweiterV && msTippbar(eingabe)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(eingabe)){ zweiterV = true; msNochmal($("meldung")); return; }
+    if(auf.ek && auf.gew !== auf.art){ ok = false; ltxt = t(auf.art === "p" ? "prop" : "anti") + ", k = " + ltxt; }
+    beantwortet = true; anzahl++; if(ok) punkte++;
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.innerHTML = ok ? t("richtig") + " " + bdi(ltxt) : t("falsch", { l: bdi(ltxt) });
     if(auf.typ === "text"){ $("uLoes").innerHTML = dreisatzHTML(auf.V); $("uLoes").hidden = false; }

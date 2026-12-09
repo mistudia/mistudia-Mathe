@@ -13,6 +13,7 @@ var MS_GRUND = (function(){
   "use strict";
   var T = {
 de: {
+  z_t: "Was darf man zusammenfassen? Mit einer Zahl testen", z_txt: "Setze für x eine Zahl ein. Nur wenn beide Terme für jede Zahl dasselbe ergeben, darf man so zusammenfassen. Ein einziges Gegenbeispiel reicht, um eine falsche Umformung zu entlarven.", z_ja: "gleich – so darf man zusammenfassen", z_nein: "verschieden – so darf man NICHT zusammenfassen", z_w1: "x² und x sind verschiedene Sorten: x² heißt x · x. Deshalb bleibt −x² + 9x so stehen.", z_w2: "Eine reine Zahl und ein x-Term sind verschiedene Sorten – wie Äpfel und Birnen.", z_w3: "Die Zahl vor der Klammer wird mit jedem Glied in der Klammer malgenommen: 3(x + 2) = 3x + 6.", z_w4: "5x − x heißt: 5 x weniger 1 x – übrig bleiben 4x, nicht 5.", z_ok1: "Gleiche Sorte: x + x = 2x – das darf man zusammenfassen.", z_ok2: "Gleiche Sorte: x² + x² = 2x² – die Hochzahl bleibt, nur die Anzahl ändert sich.", z_merk: "Merke: Zusammenfassen darf man nur gleiche Sorten (gleiche Variable mit gleicher Hochzahl). −x² + 9x, 4x + 3 und 2a + 3b bleiben so stehen.",
   f_t: "Vorsicht, Verwechslungsgefahr!", f_txt: "Setze eine Zahl ein – dann sieht man sofort, ob zwei Terme gleich sind oder nicht.", f_w1: "Mehrmals plus wird zu mal:", f_w2: "Mehrmals mal wird zur Hochzahl:", f_tuete: "Jede Tüte enthält a Punkte. 5a + 3 sind 5 Tüten und 3 einzelne Punkte.", f_m1: "3x = x + x + x (dreimal x addiert), aber x³ = x · x · x (dreimal x malgenommen). Das sind verschiedene Terme!", f_m2: "5a + 3 lässt sich nicht zusammenfassen: a und eine reine Zahl sind verschiedene Sorten. 5a + 3 ist weder 8 noch 8a. Nur gleiche Sorten darf man addieren: 5a + 3a = 8a.", f_zufall: "Hier zufällig gleich – probiere eine andere Zahl!",
   tab: "Grundlagen", intro: "Die wichtigsten Regeln zum Anschauen – mit Bildern statt nur mit Formeln.",
   m_t: "Minus heißt: das Gegenteil dazurechnen",
@@ -37,6 +38,7 @@ de: {
   k_err: "Bitte oben und unten nur eine Zahl mal Variablen eingeben, z. B. 6x³y² und 3x²y.", k_nochmal: "Nochmal zeigen"
 },
 en: {
+  z_t: "What can you combine? Test it with a number", z_txt: "Put a number in for x. Only if both expressions give the same result for every number may you combine them like that. A single counterexample is enough to expose a wrong step.", z_ja: "equal – you may combine like this", z_nein: "different – you may NOT combine like this", z_w1: "x² and x are different kinds: x² means x · x. So −x² + 9x stays as it is.", z_w2: "A plain number and an x term are different kinds – like apples and pears.", z_w3: "The number in front of the bracket multiplies every term inside: 3(x + 2) = 3x + 6.", z_w4: "5x − x means 5 x minus 1 x – that leaves 4x, not 5.", z_ok1: "Same kind: x + x = 2x – you may combine this.", z_ok2: "Same kind: x² + x² = 2x² – the exponent stays, only the number changes.", z_merk: "Remember: you may only combine like terms (same variable with the same exponent). −x² + 9x, 4x + 3 and 2a + 3b stay as they are.",
   f_t: "Careful – easy to mix up!", f_txt: "Put in a number – then you see straight away whether two expressions are equal or not.", f_w1: "Adding several times becomes multiplying:", f_w2: "Multiplying several times becomes a power:", f_tuete: "Each bag holds a dots. 5a + 3 is 5 bags and 3 single dots.", f_m1: "3x = x + x + x (x added three times), but x³ = x · x · x (x multiplied three times). These are different expressions!", f_m2: "5a + 3 cannot be combined: a and a plain number are different kinds. 5a + 3 is neither 8 nor 8a. Only like terms may be added: 5a + 3a = 8a.", f_zufall: "Equal here just by chance – try another number!",
   tab: "Basics", intro: "The most important rules to look at – with pictures, not just formulas.",
   m_t: "Minus means: add the opposite",
@@ -61,6 +63,7 @@ en: {
   k_err: "Please enter only a number times variables on top and at the bottom, e.g. 6x³y² and 3x²y.", k_nochmal: "Show again"
 },
 es: {
+  z_t: "¿Qué se puede reducir? Compruébalo con un número", z_txt: "Sustituye x por un número. Solo si las dos expresiones dan lo mismo para cualquier número se pueden reducir así. Basta un solo contraejemplo para descubrir un paso falso.", z_ja: "iguales – así sí se puede reducir", z_nein: "distintas – así NO se puede reducir", z_w1: "x² y x son clases distintas: x² significa x · x. Por eso −x² + 9x se queda así.", z_w2: "Un número solo y un término con x son clases distintas, como manzanas y peras.", z_w3: "El número delante del paréntesis multiplica a cada término de dentro: 3(x + 2) = 3x + 6.", z_w4: "5x − x significa 5 x menos 1 x: quedan 4x, no 5.", z_ok1: "Misma clase: x + x = 2x; esto sí se puede reducir.", z_ok2: "Misma clase: x² + x² = 2x²; el exponente se queda, solo cambia la cantidad.", z_merk: "Recuerda: solo se reducen términos semejantes (misma variable con el mismo exponente). −x² + 9x, 4x + 3 y 2a + 3b se quedan así.",
   f_t: "¡Cuidado, fácil de confundir!", f_txt: "Sustituye un número y verás enseguida si dos expresiones son iguales o no.", f_w1: "Sumar varias veces se convierte en multiplicar:", f_w2: "Multiplicar varias veces se convierte en potencia:", f_tuete: "Cada bolsa contiene a puntos. 5a + 3 son 5 bolsas y 3 puntos sueltos.", f_m1: "3x = x + x + x (x sumado tres veces), pero x³ = x · x · x (x multiplicado tres veces). ¡Son expresiones distintas!", f_m2: "5a + 3 no se puede reducir: a y un número solo son clases distintas. 5a + 3 no es 8 ni 8a. Solo se suman términos semejantes: 5a + 3a = 8a.", f_zufall: "Aquí son iguales por casualidad: ¡prueba otro número!",
   tab: "Lo básico", intro: "Las reglas más importantes para mirar – con imágenes y no solo con fórmulas.",
   m_t: "Restar significa: sumar lo contrario",
@@ -85,6 +88,7 @@ es: {
   k_err: "Escribe arriba y abajo solo un número por variables, p. ej. 6x³y² y 3x²y.", k_nochmal: "Mostrar otra vez"
 },
 zh: {
+  z_t: "哪些项能合并？代入一个数检验", z_txt: "给 x 代入一个数。只有当两个式子对任何数都相等时，才能这样合并。只要找到一个反例，就说明这一步是错的。", z_ja: "相等——可以这样合并", z_nein: "不相等——不能这样合并", z_w1: "x² 和 x 不是同类项：x² 表示 x · x。所以 −x² + 9x 保持不变。", z_w2: "单独的数和含 x 的项不是同类项——就像苹果和梨。", z_w3: "括号前的数要乘括号里的每一项：3(x + 2) = 3x + 6。", z_w4: "5x − x 表示 5 个 x 减去 1 个 x——剩下 4x，而不是 5。", z_ok1: "同类项：x + x = 2x——可以合并。", z_ok2: "同类项：x² + x² = 2x²——指数不变，只有个数变。", z_merk: "记住：只有同类项（字母相同、指数也相同）才能合并。−x² + 9x、4x + 3 和 2a + 3b 不能再合并。",
   f_t: "注意，容易混淆！", f_txt: "代入一个数，马上就能看出两个式子是否相等。", f_w1: "连加几次变成乘法：", f_w2: "连乘几次变成幂：", f_tuete: "每个袋子里有 a 个点。5a + 3 就是 5 个袋子加 3 个单独的点。", f_m1: "3x = x + x + x（x 加三次），而 x³ = x · x · x（x 乘三次）。这是不同的式子！", f_m2: "5a + 3 不能合并：a 和单独的数是不同的类。5a + 3 既不是 8，也不是 8a。只有同类项才能相加：5a + 3a = 8a。", f_zufall: "这里只是碰巧相等——换一个数试试！",
   tab: "基础", intro: "最重要的规则，用图来看，而不只是公式。",
   m_t: "减法就是：加上相反数",
@@ -109,6 +113,7 @@ zh: {
   k_err: "上下请只输入一个数乘字母，例如 6x³y² 和 3x²y。", k_nochmal: "再看一次"
 },
 fr: {
+  z_t: "Que peut-on regrouper ? Teste avec un nombre", z_txt: "Remplace x par un nombre. On ne peut regrouper ainsi que si les deux expressions donnent le même résultat pour tous les nombres. Un seul contre-exemple suffit pour démasquer une étape fausse.", z_ja: "égales – on peut regrouper ainsi", z_nein: "différentes – on NE peut PAS regrouper ainsi", z_w1: "x² et x ne sont pas de la même sorte : x² veut dire x · x. Donc −x² + 9x reste tel quel.", z_w2: "Un nombre seul et un terme en x ne sont pas de la même sorte – comme des pommes et des poires.", z_w3: "Le nombre devant la parenthèse multiplie chaque terme à l’intérieur : 3(x + 2) = 3x + 6.", z_w4: "5x − x veut dire 5 x moins 1 x – il reste 4x, pas 5.", z_ok1: "Même sorte : x + x = 2x – on peut regrouper.", z_ok2: "Même sorte : x² + x² = 2x² – l’exposant reste, seul le nombre change.", z_merk: "Retiens : on ne regroupe que des termes semblables (même lettre, même exposant). −x² + 9x, 4x + 3 et 2a + 3b restent tels quels.",
   f_t: "Attention, facile à confondre !", f_txt: "Remplace par un nombre : on voit tout de suite si deux expressions sont égales ou non.", f_w1: "Additionner plusieurs fois devient multiplier :", f_w2: "Multiplier plusieurs fois devient une puissance :", f_tuete: "Chaque sac contient a points. 5a + 3, ce sont 5 sacs et 3 points seuls.", f_m1: "3x = x + x + x (x additionné trois fois), mais x³ = x · x · x (x multiplié trois fois). Ce sont des expressions différentes !", f_m2: "5a + 3 ne se réduit pas : a et un nombre seul sont des sortes différentes. 5a + 3 n’est ni 8 ni 8a. On n’additionne que des termes semblables : 5a + 3a = 8a.", f_zufall: "Égal ici par hasard – essaie un autre nombre !",
   tab: "Les bases", intro: "Les règles les plus importantes à regarder – avec des images, pas seulement des formules.",
   m_t: "Moins veut dire : ajouter l’opposé",
@@ -133,6 +138,7 @@ fr: {
   k_err: "En haut et en bas, écris seulement un nombre fois des lettres, p. ex. 6x³y² et 3x²y.", k_nochmal: "Revoir"
 },
 ru: {
+  z_t: "Что можно приводить? Проверь числом", z_txt: "Подставь вместо x число. Приводить так можно, только если оба выражения равны при любом числе. Одного контрпримера достаточно, чтобы найти ошибку.", z_ja: "равны – так приводить можно", z_nein: "не равны – так приводить НЕЛЬЗЯ", z_w1: "x² и x – не подобные слагаемые: x² – это x · x. Поэтому −x² + 9x остаётся как есть.", z_w2: "Число и слагаемое с x – не подобные, как яблоки и груши.", z_w3: "Число перед скобкой умножается на каждое слагаемое в скобке: 3(x + 2) = 3x + 6.", z_w4: "5x − x – это 5 x минус 1 x, остаётся 4x, а не 5.", z_ok1: "Подобные: x + x = 2x – так можно.", z_ok2: "Подобные: x² + x² = 2x² – степень остаётся, меняется только количество.", z_merk: "Запомни: приводить можно только подобные слагаемые (одна буква с одной степенью). −x² + 9x, 4x + 3 и 2a + 3b остаются как есть.",
   f_t: "Осторожно, легко перепутать!", f_txt: "Подставь число – и сразу видно, равны два выражения или нет.", f_w1: "Несколько раз плюс – это умножение:", f_w2: "Несколько раз умножить – это степень:", f_tuete: "В каждом мешке a точек. 5a + 3 – это 5 мешков и 3 отдельные точки.", f_m1: "3x = x + x + x (x сложили три раза), а x³ = x · x · x (x умножили три раза). Это разные выражения!", f_m2: "5a + 3 нельзя упростить: a и просто число – разные сорта. 5a + 3 – это не 8 и не 8a. Складывать можно только подобные: 5a + 3a = 8a.", f_zufall: "Здесь равны случайно – попробуй другое число!",
   tab: "Основы", intro: "Самые важные правила наглядно – с картинками, а не только формулами.",
   m_t: "Минус значит: прибавить противоположное",
@@ -157,6 +163,7 @@ ru: {
   k_err: "Сверху и снизу введи только число, умноженное на переменные, например 6x³y² и 3x²y.", k_nochmal: "Показать ещё раз"
 },
 ar: {
+  z_t: "ما الذي يمكن جمعه؟ اختبر بعدد", z_txt: "عوّض x بعدد. لا يجوز الجمع بهذه الطريقة إلا إذا أعطت العبارتان النتيجة نفسها لكل عدد. ويكفي مثال مضاد واحد لكشف خطوة خاطئة.", z_ja: "متساويتان – يجوز الجمع هكذا", z_nein: "مختلفتان – لا يجوز الجمع هكذا", z_w1: "x² و x ليسا من النوع نفسه: x² تعني x · x. لذلك تبقى −x² + 9x كما هي.", z_w2: "العدد وحده والحد الذي فيه x ليسا من النوع نفسه – مثل التفاح والكمثرى.", z_w3: "العدد أمام القوس يُضرب في كل حد داخله: 3(x + 2) = 3x + 6.", z_w4: "5x − x تعني 5 x ناقص 1 x – يبقى 4x وليس 5.", z_ok1: "النوع نفسه: x + x = 2x – يجوز الجمع.", z_ok2: "النوع نفسه: x² + x² = 2x² – يبقى الأس، ويتغير العدد فقط.", z_merk: "تذكّر: لا تُجمع إلا الحدود المتشابهة (المتغير نفسه بالأس نفسه). −x² + 9x و 4x + 3 و 2a + 3b تبقى كما هي.",
   f_t: "انتبه، من السهل الخلط!", f_txt: "عوّض بعدد – فترى فورًا هل الحدّان متساويان أم لا.", f_w1: "الجمع عدة مرات يصبح ضربًا:", f_w2: "الضرب عدة مرات يصبح قوة:", f_tuete: "في كل كيس a نقاط. 5a + 3 تعني 5 أكياس و3 نقاط منفردة.", f_m1: "3x = x + x + x (جمع x ثلاث مرات)، أما x³ = x · x · x (ضرب x ثلاث مرات). هذان حدّان مختلفان!", f_m2: "لا يمكن تبسيط 5a + 3: فـ a والعدد وحده نوعان مختلفان. 5a + 3 ليس 8 وليس 8a. لا يُجمع إلا المتشابه: 5a + 3a = 8a.", f_zufall: "متساويان هنا بالصدفة – جرّب عددًا آخر!",
   tab: "الأساسيات", intro: "أهم القواعد للمشاهدة – بالصور وليس بالصيغ فقط.",
   m_t: "الطرح يعني: إضافة العكس",
@@ -181,6 +188,7 @@ ar: {
   k_err: "أدخل في الأعلى والأسفل عددًا مضروبًا في متغيرات فقط، مثل 6x³y² و3x²y.", k_nochmal: "أعد العرض"
 },
 ja: {
+  z_t: "どれをまとめてよい？ 数を入れて確かめよう", z_txt: "x に数を入れてみよう。どんな数でも2つの式が同じになるときだけ、そのようにまとめてよい。反例が1つあれば、そのまとめ方はまちがい。", z_ja: "等しい――このようにまとめてよい", z_nein: "ちがう――このようにまとめてはいけない", z_w1: "x² と x は同類項ではない：x² は x · x のこと。だから −x² + 9x はこのまま。", z_w2: "数だけの項と x の項は同類項ではない――りんごとなしのようなもの。", z_w3: "かっこの前の数は、かっこの中のすべての項にかける：3(x + 2) = 3x + 6。", z_w4: "5x − x は x 5個から x 1個をひくこと――残りは 4x で、5 ではない。", z_ok1: "同類項：x + x = 2x――まとめてよい。", z_ok2: "同類項：x² + x² = 2x²――指数はそのまま、個数だけが変わる。", z_merk: "ポイント：まとめてよいのは同類項（同じ文字で同じ指数）だけ。−x² + 9x、4x + 3、2a + 3b はこのまま。",
   f_t: "注意！まちがえやすいところ", f_txt: "数を代入してみると、2 つの式が等しいかどうかすぐにわかります。", f_w1: "同じ数を何回もたす → かけ算：", f_w2: "同じ数を何回もかける → 累乗：", f_tuete: "ふくろ 1 つに a 個の点。5a + 3 は、ふくろ 5 つと点 3 個。", f_m1: "3x = x + x + x（x を 3 回たす）、でも x³ = x · x · x（x を 3 回かける）。ちがう式です！", f_m2: "5a + 3 はまとめられません：a と数だけの項はちがう種類。5a + 3 は 8 でも 8a でもありません。たせるのは同類項だけ：5a + 3a = 8a。", f_zufall: "ここではたまたま同じ。別の数でためしてみよう！",
   tab: "きほん", intro: "いちばん大事なきまりを、式だけでなく図で見てみよう。",
   m_t: "ひき算は「反対の数をたす」こと",
@@ -205,6 +213,7 @@ ja: {
   k_err: "上と下には「数 × 文字」だけを入れてください。例：6x³y² と 3x²y。", k_nochmal: "もう一度見る"
 },
 pt: {
+  z_t: "O que se pode juntar? Testa com um número", z_txt: "Substitui x por um número. Só se pode juntar assim se as duas expressões derem o mesmo resultado para qualquer número. Basta um contraexemplo para descobrir um passo errado.", z_ja: "iguais – pode-se juntar assim", z_nein: "diferentes – NÃO se pode juntar assim", z_w1: "x² e x são de tipos diferentes: x² quer dizer x · x. Por isso −x² + 9x fica como está.", z_w2: "Um número sozinho e um termo com x são de tipos diferentes – como maçãs e peras.", z_w3: "O número antes do parêntese multiplica cada termo lá dentro: 3(x + 2) = 3x + 6.", z_w4: "5x − x quer dizer 5 x menos 1 x – ficam 4x, não 5.", z_ok1: "Mesmo tipo: x + x = 2x – isto pode-se juntar.", z_ok2: "Mesmo tipo: x² + x² = 2x² – o expoente fica, só muda a quantidade.", z_merk: "Lembra-te: só se juntam termos semelhantes (mesma letra com o mesmo expoente). −x² + 9x, 4x + 3 e 2a + 3b ficam como estão.",
   f_t: "Cuidado, fácil de confundir!", f_txt: "Substitua por um número – aí dá para ver na hora se duas expressões são iguais ou não.", f_w1: "Somar várias vezes vira multiplicar:", f_w2: "Multiplicar várias vezes vira potência:", f_tuete: "Cada saquinho tem a pontos. 5a + 3 são 5 saquinhos e 3 pontos soltos.", f_m1: "3x = x + x + x (x somado três vezes), mas x³ = x · x · x (x multiplicado três vezes). São expressões diferentes!", f_m2: "5a + 3 não se simplifica: a e um número sozinho são tipos diferentes. 5a + 3 não é 8 nem 8a. Só se somam termos semelhantes: 5a + 3a = 8a.", f_zufall: "Aqui são iguais por acaso – tente outro número!",
   tab: "O básico", intro: "As regras mais importantes para ver – com imagens, não só com fórmulas.",
   m_t: "Menos quer dizer: somar o oposto",
@@ -229,6 +238,7 @@ pt: {
   k_err: "Em cima e embaixo, digite só um número vezes variáveis, p. ex. 6x³y² e 3x²y.", k_nochmal: "Mostrar de novo"
 },
 it: {
+  z_t: "Che cosa si può sommare? Prova con un numero", z_txt: "Sostituisci x con un numero. Si può sommare così solo se le due espressioni danno lo stesso risultato per ogni numero. Basta un solo controesempio per scoprire un passaggio sbagliato.", z_ja: "uguali – si può sommare così", z_nein: "diverse – così NON si può sommare", z_w1: "x² e x non sono termini simili: x² significa x · x. Quindi −x² + 9x resta così.", z_w2: "Un numero da solo e un termine con x non sono simili – come mele e pere.", z_w3: "Il numero davanti alla parentesi moltiplica ogni termine all’interno: 3(x + 2) = 3x + 6.", z_w4: "5x − x significa 5 x meno 1 x: restano 4x, non 5.", z_ok1: "Termini simili: x + x = 2x – si può sommare.", z_ok2: "Termini simili: x² + x² = 2x² – l’esponente resta, cambia solo il numero.", z_merk: "Ricorda: si sommano solo termini simili (stessa lettera con lo stesso esponente). −x² + 9x, 4x + 3 e 2a + 3b restano così.",
   f_t: "Attenzione, facile confondersi!", f_txt: "Inserisci un numero – così si vede subito se due espressioni sono uguali o no.", f_w1: "Più volte più diventa per:", f_w2: "Più volte per diventa esponente:", f_tuete: "Ogni sacchetto contiene a punti. 5a + 3 sono 5 sacchetti e 3 punti singoli.", f_m1: "3x = x + x + x (x sommato tre volte), ma x³ = x · x · x (x moltiplicato tre volte). Sono espressioni diverse!", f_m2: "5a + 3 non si può semplificare: a e un numero puro sono tipi diversi. 5a + 3 non è né 8 né 8a. Si possono sommare solo tipi uguali: 5a + 3a = 8a.", f_zufall: "Qui per caso uguali – prova un altro numero!",
   tab: "Basi", intro: "Le regole più importanti da guardare – con immagini invece che solo con formule.",
   m_t: "Meno significa: aggiungere l’opposto",
@@ -314,7 +324,7 @@ it: {
   document.head.appendChild(css);
 
   // Zustand der Regler (bleibt beim Sprachwechsel erhalten)
-  var Z = { fx: 2, fa: 2, ma: 5, mb: 3, mop: "-", vk: 2, va: 3, vb: 4, sBsp: null, kz: "x³y²", kn: "x²y" };
+  var Z = { zx: 3, fx: 2, fa: 2, ma: 5, mb: 3, mop: "-", vk: 2, va: 3, vb: 4, sBsp: null, kz: "x³y²", kn: "x²y" };
   var FARBE = { x: "gl-c0", y: "gl-c1", a: "gl-c2", b: "gl-c3", z: "gl-c4", m: "gl-c2", n: "gl-c3" };
   function vfarbe(v){ return FARBE[v] || "gl-c4"; }
 
@@ -533,7 +543,42 @@ it: {
     fallenRechnen(box);
   }
 
+  // ---------- Karte: Was darf man zusammenfassen? (09.12.2026, Wunsch Markus) ----------
+  // Je Beispiel: Term links, „zusammengefasster“ Term rechts, mit x eingesetzt – gleich (erlaubt) oder verschieden (falsch)
+  function X(x){ return x < 0 ? "(−" + Math.abs(x) + ")" : String(x); }
+  function zn(v){ return v < 0 ? "−" + Math.abs(v) : String(v); }
+  var ZB = [
+    { l: "−x² + 9x", ls: function(x){ return "−(" + zn(x) + ")² + 9 · " + X(x); }, lv: function(x){ return -x * x + 9 * x; }, r: "8x", rs: function(x){ return "8 · " + X(x); }, rv: function(x){ return 8 * x; }, w: "z_w1" },
+    { l: "−x² + 9x", ls: function(x){ return "−(" + zn(x) + ")² + 9 · " + X(x); }, lv: function(x){ return -x * x + 9 * x; }, r: "8x²", rs: function(x){ return "8 · " + X(x) + "²"; }, rv: function(x){ return 8 * x * x; }, w: "z_w1" },
+    { l: "4x + 3", ls: function(x){ return "4 · " + X(x) + " + 3"; }, lv: function(x){ return 4 * x + 3; }, r: "7x", rs: function(x){ return "7 · " + X(x); }, rv: function(x){ return 7 * x; }, w: "z_w2" },
+    { l: "7x − 2", ls: function(x){ return "7 · " + X(x) + " − 2"; }, lv: function(x){ return 7 * x - 2; }, r: "5x", rs: function(x){ return "5 · " + X(x); }, rv: function(x){ return 5 * x; }, w: "z_w2" },
+    { l: "3(x + 2)", ls: function(x){ return "3 · (" + zn(x) + " + 2)"; }, lv: function(x){ return 3 * (x + 2); }, r: "3x + 2", rs: function(x){ return "3 · " + X(x) + " + 2"; }, rv: function(x){ return 3 * x + 2; }, w: "z_w3" },
+    { l: "5x − x", ls: function(x){ return "5 · " + X(x) + " − " + X(x); }, lv: function(x){ return 4 * x; }, r: "5", rs: function(){ return "5"; }, rv: function(){ return 5; }, w: "z_w4" },
+    { l: "x + x", ls: function(x){ return X(x) + " + " + X(x); }, lv: function(x){ return 2 * x; }, r: "2x", rs: function(x){ return "2 · " + X(x); }, rv: function(x){ return 2 * x; }, w: "z_ok1" },
+    { l: "x² + x²", ls: function(x){ return X(x) + "² + " + X(x) + "²"; }, lv: function(x){ return 2 * x * x; }, r: "2x²", rs: function(x){ return "2 · " + X(x) + "²"; }, rv: function(x){ return 2 * x * x; }, w: "z_ok2" }
+  ];
+  function zusHtml(){
+    return '<div class="gl-karte" id="glZus"><h2>' + esc(t("z_t")) + '</h2><p class="gl-p">' + tx("z_txt") + "</p>" +
+      '<div class="gl-regler"><label>x = <input type="range" min="-3" max="6" step="1" id="glZx"> <b id="glZxW"></b></label></div>' +
+      '<div class="gl-zwei" id="glZliste"></div><p class="gl-merk">' + tx("z_merk") + "</p></div>";
+  }
+  function zusRechnen(box){
+    var x = Z.zx; box.querySelector("#glZxW").textContent = zn(x);
+    box.querySelector("#glZliste").innerHTML = ZB.map(function(e){
+      var a = e.lv(x), b = e.rv(x), gleich = a === b, erlaubt = /^z_ok/.test(e.w);
+      return '<div class="gl-feld"><p class="gl-f" style="font-size:20px">' + bdi(e.l + " " + (erlaubt ? '<span class="gl-ja">=</span>' : '<span class="gl-nein">≠</span>') + " " + e.r) + "</p>" +
+        '<p class="gl-f">' + bdi(e.l + " = " + e.ls(x) + " = <b>" + zn(a) + "</b>") + "</p>" +
+        '<p class="gl-f">' + bdi(e.rs(x) === e.r ? e.r + " = <b>" + zn(b) + "</b>" : e.r + " = " + e.rs(x) + " = <b>" + zn(b) + "</b>") + "</p>" +
+        // zufällig gleich bei einer falschen Umformung: nicht „so darf man zusammenfassen“ sagen, nur den Hinweis zeigen
+        '<p class="gl-p">' + (gleich && !erlaubt ? '<b>' + bdi(zn(a) + " = " + zn(b)) + '</b> – <span class="gl-hinweis">' + esc(t("f_zufall")) + "</span>"
+          : '<b class="' + (gleich ? "gl-ja" : "gl-nein") + '">' + bdi(zn(a) + " " + vgl(a, b) + " " + zn(b)) + " – " + esc(t(gleich ? "z_ja" : "z_nein")) + "</b>") + "</p>" +
+        '<p class="gl-p" style="color:#4f5b6e">' + tx(e.w) + "</p></div>";
+    }).join("");
+  }
+  function zusBinden(box){ var e = box.querySelector("#glZx"); e.value = Z.zx; e.addEventListener("input", function(){ Z.zx = +e.value; zusRechnen(box); }); zusRechnen(box); }
+
   var KARTEN = {
+    zus: [zusHtml, zusBinden],
     fallen: [fallenHtml, fallenBinden],
     minus: [minusHtml, minusBinden], verteilen: [verteilenHtml, verteilenBinden], sorten: [sortenHtml, sortenBinden],
     potenz: [potenzHtml, null], kuerzen: [kuerzenHtml, kuerzenBinden]

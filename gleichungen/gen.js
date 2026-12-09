@@ -12,16 +12,16 @@
 (function(){
   "use strict";
   var T = {
-    de: { zf: "zusammenfassen", s6: "6 · Textaufgaben", ta: "Seiten tauschen", s0: "Gemischt", s1: "1 · Ein Schritt", s2: "2 · Zwei Schritte", s3: "3 · x auf beiden Seiten", s4: "4 · Klammern", s5: "5 · Brüche", kl: "Klammer auflösen" },
-    en: { zf: "combine like terms", s6: "6 · Word problems", ta: "swap sides", s0: "Mixed", s1: "1 · One step", s2: "2 · Two steps", s3: "3 · x on both sides", s4: "4 · Brackets", s5: "5 · Fractions", kl: "expand the brackets" },
-    es: { zf: "agrupar términos", s6: "6 · Problemas", ta: "cambiar los lados", s0: "Mezcla", s1: "1 · Un paso", s2: "2 · Dos pasos", s3: "3 · x a ambos lados", s4: "4 · Paréntesis", s5: "5 · Fracciones", kl: "quitar paréntesis" },
-    zh: { zf: "合并同类项", s6: "6 · 应用题", ta: "交换两边", s0: "混合", s1: "1 · 一步", s2: "2 · 两步", s3: "3 · 两边都有 x", s4: "4 · 括号", s5: "5 · 分数", kl: "去括号" },
-    fr: { zf: "réduire", s6: "6 · Problèmes", ta: "échanger les côtés", s0: "Mélangé", s1: "1 · Une étape", s2: "2 · Deux étapes", s3: "3 · x des deux côtés", s4: "4 · Parenthèses", s5: "5 · Fractions", kl: "développer" },
-    ru: { zf: "привести подобные", s6: "6 · Текстовые задачи", ta: "поменять стороны местами", s0: "Вперемешку", s1: "1 · Один шаг", s2: "2 · Два шага", s3: "3 · x с обеих сторон", s4: "4 · Скобки", s5: "5 · Дроби", kl: "раскрыть скобки" },
-    ar: { zf: "جمع الحدود المتشابهة", s6: "6 · مسائل كلامية", ta: "تبديل الطرفين", s0: "مختلطة", s1: "1 · خطوة واحدة", s2: "2 · خطوتان", s3: "3 · x في الطرفين", s4: "4 · أقواس", s5: "5 · كسور", kl: "فكّ الأقواس" },
-    ja: { zf: "同類項をまとめる", s6: "6 · 文章題", ta: "左右を入れかえる", s0: "ミックス", s1: "1 · 1ステップ", s2: "2 · 2ステップ", s3: "3 · 両辺に x", s4: "4 · かっこ", s5: "5 · 分数", kl: "かっこをはずす" },
-    pt: { zf: "juntar os termos semelhantes", s6: "6 · Problemas", ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
-    it: { zf: "sommare i termini simili", s6: "6 · Problemi", ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
+    de: { s7: "7 · Dezimalzahlen & Brüche", zf: "zusammenfassen", s6: "6 · Textaufgaben", ta: "Seiten tauschen", s0: "Gemischt", s1: "1 · Ein Schritt", s2: "2 · Zwei Schritte", s3: "3 · x auf beiden Seiten", s4: "4 · Klammern", s5: "5 · Brüche", kl: "Klammer auflösen" },
+    en: { s7: "7 · Decimals & fractions", zf: "combine like terms", s6: "6 · Word problems", ta: "swap sides", s0: "Mixed", s1: "1 · One step", s2: "2 · Two steps", s3: "3 · x on both sides", s4: "4 · Brackets", s5: "5 · Fractions", kl: "expand the brackets" },
+    es: { s7: "7 · Decimales y fracciones", zf: "agrupar términos", s6: "6 · Problemas", ta: "cambiar los lados", s0: "Mezcla", s1: "1 · Un paso", s2: "2 · Dos pasos", s3: "3 · x a ambos lados", s4: "4 · Paréntesis", s5: "5 · Fracciones", kl: "quitar paréntesis" },
+    zh: { s7: "7 · 小数和分数", zf: "合并同类项", s6: "6 · 应用题", ta: "交换两边", s0: "混合", s1: "1 · 一步", s2: "2 · 两步", s3: "3 · 两边都有 x", s4: "4 · 括号", s5: "5 · 分数", kl: "去括号" },
+    fr: { s7: "7 · Décimaux et fractions", zf: "réduire", s6: "6 · Problèmes", ta: "échanger les côtés", s0: "Mélangé", s1: "1 · Une étape", s2: "2 · Deux étapes", s3: "3 · x des deux côtés", s4: "4 · Parenthèses", s5: "5 · Fractions", kl: "développer" },
+    ru: { s7: "7 · Десятичные и дроби", zf: "привести подобные", s6: "6 · Текстовые задачи", ta: "поменять стороны местами", s0: "Вперемешку", s1: "1 · Один шаг", s2: "2 · Два шага", s3: "3 · x с обеих сторон", s4: "4 · Скобки", s5: "5 · Дроби", kl: "раскрыть скобки" },
+    ar: { s7: "7 · كسور عشرية وكسور", zf: "جمع الحدود المتشابهة", s6: "6 · مسائل كلامية", ta: "تبديل الطرفين", s0: "مختلطة", s1: "1 · خطوة واحدة", s2: "2 · خطوتان", s3: "3 · x في الطرفين", s4: "4 · أقواس", s5: "5 · كسور", kl: "فكّ الأقواس" },
+    ja: { s7: "7 · 小数と分数", zf: "同類項をまとめる", s6: "6 · 文章題", ta: "左右を入れかえる", s0: "ミックス", s1: "1 · 1ステップ", s2: "2 · 2ステップ", s3: "3 · 両辺に x", s4: "4 · かっこ", s5: "5 · 分数", kl: "かっこをはずす" },
+    pt: { s7: "7 · Decimais e frações", zf: "juntar os termos semelhantes", s6: "6 · Problemas", ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
+    it: { s7: "7 · Decimali e frazioni", zf: "sommare i termini simili", s6: "6 · Problemi", ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
   };
   function lang(){ return window.MS_MATH_LANG && T[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de"; }
   function t(k){ return T[lang()][k] || T.de[k] || k; }
@@ -31,22 +31,26 @@
 
   // ---------- Schreibweise ----------
   var M = "−";
-  function n(v){ return v < 0 ? M + Math.abs(v) : String(v); }
-  function np(v){ return v < 0 ? "(" + M + Math.abs(v) + ")" : String(v); }            // negative Zahl in Klammern (für · und :)
+  // Zahlen ohne Rundungsreste (0.1 + 0.2); Dezimalpunkt – die Seite setzt je Sprache das Komma (Stufe 7)
+  function f(v){ return String(Math.round(v * 1e6) / 1e6); }
+  function n(v){ return v < 0 ? M + f(Math.abs(v)) : f(v); }
+  function np(v){ return v < 0 ? "(" + M + f(Math.abs(v)) + ")" : f(v); }
+  function ggT(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t0 = b; b = a % b; a = t0; } return a; }
+  function bruch(p, q){ if(q < 0){ p = -p; q = -q; } return (p < 0 ? M : "") + fr(String(Math.abs(p)), String(q)); }            // negative Zahl in Klammern (für · und :)
   function lin(a, b){                                                                  // a·x + b als HTML
     var s = "";
     if(a !== 0) s = (a === 1 ? "" : a === -1 ? M : n(a)) + "x";
-    if(b !== 0) s += s ? (b > 0 ? " + " + b : " " + M + " " + Math.abs(b)) : n(b);
+    if(b !== 0) s += s ? (b > 0 ? " + " + f(b) : " " + M + " " + f(Math.abs(b))) : n(b);
     return s || "0";
   }
   function w(a, b){                                                                    // a·x + b in Waage-Schreibweise
     var s = "";
-    if(a !== 0) s = (a === 1 ? "" : a === -1 ? "-" : String(a)) + "x";
-    if(b !== 0) s += s ? (b > 0 ? "+" + b : String(b)) : String(b);
+    if(a !== 0) s = (a === 1 ? "" : a === -1 ? "-" : f(a)) + "x";
+    if(b !== 0) s += s ? (b > 0 ? "+" + f(b) : f(b)) : f(b);
     return s || "0";
   }
   function fr(o, u){ return '<span class="gl-fr"><span>' + o + "</span><span>" + u + "</span></span>"; }
-  function plusOp(v){ return v >= 0 ? "| " + M + " " + v : "| + " + Math.abs(v); }      // v auf beiden Seiten abziehen
+  function plusOp(v){ return v >= 0 ? "| " + M + " " + f(v) : "| + " + f(Math.abs(v)); }      // v auf beiden Seiten abziehen
   function z(L, R, op){ return { L: L, R: R, op: op || "" }; }
 
   // a·x = c  →  x = c : a  →  x = Lösung   (an zeilen anhängen; Lösung steht immer links: x = …)
@@ -54,6 +58,15 @@
     if(a === 1) return;
     if(a === -1){ Z[Z.length - 1].op = "| · (" + M + "1)"; Z.push(z("x", n(-c))); return; }
     Z[Z.length - 1].op = "| : " + np(a);
+    // 09.12.2026 (Stufe 7): geht die Division nicht auf, steht die Lösung als (gekürzter) Bruch da
+    if(Number.isInteger(a) && Number.isInteger(Math.round(c * 1e6) / 1e6) && Math.round(c) % a !== 0){
+      c = Math.round(c); var g = ggT(c, a);
+      Z.push(z("x", np(c) + " : " + np(a)));
+      Z.push(z("x", bruch(c, a)));
+      if(g > 1) Z.push(z("x", bruch(c / g, a / g)));
+      if([2, 4, 5, 8, 10, 20, 25].indexOf(Math.abs(a / g)) >= 0) Z.push(z("x", n(c / a)));   // endlicher Dezimalbruch: auch als Dezimalzahl
+      return;
+    }
     Z.push(z("x", np(c) + " : " + np(a)));
     Z.push(z("x", n(c / a)));
   }
@@ -152,9 +165,29 @@
   }
   // Lösungsweg ab der letzten Zeile a·x + b = c·x + d (c = 0: nur rechts eine Zahl)
   function loese(Z, a, b, c, d){ if(c === 0) zweiSchritte(Z, a, b, d); else beideSeiten(Z, a, b, c, d); return Z; }
-  var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5];
+  // Stufe 7 (09.12.2026): Dezimalzahlen und Lösungen als Bruch
+  function stufe7(){
+    var typ = wahl(["dez1", "dez2", "br1", "br2", "br3"]), Z = [];
+    if(typ === "dez1"){ // 0,5x + 1,2 = 3,7  (x ganz)
+      var a = wahl([0.5, 0.2, 0.4, 1.5, 2.5, 0.25, 1.2]), x = zuf(2, 12), b = ohne0(-40, 40) / 10, c = Math.round((a * x + b) * 1000) / 1000;
+      Z.push(z(lin(a, b), n(c))); zweiSchritte(Z, a, b, c); return { x: x, Z: Z, wl: w(a, b), wr: f(c) };
+    }
+    if(typ === "dez2"){ // 4x − 1,5 = 8,5  (x mit einer Nachkommastelle)
+      var a2 = zuf(2, 8), x2 = ohne0(-40, 60) / 10, b2 = ohne0(-50, 50) / 10, c2 = Math.round((a2 * x2 + b2) * 1000) / 1000;
+      if(Number.isInteger(x2)) x2 += 0.5, c2 = Math.round((a2 * x2 + b2) * 1000) / 1000;
+      Z.push(z(lin(a2, b2), n(c2))); zweiSchritte(Z, a2, b2, c2); return { x: x2, Z: Z, wl: w(a2, b2), wr: f(c2) };
+    }
+    // Bruchlösungen: a·x = c, a·x + b = c, a·x + b = e·x + d mit (c − b) nicht durch a teilbar
+    var A0 = zuf(2, 9), P; do { P = ohne0(-20, 20); } while(P % A0 === 0);
+    if(typ === "br1"){ Z.push(z(A0 + "x", n(P))); teilen(Z, A0, P); return { x: P / A0, Z: Z, wl: A0 + "x", wr: String(P), bruch: true }; }
+    if(typ === "br2"){ var b3 = ohne0(-12, 12), c3 = P + b3; Z.push(z(lin(A0, b3), n(c3))); zweiSchritte(Z, A0, b3, c3); return { x: P / A0, Z: Z, wl: w(A0, b3), wr: String(c3), bruch: true }; }
+    var e = zuf(1, 6), a4 = A0 + e, b4 = ohne0(-12, 12), d4 = P + b4;   // (a4 − e)·x + b4 = d4
+    Z.push(z(lin(a4, b4), lin(e, d4))); beideSeiten(Z, a4, b4, e, d4);
+    return { x: P / A0, Z: Z, wl: w(a4, b4), wr: w(e, d4), bruch: true };
+  }
+  var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5, null, stufe7];
   function neu(s){
-    s = +s || 0; var st = s >= 1 && s <= 5 ? s : zuf(1, 5);
+    s = +s || 0; var st = (s >= 1 && s <= 5) || s === 7 ? s : zuf(1, 5);
     var r = F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
     return r;
   }
@@ -162,7 +195,7 @@
     neu: neu, t: t,
     op: function(o){ return o === "#kl" ? t("kl") : o === "#zf" ? t("zf") : o === "#tausch" ? "⇄ " + t("ta") : o; },
     // Bausteine für Textaufgaben (gleichungen/app.js, Stufe 6)
-    loese: loese, zeile: z, lin: lin, n: n, w: w,
+    loese: loese, zeile: z, lin: lin, n: n, w: w, bruch: bruch,
     stufen: function(){ return [0, 1, 2, 3, 4, 5].map(function(i){ return [i, t("s" + i)]; }); },
     css: ".gl-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .1em}.gl-fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.gl-fr>span:last-child{padding:0 .2em}"
   };

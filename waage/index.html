@@ -2673,7 +2673,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 </script>
 <!-- 09.12.2026 (Wunsch Markus): Verbindung mit „Gleichungen lösen“ – Gleichung per Link (?l=…&r=…), Knopf „Neue Aufgabe“
      mit Stufe (Generator /gleichungen/gen.js), Meldung „Geschafft!“ + Konfetti-Elefant, sobald x allein auf einer Seite steht. -->
-<script src="/gleichungen/gen.js?v=20261209a"></script>
+<script src="/gleichungen/gen.js?v=20261209c"></script>
 <script src="/jubel.js"></script>
 <script>
 (function(){
@@ -2698,7 +2698,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
     document.getElementById("glNeu").textContent = msW("glNeu", "🎲 Neue Aufgabe");
     var sel = document.getElementById("glStufe"), w = sel.value || String(st);
     sel.setAttribute("aria-label", msW("glStufe", "Stufe"));
-    if(window.MS_GL) sel.innerHTML = MS_GL.stufen().slice(1).concat([MS_GL.stufen()[0]]).map(function(s){ return '<option value="' + s[0] + '">' + s[1] + "</option>"; }).join("");
+    if(window.MS_GL) sel.innerHTML = MS_GL.stufen().slice(1).concat([[7, MS_GL.t("s7")], MS_GL.stufen()[0]]).map(function(s){ return '<option value="' + s[0] + '">' + s[1] + "</option>"; }).join("");
     sel.value = w; if(!sel.value) sel.value = "1";
     if(ok.classList.contains("an")) zeigeOk();
   }
