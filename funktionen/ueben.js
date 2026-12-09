@@ -188,10 +188,10 @@ var FU = (function(){
       if(st.art === "wahl"){
         h += '<div class="u-wahl">' + st.optionen.map(function(o){ return '<button type="button" class="knopf hell' + (z.w.wahl === o ? " u-gewaehlt" : "") + '" data-wahl="' + o + '"' + dis + ">" + t(o) + "</button>"; }).join("") + "</div>";
       } else if(st.art === "punkt"){
-        h += '<div class="u-zeile" dir="ltr"><label>x = <input data-f="x" value="' + esc(z.w.x) + '"' + dis + '></label><label>y = <input data-f="y" value="' + esc(z.w.y) + '"' + dis + "></label></div>";
+        h += '<div class="u-zeile" dir="ltr"><label>x = <input data-f="x" data-bruch value="' + esc(z.w.x) + '"' + dis + '></label><label>y = <input data-f="y" data-bruch value="' + esc(z.w.y) + '"' + dis + "></label></div>";
       } else {
         var pre = st.art === "poly" ? (st.praefix || (st.q === "qA1" ? "f′(x) =" : st.q === "qA2" ? "f″(x) =" : "")) : (st.art === "zahlen" ? "x =" : "");
-        h += '<div class="u-zeile" dir="ltr"><label>' + pre + ' <input data-f="a" value="' + esc(z.w.a) + '"' + dis + (st.art === "poly" ? ' class="u-breit"' : "") + "></label>" +
+        h += '<div class="u-zeile" dir="ltr"><label>' + pre + ' <input data-f="a"' + (st.art === "zahl" ? " data-bruch" : "") + ' value="' + esc(z.w.a) + '"' + dis + (st.art === "poly" ? ' class="u-breit"' : "") + "></label>" +   // 09.12.2026: Zahl-Antworten auch als Bruch (bruchfeld.js)
              (st.art === "zahlen" && !z.fertig ? '<button type="button" class="knopf hell" data-u="keine">' + t("keine") + "</button>" : "") + "</div>";
       }
       if(!z.fertig) h += '<div class="u-knoepfe"><button type="button" class="knopf" data-u="pruefen">' + t("uPruefen") + '</button><button type="button" class="knopf hell" data-u="tipp">' + t("uTipp") + '</button><button type="button" class="knopf hell" data-u="zeigen">' + t("uZeigen") + "</button></div>";

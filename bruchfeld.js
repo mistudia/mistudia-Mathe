@@ -72,7 +72,9 @@
     function runter(v){ var p = teile(v); D.set.call(z, p[0]); D.set.call(n, p[1]); }
     function hoch(){
       var zz = D.get.call(z).trim(), nn = D.get.call(n).trim();
-      D.set.call(inp, zz ? (nn ? zz + "/" + nn : zz) : "");
+      // Zahlen bleiben „3/4“ bzw. „−3/4“; Terme bekommen Klammern: „(x+1)/(2)“
+      var einfach = function(v){ return /^[−–-]?\s*[\d.,]+$/.test(v); };
+      D.set.call(inp, zz ? (nn ? (einfach(zz) ? zz : "(" + zz + ")") + "/" + (einfach(nn) ? nn : "(" + nn + ")") : zz) : "");
       inp.dispatchEvent(new Event("input", { bubbles: true }));
     }
     Object.defineProperty(inp, "value", { configurable: true,

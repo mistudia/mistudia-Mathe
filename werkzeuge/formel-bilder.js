@@ -148,7 +148,7 @@ const PYT = seite("Satz des Pythagoras – mit Beispielen", "Gilt in jedem recht
  <rect x="150" y="280" width="160" height="160" fill="#ede9fe" stroke="${PB}" stroke-width="3"/>
  <polygon points="150,160 310,280 430,120 270,0" fill="#ccfbf1" stroke="${PC}" stroke-width="3"/>
  <polygon points="150,160 150,280 310,280" fill="#ffffff" stroke="#1a2233" stroke-width="3"/>
- <path d="M150 262 h18 v18" fill="none" stroke="#1a2233" stroke-width="2.5"/>
+ <path d="M150 258 A22 22 0 0 1 172 280" fill="none" stroke="#1a2233" stroke-width="2.5"/><circle cx="158.4" cy="271.6" r="2.6" fill="#1a2233"/>
  <g font-size="30" font-weight="800"><text x="160" y="222" fill="${PA}">a</text><text x="215" y="270" fill="${PB}" text-anchor="middle">b</text><text x="240" y="208" fill="${PC}">c</text></g>
  <g font-size="34" font-weight="800"><text x="90" y="232" text-anchor="middle" fill="${PA}">a²</text><text x="230" y="370" text-anchor="middle" fill="${PB}">b²</text><text x="290" y="128" text-anchor="middle" fill="${PC}">c²</text></g>
 </svg>

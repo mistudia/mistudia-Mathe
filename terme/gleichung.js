@@ -170,7 +170,7 @@
     var A = AUF[st.ai], ord = st.ord[st.ai];
     var h = "<h2>" + esc(T("aufH")) + '</h2><p class="zeile muted">' + esc(T("nr", { i: st.ai + 1, n: AUF.length })) + '</p><p class="tglAuf" data-nofz>' + esc(km(T("A")[st.ai])) + "</p><p class=\"zeile\"><b>" + esc(T("wahl")) + '</b></p><div class="tglWahl">' +
       ord.map(function(gi){ var cl = st.gWahl === gi ? (gi === 0 ? " ok" : " nein") : (st.gOk && gi === 0 ? " ok" : ""); return '<button type="button" data-g="' + gi + '" class="' + cl + '">' + esc(km(A.g[gi])) + "</button>"; }).join("") + '</div><p class="zeile" id="tglGMsg"></p>';
-    if(st.gOk) h += '<p class="zeile"><b>' + esc(T("xFrage")) + '</b> <input class="zahl" id="tglX" inputmode="decimal" style="width:90px"> <button type="button" class="knopf" id="tglXP">' + esc(T("pruef")) + '</button></p><p class="zeile" id="tglXMsg"></p>';
+    if(st.gOk) h += '<p class="zeile"><b>' + esc(T("xFrage")) + '</b> <input class="zahl" id="tglX" inputmode="decimal" style="width:90px" data-bruch> <button type="button" class="knopf" id="tglXP">' + esc(T("pruef")) + '</button></p><p class="zeile" id="tglXMsg"></p>';
     if(st.xOk || st.zeigeL) h += '<p class="zeile"><b>' + esc(T("wegH")) + '</b></p><div class="tglWeg">' + A.w.map(function(r){ return "<span>" + esc(km(r[0])) + "</span><span>" + esc(km(r[1])) + "</span>"; }).join("") + '</div><p class="zeile"><b>' + esc(T("probe")) + "</b> " + f(A.p) + " ✓</p>";
     h += '<p><button type="button" class="knopf hell" id="tglL">' + esc(T("loes")) + '</button> <button type="button" class="knopf" id="tglW">' + esc(T("weiter")) + "</button></p>";
     u.innerHTML = h;
@@ -180,7 +180,7 @@
     var xi = u.querySelector("#tglX");
     if(xi){
       if(st.xOk){ xi.value = km(A.x); xi.readOnly = true; var xm0 = u.querySelector("#tglXMsg"); xm0.className = "zeile gut"; xm0.textContent = T("gutX"); }
-      function pr(){ if(st.xOk) return; var v = parseFloat(xi.value.replace(",", ".").replace("−", "-")), xm = u.querySelector("#tglXMsg"); if(isNaN(v)) return;
+      function pr(){ if(st.xOk) return; var sv = xi.value.replace(/,/g, ".").replace(/[−–]/g, "-").replace(/\s/g, ""), mb = /^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(sv), v = mb && +mb[3] ? (mb[1] ? -1 : 1) * mb[2] / mb[3] : parseFloat(sv), xm = u.querySelector("#tglXMsg"); if(isNaN(v)) return;
         if(Math.abs(v - A.x) < 1e-9){ st.xOk = true; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} uebung(); }
         else { st.xVers++; xm.className = "zeile schlecht"; xm.textContent = T("falschX"); if(st.xVers >= 2){ st.zeigeL = true; var alt = xi.value; uebung(); var n = document.getElementById("tglX"); if(n) n.value = alt; } } }
       u.querySelector("#tglXP").addEventListener("click", pr);
