@@ -153,7 +153,7 @@
 // ---------- Beispielbilder unten auf der Kachel (für Google Bilder): /beispiel-bilder.js + /beispiel-galerie.js ----------
 (function(){
   if(window.MS_EMBED || location.pathname === "/" || document.querySelector('script[src="/beispiel-galerie.js"]')) return;
-  var a = document.createElement("script"); a.src = "/beispiel-bilder.js?v=20261209fc";
+  var a = document.createElement("script"); a.src = "/beispiel-bilder.js?v=20261209fd";
   a.onload = function(){ var k = location.pathname.split("/").filter(Boolean)[0]; if(!window.MS_BB || !MS_BB[k]) return; var b = document.createElement("script"); b.src = "/beispiel-galerie.js?v=20261203wg"; document.head.appendChild(b); };
   document.head.appendChild(a);
 })();

@@ -382,7 +382,9 @@ document.addEventListener("ms-fortschritt", function(e){ if(e.detail && e.detail
 var STUFEN = [[1, 4, "#f59e0b"], [5, 6, "#16a34a"], [7, 8, "#0ea5e9"], [9, 10, "#7c3aed"], [11, 13, "#db2777"]];
 function klassen(a){ var m = a.grade.de.match(/(\d+)\s*[–-]\s*(\d+)/) || a.grade.de.match(/(\d+)/); return m ? [+m[1], +(m[2] || m[1])] : [1, 13]; }
 function kachel(a, extra){
-  return '<a class="tile" href="/' + a.slug + '/' + (window.MS_URL_LANG ? "?lang=" + window.MS_URL_LANG : "") + (extra && extra.ziel || "") + '">' +
+  // 09.12.2026: Ziel „/…“ = eigene Unterseite (z. B. /waage/system.html), „#…“ = Sprungmarke in der Kachel
+  var z = extra && extra.ziel || "", lq = window.MS_URL_LANG ? "?lang=" + window.MS_URL_LANG : "";
+  return '<a class="tile" href="' + (z.charAt(0) === "/" ? z + lq : "/" + a.slug + "/" + lq + z) + '">' +
     '<span class="badge" style="background:' + a.color + ';font-size:' + (a.badge.length > 4 ? 15 : a.badge.length > 2 ? 19 : 26) + 'px">' + esc(a.badge) + '</span>' +
     '<span><b>' + (extra && extra.name || esc(a.name[lang])) + '</b><span class="desc">' + (extra && extra.desc || esc(a.desc[lang])) + '</span>' +
     '<span class="grade">' + esc(a.grade[lang]) + '</span>' + (window.MS_FS ? MS_FS.abzeichen(a.slug) : "") + (extra && extra.hit ? '<span class="hit">' + extra.hit + "</span>" : "") + '</span></a>';
@@ -418,7 +420,10 @@ function suchen(){
     var ziel = "", proZiel = {};
     teile.forEach(function(x){ var tx = x.split("\u0001"), n = norm(tx[0]); if(tx[1]) proZiel[tx[1]] = (proZiel[tx[1]] || "") + " " + n; });
     // Unterseite, auf der die meisten Suchwörter vorkommen (bei Gleichstand: längster Treffer zuerst)
-    var bestP = 0; Object.keys(proZiel).forEach(function(h){ var p = 0; W.forEach(function(w){ if(proZiel[h].indexOf(w) >= 0) p += w.length; }); if(p > bestP){ bestP = p; ziel = h; } });
+    // 09.12.2026: nur Suchwörter, die nicht schon im Namen/in der Beschreibung der Kachel stehen (sonst führte „Gleichungssysteme“ auf die Unterseite statt zur Kachel)
+    //   (Sprungmarken „#…“ innerhalb der Kachel dürfen weiter alle Wörter nutzen, z. B. „Gauß“ → Berühmte Aufgaben #gauss)
+    var kn = norm(kopf), WZ = W.filter(function(w){ return kn.indexOf(w) < 0; });
+    var bestP = 0; Object.keys(proZiel).forEach(function(h){ var p = 0; (h.charAt(0) === "/" ? WZ : W).forEach(function(w){ if(proZiel[h].indexOf(w) >= 0) p += w.length; }); if(p > bestP){ bestP = p; ziel = h; } });
     teile.forEach(function(x){ var tx = x.split("\u0001"), n = norm(tx[0]); if(tx[1] && ziel && tx[1] !== ziel) return; if(W.some(function(w){ return n.indexOf(w) >= 0; })){ punkte += 1; if(hits.length < 4 && hits.indexOf(tx[0]) < 0) hits.push(tx[0]); } });
     R.push({ a: a, p: punkte, ziel: ziel, hit: hits.map(function(x){ return markiere(x, W); }).join(" · "), name: markiere(a.name[lang], W), desc: markiere(a.desc[lang], W) });
   });
@@ -431,7 +436,7 @@ function suchen(){
 var suchLaden = null;
 function suchIndex(fertig){
   if(window.MS_SUCHE) return fertig();
-  if(!suchLaden){ suchLaden = []; var sc = document.createElement("script"); sc.src = "/suchindex.js"; sc.onload = sc.onerror = function(){ var l = suchLaden; suchLaden = null; l.forEach(function(f){ f(); }); }; document.head.appendChild(sc); }
+  if(!suchLaden){ suchLaden = []; var sc = document.createElement("script"); sc.src = "/suchindex.js?v=20261209"; sc.onload = sc.onerror = function(){ var l = suchLaden; suchLaden = null; l.forEach(function(f){ f(); }); }; document.head.appendChild(sc); }
   if(suchLaden) suchLaden.push(fertig);
 }
 document.getElementById("suche").addEventListener("focus", function(){ suchIndex(function(){}); });

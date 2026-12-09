@@ -78,6 +78,13 @@ if (ARG === "zusammen") {
         out[l][s] = T;
       } catch (e) { out[l][s] = []; console.log(l, s, "Fehler", String(e).slice(0, 80)); }
     }
+    // 🆕 09.12.2026: Unterseite „Gleichungssysteme mit zwei Waagen“ – Treffer in Gleichungssysteme und Mathe-Waage springen direkt dorthin
+    try {
+      await p.goto(BASIS + "/waage/system.html?lang=" + l, { waitUntil: "load" }); await p.waitForTimeout(350);
+      const r = await sammle(), Z = "\u0001/waage/system.html";
+      const E = [...new Set(r.L.concat(r.W))].filter(Boolean).map(x => x + Z);
+      ["gleichungssysteme", "waage"].forEach(k => { out[l][k] = (out[l][k] || []).filter(x => x.indexOf(Z) < 0).concat(E); });
+    } catch (e) { console.log(l, "system.html Fehler", String(e).slice(0, 80)); }
     await ctx.close();
     console.log(l, Object.values(out[l]).reduce((a, x) => a + x.length, 0));
     if (LANGS.length === 1) { fs.writeFileSync(path.join(__dirname, ".such-" + l + ".json"), JSON.stringify(out[l])); await b.close(); process.exit(0); }

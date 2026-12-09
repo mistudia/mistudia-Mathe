@@ -49,6 +49,25 @@ APPS.forEach(function(A){
   h = h.replace(/(<title>[^<]*<\/title>)/, "$1" + kopf);
   fs.writeFileSync(f, h);
 });
+// 🆕 09.12.2026 (Wunsch Markus): Unterseiten ohne eigene Kachel (Titel/Untertitel aus ihrem Skript) – Sitemap + SEO-Kopf
+[{ pfad: "/waage/system.html", datei: "waage/system.html", js: "waage/system.js", bild: "gleichungssysteme-zwei-waagen.webp", stufe: "Klasse 8–9",
+  beschr: { de: "Lineare Gleichungssysteme anschaulich mit zwei Waagen lösen: Additions-, Einsetzungs- und Gleichsetzungsverfahren, auch Textaufgaben", en: "Solve systems of linear equations with two balances: elimination, substitution and equating, including word problems", es: "Resolver sistemas de ecuaciones lineales con dos balanzas: reducción, sustitución e igualación, también problemas de texto", zh: "用两架天平直观地解二元一次方程组：加减消元、代入消元和等值法，也有应用题", fr: "Résoudre des systèmes d’équations linéaires avec deux balances : combinaison, substitution et comparaison, aussi des problèmes", ru: "Решать системы линейных уравнений на двух весах: сложение, подстановка и сравнение, также текстовые задачи", ar: "حل أنظمة المعادلات الخطية بميزانين: الحذف والتعويض والمساواة، ومسائل كلامية أيضًا", ja: "2 つの天びんで連立一次方程式を解こう：加減法・代入法・等置法、文章題も", pt: "Resolver sistemas de equações lineares com duas balanças: adição, substituição e comparação, também problemas", it: "Risolvere sistemi di equazioni lineari con due bilance: riduzione, sostituzione e confronto, anche problemi" } }].forEach(function(U){
+  const f = path.join(W, U.datei); if(!fs.existsSync(f)) return;
+  const js = fs.readFileSync(path.join(W, U.js), "utf8"), o = {};
+  js.replace(/\b([a-z]{2}): \{ titel: "([^"]+)", sub: "([^"]+)"/g, function(_, l, t, sub){ if(SPR.indexOf(l) >= 0 && !o[l]) o[l] = [t + " – miStudia Mathe", ((U.beschr || {})[l] || sub) + ". " + ZUSATZ[l]]; });
+  SPR.forEach(l => { if(!o[l]) o[l] = o.de; });
+  sm += smUrl(U.pfad, [U.bild]);
+  let h = fs.readFileSync(f, "utf8");
+  h = h.replace(/\n?<!-- SEO -->[\s\S]*?<!-- \/SEO -->/, "").replace(/\n<meta name="description"[^>]*>/, "").replace(/\n<link rel="canonical"[^>]*>/, "");
+  const desc = o.de[1].replace(". " + ZUSATZ.de, " – " + U.stufe + ". " + ZUSATZ.de);
+  const kopf = "\n<!-- SEO -->\n" + '<meta name="description" content="' + esc(desc) + '">\n' + alternativ(U.pfad) +
+    '<meta property="og:type" content="website">\n<meta property="og:site_name" content="miStudia Mathe">\n<meta property="og:locale" content="de_DE">\n' +
+    '<meta property="og:title" content="' + esc(o.de[0]) + '">\n<meta property="og:description" content="' + esc(desc) + '">\n' +
+    '<meta property="og:url" content="' + URL0 + U.pfad + '">\n<meta property="og:image" content="' + URL0 + "/img/beispiele/" + U.bild + '">\n<meta name="twitter:card" content="summary_large_image">\n' +
+    "<script>var MS_SEO = " + JSON.stringify(o) + ";</script>\n" + '<script src="/sprache-url.js"></script>\n' + "<!-- /SEO -->";
+  h = h.replace(/(<title>[^<]*<\/title>)/, "$1" + kopf);
+  fs.writeFileSync(f, h);
+});
 // Startseite: SEO-Block mit Sprachfassungen (Titel/Untertitel aus UI in index.html)
 {
   const u0 = idx.indexOf("var UI = {"), u1 = idx.indexOf("\n};", u0);

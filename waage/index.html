@@ -799,6 +799,8 @@ h1{
     .equationContainer .leftEquationInput, .equationContainer .rightEquationInput{ width:auto; flex:1 1 0; min-width:0; }
     .equationContainer .equalsSign{ margin:0 8px; font-size:28px; }
     .bottomArea{ flex-direction:column; }
+    /* 09.12.2026: flex-basis 600px wurde in der Spalte zur HÖHE → ~370 px leerer Raum unter der Waage */
+    .waageWrap{ flex:0 0 auto; width:100%; }
     .historyPanel{ width:100%; flex-basis:auto; max-height:260px; }
     #probeCard{ padding:18px; }
     #probeContent{ font-size:18px; }
@@ -2731,10 +2733,10 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 </script>
 <!-- 09.12.2026 (Wunsch Markus): Verbindung mit „Gleichungen lösen“ – Gleichung per Link (?l=…&r=…), Knopf „Neue Aufgabe“
      mit Stufe (Generator /gleichungen/gen.js), Meldung „Geschafft!“ + Konfetti-Elefant, sobald x allein auf einer Seite steht. -->
-<script src="quadratisch.js?v=20261209c"></script>
+<script src="quadratisch.js?v=20261209d"></script>
 <script src="extras.js?v=20261209b"></script>
 <script src="/gleichungen/texte.js?v=20261209g"></script>
-<script src="/gleichungen/gen.js?v=20261209h"></script>
+<script src="/gleichungen/gen.js?v=20261209i"></script>
 <script src="/jubel.js"></script>
 <script>
 (function(){

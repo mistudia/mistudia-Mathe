@@ -259,15 +259,22 @@
   }
   function system(roh, k){ var G = []; for(var i = 0; i < k; i++){ var z = roh[i].map(zahlLesen); G.push({ k: z.slice(0, k), r: z[k], n: NAME[i] }); } return G; }
   function rechne(){
-    var G; try { G = system(ROH[n], n); } catch(e){ $("rFehler").textContent = t("fehler"); $("rWeg").innerHTML = ""; return; }
+    var G; try { G = system(ROH[n], n); } catch(e){ $("rFehler").textContent = t("fehler"); $("rWeg").innerHTML = ""; waagenKnopf($("rWaagen"), null); return; }
     $("rFehler").textContent = "";
     var L;
     try { L = n === 2 ? loese2(G, verf) : loese3(G); }
     catch(e){ try { L = n === 2 ? loese2(G, "add") : null; } catch(e2){ L = null; } }
-    if(!L){ $("rFehler").textContent = t("fehler"); $("rWeg").innerHTML = ""; return; }
+    if(!L){ $("rFehler").textContent = t("fehler"); $("rWeg").innerHTML = ""; waagenKnopf($("rWaagen"), null); return; }
     $("rWeg").innerHTML = wegHtml(L.S);
     sicht($("rBild"), n === 2); if(n === 2) graph($("rSvg"), G, L.W);
     $("rMerke").textContent = t(n === 2 ? "merke2" : "merke3"); $("rGraphT").textContent = t("graphT");
+    waagenKnopf($("rWaagen"), n === 2 ? G : null);
+  }
+  // 🆕 09.12.2026 (Wunsch Markus): „Auf zwei Waagen lösen“ – aktuelle 2×2-Aufgabe als ?I=…&II=… an /waage/system.html
+  function waagenKnopf(a, G){
+    if(!a) return; sicht(a, !!G); if(!G) return;
+    var q = "?I=" + encodeURIComponent(gl(G[0])) + "&II=" + encodeURIComponent(gl(G[1])) + "&von=gls" + (window.MS_URL_LANG ? "&lang=" + window.MS_URL_LANG : "");
+    a.setAttribute("href", "/waage/system.html" + q); a.textContent = t("aufWaagen"); a.title = t("aufWaagenT");
   }
   $("rechnenBtn").addEventListener("click", rechne);
 
@@ -292,6 +299,7 @@
     $("uFelder").querySelectorAll("input").forEach(function(inp){ inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(); }); });
     $("uPruefen").textContent = t("pruefen"); $("uPruefen").disabled = fertig; $("uWeiter").textContent = t("weiterA"); $("uPunkteZ").textContent = t("punkte", { p: punkte, n: anzahl });
     sicht($("uLoesung"), fertig);
+    waagenKnopf($("uWaagen"), auf.k === 2 ? auf.G : null);
     if(fertig){ var L = auf.k === 2 ? loese2(auf.G, "add") : loese3(auf.G); $("uWeg").innerHTML = wegHtml(L.S); sicht($("uBild"), auf.k === 2); if(auf.k === 2) graph($("uSvg"), auf.G, L.W); }
   }
   function pruefe(){

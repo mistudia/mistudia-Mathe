@@ -4,8 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>miStudia – Gleichungssysteme mit zwei Waagen</title>
-<meta name="description" content="Lineare Gleichungssysteme mit zwei Waagen veranschaulichen: Additions-, Einsetzungs- und Gleichsetzungsverfahren – Klasse 8–9. Kostenlos üben mit miStudia, in 10 Sprachen.">
-<link rel="canonical" href="https://math.mistudia.com/waage/system.html">
+<!-- SEO -->
+<meta name="description" content="Lineare Gleichungssysteme anschaulich mit zwei Waagen lösen: Additions-, Einsetzungs- und Gleichsetzungsverfahren, auch Textaufgaben – Klasse 8–9. Kostenlos üben mit miStudia, in 10 Sprachen.">
+<link rel="alternate" hreflang="de" href="https://math.mistudia.com/waage/system.html?lang=de">
+<link rel="alternate" hreflang="en" href="https://math.mistudia.com/waage/system.html?lang=en">
+<link rel="alternate" hreflang="es" href="https://math.mistudia.com/waage/system.html?lang=es">
+<link rel="alternate" hreflang="zh" href="https://math.mistudia.com/waage/system.html?lang=zh">
+<link rel="alternate" hreflang="fr" href="https://math.mistudia.com/waage/system.html?lang=fr">
+<link rel="alternate" hreflang="ru" href="https://math.mistudia.com/waage/system.html?lang=ru">
+<link rel="alternate" hreflang="ar" href="https://math.mistudia.com/waage/system.html?lang=ar">
+<link rel="alternate" hreflang="ja" href="https://math.mistudia.com/waage/system.html?lang=ja">
+<link rel="alternate" hreflang="pt" href="https://math.mistudia.com/waage/system.html?lang=pt">
+<link rel="alternate" hreflang="it" href="https://math.mistudia.com/waage/system.html?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://math.mistudia.com/waage/system.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="miStudia Mathe">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Gleichungssysteme mit zwei Waagen – miStudia Mathe">
+<meta property="og:description" content="Lineare Gleichungssysteme anschaulich mit zwei Waagen lösen: Additions-, Einsetzungs- und Gleichsetzungsverfahren, auch Textaufgaben – Klasse 8–9. Kostenlos üben mit miStudia, in 10 Sprachen.">
+<meta property="og:url" content="https://math.mistudia.com/waage/system.html">
+<meta property="og:image" content="https://math.mistudia.com/img/beispiele/gleichungssysteme-zwei-waagen.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script>var MS_SEO = {"de":["Gleichungssysteme mit zwei Waagen – miStudia Mathe","Lineare Gleichungssysteme anschaulich mit zwei Waagen lösen: Additions-, Einsetzungs- und Gleichsetzungsverfahren, auch Textaufgaben. Kostenlos üben mit miStudia, in 10 Sprachen."],"en":["Systems of equations with two balances – miStudia Mathe","Solve systems of linear equations with two balances: elimination, substitution and equating, including word problems. Free practice with miStudia, in 10 languages."],"es":["Sistemas de ecuaciones con dos balanzas – miStudia Mathe","Resolver sistemas de ecuaciones lineales con dos balanzas: reducción, sustitución e igualación, también problemas de texto. Practica gratis con miStudia, en 10 idiomas."],"zh":["用两架天平解方程组 – miStudia Mathe","用两架天平直观地解二元一次方程组：加减消元、代入消元和等值法，也有应用题. 用 miStudia 免费练习，支持 10 种语言。"],"fr":["Systèmes d’équations avec deux balances – miStudia Mathe","Résoudre des systèmes d’équations linéaires avec deux balances : combinaison, substitution et comparaison, aussi des problèmes. S’entraîner gratuitement avec miStudia, en 10 langues."],"ru":["Системы уравнений на двух весах – miStudia Mathe","Решать системы линейных уравнений на двух весах: сложение, подстановка и сравнение, также текстовые задачи. Бесплатные упражнения с miStudia на 10 языках."],"ar":["أنظمة المعادلات بميزانين – miStudia Mathe","حل أنظمة المعادلات الخطية بميزانين: الحذف والتعويض والمساواة، ومسائل كلامية أيضًا. تدرّب مجانًا مع miStudia بعشر لغات."],"ja":["2 つの天びんで連立方程式 – miStudia Mathe","2 つの天びんで連立一次方程式を解こう：加減法・代入法・等置法、文章題も. miStudia で無料練習（10か国語）。"],"pt":["Sistemas de equações com duas balanças – miStudia Mathe","Resolver sistemas de equações lineares com duas balanças: adição, substituição e comparação, também problemas. Pratique grátis com o miStudia, em 10 idiomas."],"it":["Sistemi di equazioni con due bilance – miStudia Mathe","Risolvere sistemi di equazioni lineari con due bilance: riduzione, sostituzione e confronto, anche problemi. Esercizi gratis con miStudia, in 10 lingue."]};</script>
+<script src="/sprache-url.js"></script>
+<!-- /SEO -->
 <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
 <link rel="stylesheet" href="/home-button.css">
 <!-- 09.12.2026 (Wunsch Markus): Gleichungssysteme mit zwei Waagen nebeneinander – Logik in system.js -->
@@ -37,6 +59,10 @@ body{background:linear-gradient(#eef5ff,#dfefff);min-height:100vh;font-family:Ar
 .kombi,#verf2{display:flex;flex-wrap:wrap;gap:8px}
 .kombi button,#verf2 button{font:700 15px Arial,sans-serif;padding:8px 13px;border-radius:999px;border:2px solid #d97706;background:#fff;color:#7c2d12;cursor:pointer}
 .hinweis{color:#475569;font-size:14.5px}
+/* 09.12.2026: Textaufgaben */
+#sysText{display:none;max-width:900px;margin:0 auto 12px;background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:11px 15px;color:#1e293b}
+#sysText .taQ{font-size:18px;line-height:1.5;font-weight:700;color:#1e293b}#sysText .taL{margin-top:6px;font-size:15.5px;color:#7c2d12;font-weight:700}#sysText .taH{margin-top:4px;font-size:14.5px;color:#4f5b6e}
+#sysOk .taA{font-size:17px;font-weight:700;margin-top:4px;color:#1e293b}
 #sysOk{display:none;text-align:center;font:800 21px Arial,sans-serif;color:#15803d;background:#ecfdf3;border:2px solid #86efac;border-radius:14px;padding:9px 14px;margin:10px auto;max-width:640px}
 #sysOk.an{display:block}#sysOk.tipp{color:#92400e;background:#fffbeb;border-color:#f59e0b;font-size:17px}
 .unten{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
@@ -65,6 +91,8 @@ body.night .hStep{background:#1e293b;color:#f1f5f9}body.night #sysOk{background:
 body.night #sysModalIn{background:#0f172a;color:#e2e8f0}body.night #sysModalIn h3{color:#5eead4}body.night table.weg td.o{color:#fdba74}body.night #sysModalX{background:#1e293b;color:#f1f5f9;border-color:#6b7080}
 body.night #sysNacht{background:#1e293b;color:#fcd34d;border-color:#6b7080}body.night #zurW{color:#9cc3ff}body.night #sysInfo{color:#86efac}
 body.night .knopf.hell{background:#1e3a5f;color:#e0f2fe}
+body.night #sysText{background:#1f1a0e;border-color:#b45309;color:#f1f5f9}body.night #sysText .taQ{color:#f1f5f9}body.night #sysText .taL{color:#fcd34d}body.night #sysText .taH{color:#cbd5e1}body.night #sysOk .taA{color:#e2e8f0}
+body.night .knopf.neu{background:#3a2a0a;color:#fde68a;border-color:#b45309}
 </style>
 </head>
 <body>
@@ -79,7 +107,9 @@ body.night .knopf.hell{background:#1e3a5f;color:#e0f2fe}
     <label>II <input id="ein1" autocomplete="off" spellcheck="false"></label>
     <button type="button" class="knopf" id="laden"></button>
     <button type="button" class="knopf neu" id="sysNeu"></button>
+    <button type="button" class="knopf neu" id="sysTextBtn"></button>
   </div>
+  <div id="sysText" role="region" aria-live="polite"></div>
   <div id="sysOk" role="status"></div>
   <div class="waagen">
     <div class="waage1" data-i="0">
@@ -108,7 +138,7 @@ body.night .knopf.hell{background:#1e3a5f;color:#e0f2fe}
   </div>
 </div>
 <div id="sysModal"><div id="sysModalIn"></div></div>
-<script src="system.js?v=20261209c"></script>
+<script src="system.js?v=20261209e"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>

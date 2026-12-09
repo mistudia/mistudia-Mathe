@@ -240,8 +240,9 @@
     Z.push(z("x₁", n(m - w))); Z.push(z("x₂", n(m + w)));
     return [m - w, m + w];
   }
-  function stufe8(){
-    var typ = wahl(["wurzel", "wurzel", "aus", "aus", "pq", "pq", "pq", "pqA", "beide", "keine"]), Z = [], L;
+  function stufe8(typ0){
+    // 09.12.2026: typ0 (z. B. "wurzel", "aus", "pq") erzwingt eine Art – für die Beispiele unter „So geht’s“
+    var typ = typ0 || wahl(["wurzel", "wurzel", "aus", "aus", "pq", "pq", "pq", "pqA", "beide", "keine"]), Z = [], L;
     if(typ === "wurzel"){ // a·x² + c = d
       var a = wahl([1, 1, 2, 3]), w = zuf(1, 9), c = ohne0(-12, 12), d = a * w * w + c;
       Z.push(z(qs(a, 0, c), n(d), plusOp(c))); Z.push(z(qs(a, 0, 0), n(d - c)));
@@ -276,9 +277,9 @@
     return { x: L, loes: L, quad: true, Z: Z, wl: qw(1, p, q), wr: "0" };
   }
   var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5, null, stufe7, stufe8];
-  function neu(s){
+  function neu(s, typ){
     s = +s || 0; var st = (s >= 1 && s <= 5) || s === 7 || s === 8 ? s : zuf(1, 5);
-    var r = F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
+    var r = st === 8 && typ ? stufe8(typ) : F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
     return r;
   }
   window.MS_GL = {

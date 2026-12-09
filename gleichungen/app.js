@@ -78,11 +78,19 @@
 
   // ---------- So geht’s ----------
   var BSP = [];
-  function neueBeispiele(){ BSP = [1, 2, 3, 4, 5].map(function(s){ return MS_GL.neu(s); }); beispiele(); }
+  // 🆕 09.12.2026 (Wunsch Markus): zusätzlich je ein Beispiel für jede Methode der Stufe 8 (Wurzel ziehen, x ausklammern, p-q-Formel);
+  // „Auf der Waage ansehen“ öffnet die Waage mit genau dieser Methode (?m=…)
+  var BSP8 = [["wurzel", "wz", "wurzel"], ["aus", "aus", "aus"], ["pq", "pq", "pq"]];
+  function neueBeispiele(){
+    BSP = [1, 2, 3, 4, 5].map(function(s){ return MS_GL.neu(s); });
+    BSP8.forEach(function(b){ var A = MS_GL.neu(8, b[0]); A.titelK = b[1]; A.meth = b[2]; BSP.push(A); });
+    beispiele();
+  }
   function beispiele(){
     var S = MS_GL.stufen();
     $("bsps").innerHTML = BSP.map(function(A, i){
-      return '<div class="bsp"><h3>' + S[i + 1][1] + '</h3><div class="wegwrap">' + wegHTML(A.zeilen) + '</div><p class="knopfreihe" style="justify-content:center"><a class="knopf waage" href="' + waageURL(A) + '">' + t("waageAns") + "</a></p></div>";
+      var h = A.stufe === 8 ? MS_GL.t("s8") + " – " + MS_GL.t(A.titelK) : S[i + 1][1], url = waageURL(A) + (A.meth ? "&m=" + A.meth : "");
+      return '<div class="bsp"><h3>' + h + '</h3><div class="wegwrap">' + wegHTML(A.zeilen) + '</div><p class="knopfreihe" style="justify-content:center"><a class="knopf waage" href="' + url + '">' + t("waageAns") + "</a></p></div>";
     }).join("");
   }
   $("neuBsp").addEventListener("click", neueBeispiele);

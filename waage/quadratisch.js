@@ -607,9 +607,12 @@ var WQ = (function(){
     box.innerHTML = h;
     if(box.dir !== "ltr" && sprache() === "ar") box.dir = "rtl"; else if(sprache() !== "ar") box.removeAttribute("dir");
   }
+  // 🆕 09.12.2026: ?m=wurzel|aus|pq|… (Beispiele in „Gleichungen lösen“) → diese Methode gleich vorwählen (nur einmal)
+  var urlM = null, urlK = ""; try { var UP = new URLSearchParams(location.search); urlM = UP.get("m"); urlK = (UP.get("l") || "") + "=" + (UP.get("r") || ""); } catch(e){}
+  function ohneLeer(s){ return String(s).replace(/\s+/g, ""); }
   function update(){
     var o = OIN(), k = o ? o.left + "=" + o.right : "";
-    if(k !== schluessel){ schluessel = k; neuStart(); }
+    if(k !== schluessel){ schluessel = k; neuStart(); if(k && urlM && M[urlM] && ohneLeer(k) === ohneLeer(urlK)){ var m0 = urlM; urlM = null; waehle(m0); return; } }
     render(); pruefeWaage();
   }
 
