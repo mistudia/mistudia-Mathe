@@ -47,6 +47,33 @@
   }
   function waageURL(A){ return "/waage/?l=" + encodeURIComponent(A.wl) + "&r=" + encodeURIComponent(A.wr) + "&von=gl&stufe=" + A.stufe; }
 
+  // ---------- Stufe 6: Textaufgaben (09.12.2026, Wunsch Markus) ----------
+  // Jede Vorlage liefert Zahlen p, die erste Zeile (Gleichung aus dem Text), ggf. „zusammenfassen“/„Klammer auflösen“
+  // und dann den Lösungsweg aus gen.js (MS_GL.loese). Texte: GLT[lang].tx[id] = [Aufgabe, Bedeutung von x, Antwortsatz].
+  function zuf(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  var TXT = {
+    zahl: function(){ var x = zuf(2, 20), a = zuf(2, 9), b = zuf(1, 30), c = a * x + b, G = MS_GL, Z = [G.zeile(G.lin(a, b), String(c))];
+      return { x: x, p: { a: a, b: b, c: c }, Z: G.loese(Z, a, b, 0, c), wl: G.w(a, b), wr: String(c) }; },
+    sticker: function(){ var x = zuf(2, 15), a = zuf(2, 8), b = zuf(3, 30), c = a * x + b, G = MS_GL, Z = [G.zeile(G.lin(a, b), String(c))];
+      return { x: x, p: { a: a, b: b, c: c }, Z: G.loese(Z, a, b, 0, c), wl: G.w(a, b), wr: String(c) }; },
+    alter: function(){ var x = zuf(5, 20), a = zuf(2, 9), c = 2 * x + a, G = MS_GL, Z = [G.zeile("x + (x + " + a + ")", String(c), "#zf"), G.zeile(G.lin(2, a), String(c))];
+      return { x: x, p: { a: a, c: c, y: x + a }, Z: G.loese(Z, 2, a, 0, c), wl: "x+(x+" + a + ")", wr: String(c) }; },
+    rechteck: function(){ var x = zuf(2, 15), a = zuf(1, 8), c = 4 * x + 2 * a, G = MS_GL, Z = [G.zeile("2(x + x + " + a + ")", String(c), "#zf"), G.zeile("2(" + G.lin(2, a) + ")", String(c), "#kl"), G.zeile(G.lin(4, 2 * a), String(c))];
+      return { x: x, p: { a: a, c: c, y: x + a }, Z: G.loese(Z, 4, 2 * a, 0, c), wl: "2(2x+" + a + ")", wr: String(c) }; },
+    folge: function(){ var x = zuf(3, 40), c = 3 * x + 3, G = MS_GL, Z = [G.zeile("x + (x + 1) + (x + 2)", String(c), "#zf"), G.zeile(G.lin(3, 3), String(c))];
+      return { x: x, p: { c: c, x1: x + 1, x2: x + 2 }, Z: G.loese(Z, 3, 3, 0, c), wl: "x+(x+1)+(x+2)", wr: String(c) }; },
+    murmel: function(){ var x = zuf(2, 12), e = zuf(1, 5), a = e + zuf(1, 5), b = zuf(2, 20), d = b + (a - e) * x, G = MS_GL, Z = [G.zeile(G.lin(a, b), G.lin(e, d))];
+      return { x: x, p: { a: a, b: b, d: d, e: e, y: a * x + b }, Z: G.loese(Z, a, b, e, d), wl: G.w(a, b), wr: G.w(e, d) }; },
+    bus: function(){ var x = zuf(18, 45), a = zuf(2, 5), b = zuf(3, 15), c = a * x + b, G = MS_GL, Z = [G.zeile(G.lin(a, b), String(c))];
+      return { x: x, p: { a: a, b: b, c: c }, Z: G.loese(Z, a, b, 0, c), wl: G.w(a, b), wr: String(c) }; }
+  };
+  function textAufgabe(){
+    var ids = Object.keys(TXT), id = ids[Math.floor(Math.random() * ids.length)], r = TXT[id]();
+    r.p.x = r.x; return { stufe: 6, id: id, x: r.x, p: r.p, zeilen: r.Z, wl: r.wl, wr: r.wr };
+  }
+  function txF(s, p){ for(var k in p) s = s.split("{" + k + "}").join('<bdi dir="ltr">' + n(p[k]) + "</bdi>"); return s; }
+  function txT(A, i){ return txF(((GLT[lang].tx || GLT.de.tx)[A.id] || GLT.de.tx[A.id])[i], A.p); }
+
   // ---------- So geht’s ----------
   var BSP = [];
   function neueBeispiele(){ BSP = [1, 2, 3, 4, 5].map(function(s){ return MS_GL.neu(s); }); beispiele(); }
@@ -61,27 +88,36 @@
   // ---------- Üben ----------
   var stufe = 1, A = null, punkte = 0, anzahl = 0, serie = 0, beantwortet = false, zweiterV = false;
   function stufenKnoepfe(){
-    $("stufen").innerHTML = MS_GL.stufen().slice(1).concat([MS_GL.stufen()[0]]).map(function(s){
+    $("stufen").innerHTML = MS_GL.stufen().slice(1).concat([[6, MS_GL.t("s6")], MS_GL.stufen()[0]]).map(function(s){
       return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (s[0] === stufe ? "true" : "false") + '">' + s[1] + "</button>";
     }).join("");
     $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; stufenKnoepfe(); neueAufgabe(); }); });
   }
   function neueAufgabe(){
-    A = MS_GL.neu(stufe); beantwortet = false; zweiterV = false;
+    var st = stufe === 0 ? Math.floor(Math.random() * 6) + 1 : stufe;   // „Gemischt“ = Stufen 1–6
+    A = st === 6 ? textAufgabe() : MS_GL.neu(st); beantwortet = false; zweiterV = false;
     zeige();
     $("antwort").value = ""; try { $("antwort").focus({ preventScroll: true }); } catch(e){}
   }
   function zeige(){
     var z = A.zeilen[0];
-    $("gleichung").innerHTML = bdi(z.L + " = " + z.R);
-    $("auftrag").textContent = t("aufgabe");
+    if(A.stufe === 6){
+      $("gleichung").innerHTML = ""; $("gleichung").hidden = true;
+      $("auftrag").innerHTML = '<span class="text6">' + txT(A, 0) + '</span><br><span class="muted">' + t("tipp", { m: txT(A, 1) }) + "</span>";
+    } else {
+      $("gleichung").hidden = false;
+      $("gleichung").innerHTML = bdi(z.L + " = " + z.R);
+      $("auftrag").textContent = t("aufgabe");
+    }
+    $("textLinkU").hidden = A.stufe !== 6;
     $("meldung").textContent = ""; $("meldung").className = "meldung";
     $("loesung").hidden = true;
     $("waageBtn").href = waageURL(A);
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
   }
   function loesungZeigen(){
-    $("weg").innerHTML = wegHTML(A.zeilen);
+    $("weg").innerHTML = (A.stufe === 6 ? '<p class="zeile"><b>' + t("glAuf") + "</b> " + bdi(t("xIst", { m: "" })) + txT(A, 1) + "</p>" : "") + wegHTML(A.zeilen)
+      + (A.stufe === 6 ? '<p class="zeile antwort6"><b>' + t("antw") + "</b> " + txT(A, 2) + "</p>" : "");
     $("probe").innerHTML = probeHTML(A);
     $("loesung").hidden = false;
   }
@@ -135,6 +171,7 @@
     $("pruefen").textContent = t("pruefen"); $("weiter").textContent = t("weiter"); $("loesBtn").textContent = t("loes");
     $("waageBtn").textContent = t("waageLoes"); $("wegH").textContent = t("weg");
     $("antwort").placeholder = t("zahl");
+    $("textLinkU").textContent = t("textLink");
     if(!BSP.length) neueBeispiele(); else beispiele();
     stufenKnoepfe();
     if(A){ var war = beantwortet, msg = $("meldung").className; zeige(); if(war){ beantwortet = true; loesungZeigen(); $("meldung").className = msg; $("meldung").innerHTML = msg.indexOf("gut") >= 0 ? t("richtig") + " " + bdi("x = " + n(A.x)) : t("falsch", { l: bdi("x = " + n(A.x)) }); } }
@@ -142,9 +179,10 @@
   // Start: ?stufe=N → gleich „Üben“ mit dieser Stufe
   (function(){
     var m = /[?&]stufe=(\d)/.exec(location.search);
-    if(m && +m[1] >= 0 && +m[1] <= 5){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
+    if(m && +m[1] >= 0 && +m[1] <= 6){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
     else if(location.hash === "#ueben") setTimeout(function(){ zeigeTab("ueben"); }, 0);
   })();
+  window.MS_GL_TEST = { textAufgabe: textAufgabe, wert: wert };   // für automatische Prüfungen
   window.MS_LANG = { apply: function(l){ if(GLT[l]){ lang = l; alles(); } } };
   lang = window.MS_MATH_LANG && GLT[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de";
   alles();

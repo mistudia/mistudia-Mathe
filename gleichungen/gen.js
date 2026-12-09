@@ -12,16 +12,16 @@
 (function(){
   "use strict";
   var T = {
-    de: { ta: "Seiten tauschen", s0: "Gemischt", s1: "1 · Ein Schritt", s2: "2 · Zwei Schritte", s3: "3 · x auf beiden Seiten", s4: "4 · Klammern", s5: "5 · Brüche", kl: "Klammer auflösen" },
-    en: { ta: "swap sides", s0: "Mixed", s1: "1 · One step", s2: "2 · Two steps", s3: "3 · x on both sides", s4: "4 · Brackets", s5: "5 · Fractions", kl: "expand the brackets" },
-    es: { ta: "cambiar los lados", s0: "Mezcla", s1: "1 · Un paso", s2: "2 · Dos pasos", s3: "3 · x a ambos lados", s4: "4 · Paréntesis", s5: "5 · Fracciones", kl: "quitar paréntesis" },
-    zh: { ta: "交换两边", s0: "混合", s1: "1 · 一步", s2: "2 · 两步", s3: "3 · 两边都有 x", s4: "4 · 括号", s5: "5 · 分数", kl: "去括号" },
-    fr: { ta: "échanger les côtés", s0: "Mélangé", s1: "1 · Une étape", s2: "2 · Deux étapes", s3: "3 · x des deux côtés", s4: "4 · Parenthèses", s5: "5 · Fractions", kl: "développer" },
-    ru: { ta: "поменять стороны местами", s0: "Вперемешку", s1: "1 · Один шаг", s2: "2 · Два шага", s3: "3 · x с обеих сторон", s4: "4 · Скобки", s5: "5 · Дроби", kl: "раскрыть скобки" },
-    ar: { ta: "تبديل الطرفين", s0: "مختلطة", s1: "1 · خطوة واحدة", s2: "2 · خطوتان", s3: "3 · x في الطرفين", s4: "4 · أقواس", s5: "5 · كسور", kl: "فكّ الأقواس" },
-    ja: { ta: "左右を入れかえる", s0: "ミックス", s1: "1 · 1ステップ", s2: "2 · 2ステップ", s3: "3 · 両辺に x", s4: "4 · かっこ", s5: "5 · 分数", kl: "かっこをはずす" },
-    pt: { ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
-    it: { ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
+    de: { zf: "zusammenfassen", s6: "6 · Textaufgaben", ta: "Seiten tauschen", s0: "Gemischt", s1: "1 · Ein Schritt", s2: "2 · Zwei Schritte", s3: "3 · x auf beiden Seiten", s4: "4 · Klammern", s5: "5 · Brüche", kl: "Klammer auflösen" },
+    en: { zf: "combine like terms", s6: "6 · Word problems", ta: "swap sides", s0: "Mixed", s1: "1 · One step", s2: "2 · Two steps", s3: "3 · x on both sides", s4: "4 · Brackets", s5: "5 · Fractions", kl: "expand the brackets" },
+    es: { zf: "agrupar términos", s6: "6 · Problemas", ta: "cambiar los lados", s0: "Mezcla", s1: "1 · Un paso", s2: "2 · Dos pasos", s3: "3 · x a ambos lados", s4: "4 · Paréntesis", s5: "5 · Fracciones", kl: "quitar paréntesis" },
+    zh: { zf: "合并同类项", s6: "6 · 应用题", ta: "交换两边", s0: "混合", s1: "1 · 一步", s2: "2 · 两步", s3: "3 · 两边都有 x", s4: "4 · 括号", s5: "5 · 分数", kl: "去括号" },
+    fr: { zf: "réduire", s6: "6 · Problèmes", ta: "échanger les côtés", s0: "Mélangé", s1: "1 · Une étape", s2: "2 · Deux étapes", s3: "3 · x des deux côtés", s4: "4 · Parenthèses", s5: "5 · Fractions", kl: "développer" },
+    ru: { zf: "привести подобные", s6: "6 · Текстовые задачи", ta: "поменять стороны местами", s0: "Вперемешку", s1: "1 · Один шаг", s2: "2 · Два шага", s3: "3 · x с обеих сторон", s4: "4 · Скобки", s5: "5 · Дроби", kl: "раскрыть скобки" },
+    ar: { zf: "جمع الحدود المتشابهة", s6: "6 · مسائل كلامية", ta: "تبديل الطرفين", s0: "مختلطة", s1: "1 · خطوة واحدة", s2: "2 · خطوتان", s3: "3 · x في الطرفين", s4: "4 · أقواس", s5: "5 · كسور", kl: "فكّ الأقواس" },
+    ja: { zf: "同類項をまとめる", s6: "6 · 文章題", ta: "左右を入れかえる", s0: "ミックス", s1: "1 · 1ステップ", s2: "2 · 2ステップ", s3: "3 · 両辺に x", s4: "4 · かっこ", s5: "5 · 分数", kl: "かっこをはずす" },
+    pt: { zf: "juntar os termos semelhantes", s6: "6 · Problemas", ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
+    it: { zf: "sommare i termini simili", s6: "6 · Problemi", ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
   };
   function lang(){ return window.MS_MATH_LANG && T[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de"; }
   function t(k){ return T[lang()][k] || T.de[k] || k; }
@@ -145,6 +145,13 @@
     Z.push(z("x", n(x2)));
     return { x: x2, Z: Z, wl: "1/" + a + "(" + w(1, b2) + ")", wr: String(c2) };
   }
+  // a·x + b = c (letzte Zeile in Z) → x
+  function zweiSchritte(Z, a, b, c){
+    if(b !== 0){ Z[Z.length - 1].op = plusOp(b); Z.push(z(lin(a, 0), n(c) + (b >= 0 ? " " + M + " " + b : " + " + Math.abs(b)))); Z.push(z(lin(a, 0), n(c - b))); }
+    teilen(Z, a, c - b);
+  }
+  // Lösungsweg ab der letzten Zeile a·x + b = c·x + d (c = 0: nur rechts eine Zahl)
+  function loese(Z, a, b, c, d){ if(c === 0) zweiSchritte(Z, a, b, d); else beideSeiten(Z, a, b, c, d); return Z; }
   var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5];
   function neu(s){
     s = +s || 0; var st = s >= 1 && s <= 5 ? s : zuf(1, 5);
@@ -153,7 +160,9 @@
   }
   window.MS_GL = {
     neu: neu, t: t,
-    op: function(o){ return o === "#kl" ? t("kl") : o === "#tausch" ? "⇄ " + t("ta") : o; },
+    op: function(o){ return o === "#kl" ? t("kl") : o === "#zf" ? t("zf") : o === "#tausch" ? "⇄ " + t("ta") : o; },
+    // Bausteine für Textaufgaben (gleichungen/app.js, Stufe 6)
+    loese: loese, zeile: z, lin: lin, n: n, w: w,
     stufen: function(){ return [0, 1, 2, 3, 4, 5].map(function(i){ return [i, t("s" + i)]; }); },
     css: ".gl-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .1em}.gl-fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.gl-fr>span:last-child{padding:0 .2em}"
   };

@@ -396,6 +396,8 @@
     alles(true);
   }
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
+  // 09.12.2026: Reiter per Link öffnen (?tab=gleich, z. B. von „Gleichungen lösen“)
+  (function(){ var m = /[?&]tab=([a-z]+)/.exec(location.search); if(m && TABS.indexOf(m[1]) >= 0) setTimeout(function(){ zeigeTab(m[1]); }, 0); })();
   function alles(nurRechnen){
     if(!nurRechnen){
       document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";

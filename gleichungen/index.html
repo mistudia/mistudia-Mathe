@@ -88,6 +88,9 @@
   .probe { background: #f4f8ff; border-radius: 12px; padding: 8px 12px; margin: 8px auto; max-width: 560px; font-size: 18px; line-height: 1.6; }
   .probe b { color: var(--blue); }
   .bsp { border-top: 1px dashed #c9dcf2; padding-top: 6px; }
+  .text6 { font-size: 20px; line-height: 1.5; display: inline-block; background: #fef3c7; border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; }
+  .antwort6 { text-align: center; font-size: 19px; }
+  #textLinkU { color: var(--blue); font-weight: 700; }
   .links a { color: var(--blue); font-weight: 700; margin-inline-end: 16px; }
   .gl-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.15; margin: 0 .1em; }
   .gl-fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .2em; }
@@ -133,6 +136,7 @@
       <div class="gleichung" id="gleichung"></div>
       <div class="antwortzeile" dir="ltr"><span>x =</span><input class="zahl" id="antwort" inputmode="text" autocomplete="off" spellcheck="false"><button type="button" class="knopf" id="pruefen"></button></div>
       <p class="meldung" id="meldung"></p>
+      <p class="zeile" style="text-align:center"><a id="textLinkU" href="/terme/?tab=gleich" hidden></a></p>
       <div id="loesung" hidden>
         <h3 id="wegH"></h3>
         <div class="wegwrap" id="weg"></div>
@@ -147,9 +151,9 @@
   </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
-<script src="gen.js?v=20261209a"></script>
-<script src="texte.js?v=20261209a"></script>
-<script src="app.js?v=20261209a"></script>
+<script src="gen.js?v=20261209b"></script>
+<script src="texte.js?v=20261209b"></script>
+<script src="app.js?v=20261209b"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>
