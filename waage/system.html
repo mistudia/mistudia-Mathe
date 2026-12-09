@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>miStudia – Gleichungssysteme mit zwei Waagen</title>
+<meta name="description" content="Lineare Gleichungssysteme mit zwei Waagen veranschaulichen: Additions-, Einsetzungs- und Gleichsetzungsverfahren – Klasse 8–9. Kostenlos üben mit miStudia, in 10 Sprachen.">
+<link rel="canonical" href="https://math.mistudia.com/waage/system.html">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
+<link rel="stylesheet" href="/home-button.css">
+<!-- 09.12.2026 (Wunsch Markus): Gleichungssysteme mit zwei Waagen nebeneinander – Logik in system.js -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(#eef5ff,#dfefff);min-height:100vh;font-family:Arial,sans-serif;color:#1e293b;padding:24px}
+.app{max-width:1240px;margin:0 auto;background:#fff;border-radius:18px;padding:22px 26px;box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.kopf h1{color:#1565c0;font-size:30px}.kopf .sub{color:#4f5b6e;font-size:16px;margin-top:2px}
+#sysNacht{font:700 20px Arial,sans-serif;width:46px;height:46px;border-radius:50%;border:2px solid #b0b0b8;background:#fff;color:#1e293b;cursor:pointer}
+#sysIntro{background:#f4f8ff;border-left:5px solid #1565c0;border-radius:8px;padding:9px 13px;font-size:15.5px;line-height:1.45;margin:8px 0 14px}
+.eingabe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:12px}
+.eingabe label{display:flex;align-items:center;gap:6px;font-weight:800;font-size:18px}
+.eingabe input{width:220px;font-size:19px;padding:9px 10px;border:2px solid #b0b0b8;border-radius:10px;text-align:center;color:#1e293b;background:#fff}
+.knopf{font:700 15px Arial,sans-serif;padding:9px 15px;border-radius:11px;border:0;cursor:pointer;background:#1565c0;color:#fff}
+.knopf.hell{background:#e3eefc;color:#1565c0}.knopf.neu{background:#fef3c7;color:#7c2d12;border:2px solid #f59e0b}
+#zurW{color:#1565c0;font-weight:700;text-decoration:none;font-size:15px}
+.waagen{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.waage1{border:2px solid #90caf9;border-radius:16px;padding:10px 12px;background:#f8fbff}
+.glz{font-size:24px;font-weight:700;text-align:center;margin:4px 0 6px;color:#1565c0;min-height:34px}.glz .nr{color:#475569;margin-right:6px}
+.waage1 canvas{width:100%;height:auto;aspect-ratio:600/400;display:block;border-radius:12px;background:linear-gradient(#f5f9ff,#e3f0ff)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.ctl button{font:700 15px Arial,sans-serif;padding:7px 11px;border-radius:9px;border:2px solid transparent;cursor:pointer;color:#fff;min-width:44px}
+.b1p{background:#0ea5e9}.b1n{background:#e11d48}.bxp{background:#84cc16;color:#1a2e05!important}.bxn{background:#7c3aed}.byp{background:#22d3ee;color:#083344!important}.byn{background:#155e75}
+.bmd{background:#0f766e}.bor{background:#0891b2}.bts{background:#475569}
+.cmd{display:flex;gap:6px;justify-content:center;margin-top:8px}.cmdIn{width:150px;font-size:16px;padding:7px 9px;border:2px solid #b0b0b8;border-radius:9px;text-align:center;color:#1e293b;background:#fff}
+.mitte{margin:14px 0;border:2px solid #b0b0b8;border-radius:14px;padding:10px 14px;background:#fafafa}
+.mitte h3{font-size:16px;color:#334155;margin:4px 0 6px}
+.kombi,#verf2{display:flex;flex-wrap:wrap;gap:8px}
+.kombi button,#verf2 button{font:700 15px Arial,sans-serif;padding:8px 13px;border-radius:999px;border:2px solid #d97706;background:#fff;color:#7c2d12;cursor:pointer}
+.hinweis{color:#475569;font-size:14.5px}
+#sysOk{display:none;text-align:center;font:800 21px Arial,sans-serif;color:#15803d;background:#ecfdf3;border:2px solid #86efac;border-radius:14px;padding:9px 14px;margin:10px auto;max-width:640px}
+#sysOk.an{display:block}#sysOk.tipp{color:#92400e;background:#fffbeb;border-color:#f59e0b;font-size:17px}
+.unten{display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start}
+.aktionen{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.aktionen button{font:700 16px Arial,sans-serif;padding:10px 16px;border-radius:12px;border:0;cursor:pointer;color:#fff}
+#sysUndo{background:#db2777}#sysReset{background:#64748b}#sysLoes{background:#16a34a}#sysProbe{background:#2563eb}
+.histBox{background:#eef5ff;border:2px solid #90caf9;border-radius:14px;padding:10px 12px}
+#histT{font-weight:800;color:#1565c0;margin-bottom:6px}#hist{max-height:330px;overflow-y:auto}
+.hStep{background:#fff;border-left:4px solid #1565c0;border-radius:8px;padding:6px 9px;margin:6px 0;font-size:15px;line-height:1.5}
+#sysInfo{text-align:center;color:#15803d;font-weight:700;min-height:20px;margin-top:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 .1em}.frac .num{border-bottom:2px solid currentColor;padding:0 .15em}
+#sysModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20000;align-items:center;justify-content:center;overflow-y:auto}
+#sysModalIn{background:#fff;color:#1e293b;width:min(680px,92%);max-height:90vh;max-height:90dvh;overflow-y:auto;border-radius:16px;padding:26px;position:relative}
+#sysModalIn h2{color:#15803d;margin-bottom:8px}#sysModalIn h3{color:#0f766e;margin:14px 0 6px}#sysModalIn p{margin:6px 0;line-height:1.5}
+#sysModalIn .erg{font-size:24px;font-weight:800;text-align:center}
+table.weg{border-collapse:collapse;margin:0 auto;font-size:19px}table.weg td{padding:4px 6px;white-space:nowrap}table.weg td.l{text-align:right}table.weg td.o{color:#c2410c;font-weight:700;font-size:16px;padding-left:14px}
+#sysModalX{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:2px solid #b0b0b8;background:#fff;cursor:pointer;font-size:18px}
+@media (max-width:900px){.kopf{padding-left:52px}.kopf h1{font-size:24px}.waagen,.unten{grid-template-columns:1fr}.eingabe input{width:170px}body{padding:10px}.app{padding:14px}}
+body.night{background:linear-gradient(#0b1220,#111a2e);color:#e2e8f0}
+body.night .app{background:#0f172a}body.night .kopf h1{color:#9cc3ff}body.night .kopf .sub,body.night .hinweis{color:#cbd5e1}
+body.night #sysIntro{background:#16213a;color:#e2e8f0}body.night .eingabe input,body.night .cmdIn{background:#1e293b;color:#f1f5f9;border-color:#6b7080}
+body.night .waage1{background:#16213a;border-color:#6b7080}body.night .glz{color:#9cc3ff}body.night .glz .nr{color:#cbd5e1}
+body.night .waage1 canvas{background:linear-gradient(#16213a,#0f1a30)}body.night .mitte{background:#16213a;border-color:#6b7080}body.night .mitte h3{color:#cbd5e1}
+body.night .kombi button,body.night #verf2 button{background:#0f172a;color:#fdba74}body.night .histBox{background:#16213a;border-color:#6b7080}body.night #histT{color:#9cc3ff}
+body.night .hStep{background:#1e293b;color:#f1f5f9}body.night #sysOk{background:#12301f;color:#86efac;border-color:#15803d}body.night #sysOk.tipp{background:#1f1a0e;color:#fcd34d;border-color:#b45309}
+body.night #sysModalIn{background:#0f172a;color:#e2e8f0}body.night #sysModalIn h3{color:#5eead4}body.night table.weg td.o{color:#fdba74}body.night #sysModalX{background:#1e293b;color:#f1f5f9;border-color:#6b7080}
+body.night #sysNacht{background:#1e293b;color:#fcd34d;border-color:#6b7080}body.night #zurW{color:#9cc3ff}body.night #sysInfo{color:#86efac}
+body.night .knopf.hell{background:#1e3a5f;color:#e0f2fe}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="kopf">
+    <div><h1 id="sysTitel"></h1><div class="sub" id="sysSub"></div></div>
+    <div style="display:flex;gap:12px;align-items:center"><a id="zurW" href="/waage/"></a><button type="button" id="sysNacht">☾</button></div>
+  </div>
+  <p id="sysIntro"></p>
+  <div class="eingabe">
+    <label>I <input id="ein0" autocomplete="off" spellcheck="false"></label>
+    <label>II <input id="ein1" autocomplete="off" spellcheck="false"></label>
+    <button type="button" class="knopf" id="laden"></button>
+    <button type="button" class="knopf neu" id="sysNeu"></button>
+  </div>
+  <div id="sysOk" role="status"></div>
+  <div class="waagen">
+    <div class="waage1" data-i="0">
+      <div class="glz" id="gl0"></div>
+      <canvas id="cv0" width="600" height="400"></canvas>
+      <div class="ctl"><button class="b1p" data-k="+1">+1</button><button class="b1n" data-k="-1">−1</button><button class="bxp" data-k="+x">+x</button><button class="bxn" data-k="-x">−x</button><button class="byp" data-k="+y">+y</button><button class="byn" data-k="-y">−y</button><button class="bmd" data-k="·2">·2</button><button class="bmd" data-k="÷2">÷2</button><button class="bmd" data-k="·-1">·(−1)</button><button class="bor" data-k="ordnen"></button><button class="bts" data-k="tausch">⇄</button></div>
+      <div class="cmd"><input class="cmdIn" autocomplete="off"><button class="knopf" data-k="ok">OK</button></div>
+    </div>
+    <div class="waage1" data-i="1">
+      <div class="glz" id="gl1"></div>
+      <canvas id="cv1" width="600" height="400"></canvas>
+      <div class="ctl"><button class="b1p" data-k="+1">+1</button><button class="b1n" data-k="-1">−1</button><button class="bxp" data-k="+x">+x</button><button class="bxn" data-k="-x">−x</button><button class="byp" data-k="+y">+y</button><button class="byn" data-k="-y">−y</button><button class="bmd" data-k="·2">·2</button><button class="bmd" data-k="÷2">÷2</button><button class="bmd" data-k="·-1">·(−1)</button><button class="bor" data-k="ordnen"></button><button class="bts" data-k="tausch">⇄</button></div>
+      <div class="cmd"><input class="cmdIn" autocomplete="off"><button class="knopf" data-k="ok">OK</button></div>
+    </div>
+  </div>
+  <p id="sysInfo"></p>
+  <div class="mitte">
+    <h3 id="verbT"></h3>
+    <div class="kombi"><button data-kombi="0,1"></button><button data-kombi="0,-1"></button><button data-kombi="1,1"></button><button data-kombi="1,-1"></button></div>
+    <h3 id="verf2T" style="margin-top:12px"></h3>
+    <div id="verf2"></div>
+  </div>
+  <div class="unten">
+    <div class="aktionen"><button id="sysUndo"></button><button id="sysReset"></button><button id="sysLoes"></button><button id="sysProbe"></button></div>
+    <div class="histBox"><div id="histT"></div><div id="hist"></div></div>
+  </div>
+</div>
+<div id="sysModal"><div id="sysModalIn"></div></div>
+<script src="system.js?v=20261209c"></script>
+<script src="/jubel.js"></script>
+<script src="/home-button.js"></script>
+</body>
+</html>

@@ -315,7 +315,7 @@
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = "miStudia – " + t("titel"); $("titel").textContent = t("titel");
+    document.title = "miStudia – " + t("titel"); $("titel").textContent = t("titel"); $("zweiWaagen").textContent = t("zweiWaagen");
     document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = t("tab_" + b.dataset.tab); });
     $("rechnenBtn").textContent = t("rechnen");
     knoepfe(); felder(); rechne();

@@ -1396,6 +1396,12 @@ function sideToString(side){
 
 function redraw(){
 
+    waageLayout();
+    HIT = [];
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.translate(WL.off, 0);
+
     // exakte Brüche: alle Zahlen auf den genauen Bruch einrasten
     ["left", "right"].forEach(function(k){ var sd = equation[k]; sd.q = rat(sd.q || 0); sd.x = rat(sd.x); sd.c = rat(sd.c); });
 
@@ -1412,15 +1418,18 @@ function redraw(){
 
     drawSide(
         equation.left,
-        300,
+        WL.lx,
         tiltAngle
     );
 
     drawSide(
         equation.right,
-        900,
+        WL.rx,
         tiltAngle
     );
+
+    ctx.setTransform(1,0,0,1,0,0);
+    if(typeof zieheGeist === "function") zieheGeist();
 
 document.getElementById("equationView").innerHTML = `
     <div class="equationLine">
@@ -1571,19 +1580,16 @@ function drawBalance(angle){
 
     ctx.fillStyle = beamGradient;
 
-    roundRect(
-        230,
-        372,
-        740,
+    roundRect(WL.beamX, 372, WL.beamW,
         16,
         8
     );
 
     ctx.fill();
 
-    drawPlate(300);
+    drawPlate(WL.lx);
 
-    drawPlate(900);
+    drawPlate(WL.rx);
 
     // Drehpunkt (Nabe) obenauf, mit Glanzlicht
     ctx.beginPath();
@@ -1704,196 +1710,130 @@ function toFraction(value){
     return rounded.toString();
 }
 
+// ===================================
+// 🆕 09.12.2026: Aufbau der Waage je nach Breite (Handy: Teller enger zusammen, Zeichnung dadurch ca. 1,6× größer)
+// ===================================
+var WL = { lx:300, rx:900, beamX:230, beamW:740, budget:520, off:0, W:1200, H:560 };
+function waageLayout(){
+    var wrap = canvas.parentElement, breite = wrap ? wrap.clientWidth : 1200;
+    var schmal = breite > 0 && breite < 700;
+    var n = schmal ? { lx:400, rx:800, beamX:330, beamW:540, budget:300, off:-220, W:760, H:560 }
+                   : { lx:300, rx:900, beamX:230, beamW:740, budget:520, off:0, W:1200, H:560 };
+    if(canvas.width !== n.W){ canvas.width = n.W; canvas.height = n.H; canvas.style.aspectRatio = n.W + "/" + n.H; }
+    WL = n;
+}
+// Trefferliste für das Ziehen (Bildschirm-Koordinaten der Leinwand, schon gedreht)
+var HIT = [];
+function drehPunkt(x, y, angle){
+    var dx = x - 600, dy = y - 380, c = Math.cos(angle), s = Math.sin(angle);
+    return { x: 600 + dx * c - dy * s + WL.off, y: 380 + dx * s + dy * c };
+}
+function istNacht(){ return document.body.classList.contains("night"); }
+
 function drawSide(side,centerX,angle){
 
     angle = angle || 0;
 
     let items = [];
 
-    // 🆕 09.12.2026: x²-Klötze (größer, orange; negativ dunkelrot)
-    let qAbs = Math.abs(side.q || 0), qWhole = Math.floor(qAbs + 1e-9), qFrac = qAbs - qWhole;
-    for(let i = 0; i < qWhole; i++) items.push({ type:"q", label: side.q < 0 ? "-x²" : "x²", negative: side.q < 0 });
-    if(qFrac > 0.001) items.push({ type:"q", label: (side.q < 0 ? "-" : "") + toFraction(qFrac) + "x²", negative: side.q < 0 });
+    // x²-Klötze, x-Klötze, Zahlen – jeweils ganze Stücke und ein Bruchstück; amt = Wert des Stücks (mit Vorzeichen)
+    [["q", side.q || 0, "x²"], ["x", side.x, "x"], ["1", side.c, ""]].forEach(function(d){
+        let typ = d[0], v = d[1], abs = Math.abs(v), ganz = Math.floor(abs + 1e-9), rest = abs - ganz, neg = v < 0;
+        for(let i = 0; i < ganz; i++) items.push({ type:typ, label:(neg ? "-" : "") + (typ === "1" ? "1" : d[2]), negative:neg, amt:neg ? -1 : 1 });
+        if(rest > 0.001) items.push({ type:typ, label:(neg ? "-" : "") + toFraction(rest) + d[2], negative:neg, amt:neg ? -rest : rest });
+    });
 
-    // =========================
-    // X BOXEN
-    // =========================
-
-    let xAbs = Math.abs(side.x);
-
-    let xWhole = Math.floor(xAbs);
-
-    let xFraction = xAbs - xWhole;
-
-    // Ganze x
-    for(let i=0;i<xWhole;i++){
-
-        items.push({
-            type:"x",
-            label: side.x<0 ? "-x" : "x",
-            negative:side.x<0
-        });
-    }
-
-    // Bruch-x
-    if(xFraction > 0.001){
-
-        items.push({
-            type:"x",
-            label:(side.x<0 ? "-" : "") + toFraction(xFraction) + "x",
-            negative:side.x<0
-        });
-    }
-
-
-    // =========================
-    // ZAHLEN
-    // =========================
-
-    let cAbs = Math.abs(side.c);
-
-    let cWhole = Math.floor(cAbs);
-
-    let cFraction = cAbs - cWhole;
-
-    // Ganze Kugeln
-    for(let i=0;i<cWhole;i++){
-
-        items.push({
-            type:"1",
-            label: side.c<0 ? "-1" : "1",
-            negative:side.c<0
-        });
-    }
-
-    // Bruchkugel
-    if(cFraction > 0.001){
-
-        items.push({
-            type:"1",
-            label:(side.c<0 ? "-" : "") + toFraction(cFraction),
-            negative:side.c<0
-        });
-    }
-
-
-    // Schutz: mehr als 100 Elemente pro Seite würden das
-    // Zeichnen unbrauchbar/langsam machen -> begrenzen
+    // Schutz: höchstens 100 Stücke je Seite zeichnen
     const MAX_SCALE_ITEMS = 100;
     let overflow = 0;
+    if(items.length > MAX_SCALE_ITEMS){ overflow = items.length - MAX_SCALE_ITEMS; items = items.slice(0, MAX_SCALE_ITEMS); }
 
-    if(items.length > MAX_SCALE_ITEMS){
-        overflow = items.length - MAX_SCALE_ITEMS;
-        items = items.slice(0, MAX_SCALE_ITEMS);
-    }
+    // 🆕 Negative Stücke als Ballons, die nach oben ziehen; positive liegen auf dem Teller
+    let pos = items.filter(i => !i.negative), neg = items.filter(i => i.negative);
+    const widthBudget = WL.budget;
 
-    // =========================
-    // ZEICHNEN (dynamisches Raster,
-    // damit auch viele Elemente ~100
-    // noch auf die Waage passen)
-    // =========================
-
-    const widthBudget = 520;   // verfügbare Breite um centerX herum
-    const heightBudget = 260;  // verfügbare Höhe über dem Waagebalken
-    const baseRowY = 285;      // unterste Reihe, dicht über dem Teller
-
-    if(items.length > 0){
-
-        ctx.save();
-        ctx.translate(600,380);
-        ctx.rotate(angle);
-        ctx.translate(-600,-380);
-
-        let cols =
-            Math.max(
-                1,
-                Math.min(
-                    items.length,
-                    Math.round(
-                        Math.sqrt(items.length * widthBudget / heightBudget)
-                    )
-                )
-            );
-
-        let rows = Math.ceil(items.length / cols);
-
-        let spacingX = Math.min(70, widthBudget / cols);
-        let spacingY = Math.min(74, heightBudget / rows);
-
-        let itemSize =
-            Math.max(
-                16,
-                Math.min(spacingX, spacingY) * 0.74
-            );
-
-        items.forEach((item,index)=>{
-
-            let col = index % cols;
-            let row = Math.floor(index/cols);
-
-            let currentRowCount =
-                Math.min(
-                    cols,
-                    items.length - row * cols
-                );
-
-            let rowWidth =
-                (currentRowCount - 1) * spacingX;
-
-            let startX =
-                centerX - rowWidth / 2;
-
-            let x =
-                startX + col * spacingX;
-
-            let y =
-                baseRowY - row * spacingY;
-
-            if(item.type==="q"){
-
-                drawSquareX(x, y, item.label, item.negative, itemSize * 1.12);
-
-            }else if(item.type==="x"){
-
-                drawBox(
-                    x,
-                    y,
-                    item.label,
-                    item.negative,
-                    itemSize
-                );
-
-            }else{
-
-                drawBall(
-                    x,
-                    y,
-                    item.label,
-                    item.negative,
-                    itemSize*0.46
-                );
-            }
+    function raster(liste, baseY, hoehe){
+        if(!liste.length) return { pl:[], size:0 };
+        let cols = Math.max(1, Math.min(liste.length, Math.round(Math.sqrt(liste.length * widthBudget / hoehe))));
+        let rows = Math.ceil(liste.length / cols);
+        let cap = WL.W < 1000 ? 92 : 70, spacingX = Math.min(cap, widthBudget / cols), spacingY = Math.min(cap + 4, hoehe / rows);
+        let size = Math.max(16, Math.min(spacingX, spacingY) * 0.74);
+        let pl = liste.map(function(item, index){
+            let col = index % cols, row = Math.floor(index / cols);
+            let inRow = Math.min(cols, liste.length - row * cols);
+            return { x: centerX - (inRow - 1) * spacingX / 2 + col * spacingX, y: baseY - row * spacingY };
         });
-
-        ctx.restore();
+        return { pl: pl, size: size };
     }
+    let rp = raster(pos, 285, neg.length ? 120 : 260);
+    let rn = raster(neg, pos.length ? 128 : 228, pos.length ? 108 : 205);
+
+    ctx.save();
+    ctx.translate(600,380);
+    ctx.rotate(angle);
+    ctx.translate(-600,-380);
+
+    // Ballons zuerst (Schnüre laufen hinter den Klötzen zum Teller)
+    neg.forEach(function(item, i){
+        let p = rn.pl[i], s = rn.size;
+        drawBalloon(p.x, p.y, item.label, item.type, s);
+        let r = drehPunkt(p.x, p.y, angle); HIT.push({ side: centerX === WL.lx ? "left" : "right", item: item, x: r.x, y: r.y, r: s * 0.6 });
+    });
+    pos.forEach(function(item, i){
+        let p = rp.pl[i], s = rp.size;
+        if(item.type === "q") drawSquareX(p.x, p.y, item.label, false, s * 1.12);
+        else if(item.type === "x") drawBox(p.x, p.y, item.label, false, s);
+        else drawBall(p.x, p.y, item.label, false, s * 0.46);
+        let r = drehPunkt(p.x, p.y, angle); HIT.push({ side: centerX === WL.lx ? "left" : "right", item: item, x: r.x, y: r.y, r: s * 0.6 });
+    });
+    ctx.restore();
 
     if(overflow > 0){
-
         ctx.save();
-        ctx.fillStyle = "#1e293b";
+        ctx.fillStyle = istNacht() ? "#e2e8f0" : "#1e293b";
         ctx.font = "bold 14px Arial";
         ctx.textAlign = "center";
         ctx.translate(600,380);
         ctx.rotate(angle);
         ctx.translate(-600,-380);
-        ctx.fillText(
-            "(+" + overflow + " weitere)",
-            centerX,
-            305
-        );
+        ctx.fillText(msW("more", "(+{n} weitere)").replace("{n}", overflow), centerX, 305);
         ctx.restore();
     }
+}
+
+// 🆕 Ballon für negative Stücke: −1 rot, −x lila, −x² dunkelrot; Schnur bis zum Teller
+function drawBalloon(x, y, label, type, size){
+    let w = size * 0.5, h = size * 0.62;
+    let farbe = type === "x" ? "#7c3aed" : type === "q" ? "#9f1239" : "#e11d48";
+    let rand = type === "x" ? "#4c1d95" : type === "q" ? "#4c0519" : "#881337";
+    ctx.save();
+    // Schnur
+    ctx.beginPath();
+    ctx.moveTo(x, y + h);
+    ctx.bezierCurveTo(x - 6, y + h + 20, x + 6, y + h + 40, x, 318);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = istNacht() ? "#cbd5e1" : "#64748b";
+    ctx.stroke();
+    // Ballon
+    ctx.beginPath();
+    ctx.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+    ctx.fillStyle = farbe; ctx.fill();
+    ctx.lineWidth = Math.max(2, size * 0.07); ctx.strokeStyle = rand; ctx.stroke();
+    // Knoten
+    ctx.beginPath();
+    ctx.moveTo(x - 4, y + h + 5); ctx.lineTo(x + 4, y + h + 5); ctx.lineTo(x, y + h - 1); ctx.closePath();
+    ctx.fillStyle = rand; ctx.fill();
+    // Glanzlicht
+    ctx.beginPath();
+    ctx.ellipse(x - w * 0.35, y - h * 0.4, w * 0.18, h * 0.22, -0.5, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.45)"; ctx.fill();
+    if(size >= 15){
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold " + Math.max(11, Math.round(size * 0.4)) + "px Arial";
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(label.replace("-", "−"), x, y + 1);
+    }
+    ctx.restore();
 }
 
 // ===================================
@@ -2774,7 +2714,7 @@ function showSolution(){
 <script src="/funktionen/lexikon.js"></script>
 <script src="/funktionen/alltag-bilder.js"></script>
 <script src="/funktionen/alltag.js"></script>
-<script src="msm-i18n.js?v=20261209b"></script>
+<script src="msm-i18n.js?v=20261209d"></script>
 <script>
 // Alltags-Textaufgaben: Gleichung auf die Waage legen
 FA.einbauen("waage", document.querySelector(".top"), function(e){
@@ -2792,7 +2732,9 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 <!-- 09.12.2026 (Wunsch Markus): Verbindung mit „Gleichungen lösen“ – Gleichung per Link (?l=…&r=…), Knopf „Neue Aufgabe“
      mit Stufe (Generator /gleichungen/gen.js), Meldung „Geschafft!“ + Konfetti-Elefant, sobald x allein auf einer Seite steht. -->
 <script src="quadratisch.js?v=20261209c"></script>
-<script src="/gleichungen/gen.js?v=20261209g"></script>
+<script src="extras.js?v=20261209b"></script>
+<script src="/gleichungen/texte.js?v=20261209g"></script>
+<script src="/gleichungen/gen.js?v=20261209h"></script>
 <script src="/jubel.js"></script>
 <script>
 (function(){
@@ -2802,24 +2744,27 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
     ".glBar select{font:600 16px system-ui,sans-serif;padding:7px 10px;border:2px solid #b0b0b8;border-radius:10px;background:#fff;color:#1a2233;max-width:260px}" +
     ".glBar .glNeu{font:700 16px system-ui,sans-serif;padding:9px 16px;border-radius:12px;border:2px solid #f59e0b;background:#fef3c7;color:#7c2d12;cursor:pointer;width:auto;min-width:0;box-shadow:none}" +
     "#glSolved{display:none;margin:0 auto 14px;max-width:620px;text-align:center;font:800 22px system-ui,sans-serif;color:#15803d;background:#ecfdf3;border:2px solid #86efac;border-radius:14px;padding:10px 14px}" +
+    "#glText{max-width:760px;margin:0 auto 14px;border:2px solid #b0b0b8;border-radius:14px;background:#f8fafc;color:#1e293b;padding:10px 16px;font:17px/1.5 system-ui,sans-serif}#glText[hidden]{display:none}#glText p{margin:2px 0}#glText .glTextX{color:#0f766e;font-weight:700}" +
     "#glSolved.an{display:block}#glSolved a{display:inline-block;margin-top:6px;font-size:16px;color:#1565c0}" +
     (window.MS_GL ? MS_GL.css.replace(/\.gl-fr/g, "#glSolved .gl-fr") : "");
   document.head.appendChild(css);
   var P = new URLSearchParams(location.search), vonGl = P.get("von") === "gl", st = +(P.get("stufe") || 0);
   var top = document.querySelector(".top"), bar = document.createElement("div"); bar.className = "glBar";
   bar.innerHTML = '<a id="glBack" href="/gleichungen/?stufe=' + st + '"' + (vonGl ? "" : " hidden") + "></a>" +
-    '<select id="glStufe" aria-label=""></select><button type="button" class="glNeu" id="glNeu"></button>';
+    '<select id="glStufe" aria-label=""></select><button type="button" class="glNeu" id="glNeu"></button><a id="glSys" href="/waage/system.html"></a>';
   top.parentNode.insertBefore(bar, top.nextSibling);
   var ok = document.createElement("div"); ok.id = "glSolved"; ok.setAttribute("role", "status");
   bar.parentNode.insertBefore(ok, bar.nextSibling);
   function texte(){
     document.getElementById("glBack").textContent = msW("glBack", "← Zurück zu „Gleichungen lösen“");
     document.getElementById("glNeu").textContent = msW("glNeu", "🎲 Neue Aufgabe");
+    document.getElementById("glSys").textContent = msW("sysLink", "⚖ ⚖ Gleichungssysteme (zwei Waagen)");
     var sel = document.getElementById("glStufe"), w = sel.value || String(st);
     sel.setAttribute("aria-label", msW("glStufe", "Stufe"));
-    if(window.MS_GL) sel.innerHTML = MS_GL.stufen().slice(1).concat([[7, MS_GL.t("s7")], [8, MS_GL.t("s8")]], [MS_GL.stufen()[0]]).map(function(s){ return '<option value="' + s[0] + '">' + s[1] + "</option>"; }).join("");
+    if(window.MS_GL) sel.innerHTML = MS_GL.stufen().slice(1).concat([[6, MS_GL.t("s6")], [7, MS_GL.t("s7")], [8, MS_GL.t("s8")]], [MS_GL.stufen()[0]]).map(function(s){ return '<option value="' + s[0] + '">' + s[1] + "</option>"; }).join("");
     sel.value = w; if(!sel.value) sel.value = "1";
     if(ok.classList.contains("an")) zeigeOk();
+    if(letzteA) zeigeText(letzteA);
   }
   // Gleichung aus dem Link laden
   var L = P.get("l"), R = P.get("r");
@@ -2827,10 +2772,23 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
   document.getElementById("glNeu").addEventListener("click", function(){
     if(!window.MS_GL) return;
     var sw = +document.getElementById("glStufe").value;
-    var A = MS_GL.neu(sw);   // Stufe 8 quadratisch: gleicher Generator wie „Gleichungen lösen“
+    // Stufe 6 Textaufgaben / 8 quadratisch: gleiche Generatoren wie „Gleichungen lösen“
+    var A = sw === 6 && MS_GL.text6 ? MS_GL.text6() : MS_GL.neu(sw);
+    zeigeText(A);
     document.getElementById("leftEquationInput").value = A.wl; document.getElementById("rightEquationInput").value = A.wr;
     loadEquation(); window.scrollTo({ top: 0, behavior: "smooth" });
   });
+  // 🆕 09.12.2026: Textaufgabe (Stufe 6) über der Waage anzeigen
+  var tb = document.createElement("div"); tb.id = "glText"; tb.hidden = true; ok.parentNode.insertBefore(tb, ok);
+  var letzteA = null;
+  function zeigeText(A){
+    letzteA = A && A.stufe === 6 ? A : null;
+    if(!letzteA || !window.GLT){ tb.hidden = true; return; }
+    var l = window.MS_MATH_LANG && GLT[MS_MATH_LANG] ? MS_MATH_LANG : "de", tx = (GLT[l].tx || GLT.de.tx)[A.id] || GLT.de.tx[A.id];
+    var f = function(t){ for(var k in A.p) t = t.split("{" + k + "}").join('<bdi dir="ltr">' + String(A.p[k]).replace("-", "−") + "</bdi>"); return t; };
+    tb.innerHTML = "<p>" + f(tx[0]) + '</p><p class="glTextX">x = ' + f(tx[1]) + "</p>";
+    tb.hidden = false;
+  }
   // „Geschafft!“: x allein auf einer Seite, nach mindestens einem Schritt – einmal pro geladener Gleichung
   var gefeiert = null, wert = null;
   function zeigeOk(){

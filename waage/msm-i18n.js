@@ -98,6 +98,22 @@ var MSW_T = {
     ru:["Ход решения","привести подобные"], ar:["خطوات الحل","جمع الحدود المتشابهة"], ja:["解き方","同類項をまとめる"], pt:["Resolução passo a passo","juntar os termos semelhantes"], it:["Passaggi della soluzione","sommare i termini simili"] };
   Object.keys(W).forEach(function(l){ if(MSW_T[l]){ MSW_T[l].wegT = W[l][0]; MSW_T[l].wegZf = W[l][1]; } });
 })();
+// 09.12.2026: Ballons/Ziehen/Nachtmodus/Textaufgaben
+(function(){
+  var W = {
+    en: ["(+{n} more)", "Done on both sides: {t}", "Let go: take it away on both sides", "Keep dragging …", "Night mode on/off", "Word problem – this is the equation:"],
+    es: ["(+{n} más)", "Hecho en ambos lados: {t}", "Suelta: quitar en ambos lados", "Sigue arrastrando …", "Modo noche sí/no", "Problema – esta es la ecuación:"],
+    zh: ["（还有 {n} 个）", "两边同时计算：{t}", "松开：两边同时拿走", "继续拖动……", "夜间模式开/关", "应用题——方程是："],
+    fr: ["(+{n} autres)", "Fait des deux côtés : {t}", "Lâche : enlever des deux côtés", "Continue à tirer …", "Mode nuit oui/non", "Problème – voici l’équation :"],
+    ru: ["(ещё {n})", "Сделано с обеих сторон: {t}", "Отпусти: убрать с обеих сторон", "Тяни дальше …", "Ночной режим вкл./выкл.", "Текстовая задача – вот уравнение:"],
+    ar: ["(+{n} أخرى)", "تم على الطرفين: {t}", "اترك: أزل من الطرفين", "اسحب أكثر …", "الوضع الليلي تشغيل/إيقاف", "مسألة – هذه هي المعادلة:"],
+    ja: ["（ほか {n} 個）", "両辺で計算しました：{t}", "はなす：両辺から取りのぞく", "もっと引っぱって …", "夜モード オン/オフ", "文章題 – 方程式はこれ："],
+    pt: ["(+{n} mais)", "Feito dos dois lados: {t}", "Larga: tirar dos dois lados", "Continua a arrastar …", "Modo noturno sim/não", "Problema – esta é a equação:"],
+    it: ["(+{n} altri)", "Fatto su entrambi i lati: {t}", "Lascia: togli da entrambi i lati", "Continua a trascinare …", "Modalità notte sì/no", "Problema – questa è l’equazione:"]
+  };
+  var SL = {"en": "⚖ ⚖ Systems of equations (two balances)", "es": "⚖ ⚖ Sistemas de ecuaciones (dos balanzas)", "zh": "⚖ ⚖ 方程组（两架天平）", "fr": "⚖ ⚖ Systèmes d’équations (deux balances)", "ru": "⚖ ⚖ Системы уравнений (двое весов)", "ar": "⚖ ⚖ أنظمة المعادلات (ميزانان)", "ja": "⚖ ⚖ 連立方程式（2 つの天びん）", "pt": "⚖ ⚖ Sistemas de equações (duas balanças)", "it": "⚖ ⚖ Sistemi di equazioni (due bilance)"};
+  Object.keys(W).forEach(function(l){ var t = MSW_T[l]; if(!t) return; t.more = W[l][0]; t.sysLink = SL[l]; t.dragDone = W[l][1]; t.dragLos = W[l][2]; t.dragHint = W[l][3]; t.nacht = W[l][4]; t.textAuf = W[l][5]; });
+})();
 function msW(key, de){
   var t = MSW_T[window.MS_MATH_LANG];
   return (t && t[key]) || de;

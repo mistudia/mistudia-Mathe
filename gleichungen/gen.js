@@ -290,3 +290,29 @@
     css: ".gl-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .1em}.gl-fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.gl-fr>span:last-child{padding:0 .2em}.gl-wz{display:inline-block;position:relative;vertical-align:middle;white-space:nowrap;padding-left:.6em;margin-left:.05em}.gl-wz>svg{position:absolute;left:0;top:0;width:.64em;height:100%;overflow:visible}.gl-wz>span{display:inline-block;border-top:1.5px solid currentColor;padding:.08em .15em 0;line-height:1.2}"
   };
 })();
+// ---------- Stufe 6: Textaufgaben (aus gleichungen/app.js hierher verschoben, 09.12.2026 – auch für die Mathe-Waage) ----------
+// Texte: gleichungen/texte.js → GLT[lang].tx[id] = [Aufgabe, Bedeutung von x, Antwortsatz]
+(function(){
+  function zuf(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+  var TXT = {
+    zahl: function(){ var x = zuf(2, 20), a = zuf(2, 9), b = zuf(1, 30), c = a * x + b, G = window.MS_GL, Z = [G.zeile(G.lin(a, b), String(c))];
+      return { x: x, p: { a: a, b: b, c: c }, Z: G.loese(Z, a, b, 0, c), wl: G.w(a, b), wr: String(c) }; },
+    sticker: function(){ var x = zuf(2, 15), a = zuf(2, 8), b = zuf(3, 30), c = a * x + b, G = window.MS_GL, Z = [G.zeile(G.lin(a, b), String(c))];
+      return { x: x, p: { a: a, b: b, c: c }, Z: G.loese(Z, a, b, 0, c), wl: G.w(a, b), wr: String(c) }; },
+    alter: function(){ var x = zuf(5, 20), a = zuf(2, 9), c = 2 * x + a, G = window.MS_GL, Z = [G.zeile("x + (x + " + a + ")", String(c), "#zf"), G.zeile(G.lin(2, a), String(c))];
+      return { x: x, p: { a: a, c: c, y: x + a }, Z: G.loese(Z, 2, a, 0, c), wl: "x+(x+" + a + ")", wr: String(c) }; },
+    rechteck: function(){ var x = zuf(2, 15), a = zuf(1, 8), c = 4 * x + 2 * a, G = window.MS_GL, Z = [G.zeile("2(x + x + " + a + ")", String(c), "#zf"), G.zeile("2(" + G.lin(2, a) + ")", String(c), "#kl"), G.zeile(G.lin(4, 2 * a), String(c))];
+      return { x: x, p: { a: a, c: c, y: x + a }, Z: G.loese(Z, 4, 2 * a, 0, c), wl: "2(2x+" + a + ")", wr: String(c) }; },
+    folge: function(){ var x = zuf(3, 40), c = 3 * x + 3, G = window.MS_GL, Z = [G.zeile("x + (x + 1) + (x + 2)", String(c), "#zf"), G.zeile(G.lin(3, 3), String(c))];
+      return { x: x, p: { c: c, x1: x + 1, x2: x + 2 }, Z: G.loese(Z, 3, 3, 0, c), wl: "x+(x+1)+(x+2)", wr: String(c) }; },
+    murmel: function(){ var x = zuf(2, 12), e = zuf(1, 5), a = e + zuf(1, 5), b = zuf(2, 20), d = b + (a - e) * x, G = window.MS_GL, Z = [G.zeile(G.lin(a, b), G.lin(e, d))];
+      return { x: x, p: { a: a, b: b, d: d, e: e, y: a * x + b }, Z: G.loese(Z, a, b, e, d), wl: G.w(a, b), wr: G.w(e, d) }; },
+    bus: function(){ var x = zuf(18, 45), a = zuf(2, 5), b = zuf(3, 15), c = a * x + b, G = window.MS_GL, Z = [G.zeile(G.lin(a, b), String(c))];
+      return { x: x, p: { a: a, b: b, c: c }, Z: G.loese(Z, a, b, 0, c), wl: G.w(a, b), wr: String(c) }; }
+  };
+  window.MS_GL.text6 = function(){
+    var ids = Object.keys(TXT), id = ids[Math.floor(Math.random() * ids.length)], r = TXT[id]();
+    r.p.x = r.x; return { stufe: 6, id: id, x: r.x, p: r.p, zeilen: r.Z, wl: r.wl, wr: r.wr };
+  };
+})();
+
