@@ -60,6 +60,7 @@
     return '<p class="zeile"><b>' + T("weg") + "</b> " + L[0] + '</p><ol class="lauf" style="list-style:none;padding-inline-start:8px">' + L.slice(1).map(li).join("") + "</ol>" +
       (tr.length ? "<p><b>" + T("tricks") + '</b></p><ul class="trick">' + tr.map(li).join("") + "</ul>" : "");
   }
+  window.EE_WEG = function(a, b){ return weg(a, b); };   // 09.12.2026: Rechenweg auch für den Reiter „Üben“ (tabs.js)
   function bau(){
     var h = "<h2>" + T("titel") + "</h2><p>" + T("intro") + '</p><div class="ee-tw"><table><thead><tr><th>·</th>';
     for(var c = 1; c <= 10; c++) h += "<th>" + c + "</th>";

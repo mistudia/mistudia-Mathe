@@ -11,16 +11,16 @@
 (function(){
   if(window.MS_BEREICHSLINK || window.MS_EMBED) return; window.MS_BEREICHSLINK = true;
   var TX = {
-    de: ["Link zu dieser Stelle kopieren", "Link kopiert ✓", "Link zu dieser Stelle:"],
-    en: ["Copy link to this section", "Link copied ✓", "Link to this section:"],
-    es: ["Copiar enlace a esta sección", "Enlace copiado ✓", "Enlace a esta sección:"],
-    zh: ["复制此处的链接", "链接已复制 ✓", "此处的链接："],
-    fr: ["Copier le lien vers cette partie", "Lien copié ✓", "Lien vers cette partie :"],
-    ru: ["Скопировать ссылку на этот раздел", "Ссылка скопирована ✓", "Ссылка на этот раздел:"],
-    ar: ["نسخ رابط هذا القسم", "تم نسخ الرابط ✓", "رابط هذا القسم:"],
-    ja: ["この場所へのリンクをコピー", "リンクをコピーしました ✓", "この場所へのリンク："],
-    pt: ["Copiar link para esta parte", "Link copiado ✓", "Link para esta parte:"],
-    it: ["Copia il link a questo punto", "Link copiato ✓", "Link a questo punto:"]
+    de: ["Link zu dieser Stelle kopieren", "Link kopiert ✓", "Link zu dieser Stelle:", "Tipp: Mit diesem Knopf kopierst du einen Link genau zu dieser Stelle – zum Teilen oder für Hausaufgaben."],
+    en: ["Copy link to this section", "Link copied ✓", "Link to this section:", "Tip: this button copies a link to exactly this spot – for sharing or homework."],
+    es: ["Copiar enlace a esta sección", "Enlace copiado ✓", "Enlace a esta sección:", "Consejo: este botón copia un enlace justo a este lugar, para compartir o para deberes."],
+    zh: ["复制此处的链接", "链接已复制 ✓", "此处的链接：", "提示：用这个按钮可以复制直达此处的链接——方便分享或布置作业。"],
+    fr: ["Copier le lien vers cette partie", "Lien copié ✓", "Lien vers cette partie :", "Astuce : ce bouton copie un lien vers cet endroit précis – pour partager ou pour les devoirs."],
+    ru: ["Скопировать ссылку на этот раздел", "Ссылка скопирована ✓", "Ссылка на этот раздел:", "Совет: эта кнопка копирует ссылку прямо на это место – чтобы поделиться или задать домашнее задание."],
+    ar: ["نسخ رابط هذا القسم", "تم نسخ الرابط ✓", "رابط هذا القسم:", "نصيحة: هذا الزر ينسخ رابطًا إلى هذا المكان بالضبط – للمشاركة أو للواجبات."],
+    ja: ["この場所へのリンクをコピー", "リンクをコピーしました ✓", "この場所へのリンク：", "ヒント：このボタンで、ちょうどこの場所へのリンクをコピーできます。共有や宿題に。"],
+    pt: ["Copiar link para esta parte", "Link copiado ✓", "Link para esta parte:", "Dica: este botão copia um link exatamente para este lugar – para compartilhar ou para a lição de casa."],
+    it: ["Copia il link a questo punto", "Link copiato ✓", "Link a questo punto:", "Suggerimento: questo pulsante copia un link proprio a questo punto – da condividere o per i compiti."]
   };
   function sprache(){ var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
   function aus(){ return document.body && document.body.hasAttribute("data-nolink"); }
@@ -107,7 +107,8 @@
     ".ms-bl-btn:hover{background:#e8f1ff}.ms-bl-btn svg{width:17px;height:17px}" +
     ".ms-bl-solo{position:fixed;right:6px;bottom:12px;z-index:2147482900;width:36px;height:36px;box-shadow:0 2px 8px rgba(0,0,0,.18)}" +
     ".ms-bl-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483200;background:#1a2233;color:#fff;font:700 15px system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}" +
-    "@media print{.ms-bl-btn{display:none!important}}";
+    ".ms-bl-tipp{position:fixed;z-index:2147483100;max-width:min(260px,70vw);background:#1a2233;color:#fff;font:600 14px/1.4 system-ui,sans-serif;padding:9px 12px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.3)}" +
+    "@media print{.ms-bl-btn,.ms-bl-tipp{display:none!important}}";
   document.head.appendChild(css);
   var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>';
   function knopf(){
@@ -117,6 +118,20 @@
     b.addEventListener("click", kopieren);
     var leiste = document.querySelector(".ms-zl");
     if(leiste) leiste.appendChild(b); else { b.classList.add("ms-bl-solo"); document.body.appendChild(b); }
+    tippEinmal(b);
+  }
+  // 09.12.2026 (Frage Markus: wie finden Nutzer die direkten Links?): beim ersten Besuch einer Kachel einmal kurz erklären
+  function tippEinmal(b){
+    try { if(localStorage.getItem("msBlTipp") || location.pathname === "/") return; localStorage.setItem("msBlTipp", "1"); } catch(e){ return; }
+    setTimeout(function(){
+      if(!b.isConnected) return;
+      var r = b.getBoundingClientRect(); if(!r.width) return;
+      var d = document.createElement("div"); d.className = "ms-bl-tipp"; d.setAttribute("role", "status"); d.textContent = TX[sprache()][3];
+      d.style.top = Math.max(8, r.top + r.height / 2 - 30) + "px"; d.style.right = (window.innerWidth - r.left + 10) + "px";
+      document.body.appendChild(d);
+      var weg = function(){ d.remove(); document.removeEventListener("click", weg, true); };
+      setTimeout(weg, 7000); document.addEventListener("click", weg, true);
+    }, 1500);
   }
   // Zoom-Leiste wird ggf. erst etwas später gebaut
   function warte(n){ if(document.querySelector(".ms-zl") || n <= 0) knopf(); else setTimeout(function(){ warte(n - 1); }, 100); }

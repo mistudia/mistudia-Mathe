@@ -24,11 +24,15 @@
   function T(k, v){ var s = TX[L()][k] || TX.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var GROSS = !!window.MS_GROSS;
+  // 09.12.2026 (Wunsch Markus): großes und kleines Einmaleins gleich – Reihenwahl auch beim großen (11–20), Jagd auch dort
+  var R0 = GROSS ? 11 : 1, RKEY = GROSS ? "msGERows" : "msEERows";
+  // Jagd: beim großen Einmaleins läuft die Diplom-Ansicht eingebettet – die Jagd öffnet dann auf der großen Seite (parent)
+  function HW(){ if(!GROSS) return window; try { if(window.parent !== window && typeof window.parent.malHuntOpen === "function") return window.parent; } catch(e){} return {}; }
   var sel = null;   // null = alle Reihen (Diplom), sonst z. B. [3, 7]
-  try { var r = JSON.parse(localStorage.getItem("msEERows") || "null"); if(Array.isArray(r) && r.length && r.length < 10) sel = r.map(Number).filter(function(x){ return x >= 1 && x <= 10; }); } catch(e){}
+  try { var r = JSON.parse(localStorage.getItem(RKEY) || "null"); if(Array.isArray(r) && r.length && r.length < 10) sel = r.map(Number).filter(function(x){ return x >= R0 && x <= R0 + 9; }); } catch(e){}
   if(sel && !sel.length) sel = null;
   window.EE_ROWS = function(){ return GROSS ? null : sel; };
-  function rowsOk(){ return !GROSS && (aktivModus === "mal" || aktivModus === "geteilt"); }
+  function rowsOk(){ return aktivModus === "mal" || aktivModus === "geteilt"; }
   function practice(){ return rowsOk() && !!sel; }
 
   var offen = true;   // Startseite sichtbar → keine Uhr
@@ -45,7 +49,7 @@
     origNeu.apply(this, arguments);
     if(practice()){
       var A = [];
-      sel.forEach(function(a){ for(var b = 1; b <= 10; b++){
+      sel.forEach(function(a){ for(var b = GROSS ? 2 : 1; b <= 10; b++){
         if(aktivModus === "geteilt") A.push({ typ: "geteilt", x: a * b, y: a, ergebnis: b });
         else if(Math.random() < 0.5) A.push({ typ: "mal", x: a, y: b, ergebnis: a * b });
         else A.push({ typ: "mal", x: b, y: a, ergebnis: a * b });
@@ -86,16 +90,17 @@
   }
   function render(){
     if(!box) return;
-    var hunt = !GROSS && typeof window.malHuntOpen === "function";
+    var H = HW(), hunt = typeof H.malHuntOpen === "function";
+    if(!hunt && GROSS && !render.warte){ render.warte = 1; [400, 1200, 2500].forEach(function(ms){ setTimeout(function(){ if(offen && typeof HW().malHuntOpen === "function" && !document.querySelector(".ee-hunt")) render(); }, ms); }); }
     var rowsHtml = "";
     if(rowsOk()){
       rowsHtml = '<div class="ee-rows"><div class="ee-rows-h">' + esc(T("rows")) + '</div><div class="ee-chips" role="group">' +
         '<button type="button" class="ee-chip' + (!sel ? " on" : "") + '" data-r="all" aria-pressed="' + !sel + '">' + esc(T("all")) + "</button>";
-      for(var i = 1; i <= 10; i++){ var on = !sel || sel.indexOf(i) >= 0; rowsHtml += '<button type="button" class="ee-chip ee-n' + (on && sel ? " on" : "") + (!sel && i >= 2 ? " soft" : "") + '" data-r="' + i + '" aria-pressed="' + !!(sel && on) + '">' + i + "</button>"; }
+      for(var i = R0; i <= R0 + 9; i++){ var on = !sel || sel.indexOf(i) >= 0; rowsHtml += '<button type="button" class="ee-chip ee-n' + (on && sel ? " on" : "") + (!sel && i >= 2 ? " soft" : "") + '" data-r="' + i + '" aria-pressed="' + !!(sel && on) + '">' + i + "</button>"; }
       rowsHtml += "</div>" + (sel ? '<p class="ee-hint">' + esc(T("rowsHint")) + "</p>" : "") + "</div>";
     }
     var bz = bestzeit();
-    var info = hunt ? window.malHuntInfo() : null;
+    var info = hunt ? H.malHuntInfo() : null;
     box.innerHTML = '<h2 class="ee-h">' + esc(T("h")) + "</h2>" + rowsHtml + '<div class="ee-opt" id="eeOptHost"></div>' +
       '<div class="ee-cards">' +
         '<div class="ee-card"><h3>' + esc(practice() ? T("prac") : T("dip")) + '</h3><p id="eeDipSub"></p>' +
@@ -111,7 +116,7 @@
     var z2 = document.querySelector(".ee2"), host = box.querySelector("#eeOptHost"); if(z2 && host) host.appendChild(z2);
     box.querySelectorAll("[data-r]").forEach(function(b){ b.addEventListener("click", function(){ wahl(b.dataset.r); }); });
     box.querySelector('[data-a="test"]').addEventListener("click", starteTest);
-    var hb = box.querySelector('[data-a="hunt"]'); if(hb) hb.addEventListener("click", function(){ window.malHuntOpen(); });
+    var hb = box.querySelector('[data-a="hunt"]'); if(hb) hb.addEventListener("click", function(){ HW().malHuntOpen(); });
     if(hunt) ladeTop(info);
     var bb = document.getElementById("eeBackBtn"); if(bb) bb.textContent = "← " + T("back");
   }
@@ -120,6 +125,9 @@
     var put = function(h){ if(document.getElementById("eeTop") === ol) ol.innerHTML = h; };
     var r; try { r = info.top(); } catch(e){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); return; }
     Promise.resolve(r).then(function(list){
+      // 09.12.2026 (Rückmeldung Markus: Bestenliste anfangs nicht zu sehen): konto.js lädt erst nach der Startseite –
+      // dann kam sofort „bitte anmelden“. Jetzt bis zu 6 s auf das Konto-Modul warten und die Liste dann laden.
+      if(list === "login" && !HW().MS_KONTO && (ladeTop.n = (ladeTop.n || 0) + 1) <= 12){ setTimeout(function(){ if(document.getElementById("eeTop") === ol) ladeTop(info); }, 500); return; }
       if(list === "login" || !list){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); return; }
       if(!list.length){ put('<li class="ee-top-x">' + esc(T("topEmpty")) + "</li>"); return; }
       put(list.slice(0, 5).map(function(x, i){ return '<li class="' + (x.me ? "me" : "") + '"><span>' + (x.rank || i + 1) + ".</span><span class=\"n\">" + esc(x.name) + (x.me ? " (" + esc(T("you")) + ")" : "") + "</span><b>" + esc(x.score) + "</b></li>"; }).join(""));
@@ -133,7 +141,7 @@
       cur.sort(function(a, b){ return a - b; });
       sel = (cur.length === 0 || cur.length === 10) ? null : cur;
     }
-    try { localStorage.setItem("msEERows", JSON.stringify(sel || [])); } catch(e){}
+    try { localStorage.setItem(RKEY, JSON.stringify(sel || [])); } catch(e){}
     neueAufgaben();   // Anleitung/Zeit passend neu (Uhr bleibt aus, solange die Startseite offen ist)
     render();
   }
@@ -154,6 +162,7 @@
   sprache = function(){ var r = origSprache.apply(this, arguments); if(offen) setTimeout(render, 0); var bb = document.getElementById("eeBackBtn"); if(bb) bb.textContent = "← " + T("back"); return r; };
   // Jagd geschlossen → Rekord/Bestenliste neu
   document.addEventListener("click", function(e){ if(offen && e.target && e.target.closest && e.target.closest(".mh-x, [data-a=\"close\"]")) setTimeout(render, 300); }, true);
+  try { if(GROSS && window.parent !== window) window.parent.document.addEventListener("click", function(e){ if(offen && e.target && e.target.closest && e.target.closest(".mh-x, [data-a=\"close\"]")) setTimeout(render, 300); }, true); } catch(e){}
 
   var css = document.createElement("style");
   css.textContent =

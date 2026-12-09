@@ -89,7 +89,13 @@
   svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
   .titel-info { text-align: center; margin: -6px 0 8px; font-size: 14px; color: #4f5b6e; }
   .titel-info .b-wort { margin: 0 8px; }
-  .live { text-align: center; font-size: 22px; margin: 6px 0 2px; }
+  .live { text-align: center; font-size: 22px; margin: 6px 0 2px; min-height: 2.6em; line-height: 1.25; }
+  /* 09.12.2026 (Rückmeldung Markus): beim Verschieben von c wechselt der Bruch (π/12, π/6, 11π/12 …) seine Breite – die Zeile brach
+     dann um, alles darunter sprang hoch/runter und der Regler unter dem Finger flackerte. Feste Breiten für die wechselnden Werte. */
+  .live .ka, .live .kb, .live .kc, .live .kd { display: inline-block; text-align: center; }
+  .live .kc { min-width: 3.6em; } .live .ka, .live .kb, .live .kd { min-width: 1.9em; }
+  .regel output { font-variant-numeric: tabular-nums; }
+  .regel.c output { min-width: 4.6em; }
   .skala { display: flex; gap: 6px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 6px 0 2px; font-size: 14px; color: #4f5b6e; }
   .skala button { font: 700 15px system-ui, sans-serif; padding: 6px 14px; border-radius: 999px; border: 2px solid var(--blue); background: #ffffff; color: var(--blue); cursor: pointer; }
   .skala button[aria-pressed="true"] { background: var(--blue); color: #ffffff; }

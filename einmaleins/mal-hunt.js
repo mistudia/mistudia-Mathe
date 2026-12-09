@@ -21,6 +21,22 @@
     pt: { play: "Jogar caça à matriz", sub: "A tabuada como jogo: pontos, corações, contagem regressiva – você é rápido?", title: "Tabuada", lab: "Tabuada 1–10", name: "1 × 1 a 10 × 10" },
     it: { play: "Gioca alla caccia alla matrice", sub: "Le tabelline come gioco: punti, cuori, conto alla rovescia – quanto sei veloce?", title: "Tabelline", lab: "Tabelline 1–10", name: "da 1 × 1 a 10 × 10" }
   };
+  // 09.12.2026 (Wunsch Markus): dieselbe Jagd fürs große Einmaleins (/grosses-einmaleins/, Seite setzt window.MS_GE_PAGE) –
+  // Reihen 11–20 mal 1–10, Reihenwahl aus localStorage „msGERows“ (Startseite im Diplom-Reiter), eigene Bestenliste (Variante „g…“)
+  var GR = !!window.MS_GE_PAGE;
+  var MTG = {
+    de: { title: "Großes Einmaleins", lab: "Großes Einmaleins 11–20", name: "11 × 1 bis 20 × 10" },
+    en: { title: "Big times tables", lab: "Big times tables 11–20", name: "11 × 1 to 20 × 10" },
+    es: { title: "Tablas grandes", lab: "Tablas grandes 11–20", name: "11 × 1 a 20 × 10" },
+    zh: { title: "大乘法表", lab: "大乘法表 11–20", name: "11 × 1 到 20 × 10" },
+    fr: { title: "Grandes tables", lab: "Grandes tables 11–20", name: "11 × 1 à 20 × 10" },
+    ru: { title: "Большая таблица умножения", lab: "Большая таблица 11–20", name: "от 11 × 1 до 20 × 10" },
+    ar: { title: "جدول الضرب الكبير", lab: "جدول الضرب الكبير 11–20", name: "من 11 × 1 إلى 20 × 10" },
+    ja: { title: "大きなかけ算", lab: "大きなかけ算 11–20", name: "11 × 1 〜 20 × 10" },
+    pt: { title: "Tabuada grande", lab: "Tabuada grande 11–20", name: "11 × 1 a 20 × 10" },
+    it: { title: "Tabelline grandi", lab: "Tabelline grandi 11–20", name: "da 11 × 1 a 20 × 10" }
+  };
+  if(GR) Object.keys(MT).forEach(function(l){ Object.assign(MT[l], MTG[l] || MTG.en); });
   var LS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
   function ui(){ var l = "de"; try { l = (typeof aktivSprache !== "undefined" && aktivSprache) || localStorage.getItem("msMathLang") || document.documentElement.lang || "de"; } catch(e){} l = String(l).slice(0, 2); return LS.indexOf(l) >= 0 ? l : "de"; }
   // 🆕 01.12.2026: Aufgabe vorlesen („7 mal 8“), nach der Antwort das Ergebnis („56“) – in der Menüsprache
@@ -55,10 +71,14 @@
     } };
   }
   // 03.12.2026: Reihen-Auswahl + doppelte Antwortzeit (gesetzt von einmaleins/start.js)
-  function selRows(){ var r = null; try { r = window.EE_ROWS ? window.EE_ROWS() : null; } catch(e){} return (r && r.length) ? r.slice().sort(function(a, b){ return a - b; }) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; }
+  function selRows(){
+    if(GR){ var g = null; try { g = JSON.parse(localStorage.getItem("msGERows") || "null"); } catch(e){}
+      g = Array.isArray(g) ? g.map(Number).filter(function(x){ return x >= 11 && x <= 20; }) : [];
+      return g.length && g.length < 10 ? g.sort(function(a, b){ return a - b; }) : [11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; }
+    var r = null; try { r = window.EE_ROWS ? window.EE_ROWS() : null; } catch(e){} return (r && r.length) ? r.slice().sort(function(a, b){ return a - b; }) : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; }
   function doppelt(){ try { return localStorage.getItem("msEEDoppelt") === "1"; } catch(e){ return false; } }
   function variant(){
-    var sel = selRows(), all = sel.length === 10, key = all ? "1-10" : "r" + sel.join("."), lab = all ? mt("lab") : mt("title") + " " + sel.join(", ");
+    var sel = selRows(), all = sel.length === 10, key = (GR ? "g" : "") + (all ? (GR ? "11-20" : "1-10") : "r" + sel.join(".")), lab = all ? mt("lab") : mt("title") + " " + sel.join(", ");
     if(doppelt()){ key += "-x2"; lab += " · ⏱ ×2"; }
     return { key: key, label: lab };
   }
