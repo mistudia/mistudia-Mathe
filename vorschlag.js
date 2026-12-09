@@ -1,6 +1,6 @@
 // ============================================================
 // vorschlag.js – 09.12.2026 (Wunsch Markus): „Vorschlag“ auch in der Mathe-App (wie in VocabBoss)
-// Knopf (Sprechblase) in der Zoom-Leiste rechts, auf der Startseite zusätzlich unten als Text-Knopf.
+// Text-Knopf „Vorschlag“ unten auf jeder Seite (vor der Fußzeile), auf der Startseite über der Fußzeile.
 // Art (Fehler / Idee / Gefällt mir) + Text; automatisch mitgeschickt: Kachel, Reiter, Sprache, Bildschirm, Gerät.
 // Gespeichert in derselben Tabelle wie bei VocabBoss (app_feedback.sql, RPC submit_app_feedback) mit context.site = "mathe";
 // Markus liest die Hinweise im VocabBoss-Profil unter „Vorschläge & Bewertungen“. Kein neues SQL nötig.
@@ -81,18 +81,20 @@
         m.className = "ms-vs-msg gut"; m.textContent = T("thanks"); t.value = ""; setTimeout(zu, 1600); }, fehler);
   }
   window.msVorschlag = oeffnen;
+  // 09.12.2026 (Rückmeldung Markus: nicht in der Zoom-Leiste): Text-Knopf „Vorschlag“ unten auf der Seite –
+  // vor der Fußzeile (footer/.footer), sonst am Ende der Seite; auf der Startseite im Platz #msVsFuss
   function knopf(){
-    if(document.querySelector(".ms-vs-btn")) return;
-    var b = document.createElement("button"); b.type = "button"; b.className = "ms-vs-btn"; b.title = T("btn"); b.setAttribute("aria-label", T("btn")); b.innerHTML = SVG;
-    b.addEventListener("click", oeffnen);
-    var leiste = document.querySelector(".ms-zl");
-    if(leiste) leiste.appendChild(b); else { b.classList.add("ms-vs-solo"); document.body.appendChild(b); }
-    // Startseite: zusätzlich gut sichtbar als Text-Knopf unten
-    var fuss = document.getElementById("msVsFuss");
-    if(fuss && !fuss.firstChild){ var t = document.createElement("button"); t.type = "button"; t.className = "ms-vs-txt"; t.innerHTML = SVG + "<span></span>"; t.querySelector("span").textContent = T("btn"); t.addEventListener("click", oeffnen); fuss.appendChild(t); }
+    if(document.querySelector(".ms-vs-txt")) return;
+    var platz = document.getElementById("msVsFuss");
+    if(!platz){
+      platz = document.createElement("div"); platz.id = "msVsFuss"; platz.style.cssText = "text-align:center;margin:14px 0 6px";
+      var f = document.querySelector("footer, .footer");
+      if(f && f.parentNode) f.parentNode.insertBefore(platz, f); else document.body.appendChild(platz);
+    }
+    var t = document.createElement("button"); t.type = "button"; t.className = "ms-vs-txt"; t.innerHTML = SVG + "<span></span>";
+    t.querySelector("span").textContent = T("btn"); t.addEventListener("click", oeffnen); platz.appendChild(t);
   }
   // Beschriftung bei Sprachwechsel (Startseite: Flaggen-Knöpfe ändern msMathLang)
-  document.addEventListener("click", function(e){ if(e.target && e.target.closest && e.target.closest("[data-l], .langs button, .lang-btn")) setTimeout(function(){ var b = document.querySelector(".ms-vs-btn"); if(b){ b.title = T("btn"); b.setAttribute("aria-label", T("btn")); } var s = document.querySelector(".ms-vs-txt span"); if(s) s.textContent = T("btn"); }, 50); }, true);
-  function warte(n){ if(document.querySelector(".ms-zl") || n <= 0) knopf(); else setTimeout(function(){ warte(n - 1); }, 100); }
-  if(document.body) warte(20); else document.addEventListener("DOMContentLoaded", function(){ warte(20); });
+  document.addEventListener("click", function(e){ if(e.target && e.target.closest && e.target.closest("[data-l], .langs button, .lang-btn")) setTimeout(function(){ var s = document.querySelector(".ms-vs-txt span"); if(s) s.textContent = T("btn"); }, 50); }, true);
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(knopf, 50); }); else setTimeout(knopf, 50);
 })();

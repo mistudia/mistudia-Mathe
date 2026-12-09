@@ -124,7 +124,7 @@
 // ---------- 09.12.2026: Knopf „Vorschlag“ in der Zoom-Leiste (/vorschlag.js) ----------
 (function(){
   if(window.MS_EMBED || window.MS_VORSCHLAG || document.querySelector('script[src^="/vorschlag.js"]')) return;
-  var s = document.createElement("script"); s.src = "/vorschlag.js?v=20261209g"; s.defer = true; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = "/vorschlag.js?v=20261209h"; s.defer = true; document.head.appendChild(s);
 })();
 
 // ---------- Legende der Formelzeichen und Abkürzungen (/zeichen.js) ----------
