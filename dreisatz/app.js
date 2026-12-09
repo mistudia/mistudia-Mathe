@@ -22,7 +22,9 @@
     return komma() ? s.replace(".", ",") : s;
   }
   function genau(v){ return Math.abs(v * 100 - Math.round(v * 100)) < 1e-6; }
-  function lies(s){ s = String(s).trim().replace(/[−–]/g, "-").replace(/\s/g, "").replace(",", "."); return s === "" ? NaN : Number(s); }
+  function lies(s){ s = String(s).trim().replace(/[−–]/g, "-").replace(/\s/g, "").replace(/,/g, ".");
+    var m = /^(-?)(\d+(?:\.\d+)?)[\/:](\d+(?:\.\d+)?)$/.exec(s); if(m && +m[3]) return (m[1] ? -1 : 1) * m[2] / m[3];   // 09.12.2026: auch Brüche wie 5/2 (Bruch-Eingabe)
+    return s === "" ? NaN : Number(s); }
   function zuf(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
   function wahl(L){ return L[Math.floor(Math.random() * L.length)]; }
   function bdi(s){ return '<bdi dir="ltr">' + s + "</bdi>"; }
@@ -253,6 +255,7 @@
       inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(inp.value); } });   // 09.12.2026: sonst löst dasselbe Enter gleich „Weiter“ aus
       var ein = document.createElement("span"); ein.id = "einheit";
       if(auf.typ === "text"){ var e = vor(auf.V.tpl)[4]; ein.textContent = e === "geld" ? t("geldFmt", { v: "" }).trim() : e; }
+      if(/^[ka]\d/.test(auf.typ)) inp.setAttribute("data-bruch", "");   // 09.12.2026: k, x, y auch als Bruch (bruchfeld.js)
       if(/^[ka]\d/.test(auf.typ)){ var vorn = document.createElement("b"); vorn.style.fontSize = "20px"; vorn.textContent = (/[ka]3/.test(auf.typ) ? "y" : /[ka]4/.test(auf.typ) ? "x" : "k") + " ="; z2.appendChild(vorn); }
       var pb = document.createElement("button"); pb.type = "button"; pb.className = "knopf"; pb.id = "pruefen"; pb.textContent = t("pruefen");
       pb.addEventListener("click", function(){ pruefe(inp.value); });

@@ -529,8 +529,8 @@
     if(vt) $("uTafel").innerHTML = '<table class="vt">' + tafelHTML(auf.M, { pr: auf.pr, wert: zahlW, luecke: auf.luecke }) + "</table>";
     if(auf.typ === "pfad") zeichneBaum(sv, auf.B, { stufen: auf.X.stufen, auswahl: auf.aus, verdeckt: true, nurZiel: true });
     var z = $("antwortzeile"); z.innerHTML = "";
-    var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "uAntwort"; inp.setAttribute("inputmode", "text"); inp.setAttribute("autocomplete", "off"); inp.placeholder = t("eingabe"); inp.style.width = "130px";
-    inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(inp.value); });
+    var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "uAntwort"; inp.setAttribute("inputmode", "text"); inp.setAttribute("autocomplete", "off"); inp.placeholder = t("eingabe"); inp.style.width = "130px"; inp.setAttribute("data-bruch", "");   // 09.12.2026: Bruch-Eingabe (bruchfeld.js)
+    inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(inp.value); } });
     var pb = document.createElement("button"); pb.type = "button"; pb.className = "knopf"; pb.id = "pruefen"; pb.textContent = t("pruefen"); pb.addEventListener("click", function(){ pruefe(inp.value); });
     var hi = document.createElement("span"); hi.className = "muted"; hi.textContent = vt && auf.art === "luecke" ? t("eingabeZ") : t("eingabeH");
     z.appendChild(inp); z.appendChild(pb); z.appendChild(hi);

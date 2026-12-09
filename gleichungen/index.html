@@ -72,16 +72,6 @@
   .antwortzeile { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
   input.zahl { width: 110px; font: 22px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; color: var(--text); background: #ffffff; text-align: center; }
   input.zahl:focus { outline: none; border-color: var(--blue); }
-  /* 🆕 09.12.2026: Bruch-Eingabe – Zähler und Nenner übereinander */
-  .brEin { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
-  .brEin[hidden] { display: none; }
-  .brEin input.zahl { width: 84px; padding: 3px 6px; }
-  .brStrich { display: block; width: 96px; height: 3px; border-radius: 2px; background: currentColor; }
-  .brKnopf { padding: 6px 12px; }
-  .brKnopf[aria-pressed="true"] { background: var(--blue); color: #ffffff; }
-  .brSym { display: inline-flex; flex-direction: column; line-height: 1; font-size: 15px; }
-  .brSym > span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px 1px; }
-  .brSym > span:last-child { padding: 1px 3px 0; }
   .meldung { font-weight: 700; font-size: 18px; margin: 12px 0 0; text-align: center; }
   .meldung.gut { color: var(--gut); } .meldung.schlecht { color: var(--schlecht); }
   .punkte { float: inline-end; font-weight: 700; color: var(--muted); }
@@ -144,7 +134,7 @@
       <span class="punkte" id="punkte"></span>
       <p class="zeile" id="auftrag"></p>
       <div class="gleichung" id="gleichung"></div>
-      <div class="antwortzeile" dir="ltr"><span>x =</span><input class="zahl" id="antwort" inputmode="text" autocomplete="off" spellcheck="false"><span class="brEin" id="brEin" hidden><input class="zahl" id="brZ" inputmode="text" autocomplete="off" spellcheck="false"><span class="brStrich" aria-hidden="true"></span><input class="zahl" id="brN" inputmode="numeric" autocomplete="off" spellcheck="false"></span><button type="button" class="knopf hell brKnopf" id="brKnopf" aria-pressed="false"><span class="brSym" aria-hidden="true"><span>a</span><span>b</span></span></button><button type="button" class="knopf" id="pruefen"></button></div>
+      <div class="antwortzeile" dir="ltr"><span>x =</span><input class="zahl" id="antwort" inputmode="text" autocomplete="off" spellcheck="false" data-bruch><button type="button" class="knopf" id="pruefen"></button></div>
       <p class="meldung" id="meldung"></p>
       <p class="zeile" style="text-align:center"><a id="textLinkU" href="/terme/?tab=gleich" hidden></a></p>
       <div id="loesung" hidden>
@@ -161,9 +151,9 @@
   </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
-<script src="gen.js?v=20261209d"></script>
-<script src="texte.js?v=20261209d"></script>
-<script src="app.js?v=20261209d"></script>
+<script src="gen.js?v=20261209e"></script>
+<script src="texte.js?v=20261209e"></script>
+<script src="app.js?v=20261209e"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>

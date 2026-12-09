@@ -371,7 +371,7 @@
     inst.f.forEach(function(q, i){
       var z = zust[i] || {};
       h += '<div class="sa-frage"><p class="zeile"><b>' + String.fromCharCode(97 + i) + ")</b> " + esc(fuell(T[2 + i], inst.v)) + "</p>" +
-        '<div class="sa-ein"><input class="zahl sa-inp" data-i="' + i + '" inputmode="text" autocomplete="off" placeholder="' + esc(s.ein) + '" value="' + esc(z.e || "") + '"> <button type="button" class="knopf sa-pr" data-i="' + i + '">' + esc(s.pruefen) + "</button>" +
+        '<div class="sa-ein"><input class="zahl sa-inp" data-bruch data-i="' + i + '" inputmode="text" autocomplete="off" placeholder="' + esc(s.ein) + '" value="' + esc(z.e || "") + '"> <button type="button" class="knopf sa-pr" data-i="' + i + '">' + esc(s.pruefen) + "</button>" +
         ' <span class="meldung sa-m ' + (z.ok === true ? "gut" : z.ok === false ? "schlecht" : "") + '">' + (z.ok === true ? esc(s.richtig) : z.ok === false ? esc(s.falsch) : "") + "</span></div>" +
         '<details class="sa-tipp"' + (z.ok === false ? " open" : "") + "><summary>" + esc(s.tipp) + "</summary><p>" + esc(s.T[akt]) + "</p></details>" +
         '<details class="sa-weg"' + (z.ok === true ? " open" : "") + "><summary>" + esc(s.weg) + '</summary><ol class="lauf">' +
