@@ -710,6 +710,12 @@ h1{
 .frac .den{ padding:0 4px; border-top:2px solid currentColor; }
 
 /* Modal-Optik */
+.wegTitel{ font-weight:700; font-size:18px; margin:18px 0 6px; color:#0f766e; }
+.wegTab{ border-collapse:collapse; margin:0 auto; font-size:22px; }
+.wegTab td{ padding:5px 7px; white-space:nowrap; vertical-align:middle; }
+.wegTab td.l{ text-align:right; } .wegTab td.o{ color:#c2410c; font-size:18px; font-weight:700; padding-left:16px; }
+.wegTab tr.ende td{ font-weight:800; border-top:2px solid #b0b0b8; }
+.wegFazit{ text-align:center; font-weight:700; margin-top:10px; }
 .probeTitle{
     font-size:24px;
     font-weight:bold;
@@ -1390,6 +1396,9 @@ function sideToString(side){
 
 function redraw(){
 
+    // exakte Brüche: alle Zahlen auf den genauen Bruch einrasten
+    ["left", "right"].forEach(function(k){ var sd = equation[k]; sd.q = rat(sd.q || 0); sd.x = rat(sd.x); sd.c = rat(sd.c); });
+
     ctx.clearRect(
         0,
         0,
@@ -1664,48 +1673,36 @@ function drawPlate(x){
 // BRUCHDARSTELLUNG
 // ===================================
 
+// 🆕 09.12.2026 (Wunsch Markus): exakte Brüche. Jede Zahl der Waage wird nach jedem Schritt auf den genauen Bruch
+// zurückgeführt (Kettenbruch, Nenner bis 100 000) – so entstehen keine Rundungsreste wie 0,333…34 mehr,
+// und Brüche wie 1/7 oder 5/13 werden als Bruch angezeigt (vorher nur Nenner 2–12, sonst 2 Nachkommastellen).
+function ratParts(value){
+    if(!isFinite(value)) return null;
+    if(Number.isInteger(value)) return { n:value, d:1 };
+    let sign = value < 0 ? -1 : 1, v = Math.abs(value);
+    let h0 = 0, h1 = 1, k0 = 1, k1 = 0, x = v;
+    for(let i = 0; i < 40; i++){
+        let a = Math.floor(x);
+        let h2 = a * h1 + h0, k2 = a * k1 + k0;
+        if(k2 > 100000) break;
+        h0 = h1; h1 = h2; k0 = k1; k1 = k2;
+        if(Math.abs(v - h1 / k1) <= 1e-12 * Math.max(1, v)) return { n: sign * h1, d: k1 };
+        let r = x - a; if(r < 1e-15) break; x = 1 / r;
+    }
+    return null;
+}
+function rat(value){ let p = ratParts(value); return p ? p.n / p.d : value; }
+
 function toFraction(value){
-
-    // Ganze Zahl
-    if(Number.isInteger(value))
-        return value.toString();
-
-    const tolerance = 0.0001;
-
-    // mögliche Nenner
-    let denominators =
-        [2,3,4,5,6,8,10,12];
-
-    for(let d of denominators){
-
-        let n = Math.round(value * d);
-
-        if(Math.abs(value - n/d) < tolerance){
-
-            // z.B. 4/2 -> 2
-            if(n % d === 0){
-
-                return (n/d).toString();
-            }
-
-            return n + "/" + d;
-        }
+    let p = ratParts(value);
+    if(p){
+        if(p.d === 1) return String(p.n);
+        return p.n + "/" + p.d;
     }
-
-    // FALLBACK:
-    // Nachkommastellen entfernen wenn .00
-    let rounded =
-        Number(value.toFixed(2));
-
-    if(Number.isInteger(rounded)){
-
-        return rounded.toString();
-    }
-
+    // keine glatte Zahl (z. B. Wurzel): 2 Nachkommastellen
+    let rounded = Number(value.toFixed(2));
     return rounded.toString();
 }
-
-
 
 function drawSide(side,centerX,angle){
 
@@ -2701,6 +2698,40 @@ function closeProbe(){
 }
 
 // Zeigt die Lösung (x = ...) direkt, ohne die Einsetzung/Probe-Rechnung
+// 🆕 09.12.2026: Lösungsweg für lineare Gleichungen – eine Gleichung pro Zeile, Umformung hinter dem Strich
+function wegSeite(sd){
+    return sideToString(sd).replace(/(\d+)\/(\d+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+}
+function wegZahl(v){ let t = toFraction(Math.abs(v)); return t.indexOf("/") > 0 ? '<span class="frac"><span class="num">' + t.split("/")[0] + '</span><span class="den">' + t.split("/")[1] + "</span></span>" : t; }
+function wegOp(k, art){ // k auf beiden Seiten abziehen (art "x" oder Zahl)
+    let a = Math.abs(k), v = art === "x" ? (a === 1 ? "x" : wegZahl(a) + "x") : wegZahl(a);
+    return (k > 0 ? "| − " : "| + ") + v;
+}
+function loesungsweg(){
+    let o = originalEquation || equation;
+    let L = { x:rat(o.left.x), c:rat(o.left.c) }, R = { x:rat(o.right.x), c:rat(o.right.c) }, Z = [];
+    let roh = originalInputs ? formatRawInput(originalInputs.left) + " = " + formatRawInput(originalInputs.right) : "";
+    let einfach = sideToString(L) + " = " + sideToString(R);
+    if(roh && roh.replace(/[\s\u2009]/g, "") !== einfach.replace(/[\s\u2009]/g, "")) Z.push([formatRawInput(originalInputs.left), formatRawInput(originalInputs.right), msW("wegZf", "zusammenfassen")]);
+    Z.push([wegSeite(L), wegSeite(R), ""]);
+    if(R.x !== 0){ Z[Z.length - 1][2] = wegOp(R.x, "x"); L = { x:rat(L.x - R.x), c:L.c }; R = { x:0, c:R.c }; Z.push([wegSeite(L), wegSeite(R), ""]); }
+    if(L.x === 0){
+        Z[Z.length - 1][2] = "";
+        return wegTabelle(Z) + '<p class="wegFazit">' + (L.c === R.c ? msW("allX","Jede Zahl ist eine Lösung (0 = 0).") : msW("noSol","Keine Lösung möglich (Widerspruch).")) + "</p>";
+    }
+    if(L.c !== 0){ Z[Z.length - 1][2] = wegOp(L.c, "c"); R = { x:0, c:rat(R.c - L.c) }; L = { x:L.x, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]); }
+    if(L.x !== 1){
+        Z[Z.length - 1][2] = L.x === -1 ? "| · (−1)" : "| : " + (L.x < 0 ? "(−" + wegZahl(-L.x) + ")" : wegZahl(L.x));
+        R = { x:0, c:rat(R.c / L.x) }; L = { x:1, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]);
+    }
+    return wegTabelle(Z);
+}
+function wegTabelle(Z){
+    return '<div class="wegTitel">' + msW("wegT", "Lösungsweg") + '</div><table class="wegTab" dir="ltr">' + Z.map(function(z, i){
+        return '<tr' + (i === Z.length - 1 ? ' class="ende"' : "") + '><td class="l">' + z[0] + '</td><td class="g">=</td><td class="r">' + z[1] + '</td><td class="o">' + z[2] + "</td></tr>";
+    }).join("") + "</table>";
+}
+
 function showSolution(){
 
     if(window.WQ && WQ.aktiv()) return WQ.loesungZeigen();   // 🆕 09.12.2026: quadratisch
@@ -2731,6 +2762,7 @@ function showSolution(){
             <span class="probeLabel">${msW("result","Ergebnis")}</span>
             <span class="resultBig">${resultHtml}</span>
         </div>
+        ${loesungsweg()}
     `;
 
     document.getElementById("probeModal").style.display = "flex";
@@ -2742,7 +2774,7 @@ function showSolution(){
 <script src="/funktionen/lexikon.js"></script>
 <script src="/funktionen/alltag-bilder.js"></script>
 <script src="/funktionen/alltag.js"></script>
-<script src="msm-i18n.js?v=20261209"></script>
+<script src="msm-i18n.js?v=20261209b"></script>
 <script>
 // Alltags-Textaufgaben: Gleichung auf die Waage legen
 FA.einbauen("waage", document.querySelector(".top"), function(e){
@@ -2759,8 +2791,8 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 </script>
 <!-- 09.12.2026 (Wunsch Markus): Verbindung mit „Gleichungen lösen“ – Gleichung per Link (?l=…&r=…), Knopf „Neue Aufgabe“
      mit Stufe (Generator /gleichungen/gen.js), Meldung „Geschafft!“ + Konfetti-Elefant, sobald x allein auf einer Seite steht. -->
-<script src="quadratisch.js?v=20261209b"></script>
-<script src="/gleichungen/gen.js?v=20261209d"></script>
+<script src="quadratisch.js?v=20261209c"></script>
+<script src="/gleichungen/gen.js?v=20261209g"></script>
 <script src="/jubel.js"></script>
 <script>
 (function(){
@@ -2785,7 +2817,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
     document.getElementById("glNeu").textContent = msW("glNeu", "🎲 Neue Aufgabe");
     var sel = document.getElementById("glStufe"), w = sel.value || String(st);
     sel.setAttribute("aria-label", msW("glStufe", "Stufe"));
-    if(window.MS_GL) sel.innerHTML = MS_GL.stufen().slice(1).concat([[7, MS_GL.t("s7")]], window.WQ ? [[8, WQ.t("stufe8")]] : [], [MS_GL.stufen()[0]]).map(function(s){ return '<option value="' + s[0] + '">' + s[1] + "</option>"; }).join("");
+    if(window.MS_GL) sel.innerHTML = MS_GL.stufen().slice(1).concat([[7, MS_GL.t("s7")], [8, MS_GL.t("s8")]], [MS_GL.stufen()[0]]).map(function(s){ return '<option value="' + s[0] + '">' + s[1] + "</option>"; }).join("");
     sel.value = w; if(!sel.value) sel.value = "1";
     if(ok.classList.contains("an")) zeigeOk();
   }
@@ -2795,7 +2827,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
   document.getElementById("glNeu").addEventListener("click", function(){
     if(!window.MS_GL) return;
     var sw = +document.getElementById("glStufe").value;
-    var A = sw === 8 && window.WQ ? WQ.neu() : MS_GL.neu(sw);   // 🆕 09.12.2026: Stufe 8 quadratisch (quadratisch.js)
+    var A = MS_GL.neu(sw);   // Stufe 8 quadratisch: gleicher Generator wie „Gleichungen lösen“
     document.getElementById("leftEquationInput").value = A.wl; document.getElementById("rightEquationInput").value = A.wr;
     loadEquation(); window.scrollTo({ top: 0, behavior: "smooth" });
   });

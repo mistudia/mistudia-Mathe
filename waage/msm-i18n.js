@@ -92,6 +92,12 @@ var MSW_T = {
     probeOk:"✅ La verifica torna", probeBad:"❌ La verifica non torna",
     allX:"Ogni numero è una soluzione (0 = 0).", noSol:"Nessuna soluzione possibile (contraddizione)." }
 };
+// 09.12.2026: Lösungsweg-Texte
+(function(){
+  var W = { en:["Solution steps","combine like terms"], es:["Pasos de la solución","agrupar términos"], zh:["解题步骤","合并同类项"], fr:["Étapes de la solution","réduire"],
+    ru:["Ход решения","привести подобные"], ar:["خطوات الحل","جمع الحدود المتشابهة"], ja:["解き方","同類項をまとめる"], pt:["Resolução passo a passo","juntar os termos semelhantes"], it:["Passaggi della soluzione","sommare i termini simili"] };
+  Object.keys(W).forEach(function(l){ if(MSW_T[l]){ MSW_T[l].wegT = W[l][0]; MSW_T[l].wegZf = W[l][1]; } });
+})();
 function msW(key, de){
   var t = MSW_T[window.MS_MATH_LANG];
   return (t && t[key]) || de;

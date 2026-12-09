@@ -16,12 +16,15 @@
   // Stufe 7: Dezimalkomma je Sprache (Punkt in en/zh/ja/ar)
   function dk(s){ return ["en", "zh", "ja", "ar"].indexOf(lang) >= 0 ? s : String(s).replace(/(\d)\.(\d)/g, "$1,$2"); }
   // angezeigte Lösung (bei Brüchen die letzte bzw. gekürzte Bruchzeile)
-  function loesTxt(A){ var Z = A.zeilen, r = Z[Z.length - 1].R; if(A.bruch){ for(var i = Z.length - 1; i >= 0; i--) if(/gl-fr/.test(Z[i].R)){ r = Z[i].R; break; } } return r; }
+  // Stufe 8: Lösungsmenge
+  function zh(v){ if(Math.abs(v - Math.round(v)) < 1e-9) return n(Math.round(v)); for(var d = 2; d <= 60; d++){ var z = Math.round(v * d); if(Math.abs(v - z / d) < 1e-9) return (z < 0 ? "−" : "") + '<span class="gl-fr"><span>' + Math.abs(z) + "</span><span>" + d + "</span></span>"; } return "≈ " + n(Math.round(v * 100) / 100); }
+  function mengeTxt(A){ return "L = { " + A.loes.map(zh).join("; ") + " }"; }
+  function loesTxt(A){ if(A.quad) return mengeTxt(A); var Z = A.zeilen, r = Z[Z.length - 1].R; if(A.bruch){ for(var i = Z.length - 1; i >= 0; i--) if(/gl-fr/.test(Z[i].R)){ r = Z[i].R; break; } } return r; }
 
   // Wert einer Seite (HTML aus gen.js) für ein bestimmtes x – für die Probe
   function wert(h, x){
     var s = h.replace(/<span class="gl-fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, "(($1)/($2))").replace(/<[^>]+>/g, "")
-      .replace(/−/g, "-").replace(/·/g, "*").replace(/:/g, "/")
+      .replace(/−/g, "-").replace(/·/g, "*").replace(/:/g, "/").replace(/x²/g, "(x**2)").replace(/²/g, "**2").replace(/(\d)\s*\(x\*\*2\)/g, "$1*(x**2)").replace(/x\s*\(/g, "x*(")
       .replace(/(\d)\s*x/g, "$1*x").replace(/(\d)\s*\(/g, "$1*(").replace(/\)\s*\(/g, ")*(").replace(/\)\s*x/g, ")*x");
     try { return Function("x", "return " + s)(x); } catch(e){ return NaN; }
   }
@@ -30,7 +33,7 @@
     var e = xs || np(x);
     return h.split(/(<[^>]+>)/).map(function(teil){
       if(teil.charAt(0) === "<") return teil;
-      return teil.replace(/(\d?)x/g, function(m, d){ return d ? d + " · " + e : e; });
+      return teil.replace(/(\d?)x/g, function(m, d){ return d ? d + " · " + e : e; });   // x² → (−3)² bzw. 2 · 3²
     }).join("");
   }
   function istZahl(h){ return /^−?\d+(\.\d+)?$/.test(h); }
@@ -43,6 +46,17 @@
     }).join("") + "</table>";
   }
   function probeHTML(A){
+    if(A.quad){
+      if(!A.loes.length) return "<b>" + t("keineL") + "</b>";
+      var z0 = A.zeilen[0];
+      return A.loes.map(function(x, i){
+        var l = rund(wert(z0.L, x)), r = rund(wert(z0.R, x)), xs = "(" + zh(x).replace(/^≈ /, "") + ")";
+        return "<b>" + t("probeH", { x: bdi((A.loes.length > 1 ? (i ? "x₂" : "x₁") : "x") + " = " + zh(x)) }) + "</b><br>" +
+          t("links") + " " + bdi(einsetzen(z0.L, x, x < 0 || /gl-fr/.test(xs) ? xs : null) + " = " + n(l)) + "<br>" +
+          t("rechts") + " " + bdi(istZahl(z0.R) ? z0.R : einsetzen(z0.R, x, x < 0 || /gl-fr/.test(xs) ? xs : null) + " = " + n(r)) + "<br>" +
+          bdi(n(l) + " = " + n(r)) + " ✓ " + t("stimmt");
+      }).join("<br><br>");
+    }
     var z = A.zeilen[0], x = A.x, l = rund(wert(z.L, x)), r = rund(wert(z.R, x)), xs = A.bruch ? "(" + loesTxt(A) + ")" : null;
     var genau = function(v){ return Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-6; };
     var wtxt = function(v){ return (genau(v) ? "" : "≈ ") + n(Math.round(v * 1000) / 1000); };
@@ -95,7 +109,7 @@
   // ---------- Üben ----------
   var stufe = 1, A = null, punkte = 0, anzahl = 0, serie = 0, beantwortet = false, zweiterV = false;
   function stufenKnoepfe(){
-    $("stufen").innerHTML = MS_GL.stufen().slice(1).concat([[6, MS_GL.t("s6")], [7, MS_GL.t("s7")], MS_GL.stufen()[0]]).map(function(s){
+    $("stufen").innerHTML = MS_GL.stufen().slice(1).concat([[6, MS_GL.t("s6")], [7, MS_GL.t("s7")], [8, MS_GL.t("s8")], MS_GL.stufen()[0]]).map(function(s){
       return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (s[0] === stufe ? "true" : "false") + '">' + s[1] + "</button>";
     }).join("");
     $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; stufenKnoepfe(); neueAufgabe(); }); });
@@ -104,7 +118,7 @@
     var st = stufe === 0 ? Math.floor(Math.random() * 7) + 1 : stufe;   // „Gemischt“ = Stufen 1–7
     A = st === 6 ? textAufgabe() : MS_GL.neu(st); beantwortet = false; zweiterV = false;
     zeige();
-    $("antwort").value = ""; try { $("antwort").focus({ preventScroll: true }); } catch(e){}   // Bruch-Eingabe: /bruchfeld.js (data-bruch)
+    $("antwort").value = ""; $("antwort2").value = ""; try { $("antwort").focus({ preventScroll: true }); } catch(e){}   // Bruch-Eingabe: /bruchfeld.js (data-bruch)
   }
   function zeige(){
     var z = A.zeilen[0];
@@ -114,8 +128,10 @@
     } else {
       $("gleichung").hidden = false;
       $("gleichung").innerHTML = bdi(z.L + " = " + z.R);
-      $("auftrag").innerHTML = t("aufgabe") + (A.stufe === 7 ? ' <span class="muted">' + t("bruchTipp") + "</span>" : "");
+      $("auftrag").innerHTML = t("aufgabe") + (A.stufe === 7 ? ' <span class="muted">' + t("bruchTipp") + "</span>" : A.quad ? ' <span class="muted">' + t("quadTipp") + "</span>" : "");
     }
+    // Stufe 8: zwei Felder x₁, x₂ und „keine Lösung“
+    $("xLbl").textContent = A.quad ? "x₁ =" : "x ="; $("x2Lbl").hidden = !A.quad; $("antwort2").hidden = !A.quad; $("keineBtn").hidden = !A.quad;
     $("textLinkU").hidden = A.stufe !== 6;
     $("meldung").textContent = ""; $("meldung").className = "meldung";
     $("loesung").hidden = true;
@@ -133,6 +149,7 @@
     return s === "" ? NaN : Number(s); }
   function pruefe(){
     if(beantwortet) return;
+    if(A.quad) return pruefeQ(false);
     var e = $("antwort").value, v = lies(e);
     if(!isFinite(v)) return;
     var ok = Math.abs(v - A.x) < 1e-6;
@@ -146,6 +163,28 @@
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
     $("weiter").focus();
   }
+  // Stufe 8: Menge der Lösungen vergleichen (Reihenfolge egal); „keine Lösung“ ist richtig, wenn L = { }
+  function pruefeQ(keine){
+    if(beantwortet) return;
+    var e1 = $("antwort").value, e2 = $("antwort2").value, vs = [e1, e2].filter(function(x){ return String(x).trim(); }).map(lies), ok;
+    if(keine) ok = A.loes.length === 0;
+    else {
+      if(!vs.length || vs.some(function(v){ return !isFinite(v); })) return;
+      ok = A.loes.length > 0 && vs.every(function(v){ return A.loes.some(function(l){ return Math.abs(v - l) < 1e-6; }); }) && A.loes.every(function(l){ return vs.some(function(v){ return Math.abs(v - l) < 1e-6; }); });
+    }
+    if(!ok && !zweiterV){ zweiterV = true; msNochmal($("meldung")); return; }
+    beantwortet = true; anzahl++;
+    var m = $("meldung");
+    if(ok){ punkte++; serie++; m.className = "meldung gut"; m.innerHTML = t("richtig") + " " + bdi(mengeTxt(A)) + (serie >= 5 && serie % 5 === 0 ? " " + t("serie", { n: serie }) : "");
+      if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); }
+    else { serie = 0; m.className = "meldung schlecht"; m.innerHTML = t("falsch", { l: bdi(mengeTxt(A)) }); }
+    loesungZeigen();
+    $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
+    $("weiter").focus();
+  }
+  $("keineBtn").addEventListener("click", function(){ pruefeQ(true); });
+  $("antwort2").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(); } });
+  $("antwort").addEventListener("keydown", function(e){ if(e.key === "Enter" && A && A.quad && !$("antwort2").value.trim() && !beantwortet){ e.stopImmediatePropagation(); e.preventDefault(); $("antwort2").focus(); } });
   $("pruefen").addEventListener("click", pruefe);
   $("antwort").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(); } });   // preventDefault: sonst löst dasselbe Enter gleich „Weiter“ aus
   $("loesBtn").addEventListener("click", function(){
@@ -179,7 +218,7 @@
     $("tStufe").textContent = t("stufe");
     $("pruefen").textContent = t("pruefen"); $("weiter").textContent = t("weiter"); $("loesBtn").textContent = t("loes");
     $("waageBtn").textContent = t("waageLoes"); $("wegH").textContent = t("weg");
-    $("antwort").placeholder = t("zahl");
+    $("antwort").placeholder = t("zahl"); $("antwort2").placeholder = t("zahl"); $("keineBtn").textContent = t("keineL");
     $("textLinkU").textContent = t("textLink");
     if(!BSP.length) neueBeispiele(); else beispiele();
     stufenKnoepfe();
@@ -188,7 +227,7 @@
   // Start: ?stufe=N → gleich „Üben“ mit dieser Stufe
   (function(){
     var m = /[?&]stufe=(\d)/.exec(location.search);
-    if(m && +m[1] >= 0 && +m[1] <= 7){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
+    if(m && +m[1] >= 0 && +m[1] <= 8){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
     else if(location.hash === "#ueben") setTimeout(function(){ zeigeTab("ueben"); }, 0);
   })();
   window.MS_GL_TEST = { textAufgabe: textAufgabe, wert: wert };   // für automatische Prüfungen

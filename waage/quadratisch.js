@@ -601,7 +601,8 @@ var WQ = (function(){
     if(fertig){
       var lz = loesungen();
       h += '<div class="wq-fertig">' + (lz.L.length ? t("fertig") + ' <bdi dir="ltr">L = { ' + lz.L.map(loesTxt).join("; ") + " }</bdi>" : t("fertig0") + ' <bdi dir="ltr">L = { }</bdi>') + "</div>" +
-        '<div class="wq-k"><button type="button" class="wq-p" data-a="probe">' + t("probe") + '</button><button type="button" class="wq-h" data-a="andere">' + t("andere") + "</button></div>";
+        '<div class="wq-k"><button type="button" class="wq-p" data-a="probe">' + t("probe") + '</button><button type="button" class="wq-h" data-a="andere">' + t("andere") + "</button></div>" +
+        (/[?&]von=gl/.test(location.search) && typeof msW === "function" ? '<p style="text-align:center;margin-top:8px"><a href="/gleichungen/?stufe=8" style="color:#1565c0;font-weight:700">' + msW("glBack", "← Zurück zu „Gleichungen lösen“") + "</a></p>" : "");
     }
     box.innerHTML = h;
     if(box.dir !== "ltr" && sprache() === "ar") box.dir = "rtl"; else if(sprache() !== "ar") box.removeAttribute("dir");

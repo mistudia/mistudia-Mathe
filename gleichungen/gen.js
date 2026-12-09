@@ -12,16 +12,16 @@
 (function(){
   "use strict";
   var T = {
-    de: { s7: "7 · Dezimalzahlen & Brüche", zf: "zusammenfassen", s6: "6 · Textaufgaben", ta: "Seiten tauschen", s0: "Gemischt", s1: "1 · Ein Schritt", s2: "2 · Zwei Schritte", s3: "3 · x auf beiden Seiten", s4: "4 · Klammern", s5: "5 · Brüche", kl: "Klammer auflösen" },
-    en: { s7: "7 · Decimals & fractions", zf: "combine like terms", s6: "6 · Word problems", ta: "swap sides", s0: "Mixed", s1: "1 · One step", s2: "2 · Two steps", s3: "3 · x on both sides", s4: "4 · Brackets", s5: "5 · Fractions", kl: "expand the brackets" },
-    es: { s7: "7 · Decimales y fracciones", zf: "agrupar términos", s6: "6 · Problemas", ta: "cambiar los lados", s0: "Mezcla", s1: "1 · Un paso", s2: "2 · Dos pasos", s3: "3 · x a ambos lados", s4: "4 · Paréntesis", s5: "5 · Fracciones", kl: "quitar paréntesis" },
-    zh: { s7: "7 · 小数和分数", zf: "合并同类项", s6: "6 · 应用题", ta: "交换两边", s0: "混合", s1: "1 · 一步", s2: "2 · 两步", s3: "3 · 两边都有 x", s4: "4 · 括号", s5: "5 · 分数", kl: "去括号" },
-    fr: { s7: "7 · Décimaux et fractions", zf: "réduire", s6: "6 · Problèmes", ta: "échanger les côtés", s0: "Mélangé", s1: "1 · Une étape", s2: "2 · Deux étapes", s3: "3 · x des deux côtés", s4: "4 · Parenthèses", s5: "5 · Fractions", kl: "développer" },
-    ru: { s7: "7 · Десятичные и дроби", zf: "привести подобные", s6: "6 · Текстовые задачи", ta: "поменять стороны местами", s0: "Вперемешку", s1: "1 · Один шаг", s2: "2 · Два шага", s3: "3 · x с обеих сторон", s4: "4 · Скобки", s5: "5 · Дроби", kl: "раскрыть скобки" },
-    ar: { s7: "7 · كسور عشرية وكسور", zf: "جمع الحدود المتشابهة", s6: "6 · مسائل كلامية", ta: "تبديل الطرفين", s0: "مختلطة", s1: "1 · خطوة واحدة", s2: "2 · خطوتان", s3: "3 · x في الطرفين", s4: "4 · أقواس", s5: "5 · كسور", kl: "فكّ الأقواس" },
-    ja: { s7: "7 · 小数と分数", zf: "同類項をまとめる", s6: "6 · 文章題", ta: "左右を入れかえる", s0: "ミックス", s1: "1 · 1ステップ", s2: "2 · 2ステップ", s3: "3 · 両辺に x", s4: "4 · かっこ", s5: "5 · 分数", kl: "かっこをはずす" },
-    pt: { s7: "7 · Decimais e frações", zf: "juntar os termos semelhantes", s6: "6 · Problemas", ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
-    it: { s7: "7 · Decimali e frazioni", zf: "sommare i termini simili", s6: "6 · Problemi", ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
+    de: { s8: "8 · Quadratische Gleichungen", pq: "p-q-Formel", aus: "x ausklammern", nul: "ein Faktor ist 0", wz: "Wurzel ziehen", keine: "keine Lösung", nf: "Normalform", s7: "7 · Dezimalzahlen & Brüche", zf: "zusammenfassen", s6: "6 · Textaufgaben", ta: "Seiten tauschen", s0: "Gemischt", s1: "1 · Ein Schritt", s2: "2 · Zwei Schritte", s3: "3 · x auf beiden Seiten", s4: "4 · Klammern", s5: "5 · Brüche", kl: "Klammer auflösen" },
+    en: { s8: "8 · Quadratic equations", pq: "p-q formula", aus: "factor out x", nul: "one factor is 0", wz: "take the square root", keine: "no solution", nf: "normal form", s7: "7 · Decimals & fractions", zf: "combine like terms", s6: "6 · Word problems", ta: "swap sides", s0: "Mixed", s1: "1 · One step", s2: "2 · Two steps", s3: "3 · x on both sides", s4: "4 · Brackets", s5: "5 · Fractions", kl: "expand the brackets" },
+    es: { s8: "8 · Ecuaciones de segundo grado", pq: "fórmula p-q", aus: "sacar x factor común", nul: "un factor es 0", wz: "sacar la raíz", keine: "sin solución", nf: "forma normal", s7: "7 · Decimales y fracciones", zf: "agrupar términos", s6: "6 · Problemas", ta: "cambiar los lados", s0: "Mezcla", s1: "1 · Un paso", s2: "2 · Dos pasos", s3: "3 · x a ambos lados", s4: "4 · Paréntesis", s5: "5 · Fracciones", kl: "quitar paréntesis" },
+    zh: { s8: "8 · 一元二次方程", pq: "p-q 公式", aus: "提取 x", nul: "有一个因数为 0", wz: "开平方", keine: "无解", nf: "标准形式", s7: "7 · 小数和分数", zf: "合并同类项", s6: "6 · 应用题", ta: "交换两边", s0: "混合", s1: "1 · 一步", s2: "2 · 两步", s3: "3 · 两边都有 x", s4: "4 · 括号", s5: "5 · 分数", kl: "去括号" },
+    fr: { s8: "8 · Équations du second degré", pq: "formule p-q", aus: "mettre x en facteur", nul: "un facteur est nul", wz: "prendre la racine", keine: "pas de solution", nf: "forme normale", s7: "7 · Décimaux et fractions", zf: "réduire", s6: "6 · Problèmes", ta: "échanger les côtés", s0: "Mélangé", s1: "1 · Une étape", s2: "2 · Deux étapes", s3: "3 · x des deux côtés", s4: "4 · Parenthèses", s5: "5 · Fractions", kl: "développer" },
+    ru: { s8: "8 · Квадратные уравнения", pq: "формула p-q", aus: "вынести x", nul: "один множитель равен 0", wz: "извлечь корень", keine: "нет решений", nf: "приведённый вид", s7: "7 · Десятичные и дроби", zf: "привести подобные", s6: "6 · Текстовые задачи", ta: "поменять стороны местами", s0: "Вперемешку", s1: "1 · Один шаг", s2: "2 · Два шага", s3: "3 · x с обеих сторон", s4: "4 · Скобки", s5: "5 · Дроби", kl: "раскрыть скобки" },
+    ar: { s8: "8 · المعادلات التربيعية", pq: "صيغة p-q", aus: "إخراج x", nul: "أحد العاملين صفر", wz: "أخذ الجذر", keine: "لا حل", nf: "الصورة القياسية", s7: "7 · كسور عشرية وكسور", zf: "جمع الحدود المتشابهة", s6: "6 · مسائل كلامية", ta: "تبديل الطرفين", s0: "مختلطة", s1: "1 · خطوة واحدة", s2: "2 · خطوتان", s3: "3 · x في الطرفين", s4: "4 · أقواس", s5: "5 · كسور", kl: "فكّ الأقواس" },
+    ja: { s8: "8 · 2次方程式", pq: "p-q 公式", aus: "x でくくる", nul: "どちらかの因数が 0", wz: "平方根をとる", keine: "解なし", nf: "標準形", s7: "7 · 小数と分数", zf: "同類項をまとめる", s6: "6 · 文章題", ta: "左右を入れかえる", s0: "ミックス", s1: "1 · 1ステップ", s2: "2 · 2ステップ", s3: "3 · 両辺に x", s4: "4 · かっこ", s5: "5 · 分数", kl: "かっこをはずす" },
+    pt: { s8: "8 · Equações do 2.º grau", pq: "fórmula p-q", aus: "pôr x em evidência", nul: "um fator é 0", wz: "tirar a raiz", keine: "sem solução", nf: "forma normal", s7: "7 · Decimais e frações", zf: "juntar os termos semelhantes", s6: "6 · Problemas", ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
+    it: { s8: "8 · Equazioni di secondo grado", pq: "formula p-q", aus: "raccogliere x", nul: "un fattore è 0", wz: "estrarre la radice", keine: "nessuna soluzione", nf: "forma normale", s7: "7 · Decimali e frazioni", zf: "sommare i termini simili", s6: "6 · Problemi", ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
   };
   function lang(){ return window.MS_MATH_LANG && T[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de"; }
   function t(k){ return T[lang()][k] || T.de[k] || k; }
@@ -211,18 +211,82 @@
     Z.push(z(lin(a4, b4), lin(e, d4))); beideSeiten(Z, a4, b4, e, d4);
     return { x: P / A0, Z: Z, wl: w(a4, b4), wr: w(e, d4), bruch: true };
   }
-  var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5, null, stufe7];
+  // Stufe 8 (09.12.2026): quadratische Gleichungen – Wurzelziehen, Ausklammern oder p-q-Formel (eine Gleichung pro Zeile)
+  // Wurzel (nur ganze Zahlen im SVG – die Seite setzt sonst Dezimalkommas hinein): SVG-Haken, der über die ganze Höhe geht und lückenlos in den Strich übergeht
+  function wz(v){ return '<span class="gl-wz"><svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M5 125 L30 110 L60 193 L96 6" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span>' + v + "</span></span>"; }
+  function qs(a, b, c){ // a·x² + b·x + c als HTML
+    var s = a ? (a === 1 ? "" : a === -1 ? M : n(a)) + "x²" : "";
+    if(b) s += s ? (b > 0 ? " + " : " " + M + " ") + (Math.abs(b) === 1 ? "" : f(Math.abs(b))) + "x" : (b === 1 ? "" : b === -1 ? M : n(b)) + "x";
+    if(c) s += s ? (c > 0 ? " + " + f(c) : " " + M + " " + f(Math.abs(c))) : n(c);
+    return s || "0";
+  }
+  function qw(a, b, c){ // Waage-Schreibweise
+    var s = a ? (a === 1 ? "" : a === -1 ? "-" : f(a)) + "x²" : "";
+    if(b) s += (s && b > 0 ? "+" : "") + (b === 1 ? "" : b === -1 ? "-" : f(b)) + "x";
+    if(c) s += (s && c > 0 ? "+" : "") + f(c);
+    return s || "0";
+  }
+  function pqWeg(Z, p, q){ // ab x² + px + q = 0 (letzte Zeile) → Lösungen
+    var m = -p / 2, d = p * p / 4 - q;
+    Z[Z.length - 1].op = "#pq";
+    Z.push(z("x₁,₂", M + fr(np(p), "2") + " ± " + wz("(" + fr(np(p), "2") + ")² " + M + " " + np(q))));
+    Z.push(z("x₁,₂", n(m) + " ± " + wz(n(d))));
+    if(d < 0){ Z.push(z("L", "{ }  (" + t("keine") + ")")); return []; }
+    var w = Math.sqrt(d);
+    // √d nicht glatt? (d hat höchstens Nenner 4 → eine glatte Wurzel hat Nenner 1 oder 2)
+    if(Math.abs(w * 2 - Math.round(w * 2)) > 1e-9){ Z.push(z("x₁", n(m) + " " + M + " " + wz(n(d)))); Z.push(z("x₂", n(m) + " + " + wz(n(d)))); return [m - w, m + w]; }
+    Z.push(z("x₁,₂", n(m) + " ± " + n(w)));
+    if(w === 0){ Z.push(z("x", n(m))); return [m]; }
+    Z.push(z("x₁", n(m - w))); Z.push(z("x₂", n(m + w)));
+    return [m - w, m + w];
+  }
+  function stufe8(){
+    var typ = wahl(["wurzel", "wurzel", "aus", "aus", "pq", "pq", "pq", "pqA", "beide", "keine"]), Z = [], L;
+    if(typ === "wurzel"){ // a·x² + c = d
+      var a = wahl([1, 1, 2, 3]), w = zuf(1, 9), c = ohne0(-12, 12), d = a * w * w + c;
+      Z.push(z(qs(a, 0, c), n(d), plusOp(c))); Z.push(z(qs(a, 0, 0), n(d - c)));
+      if(a !== 1){ Z[Z.length - 1].op = "| : " + a; Z.push(z("x²", n(w * w))); }
+      Z[Z.length - 1].op = "#wz"; Z.push(z("x", "±" + wz(n(w * w)))); Z.push(z("x₁", n(-w))); Z.push(z("x₂", n(w)));
+      return { x: [-w, w], loes: [-w, w], quad: true, Z: Z, wl: qw(a, 0, c), wr: f(d) };
+    }
+    if(typ === "aus"){ // a·x² + b·x = 0
+      var a2 = wahl([1, 2, 3, -1]), b2 = ohne0(-9, 9), x2 = -b2 / a2;
+      Z.push(z(qs(a2, b2, 0), "0", "#aus")); Z.push(z("x · (" + qs(0, a2, b2) + ")", "0", "#nul"));
+      Z.push(z("x₁", "0")); Z.push(z(qs(0, a2, b2), "0", plusOp(b2))); Z.push(z(qs(0, a2, 0), n(-b2)));
+      if(a2 !== 1){ Z[Z.length - 1].op = a2 === -1 ? "| · (" + M + "1)" : "| : " + np(a2); Z.push(z("x₂", Number.isInteger(x2) ? n(x2) : bruch(-b2, a2))); }
+      else Z[Z.length - 1].L = "x₂";
+      var Ls = [0, x2].sort(function(u, v){ return u - v; });
+      return { x: Ls, loes: Ls, quad: true, Z: Z, wl: qw(a2, b2, 0), wr: "0" };
+    }
+    var r1 = ohne0(-7, 7), r2 = ohne0(-7, 7), p = -(r1 + r2), q = r1 * r2;
+    if(typ === "keine"){ p = 2 * ohne0(-4, 4); q = p * p / 4 + zuf(1, 6); }
+    if(typ === "pqA"){ // a·(x² + px + q) = 0 → erst durch a teilen
+      var k = wahl([2, 3, -2]);
+      Z.push(z(qs(k, k * p, k * q), "0", "| : " + np(k)));
+      Z.push(z(qs(1, p, q), "0")); L = pqWeg(Z, p, q);
+      return { x: L, loes: L, quad: true, Z: Z, wl: qw(k, k * p, k * q), wr: "0" };
+    }
+    if(typ === "beide"){ // x² + (p+e)x + (q+g) = e·x + g
+      var e = ohne0(-5, 5), g = ohne0(-8, 8);
+      Z.push(z(qs(1, p + e, q + g), qs(0, e, g), (e > 0 ? "| " + M + " " + (e === 1 ? "" : e) + "x" : "| + " + (e === -1 ? "" : -e) + "x") + " " + (g > 0 ? M + " " + g : "+ " + (-g))));
+      Z.push(z(qs(1, p, q), "0")); L = pqWeg(Z, p, q);
+      return { x: L, loes: L, quad: true, Z: Z, wl: qw(1, p + e, q + g), wr: qw(0, e, g) };
+    }
+    Z.push(z(qs(1, p, q), "0")); L = pqWeg(Z, p, q);
+    return { x: L, loes: L, quad: true, Z: Z, wl: qw(1, p, q), wr: "0" };
+  }
+  var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5, null, stufe7, stufe8];
   function neu(s){
-    s = +s || 0; var st = (s >= 1 && s <= 5) || s === 7 ? s : zuf(1, 5);
+    s = +s || 0; var st = (s >= 1 && s <= 5) || s === 7 || s === 8 ? s : zuf(1, 5);
     var r = F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
     return r;
   }
   window.MS_GL = {
     neu: neu, t: t,
-    op: function(o){ return o === "#kl" ? t("kl") : o === "#zf" ? t("zf") : o === "#tausch" ? "⇄ " + t("ta") : o; },
+    op: function(o){ return o === "#kl" ? t("kl") : o === "#zf" ? t("zf") : o === "#tausch" ? "⇄ " + t("ta") : o === "#pq" ? t("pq") : o === "#aus" ? t("aus") : o === "#nul" ? t("nul") : o === "#wz" ? t("wz") : o; },
     // Bausteine für Textaufgaben (gleichungen/app.js, Stufe 6)
     loese: loese, zeile: z, lin: lin, n: n, w: w, bruch: bruch,
     stufen: function(){ return [0, 1, 2, 3, 4, 5].map(function(i){ return [i, t("s" + i)]; }); },
-    css: ".gl-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .1em}.gl-fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.gl-fr>span:last-child{padding:0 .2em}"
+    css: ".gl-fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .1em}.gl-fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.gl-fr>span:last-child{padding:0 .2em}.gl-wz{display:inline-block;position:relative;vertical-align:middle;white-space:nowrap;padding-left:.6em;margin-left:.05em}.gl-wz>svg{position:absolute;left:0;top:0;width:.64em;height:100%;overflow:visible}.gl-wz>span{display:inline-block;border-top:1.5px solid currentColor;padding:.08em .15em 0;line-height:1.2}"
   };
 })();
