@@ -104,7 +104,23 @@
     var st = stufe === 0 ? Math.floor(Math.random() * 7) + 1 : stufe;   // „Gemischt“ = Stufen 1–7
     A = st === 6 ? textAufgabe() : MS_GL.neu(st); beantwortet = false; zweiterV = false;
     zeige();
-    $("antwort").value = ""; try { $("antwort").focus({ preventScroll: true }); } catch(e){}
+    $("antwort").value = ""; $("brZ").value = ""; $("brN").value = "";
+    try { $(brModus ? "brZ" : "antwort").focus({ preventScroll: true }); } catch(e){}
+  }
+  // 🆕 09.12.2026: Bruch-Eingabe (Zähler über Nenner) statt „3/4“ tippen – Knopf a/b schaltet um
+  var brModus = false;
+  function brSetzen(an){
+    brModus = an;
+    $("antwort").hidden = an; $("brEin").hidden = !an;
+    $("brKnopf").setAttribute("aria-pressed", an ? "true" : "false");
+    if(an && !$("brZ").value && $("antwort").value){ var m = /^\s*(-|−)?\s*(\d+)\s*[\/:÷]\s*(\d+)\s*$/.exec($("antwort").value); if(m){ $("brZ").value = (m[1] ? "−" : "") + m[2]; $("brN").value = m[3]; } }
+    try { $(an ? "brZ" : "antwort").focus({ preventScroll: true }); } catch(e){}
+  }
+  function eingabe(){   // Text der Antwort (für msTippbar) und Wert
+    if(!brModus) return $("antwort").value;
+    var zz = $("brZ").value.trim(), nn = $("brN").value.trim();
+    if(!zz) return "";
+    return nn ? zz + "/" + nn : zz;
   }
   function zeige(){
     var z = A.zeilen[0];
@@ -133,8 +149,9 @@
     return s === "" ? NaN : Number(s); }
   function pruefe(){
     if(beantwortet) return;
-    var e = $("antwort").value, v = lies(e);
+    var e = eingabe(), v = lies(e);
     if(!isFinite(v)) return;
+    if(brModus) e = [e];   // mehrere Felder → zweiter Versuch erlaubt (msTippbar)
     var ok = Math.abs(v - A.x) < 1e-6;
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; }
     beantwortet = true; anzahl++;
@@ -147,7 +164,10 @@
     $("weiter").focus();
   }
   $("pruefen").addEventListener("click", pruefe);
-  $("antwort").addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(); });
+  $("antwort").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(); } });   // preventDefault: sonst löst dasselbe Enter gleich „Weiter“ aus
+  $("brZ").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === "ArrowDown"){ e.preventDefault(); $("brN").focus(); } });
+  $("brN").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(); } else if(e.key === "ArrowUp"){ e.preventDefault(); $("brZ").focus(); } });
+  $("brKnopf").addEventListener("click", function(){ brSetzen(!brModus); });
   $("loesBtn").addEventListener("click", function(){
     if(!beantwortet){ beantwortet = true; anzahl++; serie = 0; $("meldung").className = "meldung schlecht"; $("meldung").innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl }); }
     loesungZeigen();
@@ -180,6 +200,8 @@
     $("pruefen").textContent = t("pruefen"); $("weiter").textContent = t("weiter"); $("loesBtn").textContent = t("loes");
     $("waageBtn").textContent = t("waageLoes"); $("wegH").textContent = t("weg");
     $("antwort").placeholder = t("zahl");
+    $("brZ").placeholder = t("brZ"); $("brN").placeholder = t("brN");
+    $("brKnopf").title = t("bruchEin"); $("brKnopf").setAttribute("aria-label", t("bruchEin"));
     $("textLinkU").textContent = t("textLink");
     if(!BSP.length) neueBeispiele(); else beispiele();
     stufenKnoepfe();

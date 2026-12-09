@@ -167,7 +167,33 @@
   function loese(Z, a, b, c, d){ if(c === 0) zweiSchritte(Z, a, b, d); else beideSeiten(Z, a, b, c, d); return Z; }
   // Stufe 7 (09.12.2026): Dezimalzahlen und Lösungen als Bruch
   function stufe7(){
-    var typ = wahl(["dez1", "dez2", "br1", "br2", "br3"]), Z = [];
+    var typ = wahl(["dez1", "dez2", "br1", "br2", "br3", "br4", "br4", "br5"]), Z = [];
+    if(typ === "br4"){ // 🆕 09.12.2026: Bruch vor x in der Aufgabe, z. B. ½x + 3 = 5  →  · Kehrwert
+      var q4 = zuf(2, 5), p4; do { p4 = zuf(1, q4 + 1); } while(p4 === q4 || ggT(p4, q4) !== 1);
+      var k4 = ohne0(-4, 6), x4 = q4 * k4, b5 = ohne0(-12, 12), r4 = p4 * k4, c4 = r4 + b5, fx = fr(String(p4), String(q4)) + "x";
+      var kw = p4 === 1 ? String(q4) : fr(String(q4), String(p4));
+      Z.push(z(fx + (b5 > 0 ? " + " + b5 : " " + M + " " + Math.abs(b5)), n(c4), plusOp(b5)));
+      Z.push(z(fx, n(c4) + (b5 >= 0 ? " " + M + " " + b5 : " + " + Math.abs(b5))));
+      Z.push(z(fx, n(r4), "| · " + kw));
+      Z.push(z("x", np(r4) + " · " + kw));
+      if(p4 > 1) Z.push(z("x", bruch(r4 * q4, p4)));
+      Z.push(z("x", n(x4)));
+      return { x: x4, Z: Z, wl: p4 + "/" + q4 + "x" + (b5 > 0 ? "+" + b5 : String(b5)), wr: String(c4) };
+    }
+    if(typ === "br5"){ // 🆕 09.12.2026: Brüche als Zahlen, z. B. 3x − ¼ = ¾
+      var a5 = zuf(1, 4), q5 = zuf(3, 9), p5, r5, s5 = wahl([1, -1]), m5;
+      do { p5 = zuf(1, q5 - 1); r5 = ohne0(-q5 * 2, q5 * 3); m5 = r5 - s5 * p5; } while(ggT(p5, q5) !== 1 || ggT(r5, q5) !== 1 || m5 === 0);
+      Z.push(z(lin(a5, 0) + (s5 > 0 ? " + " : " " + M + " ") + fr(String(p5), String(q5)), bruch(r5, q5), s5 > 0 ? "| " + M + " " + fr(String(p5), String(q5)) : "| + " + fr(String(p5), String(q5))));
+      Z.push(z(lin(a5, 0), bruch(r5, q5) + (s5 > 0 ? " " + M + " " : " + ") + fr(String(p5), String(q5))));
+      Z.push(z(lin(a5, 0), bruch(m5, q5)));
+      var g0 = ggT(m5, q5), zz = m5 / g0, nn = q5 / g0;
+      if(g0 > 1) Z.push(z(lin(a5, 0), nn === 1 ? n(zz) : bruch(zz, nn)));       // z. B. 3/3 → 1 sofort kürzen
+      var vor = nn === 1 ? np(zz) : bruch(zz, nn);
+      if(a5 > 1){ Z[Z.length - 1].op = "| : " + a5; Z.push(z("x", vor + " : " + a5)); nn = nn * a5; Z.push(z("x", bruch(zz, nn))); }
+      var g5 = ggT(zz, nn);
+      if(g5 > 1){ zz /= g5; nn /= g5; Z.push(z("x", nn === 1 ? n(zz) : bruch(zz, nn))); }
+      return { x: m5 / (q5 * a5), Z: Z, wl: (a5 === 1 ? "" : a5) + "x" + (s5 > 0 ? "+" : "-") + p5 + "/" + q5, wr: r5 + "/" + q5, bruch: nn !== 1 };
+    }
     if(typ === "dez1"){ // 0,5x + 1,2 = 3,7  (x ganz)
       var a = wahl([0.5, 0.2, 0.4, 1.5, 2.5, 0.25, 1.2]), x = zuf(2, 12), b = ohne0(-40, 40) / 10, c = Math.round((a * x + b) * 1000) / 1000;
       Z.push(z(lin(a, b), n(c))); zweiSchritte(Z, a, b, c); return { x: x, Z: Z, wl: w(a, b), wr: f(c) };

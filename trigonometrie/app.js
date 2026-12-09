@@ -329,7 +329,7 @@
       ["a", "b", "c"].forEach(function(k){ var b = document.createElement("button"); b.type = "button"; b.className = "knopf hell zeichen"; b.textContent = k; b.dataset.w = k; b.addEventListener("click", function(){ pruefe(k); }); z2.appendChild(b); });
     } else {
       var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "uAntwort"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("autocomplete", "off"); inp.placeholder = t("eingabe");
-      inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(inp.value); });
+      inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(inp.value); } });   // 09.12.2026: sonst löst dasselbe Enter gleich „Weiter“ aus
       var ein = document.createElement("span"); ein.textContent = auf.typ === "seite" ? "cm" : auf.typ === "winkel" ? "°" : "";
       var pb = document.createElement("button"); pb.type = "button"; pb.className = "knopf"; pb.id = "pruefen"; pb.textContent = t("pruefen");
       pb.addEventListener("click", function(){ pruefe(inp.value); });

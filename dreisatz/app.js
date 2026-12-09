@@ -250,7 +250,7 @@
       [["p", "prop"], ["a", "anti"], ["k", "keine"]].forEach(function(w){ var b = document.createElement("button"); b.type = "button"; b.className = "knopf hell"; b.dataset.w = w[0]; b.textContent = t(w[1]); b.addEventListener("click", function(){ pruefe(w[0]); }); z2.appendChild(b); });
     } else {
       var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "uAntwort"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("autocomplete", "off"); inp.placeholder = t("eingabe");
-      inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(inp.value); });
+      inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(inp.value); } });   // 09.12.2026: sonst löst dasselbe Enter gleich „Weiter“ aus
       var ein = document.createElement("span"); ein.id = "einheit";
       if(auf.typ === "text"){ var e = vor(auf.V.tpl)[4]; ein.textContent = e === "geld" ? t("geldFmt", { v: "" }).trim() : e; }
       if(/^[ka]\d/.test(auf.typ)){ var vorn = document.createElement("b"); vorn.style.fontSize = "20px"; vorn.textContent = (/[ka]3/.test(auf.typ) ? "y" : /[ka]4/.test(auf.typ) ? "x" : "k") + " ="; z2.appendChild(vorn); }

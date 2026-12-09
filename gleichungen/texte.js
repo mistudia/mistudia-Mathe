@@ -1,7 +1,7 @@
 // Texte für „Gleichungen lösen“ (gleichungen/app.js) in 10 Sprachen. Stufennamen und „Klammer auflösen“ stehen in gen.js (MS_GL).
 var GLT = {
 de: {
-  bruchTipp: "Brüche so eingeben: 3/4 (oder als Dezimalzahl).",
+  bruchTipp: "Brüche eingeben: auf a/b tippen (Zähler oben, Nenner unten) oder 3/4 tippen.", bruchEin: "Als Bruch eingeben", brZ: "Zähler", brN: "Nenner",
   glAuf: "Gleichung aufstellen:", xIst: "x = {m}", antw: "Antwort:", tipp: "Tipp: x = {m}", textLink: "Mehr dazu: Gleichungen aus Texten aufstellen", tx: {"zahl": ["Ich denke mir eine Zahl, nehme sie mal {a} und addiere {b}. Ich erhalte {c}. Welche Zahl ist es?", "die gedachte Zahl", "Die Zahl ist {x}."], "sticker": ["Lena hat {b} Sticker. Jeden Tag bekommt sie {a} dazu. Nach wie vielen Tagen hat sie {c} Sticker?", "Anzahl der Tage", "Nach {x} Tagen hat Lena {c} Sticker."], "alter": ["Mia ist {a} Jahre älter als Tom. Zusammen sind sie {c} Jahre alt. Wie alt ist Tom?", "Toms Alter in Jahren", "Tom ist {x} Jahre alt, Mia ist {y} Jahre alt."], "rechteck": ["Ein Rechteck ist {a} cm länger als breit. Sein Umfang beträgt {c} cm. Wie breit ist es?", "Breite in cm", "Das Rechteck ist {x} cm breit und {y} cm lang."], "folge": ["Drei aufeinanderfolgende ganze Zahlen ergeben zusammen {c}. Wie heißen die Zahlen?", "die kleinste Zahl", "Die Zahlen heißen {x}, {x1} und {x2}."], "murmel": ["Anna hat {b} Murmeln und bekommt jede Woche {a} dazu. Ben hat {d} Murmeln und bekommt jede Woche {e} dazu. Nach wie vielen Wochen haben beide gleich viele?", "Anzahl der Wochen", "Nach {x} Wochen haben beide {y} Murmeln."], "bus": ["Für einen Ausflug fahren {a} Busse mit gleich vielen Kindern, dazu kommen {b} Kinder mit dem Fahrrad. Insgesamt sind es {c} Kinder. Wie viele Kinder sitzen in einem Bus?", "Kinder in einem Bus", "In jedem Bus sitzen {x} Kinder."]},
   titel: "Gleichungen lösen", tab_erkl: "So geht’s", tab_ueben: "Üben",
   erklH: "So löst du eine Gleichung",
@@ -19,7 +19,7 @@ de: {
   weg: "Lösungsweg:", termeLink: "Gleichungen aus Texten aufstellen", waageLink: "Zur Mathe-Waage"
 },
 en: {
-  bruchTipp: "Type fractions like this: 3/4 (or as a decimal).",
+  bruchTipp: "Fractions: tap a/b (numerator on top, denominator below) or type 3/4.", bruchEin: "Enter as a fraction", brZ: "numerator", brN: "denominator",
   glAuf: "Set up the equation:", xIst: "x = {m}", antw: "Answer:", tipp: "Hint: x = {m}", textLink: "More: setting up equations from texts", tx: {"zahl": ["I think of a number, multiply it by {a} and add {b}. I get {c}. What is the number?", "the number I think of", "The number is {x}."], "sticker": ["Lena has {b} stickers. Every day she gets {a} more. After how many days does she have {c} stickers?", "number of days", "After {x} days Lena has {c} stickers."], "alter": ["Mia is {a} years older than Tom. Together they are {c} years old. How old is Tom?", "Tom’s age in years", "Tom is {x} years old, Mia is {y} years old."], "rechteck": ["A rectangle is {a} cm longer than it is wide. Its perimeter is {c} cm. How wide is it?", "width in cm", "The rectangle is {x} cm wide and {y} cm long."], "folge": ["Three consecutive whole numbers add up to {c}. What are the numbers?", "the smallest number", "The numbers are {x}, {x1} and {x2}."], "murmel": ["Anna has {b} marbles and gets {a} more every week. Ben has {d} marbles and gets {e} more every week. After how many weeks do they have the same number?", "number of weeks", "After {x} weeks both have {y} marbles."], "bus": ["For a school trip, {a} buses each carry the same number of children, and {b} children come by bike. There are {c} children in total. How many children are in one bus?", "children in one bus", "There are {x} children in each bus."]},
   titel: "Solving Equations", tab_erkl: "How it works", tab_ueben: "Practice",
   erklH: "How to solve an equation",
@@ -37,7 +37,7 @@ en: {
   weg: "Solution:", termeLink: "Setting up equations from texts", waageLink: "To the equation balance"
 },
 es: {
-  bruchTipp: "Escribe las fracciones así: 3/4 (o como decimal).",
+  bruchTipp: "Fracciones: toca a/b (numerador arriba, denominador abajo) o escribe 3/4.", bruchEin: "Escribir como fracción", brZ: "numerador", brN: "denominador",
   glAuf: "Plantear la ecuación:", xIst: "x = {m}", antw: "Respuesta:", tipp: "Pista: x = {m}", textLink: "Más: plantear ecuaciones a partir de textos", tx: {"zahl": ["Pienso un número, lo multiplico por {a} y le sumo {b}. Obtengo {c}. ¿Qué número es?", "el número pensado", "El número es {x}."], "sticker": ["Lena tiene {b} pegatinas. Cada día recibe {a} más. ¿Después de cuántos días tiene {c} pegatinas?", "número de días", "Después de {x} días Lena tiene {c} pegatinas."], "alter": ["Mía tiene {a} años más que Tom. Juntos tienen {c} años. ¿Cuántos años tiene Tom?", "la edad de Tom en años", "Tom tiene {x} años y Mía tiene {y} años."], "rechteck": ["Un rectángulo mide {a} cm más de largo que de ancho. Su perímetro es {c} cm. ¿Cuánto mide de ancho?", "el ancho en cm", "El rectángulo mide {x} cm de ancho y {y} cm de largo."], "folge": ["Tres números enteros consecutivos suman {c}. ¿Cuáles son?", "el número más pequeño", "Los números son {x}, {x1} y {x2}."], "murmel": ["Ana tiene {b} canicas y cada semana recibe {a} más. Ben tiene {d} canicas y cada semana recibe {e} más. ¿Después de cuántas semanas tienen los dos las mismas?", "número de semanas", "Después de {x} semanas los dos tienen {y} canicas."], "bus": ["Para una excursión van {a} autobuses con el mismo número de niños, y {b} niños van en bicicleta. En total son {c} niños. ¿Cuántos niños van en cada autobús?", "niños en un autobús", "En cada autobús van {x} niños."]},
   titel: "Resolver ecuaciones", tab_erkl: "Cómo se hace", tab_ueben: "Practicar",
   erklH: "Cómo resolver una ecuación",
@@ -55,7 +55,7 @@ es: {
   weg: "Solución:", termeLink: "Plantear ecuaciones a partir de textos", waageLink: "A la balanza de ecuaciones"
 },
 zh: {
-  bruchTipp: "分数这样输入：3/4（也可以输入小数）。",
+  bruchTipp: "分数：点 a/b（上面是分子，下面是分母），或者输入 3/4。", bruchEin: "按分数输入", brZ: "分子", brN: "分母",
   glAuf: "列方程：", xIst: "x = {m}", antw: "答：", tipp: "提示：x = {m}", textLink: "更多：根据文字列方程", tx: {"zahl": ["我想一个数，把它乘以 {a}，再加上 {b}，得到 {c}。这个数是多少？", "想的那个数", "这个数是 {x}。"], "sticker": ["莉娜有 {b} 张贴纸，每天再得到 {a} 张。几天后她有 {c} 张贴纸？", "天数", "{x} 天后莉娜有 {c} 张贴纸。"], "alter": ["米娅比汤姆大 {a} 岁。两人年龄加起来是 {c} 岁。汤姆几岁？", "汤姆的年龄（岁）", "汤姆 {x} 岁，米娅 {y} 岁。"], "rechteck": ["一个长方形的长比宽多 {a} 厘米，周长是 {c} 厘米。宽是多少？", "宽（厘米）", "长方形宽 {x} 厘米，长 {y} 厘米。"], "folge": ["三个连续整数的和是 {c}。这三个数是多少？", "最小的数", "这三个数是 {x}、{x1} 和 {x2}。"], "murmel": ["安娜有 {b} 颗弹珠，每周再得到 {a} 颗。本有 {d} 颗弹珠，每周再得到 {e} 颗。几周后两人的弹珠一样多？", "周数", "{x} 周后两人都有 {y} 颗弹珠。"], "bus": ["一次郊游，{a} 辆大巴每辆坐的孩子一样多，另外 {b} 个孩子骑自行车。一共有 {c} 个孩子。每辆大巴坐多少个孩子？", "一辆大巴里的孩子数", "每辆大巴坐 {x} 个孩子。"]},
   titel: "解方程", tab_erkl: "方法", tab_ueben: "练习",
   erklH: "怎样解方程",
@@ -73,7 +73,7 @@ zh: {
   weg: "解题过程：", termeLink: "根据文字列方程", waageLink: "去方程天平"
 },
 fr: {
-  bruchTipp: "Écris les fractions ainsi : 3/4 (ou en nombre décimal).",
+  bruchTipp: "Fractions : touche a/b (numérateur en haut, dénominateur en bas) ou écris 3/4.", bruchEin: "Écrire une fraction", brZ: "numérateur", brN: "dénominateur",
   glAuf: "Mettre en équation :", xIst: "x = {m}", antw: "Réponse :", tipp: "Indice : x = {m}", textLink: "Plus : mettre un problème en équation", tx: {"zahl": ["Je pense à un nombre, je le multiplie par {a} et j’ajoute {b}. J’obtiens {c}. Quel est ce nombre ?", "le nombre pensé", "Le nombre est {x}."], "sticker": ["Léna a {b} autocollants. Chaque jour, elle en reçoit {a} de plus. Après combien de jours a-t-elle {c} autocollants ?", "nombre de jours", "Après {x} jours, Léna a {c} autocollants."], "alter": ["Mia a {a} ans de plus que Tom. Ensemble, ils ont {c} ans. Quel âge a Tom ?", "l’âge de Tom en années", "Tom a {x} ans, Mia a {y} ans."], "rechteck": ["Un rectangle est plus long que large de {a} cm. Son périmètre est de {c} cm. Quelle est sa largeur ?", "largeur en cm", "Le rectangle mesure {x} cm de large et {y} cm de long."], "folge": ["La somme de trois nombres entiers consécutifs est {c}. Quels sont ces nombres ?", "le plus petit nombre", "Les nombres sont {x}, {x1} et {x2}."], "murmel": ["Anna a {b} billes et en reçoit {a} de plus chaque semaine. Ben a {d} billes et en reçoit {e} de plus chaque semaine. Après combien de semaines en ont-ils autant ?", "nombre de semaines", "Après {x} semaines, ils ont tous les deux {y} billes."], "bus": ["Pour une sortie, {a} bus transportent chacun le même nombre d’enfants, et {b} enfants viennent à vélo. Il y a {c} enfants en tout. Combien d’enfants y a-t-il dans un bus ?", "enfants dans un bus", "Il y a {x} enfants dans chaque bus."]},
   titel: "Résoudre des équations", tab_erkl: "Méthode", tab_ueben: "S’entraîner",
   erklH: "Comment résoudre une équation",
@@ -91,7 +91,7 @@ fr: {
   weg: "Solution :", termeLink: "Mettre un problème en équation", waageLink: "Vers la balance des équations"
 },
 ru: {
-  bruchTipp: "Дроби вводи так: 3/4 (или десятичной дробью).",
+  bruchTipp: "Дроби: нажми a/b (числитель сверху, знаменатель снизу) или введи 3/4.", bruchEin: "Ввести дробью", brZ: "числитель", brN: "знаменатель",
   glAuf: "Составим уравнение:", xIst: "x = {m}", antw: "Ответ:", tipp: "Подсказка: x = {m}", textLink: "Подробнее: составлять уравнения по тексту", tx: {"zahl": ["Я задумал число, умножил его на {a} и прибавил {b}. Получилось {c}. Какое число я задумал?", "задуманное число", "Задуманное число – {x}."], "sticker": ["У Лены есть наклейки – {b} шт. Каждый день она получает ещё {a} шт. Через сколько дней у неё будет {c} шт.?", "число дней", "Число дней: {x}."], "alter": ["Мия старше Тома на {a} г. Сумма их возрастов – {c} г. Сколько лет Тому?", "возраст Тома (в годах)", "Возраст Тома: {x}, возраст Мии: {y}."], "rechteck": ["Длина прямоугольника на {a} см больше ширины. Его периметр {c} см. Какова ширина?", "ширина в см", "Ширина прямоугольника {x} см, длина {y} см."], "folge": ["Сумма трёх последовательных целых чисел равна {c}. Что это за числа?", "наименьшее число", "Это числа {x}, {x1} и {x2}."], "murmel": ["У Анны {b} шт. шариков, и каждую неделю она получает ещё {a} шт. У Бена {d} шт., и каждую неделю он получает ещё {e} шт. Через сколько недель у них будет поровну?", "число недель", "Число недель: {x}; тогда у каждого шариков: {y}."], "bus": ["На экскурсию едут автобусы – {a} шт., в каждом одинаковое число детей; ещё детей на велосипедах – {b}. Всего детей – {c}. Сколько детей в одном автобусе?", "дети в одном автобусе", "Детей в каждом автобусе: {x}."]},
   titel: "Решение уравнений", tab_erkl: "Как решать", tab_ueben: "Упражнения",
   erklH: "Как решить уравнение",
@@ -109,7 +109,7 @@ ru: {
   weg: "Решение:", termeLink: "Составлять уравнения по тексту", waageLink: "К весам уравнений"
 },
 ar: {
-  bruchTipp: "اكتب الكسور هكذا: 3/4 (أو كعدد عشري).",
+  bruchTipp: "الكسور: اضغط a/b (البسط في الأعلى والمقام في الأسفل) أو اكتب 3/4.", bruchEin: "الإدخال ككسر", brZ: "البسط", brN: "المقام",
   glAuf: "كتابة المعادلة:", xIst: "x = {m}", antw: "الإجابة:", tipp: "تلميح: x = {m}", textLink: "المزيد: كتابة معادلات من نصوص", tx: {"zahl": ["أفكر في عدد، أضربه في {a} وأضيف {b}. فأحصل على {c}. ما هو العدد؟", "العدد الذي أفكر فيه", "العدد هو {x}."], "sticker": ["مع لينا {b} ملصقًا. وكل يوم تحصل على {a} ملصقات أخرى. بعد كم يومًا يصبح معها {c} ملصقًا؟", "عدد الأيام", "بعد {x} أيام يصبح مع لينا {c} ملصقًا."], "alter": ["ميا أكبر من توم بـ {a} سنوات. مجموع عمريهما {c} سنة. كم عمر توم؟", "عمر توم بالسنوات", "عمر توم {x} سنة، وعمر ميا {y} سنة."], "rechteck": ["طول مستطيل يزيد على عرضه بـ {a} سم. ومحيطه {c} سم. كم عرضه؟", "العرض بالسنتيمتر", "عرض المستطيل {x} سم وطوله {y} سم."], "folge": ["مجموع ثلاثة أعداد صحيحة متتالية يساوي {c}. ما هذه الأعداد؟", "أصغر عدد", "الأعداد هي {x} و{x1} و{x2}."], "murmel": ["مع آنا {b} كرة زجاجية وتحصل كل أسبوع على {a} أخرى. ومع بن {d} كرة ويحصل كل أسبوع على {e} أخرى. بعد كم أسبوعًا يصبح معهما العدد نفسه؟", "عدد الأسابيع", "بعد {x} أسابيع يصبح مع كل منهما {y} كرة."], "bus": ["في رحلة مدرسية تسير {a} حافلات في كل منها العدد نفسه من الأطفال، ويأتي {b} أطفال بالدراجة. المجموع {c} طفلًا. كم طفلًا في الحافلة الواحدة؟", "عدد الأطفال في حافلة واحدة", "في كل حافلة {x} طفلًا."]},
   titel: "حل المعادلات", tab_erkl: "الطريقة", tab_ueben: "تمرّن",
   erklH: "كيف تحل معادلة",
@@ -127,7 +127,7 @@ ar: {
   weg: "الحل:", termeLink: "كتابة معادلات من نصوص", waageLink: "إلى ميزان المعادلات"
 },
 ja: {
-  bruchTipp: "分数は 3/4 のように入力（小数でもよい）。",
+  bruchTipp: "分数：a/b を押す（上が分子、下が分母）か、3/4 と入力。", bruchEin: "分数で入力", brZ: "分子", brN: "分母",
   glAuf: "方程式をつくる：", xIst: "x = {m}", antw: "答え：", tipp: "ヒント：x = {m}", textLink: "もっと：文章から方程式をつくる", tx: {"zahl": ["ある数を考えて {a} 倍し、{b} をたすと {c} になりました。考えた数はいくつ？", "考えた数", "考えた数は {x} です。"], "sticker": ["レナはシールを {b} 枚もっています。毎日 {a} 枚ずつもらいます。何日後に {c} 枚になりますか？", "日数", "{x} 日後にレナのシールは {c} 枚になります。"], "alter": ["ミアはトムより {a} 才年上です。2人の年れいの合計は {c} 才です。トムは何才ですか？", "トムの年れい（才）", "トムは {x} 才、ミアは {y} 才です。"], "rechteck": ["長方形の縦の長さは横の長さより {a} cm 長く、まわりの長さは {c} cm です。横の長さは何 cm ですか？", "横の長さ（cm）", "横は {x} cm、縦は {y} cm です。"], "folge": ["連続する3つの整数の和は {c} です。3つの数を求めよう。", "いちばん小さい数", "3つの数は {x}、{x1}、{x2} です。"], "murmel": ["アンナはビー玉を {b} 個もっていて、毎週 {a} 個ずつふえます。ベンは {d} 個もっていて、毎週 {e} 個ずつふえます。何週間後に同じ数になりますか？", "週の数", "{x} 週間後に2人とも {y} 個になります。"], "bus": ["遠足で、同じ人数の子どもを乗せたバスが {a} 台あり、ほかに {b} 人が自転車で来ます。全部で {c} 人です。バス1台に何人乗っていますか？", "バス1台の子どもの数", "バス1台に {x} 人乗っています。"]},
   titel: "方程式を解く", tab_erkl: "解き方", tab_ueben: "練習",
   erklH: "方程式の解き方",
@@ -145,7 +145,7 @@ ja: {
   weg: "解き方：", termeLink: "文章から方程式をつくる", waageLink: "方程式てんびんへ"
 },
 pt: {
-  bruchTipp: "Escreve as frações assim: 3/4 (ou em número decimal).",
+  bruchTipp: "Frações: toca em a/b (numerador em cima, denominador em baixo) ou escreve 3/4.", bruchEin: "Escrever como fração", brZ: "numerador", brN: "denominador",
   glAuf: "Escrever a equação:", xIst: "x = {m}", antw: "Resposta:", tipp: "Dica: x = {m}", textLink: "Mais: montar equações a partir de textos", tx: {"zahl": ["Penso num número, multiplico-o por {a} e somo {b}. Obtenho {c}. Que número é?", "o número pensado", "O número é {x}."], "sticker": ["A Lena tem {b} autocolantes. Todos os dias recebe mais {a}. Ao fim de quantos dias tem {c} autocolantes?", "número de dias", "Ao fim de {x} dias a Lena tem {c} autocolantes."], "alter": ["A Mia é {a} anos mais velha do que o Tom. Juntos têm {c} anos. Que idade tem o Tom?", "a idade do Tom em anos", "O Tom tem {x} anos e a Mia tem {y} anos."], "rechteck": ["Um retângulo tem mais {a} cm de comprimento do que de largura. O perímetro é {c} cm. Qual é a largura?", "largura em cm", "O retângulo tem {x} cm de largura e {y} cm de comprimento."], "folge": ["Três números inteiros consecutivos somam {c}. Quais são?", "o número mais pequeno", "Os números são {x}, {x1} e {x2}."], "murmel": ["A Ana tem {b} berlindes e recebe mais {a} por semana. O Ben tem {d} berlindes e recebe mais {e} por semana. Ao fim de quantas semanas têm os dois o mesmo número?", "número de semanas", "Ao fim de {x} semanas os dois têm {y} berlindes."], "bus": ["Numa visita de estudo vão {a} autocarros com o mesmo número de crianças, e {b} crianças vão de bicicleta. São {c} crianças ao todo. Quantas crianças vão em cada autocarro?", "crianças num autocarro", "Em cada autocarro vão {x} crianças."]},
   titel: "Resolver equações", tab_erkl: "Como fazer", tab_ueben: "Praticar",
   erklH: "Como resolver uma equação",
@@ -163,7 +163,7 @@ pt: {
   weg: "Resolução:", termeLink: "Montar equações a partir de textos", waageLink: "Para a balança de equações"
 },
 it: {
-  bruchTipp: "Scrivi le frazioni così: 3/4 (o come numero decimale).",
+  bruchTipp: "Frazioni: tocca a/b (numeratore sopra, denominatore sotto) oppure scrivi 3/4.", bruchEin: "Inserisci come frazione", brZ: "numeratore", brN: "denominatore",
   glAuf: "Impostare l’equazione:", xIst: "x = {m}", antw: "Risposta:", tipp: "Suggerimento: x = {m}", textLink: "Di più: impostare equazioni dai testi", tx: {"zahl": ["Penso un numero, lo moltiplico per {a} e aggiungo {b}. Ottengo {c}. Qual è il numero?", "il numero pensato", "Il numero è {x}."], "sticker": ["Lena ha {b} adesivi. Ogni giorno ne riceve altri {a}. Dopo quanti giorni ha {c} adesivi?", "numero di giorni", "Dopo {x} giorni Lena ha {c} adesivi."], "alter": ["Mia ha {a} anni più di Tom. Insieme hanno {c} anni. Quanti anni ha Tom?", "l’età di Tom in anni", "Tom ha {x} anni, Mia ne ha {y}."], "rechteck": ["Un rettangolo è lungo {a} cm in più di quanto è largo. Il suo perimetro è {c} cm. Quanto è largo?", "larghezza in cm", "Il rettangolo è largo {x} cm e lungo {y} cm."], "folge": ["Tre numeri interi consecutivi hanno somma {c}. Quali sono?", "il numero più piccolo", "I numeri sono {x}, {x1} e {x2}."], "murmel": ["Anna ha {b} biglie e ogni settimana ne riceve altre {a}. Ben ha {d} biglie e ogni settimana ne riceve altre {e}. Dopo quante settimane ne hanno lo stesso numero?", "numero di settimane", "Dopo {x} settimane entrambi hanno {y} biglie."], "bus": ["Per una gita partono {a} autobus con lo stesso numero di bambini, e {b} bambini vengono in bicicletta. In tutto sono {c} bambini. Quanti bambini ci sono in un autobus?", "bambini in un autobus", "In ogni autobus ci sono {x} bambini."]},
   titel: "Risolvere equazioni", tab_erkl: "Come si fa", tab_ueben: "Esercizi",
   erklH: "Come si risolve un’equazione",

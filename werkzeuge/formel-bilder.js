@@ -112,7 +112,67 @@ const ZM = seite("Zahlenmengen ℕ, ℤ, ℚ, ℝ – mit Beispielen", "Jede Zah
 </div></div>
 <p class="merke">Die Buchstaben: ℕ wie natürlich, ℤ wie Zahl, ℚ wie Quotient, ℝ wie reell. Jede neue Menge wurde nötig, weil man mit der alten etwas nicht rechnen konnte.</p>`, "math.mistudia.com/geschichte");
 
-const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM]];
+
+// ---------- 🆕 09.12.2026: Binomische Formeln ----------
+const BA = "#d97706", BB = "#7c3aed";
+const ba = t => k(t, BA), bb = t => k(t, BB);
+const BIN = seite("Binomische Formeln – mit Beispielen", "Drei Formeln zum schnellen Ausmultiplizieren (und zum Kopfrechnen)", `<div class="gitter" style="grid-template-columns:1fr">
+${karte("1. Binomische Formel (Plus)", "(" + ba("a") + " + " + bb("b") + ")<sup>2</sup> = " + ba("a") + "<sup>2</sup> + 2" + ba("a") + bb("b") + " + " + bb("b") + "<sup>2</sup>",
+  zl([["(" + ba("x") + " + " + bb("3") + ")<sup>2</sup>", ba("x") + "<sup>2</sup> + 2 · " + ba("x") + " · " + bb("3") + " + " + bb("3") + "<sup>2</sup>"], ["", "x<sup>2</sup> + 6x + 9"]]))}
+${karte("2. Binomische Formel (Minus)", "(" + ba("a") + " − " + bb("b") + ")<sup>2</sup> = " + ba("a") + "<sup>2</sup> − 2" + ba("a") + bb("b") + " + " + bb("b") + "<sup>2</sup>",
+  zl([["(" + ba("2x") + " − " + bb("5") + ")<sup>2</sup>", "(" + ba("2x") + ")<sup>2</sup> − 2 · " + ba("2x") + " · " + bb("5") + " + " + bb("5") + "<sup>2</sup>"], ["", "4x<sup>2</sup> − 20x + 25"]]))}
+${karte("3. Binomische Formel (Plus mal Minus)", "(" + ba("a") + " + " + bb("b") + ")(" + ba("a") + " − " + bb("b") + ") = " + ba("a") + "<sup>2</sup> − " + bb("b") + "<sup>2</sup>",
+  zl([["(" + ba("x") + " + " + bb("4") + ")(" + ba("x") + " − " + bb("4") + ")", ba("x") + "<sup>2</sup> − " + bb("4") + "<sup>2</sup>"], ["", "x<sup>2</sup> − 16"]]))}
+</div>
+<div class="vor" style="background:#f4f8ff;border-color:#c9dcf2"><h3 style="margin:0 0 6px;font-size:19px;color:#0d4a8f">Kopfrechnen mit den binomischen Formeln</h3>
+<div class="zwei">${zl([["21<sup>2</sup>", "(" + ba("20") + " + " + bb("1") + ")<sup>2</sup>"], ["", "400 + 40 + 1"], ["", "<b>441</b>"]])}${zl([["49 · 51", "(" + ba("50") + " − " + bb("1") + ")(" + ba("50") + " + " + bb("1") + ")"], ["", "2500 − 1"], ["", "<b>2499</b>"]])}</div></div>
+<p class="merke">Häufiger Fehler: (a + b)<sup>2</sup> ist <b>nicht</b> a<sup>2</sup> + b<sup>2</sup> – der Mittelteil 2ab fehlt dann. Probe mit Zahlen: (2 + 3)<sup>2</sup> = 25, aber 2<sup>2</sup> + 3<sup>2</sup> = 13.</p>`, "math.mistudia.com/binome");
+
+// ---------- Bruchrechenregeln ----------
+const BRU = seite("Bruchrechnen – alle Regeln mit Beispielen", "Zähler oben, Nenner unten", `<div class="gitter">
+${karte("Erweitern", f("a", "b") + " = " + f("a · k", "b · k"), zl([[f("2", "3"), f("2 · 4", "3 · 4")], ["", f("8", "12")]]))}
+${karte("Kürzen", f("a · k", "b · k") + " = " + f("a", "b"), zl([[f("12", "18"), f("12 : 6", "18 : 6")], ["", f("2", "3")]]))}
+${karte("Addieren und Subtrahieren: gleicher Nenner", f("a", "c") + " + " + f("b", "c") + " = " + f("a + b", "c"), zl([[f("2", "7") + " + " + f("3", "7"), f("2 + 3", "7")], ["", f("5", "7")]]))}
+${karte("Verschiedene Nenner: erst gleichnamig machen", '<span style="font:700 21px Inter,sans-serif">Hauptnenner suchen, beide Brüche erweitern, dann addieren</span>', zl([[f("1", "2") + " + " + f("1", "3"), f("3", "6") + " + " + f("2", "6")], ["", f("5", "6")]]))}
+${karte("Multiplizieren: Zähler mal Zähler, Nenner mal Nenner", f("a", "b") + " · " + f("c", "d") + " = " + f("a · c", "b · d"), zl([[f("2", "3") + " · " + f("3", "4"), f("2 · 3", "3 · 4")], ["", f("6", "12")], ["", f("1", "2")]]))}
+${karte("Dividieren: mit dem Kehrwert malnehmen", f("a", "b") + " : " + f("c", "d") + " = " + f("a", "b") + " · " + f("d", "c"), zl([[f("3", "4") + " : " + f("1", "2"), f("3", "4") + " · " + f("2", "1")], ["", f("6", "4")], ["", f("3", "2")]]))}
+</div><p class="merke">Ganze Zahl als Bruch: 3 = ${f("3", "1")}. Gemischte Zahl: 1${f("1", "2")} = ${f("3", "2")}. Vorsicht: ${f("1", "2")} + ${f("1", "3")} ist <b>nicht</b> ${f("2", "5")} – Nenner werden beim Addieren nie addiert.</p>`, "math.mistudia.com/brueche");
+
+// ---------- Satz des Pythagoras ----------
+const PA = "#d97706", PB = "#7c3aed", PC = "#0d9488";
+const PYT = seite("Satz des Pythagoras – mit Beispielen", "Gilt in jedem rechtwinkligen Dreieck", `<div style="display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:center">
+<svg viewBox="20 -4 420 452" width="420" height="452" style="font-family:Inter,sans-serif">
+ <!-- Dreieck: rechter Winkel bei C(150,280), a senkrecht (Länge 3·40=120), b waagrecht (4·40=160), c Hypotenuse -->
+ <polygon points="150,160 150,280 310,280" fill="#ffffff" stroke="#1a2233" stroke-width="3"/>
+ <rect x="30" y="160" width="120" height="120" fill="#fde7c4" stroke="${PA}" stroke-width="3"/>
+ <rect x="150" y="280" width="160" height="160" fill="#ede9fe" stroke="${PB}" stroke-width="3"/>
+ <polygon points="150,160 310,280 430,120 270,0" fill="#ccfbf1" stroke="${PC}" stroke-width="3"/>
+ <polygon points="150,160 150,280 310,280" fill="#ffffff" stroke="#1a2233" stroke-width="3"/>
+ <path d="M150 262 h18 v18" fill="none" stroke="#1a2233" stroke-width="2.5"/>
+ <g font-size="30" font-weight="800"><text x="160" y="222" fill="${PA}">a</text><text x="215" y="270" fill="${PB}" text-anchor="middle">b</text><text x="240" y="208" fill="${PC}">c</text></g>
+ <g font-size="34" font-weight="800"><text x="90" y="232" text-anchor="middle" fill="${PA}">a²</text><text x="230" y="370" text-anchor="middle" fill="${PB}">b²</text><text x="290" y="128" text-anchor="middle" fill="${PC}">c²</text></g>
+</svg>
+<div><div class="regel" style="font-size:40px">${k("a", PA)}<sup>2</sup> + ${k("b", PB)}<sup>2</sup> = ${k("c", PC)}<sup>2</sup></div>
+<p class="f" style="font-size:19px;line-height:1.5;margin:6px 0 0">${k("a", PA)} und ${k("b", PB)} = Katheten (am rechten Winkel)<br>${k("c", PC)} = Hypotenuse (gegenüber vom rechten Winkel, die längste Seite)</p>
+<p class="f" style="font-size:19px;line-height:1.5;margin:10px 0 0">Die beiden kleinen Quadrate zusammen sind genau so groß wie das große Quadrat.</p></div></div>
+<div class="zwei" style="margin-top:12px">
+<div class="karte"><h3>Hypotenuse berechnen: ${k("a = 3", PA)}, ${k("b = 4", PB)}</h3>${zl([[k("c", PC) + "<sup>2</sup>", k("3", PA) + "<sup>2</sup> + " + k("4", PB) + "<sup>2</sup>"], ["", "9 + 16"], ["", "25"]])}${zl([[k("c", PC), w("25")], ["", "<b>5</b>"]])}</div>
+<div class="karte"><h3>Kathete berechnen: ${k("c = 13", PC)}, ${k("a = 5", PA)}</h3>${zl([[k("b", PB) + "<sup>2</sup>", k("13", PC) + "<sup>2</sup> − " + k("5", PA) + "<sup>2</sup>"], ["", "169 − 25"], ["", "144"]])}${zl([[k("b", PB), w("144")], ["", "<b>12</b>"]])}</div></div>
+<p class="merke">Nur im rechtwinkligen Dreieck! Für eine Kathete rechnet man Minus: ${k("b", PB)}<sup>2</sup> = ${k("c", PC)}<sup>2</sup> − ${k("a", PA)}<sup>2</sup>.</p>`, "math.mistudia.com/pythagoras");
+
+// ---------- Prozentrechnung ----------
+const GW = "#d97706", PS = "#7c3aed", PW = "#0d9488";
+const PRO = seite("Prozentrechnung – Formeln mit Beispielen", "Grundwert G, Prozentsatz p %, Prozentwert W", `<div class="zwei" style="grid-template-columns:1fr 1fr 1fr">
+${karte("Prozentwert W gesucht", k("W", PW) + " = " + k("G", GW) + " · " + f(k("p", PS), "100"), '<div class="f" style="font-size:18px;margin-bottom:4px">20 % von 80 €</div>' + zl([[k("W", PW), k("80 €", GW) + " · " + f(k("20", PS), "100")], ["", "<b>16 €</b>"]]))}
+${karte("Prozentsatz p % gesucht", k("p", PS) + " % = " + f(k("W", PW), k("G", GW)) + " · 100 %", '<div class="f" style="font-size:18px;margin-bottom:4px">12 von 48 Kindern</div>' + zl([[k("p", PS) + " %", f(k("12", PW), k("48", GW)) + " · 100 %"], ["", "0,25 · 100 %"], ["", "<b>25 %</b>"]]))}
+${karte("Grundwert G gesucht", k("G", GW) + " = " + f(k("W", PW) + " · 100", k("p", PS)), '<div class="f" style="font-size:18px;margin-bottom:4px">30 % sind 9 Schüler</div>' + zl([[k("G", GW), f(k("9", PW) + " · 100", k("30", PS))], ["", f("900", "30")], ["", "<b>30</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Rabatt (Minus): 25 % auf 60 €</h3>${zl([["neuer Preis", "60 € · (100 % − 25 %)"], ["", "60 € · 0,75"], ["", "<b>45 €</b>"]])}</div>
+<div class="karte"><h3>Aufschlag (Plus): 19 % MwSt. auf 50 €</h3>${zl([["Preis", "50 € · (100 % + 19 %)"], ["", "50 € · 1,19"], ["", "<b>59,50 €</b>"]])}</div></div>
+<p class="merke">1 % ist ein Hundertstel: 1 % = ${f("1", "100")} = 0,01. Also 50 % = die Hälfte, 25 % = ein Viertel, 10 % = ein Zehntel.</p>`, "math.mistudia.com/prozent");
+
+const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1100, height: 1000 }, deviceScaleFactor: 1.5 });

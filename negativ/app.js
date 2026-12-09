@@ -464,7 +464,7 @@
       ["<", "=", ">"].forEach(function(c){ var b = document.createElement("button"); b.type = "button"; b.className = "knopf hell zeichen"; b.textContent = c; b.addEventListener("click", function(){ pruefe(c); }); z2.appendChild(b); });
     } else {
       var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "antwort"; inp.setAttribute("inputmode", "text"); inp.setAttribute("autocomplete", "off"); inp.placeholder = t("eingabe");
-      inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(inp.value); });
+      inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(inp.value); } });   // 09.12.2026: sonst löst dasselbe Enter gleich „Weiter“ aus
       var mb = document.createElement("button"); mb.type = "button"; mb.className = "knopf hell zeichen"; mb.textContent = "±"; mb.title = t("vorzeichenKnopf");
       mb.addEventListener("click", function(){ var v = inp.value.trim(); inp.value = /^[−-]/.test(v) ? v.replace(/^[−-]/, "") : "−" + v; inp.focus(); });
       var pb = document.createElement("button"); pb.type = "button"; pb.className = "knopf"; pb.id = "pruefen"; pb.textContent = t("pruefen");
