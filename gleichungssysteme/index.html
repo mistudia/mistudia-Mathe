@@ -149,6 +149,12 @@
   /* 10.12.2026: Üben → Textaufgaben */
   .utext { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px; padding: 10px 14px; margin: 6px 0 10px; color: #1e293b; line-height: 1.5; }
   .utext .ul { margin-top: 6px; font-weight: 700; color: #7c2d12; }
+  .taBild { float: inline-end; width: 150px; margin: 0 0 6px 12px; } .taBild svg { width: 100%; height: auto; display: block; }
+  @media (max-width: 520px){ .taBild { float: none; width: 140px; margin: 0 auto 8px; } }
+  .vqW { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .vqW .knopf:disabled { opacity: 1; cursor: default; }
+  .vqW .knopf.gut { border-color: #15803d !important; background: #ecfdf3 !important; color: #14532d !important; }
+  .vqW .knopf.schlecht { border-color: #b45309 !important; background: #fff7ed !important; color: #7c2d12 !important; }
   .uant { margin-top: 8px; font-weight: 700; }
   body.night .utext { background: #1f1a0e; border-color: #b45309; color: #f1f5f9; } body.night .utext .ul { color: #fcd34d; }
 </style>
@@ -194,9 +200,10 @@
 </div>
 <script src="/funktionen/texte.js"></script>
 <script src="/funktionen/kern.js"></script>
-<script src="/waage/textaufgaben.js?v=20261210a"></script>
-<script src="texte.js?v=20261210a"></script>
-<script src="app.js?v=20261210a"></script>
+<script src="/waage/textaufgaben.js?v=20261210b"></script>
+<script src="/waage/verfahren.js?v=20261210a"></script>
+<script src="texte.js?v=20261210b"></script>
+<script src="app.js?v=20261210b"></script>
 <script src="/alltag.js"></script>
 <script src="alltag-daten.js"></script>
 <script src="/home-button.js"></script>

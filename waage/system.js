@@ -105,9 +105,36 @@
   function zh(v){ var p = ratParts(v); if(!p || p.d === 1) return zt(v); return (v < 0 ? "−" : "") + '<span class="frac"><span class="num">' + Math.abs(p.n) + '</span><span class="den">' + p.d + "</span></span>"; }
 
   // ---------- Parser: a·x + b·y + c ----------
+  // 10.12.2026: Ausdruck mit Klammern (z. B. 2(x + y)) auswerten – „2x“, „2(…)“, „x(…)“ ohne Malzeichen
+  function ausdruckWert(str, P){
+    var s = str, i = 0;
+    function faktor(){
+      var c = s[i];
+      if(c === "-"){ i++; return -faktor(); } if(c === "+"){ i++; return faktor(); }
+      var v, m;
+      if(c === "("){ i++; v = summe(); if(s[i] !== ")") throw 0; i++; }
+      else if(/[xyz]/.test(c)){ i++; v = P[c]; }
+      else { m = /^\d+(\.\d+)?/.exec(s.slice(i)); if(!m) throw 0; i += m[0].length; v = +m[0]; }
+      while(i < s.length && (s[i] === "(" || /[xyz]/.test(s[i]))) v *= faktor();
+      return v;
+    }
+    function produkt(){ var v = faktor(); while(s[i] === "*" || s[i] === "/"){ var o = s[i++], w = faktor(); v = o === "*" ? v * w : v / w; } return v; }
+    function summe(){ var v = produkt(); while(s[i] === "+" || s[i] === "-"){ var o = s[i++], w = produkt(); v = o === "+" ? v + w : v - w; } return v; }
+    var v = summe(); if(i !== s.length) throw 0; return v;
+  }
+  function parseKlammer(s){
+    try {
+      var w = function(x, y, z){ return ausdruckWert(s, { x: x, y: y, z: z }); }, c = w(0, 0, 0);
+      var r = { x: w(1, 0, 0) - c, y: w(0, 1, 0) - c, z: w(0, 0, 1) - c, c: c };
+      if(Math.abs(w(2, 3, 5) - (2 * r.x + 3 * r.y + 5 * r.z + c)) > 1e-9 || Math.abs(w(-1, 4, 2) - (-r.x + 4 * r.y + 2 * r.z + c)) > 1e-9) return null;   // nicht linear
+      return r;
+    } catch(e){ return null; }
+  }
   function parseSeite(str){
-    var s = String(str || "").replace(/\s+/g, "").replace(/[−–—]/g, "-").replace(/[·×⋅∙*]/g, "").replace(/[:÷]/g, "/").replace(/,/g, ".");
+    var s = String(str || "").replace(/\s+/g, "").replace(/[−–—]/g, "-").replace(/[·×⋅∙]/g, "*").replace(/[:÷]/g, "/").replace(/,/g, ".");
     if(!s) return null;
+    if(/[()]/.test(s)) return parseKlammer(s);
+    s = s.replace(/\*/g, "");
     var r = { x: 0, y: 0, z: 0, c: 0 };
     var teile = s.replace(/-/g, "+-").split("+").filter(function(z){ return z !== ""; });
     for(var i = 0; i < teile.length; i++){
@@ -507,7 +534,8 @@
   function zeigeText(){
     var box = $("sysText"); if(!box) return;
     if(!textAuf){ box.style.display = "none"; box.innerHTML = ""; document.body.classList.remove("ta-auf"); return; }
-    var T2 = taT(), v = T2[textAuf.id], A = textAuf, h = '<div class="taQ">' + taFuell(v[0], A.g.p) + '</div><div class="taL">' + v[1] + "</div>";
+    var T2 = taT(), v = T2[textAuf.id], A = textAuf, bild = (MS_TA.BILD || {})[textAuf.id];
+    var h = (bild ? '<div class="taBild">' + bild + "</div>" : "") + '<div class="taQ">' + taFuell(v[0], A.g.p) + '</div><div class="taL">' + v[1] + '</div><div style="clear:both"></div>';
     if(A.phase === "auf"){
       var cls = function(i){ return A.ok[i] === true ? " gut" : A.ok[i] === false ? " schlecht" : ""; };
       h += '<div class="taH">' + (A.n === 3 ? T2.aufst3 : T2.aufst) + '</div><div class="taForm" dir="ltr">' +
@@ -572,51 +600,11 @@
     var w = $("waagen"); if(w && w.scrollIntoView) w.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   // ---------- 🆕 10.12.2026 (Wunsch Markus): kleine Übung „Welches Verfahren passt hier am besten?“ ----------
-  var VQ_T = {
-    de: { h: "Übung: Welches Verfahren passt hier am besten?", ok: "Richtig!", nein: "Nicht ganz.", auch: "Geht auch – aber noch schneller:", rAdd: "Vor {v} stehen {a} und {b} – beim Addieren der Gleichungen fällt {v} weg.", rAddS: "Vor {v} steht in beiden Gleichungen {a} – beim Subtrahieren fällt {v} weg.", rEin: "Gleichung {n} ist schon nach y aufgelöst – setze sie in die andere Gleichung ein.", rGl: "Beide Gleichungen sind nach y aufgelöst – setze die rechten Seiten gleich.", next: "Nächste", pkt: "{p} von {n} richtig", los: "⚖ Auf den Waagen lösen" },
-    en: { h: "Practice: which method fits best here?", ok: "Correct!", nein: "Not quite.", auch: "That works too – but faster:", rAdd: "{v} has {a} and {b} in front – adding the equations makes {v} drop out.", rAddS: "{v} has {a} in front in both equations – subtracting makes {v} drop out.", rEin: "Equation {n} is already solved for y – substitute it into the other equation.", rGl: "Both equations are solved for y – set the right-hand sides equal.", next: "Next", pkt: "{p} of {n} correct", los: "⚖ Solve on the balances" },
-    es: { h: "Práctica: ¿qué método conviene más aquí?", ok: "¡Correcto!", nein: "No del todo.", auch: "También vale, pero es más rápido:", rAdd: "Delante de {v} hay {a} y {b}: al sumar las ecuaciones, {v} desaparece.", rAddS: "Delante de {v} hay {a} en las dos ecuaciones: al restar, {v} desaparece.", rEin: "La ecuación {n} ya está despejada en y: sustitúyela en la otra.", rGl: "Las dos ecuaciones están despejadas en y: iguala los segundos miembros.", next: "Siguiente", pkt: "{p} de {n} correctas", los: "⚖ Resolver en las balanzas" },
-    zh: { h: "练习：这里哪种方法最合适？", ok: "对了！", nein: "不太对。", auch: "也可以——但这个更快：", rAdd: "{v} 前面是 {a} 和 {b}——两个方程相加，{v} 就消掉了。", rAddS: "两个方程中 {v} 前面都是 {a}——相减，{v} 就消掉了。", rEin: "方程 {n} 已经解成 y = …——把它代入另一个方程。", rGl: "两个方程都解成了 y = …——让右边相等。", next: "下一题", pkt: "{n} 题中对了 {p} 题", los: "⚖ 在天平上解" },
-    fr: { h: "Exercice : quelle méthode convient le mieux ici ?", ok: "Juste !", nein: "Pas tout à fait.", auch: "Ça marche aussi – mais plus rapide :", rAdd: "Devant {v}, il y a {a} et {b} – en additionnant les équations, {v} disparaît.", rAddS: "Devant {v}, il y a {a} dans les deux équations – en soustrayant, {v} disparaît.", rEin: "L’équation {n} est déjà résolue en y – remplace-la dans l’autre équation.", rGl: "Les deux équations sont résolues en y – égale les membres de droite.", next: "Suivant", pkt: "{p} sur {n} justes", los: "⚖ Résoudre sur les balances" },
-    ru: { h: "Упражнение: какой способ здесь подходит лучше всего?", ok: "Верно!", nein: "Не совсем.", auch: "Так тоже можно – но быстрее:", rAdd: "Перед {v} стоят {a} и {b} – при сложении уравнений {v} пропадает.", rAddS: "Перед {v} в обоих уравнениях стоит {a} – при вычитании {v} пропадает.", rEin: "Уравнение {n} уже решено относительно y – подставь его в другое уравнение.", rGl: "Оба уравнения решены относительно y – приравняй правые части.", next: "Дальше", pkt: "Верно: {p} из {n}", los: "⚖ Решить на весах" },
-    ar: { h: "تمرين: أي طريقة تناسب هنا أكثر؟", ok: "صحيح!", nein: "ليس تمامًا.", auch: "يصلح أيضًا – لكن الأسرع:", rAdd: "أمام {v} العددان {a} و{b} – عند جمع المعادلتين يختفي {v}.", rAddS: "أمام {v} العدد {a} في المعادلتين – عند الطرح يختفي {v}.", rEin: "المعادلة {n} محلولة بالفعل بالنسبة لـ y – عوّضها في المعادلة الأخرى.", rGl: "المعادلتان محلولتان بالنسبة لـ y – ساوِ الطرفين الأيمنين.", next: "التالي", pkt: "{p} من {n} صحيحة", los: "⚖ حلّها على الموازين" },
-    ja: { h: "練習：ここではどの方法がいちばん合う？", ok: "正解！", nein: "おしい。", auch: "それでもできるけど、もっと速いのは：", rAdd: "{v} の前の数は {a} と {b}――式をたすと {v} が消えます。", rAddS: "どちらの式も {v} の前の数は {a}――ひくと {v} が消えます。", rEin: "式 {n} はもう y = … の形――もう一方の式に代入しよう。", rGl: "どちらの式も y = … の形――右辺どうしを等しくおこう。", next: "次へ", pkt: "{n} 問中 {p} 問正解", los: "⚖ 天びんで解く" },
-    pt: { h: "Exercício: que método serve melhor aqui?", ok: "Certo!", nein: "Não exatamente.", auch: "Também dá – mas mais rápido:", rAdd: "À frente de {v} estão {a} e {b} – ao somar as equações, {v} desaparece.", rAddS: "À frente de {v} está {a} nas duas equações – ao subtrair, {v} desaparece.", rEin: "A equação {n} já está resolvida em ordem a y – substitui-a na outra equação.", rGl: "As duas equações estão resolvidas em ordem a y – iguala os segundos membros.", next: "Seguinte", pkt: "{p} de {n} certas", los: "⚖ Resolver nas balanças" },
-    it: { h: "Esercizio: quale metodo conviene di più qui?", ok: "Giusto!", nein: "Non proprio.", auch: "Va bene anche così – ma più veloce:", rAdd: "Davanti a {v} ci sono {a} e {b} – sommando le equazioni {v} sparisce.", rAddS: "Davanti a {v} c’è {a} in entrambe le equazioni – sottraendo {v} sparisce.", rEin: "L’equazione {n} è già risolta rispetto a y – sostituiscila nell’altra equazione.", rGl: "Entrambe le equazioni sono risolte rispetto a y – uguaglia i secondi membri.", next: "Avanti", pkt: "{p} su {n} giuste", los: "⚖ Risolvi sulle bilance" }
-  };
+  var VQ_T = MS_VQ.T;   // Texte + Generator seit 10.12.2026 in /waage/verfahren.js (auch für die Kachel Gleichungssysteme)
   var VQ = null, vqP = 0, vqN = 0, vqLetzt = "";
   function vqTF(s, p){ for(var k in p) s = s.split("{" + k + "}").join(p[k]); return s; }
   function vqLoesbar(m){ return m.every(function(r){ return r !== null; }); }
-  function vqNeu(){
-    var x = ohne0(-3, 4), y = ohne0(-3, 5), arten = ["add", "ein", "gl"].filter(function(a){ return a !== vqLetzt; }), art = arten[zuf(0, arten.length - 1)], G, info = {}, n = 0;
-    vqLetzt = art;
-    var gly = function(m, tt){ return "y = " + schoen(term(m, 0) + (tt > 0 ? "+" + tt : tt < 0 ? String(tt) : "")); };
-    do {
-      if(art === "add"){
-        var v = Math.random() < 0.5 ? "y" : "x", b = zuf(1, 3), a1 = ohne0(-3, 3), a2 = ohne0(-3, 3), sub = Math.random() < 0.35;
-        if(a1 + (sub ? -a2 : a2) === 0) continue;
-        var k1 = sub ? b : b, k2 = sub ? b : -b;   // Koeffizienten der wegfallenden Variable
-        var r1 = v === "y" ? [a1, k1] : [k1, a1], r2 = v === "y" ? [a2, k2] : [k2, a2];
-        if(r1[0] * r2[1] - r1[1] * r2[0] === 0) continue;
-        var c1 = r1[0] * x + r1[1] * y, c2 = r2[0] * x + r2[1] * y; if(Math.abs(c1) > 14 || Math.abs(c2) > 14) continue;
-        G = [schoen(term(r1[0], r1[1]) + "=" + c1), schoen(term(r2[0], r2[1]) + "=" + c2)];
-        info = sub ? { r: "rAddS", v: v, a: zh(k1) } : { r: "rAdd", v: v, a: zh(k1), b: zh(k2) };
-      } else if(art === "ein"){
-        var m = ohne0(-3, 3), tt = y - m * x, a = ohne0(-3, 3), bb = ohne0(-3, 3);
-        if(Math.abs(tt) > 9 || a + bb * m === 0 || Math.abs(bb) === 1 && a === -m) continue;
-        var c = a * x + bb * y; if(Math.abs(c) > 14) continue;
-        var nr = Math.random() < 0.5 ? 0 : 1, E1 = gly(m, tt), E2 = schoen(term(a, bb) + "=" + c);
-        G = nr === 0 ? [E1, E2] : [E2, E1]; info = { r: "rEin", n: NR[nr] };
-      } else {
-        var m1 = ohne0(-3, 3), m2 = ohne0(-3, 3); if(m1 === m2) continue;
-        var t1 = y - m1 * x, t2 = y - m2 * x; if(Math.abs(t1) > 9 || Math.abs(t2) > 9) continue;
-        G = [gly(m1, t1), gly(m2, t2)]; info = { r: "rGl" };
-      }
-      break;
-    } while(++n < 300);
-    VQ = { art: art, G: G, info: info, gewaehlt: null };
-    vqZeigen();
-  }
+  function vqNeu(){ var q = MS_VQ.neu(); VQ = { art: q.art, G: q.G, info: q.info, gewaehlt: null }; vqZeigen(); }
   function vqZeigen(){
     var box = $("vqBox"); if(!box || !VQ) return;
     var Q = VQ_T[lang] || VQ_T.de, V = VP_T[lang] || VP_T.de, h = '<h4>' + Q.h + '</h4><div class="vqG" dir="ltr">I: ' + VQ.G[0] + "<br>II: " + VQ.G[1] + '</div><div class="vqW">';

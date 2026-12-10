@@ -300,10 +300,29 @@
   }
   function artKnoepfe(){
     var b = $("uArt"); if(!b) return; b.innerHTML = "";
-    ["gl", "txt"].forEach(function(a){ var x = document.createElement("button"); x.type = "button"; x.textContent = t(a === "gl" ? "u_artG" : "u_artT"); x.setAttribute("aria-pressed", a === uArt ? "true" : "false");
+    ["gl", "txt", "verf"].forEach(function(a){ var x = document.createElement("button"); x.type = "button"; x.textContent = t(a === "gl" ? "u_artG" : a === "txt" ? "u_artT" : "u_artV"); x.setAttribute("aria-pressed", a === uArt ? "true" : "false");
       x.addEventListener("click", function(){ if(uArt === a) return; uArt = a; artKnoepfe(); $("uMeld").textContent = ""; $("uMeld").className = "meldung"; neueAufgabe(); }); b.appendChild(x); });
   }
+  // 🆕 10.12.2026 (Wunsch Markus): dritte Wahl „Verfahren“ – passendes Verfahren antippen, Begründung (gemeinsam mit der Waagen-Seite: /waage/verfahren.js)
+  function neueVerf(){
+    var Q = window.MS_VQ; if(!Q) return false;
+    var q = Q.neu(), roh = q.G.map(function(e){ var v = parseLin(e); return [v.x, v.y, v.c].map(String); });
+    auf = { k: 2, G: system(roh, 2), W: null, verf: q, gew: null }; versuche = 0; fertig = false; eing = null; zeige(); return true;
+  }
+  function verfHtml(){
+    var Q = window.MS_VQ, T = Q.T[lang] || Q.T.de, q = auf.verf, h = "<b>" + T.h + '</b><div class="fg" dir="ltr" style="margin:8px 0">I: ' + q.G[0] + "<br>II: " + q.G[1] + '</div><div class="vqW">';
+    ["add", "ein", "gl"].forEach(function(a){ var cls = auf.gew ? (a === q.art ? " gut" : a === auf.gew ? " schlecht" : "") : ""; h += '<button type="button" class="knopf hell' + cls + '" data-vq="' + a + '"' + (auf.gew ? " disabled" : "") + ">" + T[a] + "</button>"; });
+    h += "</div>";
+    if(auf.gew){ var ok = auf.gew === q.art, auch = !ok && Q.zaehlt(q.art, auf.gew);
+      h += '<p class="meldung ' + (ok ? "gut" : "schlecht") + '">' + (ok ? T.ok : auch ? T.auch + " " + T.gl + "." : T.nein + " " + T[q.art] + ":") + " " + Q.grund(lang, q.info) + "</p>"; }
+    return h;
+  }
+  $("uAuftrag").addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-vq]"); if(!b || !auf || !auf.verf || auf.gew) return;
+    auf.gew = b.dataset.vq; anzahl++; if(window.MS_VQ.zaehlt(auf.verf.art, auf.gew)) punkte++; fertig = true; zeige();
+  });
   function neueAufgabe(){
+    if(uArt === "verf" && neueVerf()) return;
     if(uArt === "txt" && neueText()) return;
     var k = Math.random() < 0.55 ? 2 : 3, A, Wn;
     for(var tries = 0; tries < 500; tries++){
@@ -317,9 +336,16 @@
   }
   function zeige(){
     artKnoepfe();
+    if(auf.verf){
+      $("uAuftrag").innerHTML = verfHtml(); $("uFelder").innerHTML = ""; sicht($("uPruefen"), false); sicht($("uLoesung"), false);
+      $("uWeiter").textContent = t("weiterA"); $("uPunkteZ").textContent = t("punkte", { p: punkte, n: anzahl });
+      waagenKnopf($("uWaagen"), auf.gew ? auf.G : null); return;
+    }
+    sicht($("uPruefen"), true);
     if(auf.text){
       var TT = (window.MS_TA.T[lang] || window.MS_TA.T.de), tx = TT[auf.text.id], fu = window.MS_TA.fuell, gg = auf.text.g;
-      $("uAuftrag").innerHTML = '<div class="utext">' + fu(tx[0], gg.p) + '<div class="ul">' + tx[1] + "</div></div>" + t("u_textAuf") +
+      var bild = (window.MS_TA.BILD || {})[auf.text.id];
+      $("uAuftrag").innerHTML = '<div class="utext">' + (bild ? '<div class="taBild">' + bild + "</div>" : "") + fu(tx[0], gg.p) + '<div class="ul">' + tx[1] + '</div><div style="clear:both"></div></div>' + t("u_textAuf") +
         (fertig ? '<div class="fg" style="margin-top:8px">' + t("u_gls") + "<br>" + auf.G.map(function(E){ return f(zeile(E)); }).join("<br>") + '</div><div class="uant">' + TT.ant + " " + fu(tx[2], { x: gg.x, y: gg.y, z: gg.z }) + "</div>" : "");
     } else
     $("uAuftrag").innerHTML = t("u_auftrag") + '<div class="fg">' + auf.G.map(function(E){ return f(zeile(E)); }).join("<br>") + "</div>";
