@@ -1,7 +1,7 @@
 // ============================================================
 // seitenzoom.js – immer sichtbare Zoom-Leiste am rechten Rand (alle Seiten der Mathe-App):
 // + oben, senkrechter Regler 50–200 %, − unten, Prozentanzeige.
-// 🆕 24.11.2026: Lupe → zurück auf 100 % (Normalansicht);
+// 🆕 24.11.2026: Lupe → zurück auf 100 % (Normalansicht); 🆕 10.12.2026: Lupe = Auf der Seite suchen, Knopf „100%“ = Normalansicht;
 // die Tastatur darunter öffnet die ganze Tastenkürzel-Übersicht (/tastenkuerzel.js) – vorher zeigten beide dasselbe.
 // CSS zoom am <body>, gemerkt in localStorage "msZoom"; die Leiste selbst wird gegenskaliert,
 // damit sie immer gleich groß bleibt. 9 Sprachen.
@@ -37,6 +37,7 @@
     ".ms-zl button:hover{background:#e8f1ff}.ms-zl svg{width:18px;height:18px}" +
     ".ms-zl input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:slider-vertical;width:22px;height:120px;margin:2px 0;accent-color:#1565c0;cursor:pointer}" +
     ".ms-zl b{font:700 10px system-ui,sans-serif;color:#1a2233}" +
+    ".ms-zl .ms-zl-100{font:800 9px/1 system-ui,sans-serif;letter-spacing:-.3px}" +
     "@media (hover:none) and (pointer:coarse){.ms-zl .ms-zl-kb{display:none}}@media (max-height:420px){.ms-zl input{height:70px}}@media print{.ms-zl{display:none!important}}" +
     // 🆕 01.12.2026: auf schmalen Handys rechts Platz für die Leiste lassen (sonst lag sie über Werkzeugknöpfen, z. B. Dreiecke konstruieren)
     "@media (max-width:1300px){html.ms-zl-an:not(.ms-zl-zu) body{padding-right:44px!important}}" +
@@ -58,6 +59,12 @@
     sc.addEventListener("load", f);
   }
   var TKT = { de: "Tastenkürzel", en: "Keyboard shortcuts", es: "Atajos de teclado", zh: "键盘快捷键", fr: "Raccourcis clavier", ru: "Сочетания клавиш", ar: "اختصارات لوحة المفاتيح", ja: "キーボードショートカット", pt: "Atalhos de teclado", it: "Scorciatoie da tastiera" };
+  // 🆕 10.12.2026 (Wunsch Markus): Lupe = „Auf der Seite suchen“ (/vb-find.js, gleiche Datei wie in VocabBoss), eigener Knopf „100%“
+  var FIND = { de: "Auf der Seite suchen", en: "Find on page", es: "Buscar en la página", zh: "在页面中查找", fr: "Rechercher dans la page", ru: "Найти на странице", ar: "البحث في الصفحة", ja: "ページ内を検索", pt: "Procurar na página", it: "Cerca nella pagina" };
+  function suchen(){
+    if(window.vbFind) return window.vbFind.toggle(sprache());
+    var sc = document.createElement("script"); sc.src = "/vb-find.js?v=20261210a"; sc.onload = function(){ if(window.vbFind) window.vbFind.open(sprache()); }; document.head.appendChild(sc);
+  }
   function hilfe(){ tkLaden(function(){ window.TK_OEFFNEN({ lang: sprache(), reset: function(){ setze(100); } }); }); }
   function hilfeAlt(){
     var T = TX[sprache()], ov = document.createElement("div"); ov.className = "ms-zoom-ov"; if(sprache() === "ar") ov.dir = "rtl";
@@ -79,14 +86,15 @@
     var T = TX[sprache()];
     leiste = document.createElement("div"); leiste.className = "ms-zl"; leiste.setAttribute("role", "group"); leiste.setAttribute("aria-label", T[0]);
     leiste.innerHTML = '<button type="button" data-d="10" title="' + esc(T[4]) + '" aria-label="' + esc(T[4]) + '">+</button><input type="range" id="msZoomR" min="50" max="200" step="10" aria-label="' + esc(T[0]) + '" data-nofit data-nonav><button type="button" data-d="-10" title="' + esc(T[5]) + '" aria-label="' + esc(T[5]) + '">−</button><b id="msZoomZ"></b>' +
-      '<button type="button" data-h="z" title="' + esc(T[2]) + '" aria-label="' + esc(T[2]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
+      '<button type="button" data-h="n" class="ms-zl-100" title="' + esc(T[2]) + '" aria-label="' + esc(T[2]) + '">100%</button>' +
+      '<button type="button" data-h="z" title="' + esc(FIND[sprache()] || FIND.de) + '" aria-label="' + esc(FIND[sprache()] || FIND.de) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>' +
       '<button type="button" data-h="1" class="ms-zl-kb" title="' + esc(TKT[sprache()] || TKT.de) + '" aria-label="' + esc(TKT[sprache()] || TKT.de) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h1.6M9.2 10h1.6M12.4 10h1.6M15.6 10h2.4M6 13.4h2M16 13.4h2M9.4 13.4h5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>';
     // Griff zum Ein-/Ausklappen (immer als letzter Knopf, auch wenn später weitere Knöpfe dazukommen)
     var tg = document.createElement("button"); tg.type = "button"; tg.className = "ms-zl-tg"; leiste.appendChild(tg);
     var zu = null; try { zu = localStorage.getItem("msZoomZu"); } catch(e){}
     klappen(zu === null ? window.innerWidth < 700 : zu === "1", true);
     document.body.appendChild(leiste); document.documentElement.classList.add("ms-zl-an");
-    leiste.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; if(b === tg){ klappen(!leiste.classList.contains("zu")); return; } if(b.getAttribute("data-h") === "z") setze(100); else if(b.getAttribute("data-h")) hilfe(); else setze(stufe + +b.getAttribute("data-d")); });
+    leiste.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; if(b === tg){ klappen(!leiste.classList.contains("zu")); return; } if(b.getAttribute("data-h") === "n") setze(100); else if(b.getAttribute("data-h") === "z") suchen(); else if(b.getAttribute("data-h")) hilfe(); else setze(stufe + +b.getAttribute("data-d")); });
     document.getElementById("msZoomR").addEventListener("input", function(){ setze(+this.value); });
     setze(stufe);
   }
