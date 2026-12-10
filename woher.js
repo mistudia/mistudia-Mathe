@@ -125,6 +125,12 @@
     if(n && n.tagName === "P" && /info|intro|lead|untertitel|sub/i.test(n.className + " " + n.id)) nach = n;
     var box = document.createElement("div"); box.innerHTML = h; nach.parentNode.insertBefore(box.firstChild, nach.nextSibling);
   }
-  window.MS_WOHER = { html: function(keys){ return html(keys); }, W: W };
+  // Sprachwechsel ohne Neuladen (ältere Kacheln): Box neu füllen, offen/zu bleibt
+  function sprache(l){
+    if(LANGS.indexOf(l) < 0) return; lang = l; LI = LANGS.indexOf(l);
+    var alt = document.querySelector(".msw-box"), keys = KA[ordner]; if(!alt || !keys) return;
+    var t = document.createElement("div"); t.innerHTML = html(keys); var neu = t.firstChild; neu.open = alt.open; alt.parentNode.replaceChild(neu, alt);
+  }
+  window.MS_WOHER = { html: function(keys){ return html(keys); }, W: W, sprache: sprache };
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", einbauen); else einbauen();
 })();

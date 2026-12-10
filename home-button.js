@@ -137,7 +137,7 @@
 // ---------- 10.12.2026: „Woher kommt das Wort?“ – Fachbegriffe mit Herkunft (/woher.js) ----------
 (function(){
   if(window.MS_WOHER || document.querySelector('script[src^="/woher.js"]')) return;
-  var s = document.createElement("script"); s.src = "/woher.js?v=20261210a"; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = "/woher.js?v=20261210b"; document.head.appendChild(s);
 })();
 // ---------- Gleichungen im Fließtext: ein „=“ pro Zeile (/fliesstext-formeln.js) ----------
 (function(){
