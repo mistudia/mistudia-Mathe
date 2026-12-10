@@ -146,6 +146,11 @@
   .uv { display: inline-flex; align-items: center; gap: 6px; margin: 4px 12px 4px 0; font: italic 22px "Cambria Math", Cambria, serif; }
   .uv input.zahl { width: 90px; font-size: 20px; font-style: normal; }
   .reihe2 { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  /* 10.12.2026: Üben → Textaufgaben */
+  .utext { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 12px; padding: 10px 14px; margin: 6px 0 10px; color: #1e293b; line-height: 1.5; }
+  .utext .ul { margin-top: 6px; font-weight: 700; color: #7c2d12; }
+  .uant { margin-top: 8px; font-weight: 700; }
+  body.night .utext { background: #1f1a0e; border-color: #b45309; color: #f1f5f9; } body.night .utext .ul { color: #fcd34d; }
 </style>
 </head>
 <body>
@@ -173,6 +178,7 @@
   <section id="s_ueben" hidden>
     <div class="karte">
       <span class="punkte" id="uPunkteZ" style="float:inline-end"></span>
+      <div class="wahl" id="uArt" style="margin-bottom:10px"></div>
       <div class="auftrag" id="uAuftrag"></div>
       <div id="uFelder"></div>
       <p><button type="button" class="knopf" id="uPruefen"></button></p>
@@ -188,8 +194,9 @@
 </div>
 <script src="/funktionen/texte.js"></script>
 <script src="/funktionen/kern.js"></script>
-<script src="texte.js?v=20261209b"></script>
-<script src="app.js?v=20261209b"></script>
+<script src="/waage/textaufgaben.js?v=20261210a"></script>
+<script src="texte.js?v=20261210a"></script>
+<script src="app.js?v=20261210a"></script>
 <script src="/alltag.js"></script>
 <script src="alltag-daten.js"></script>
 <script src="/home-button.js"></script>

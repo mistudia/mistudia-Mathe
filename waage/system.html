@@ -119,6 +119,20 @@ body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
   body.drei .seite .kombi button{padding:6px 10px;font-size:14px}
   body.drei .seite .kRow{gap:6px}
 }
+/* 10.12.2026: Übersicht „Welches Verfahren passt?“ (nur bei 2 Gleichungen) */
+#sysVerf{max-width:1000px;margin:0 auto 12px;border:2px solid #b0b0b8;border-radius:14px;background:#fff;color:#1e293b}
+#sysVerf summary{cursor:pointer;font:800 17px Arial,sans-serif;padding:10px 14px;color:#7c2d12}
+body.drei #sysVerf,body.ta-auf #sysVerf{display:none}
+.vpG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 12px 4px}
+@media (max-width:820px){.vpG{grid-template-columns:1fr}}
+.vpK{border:2px solid #f59e0b;border-radius:12px;padding:10px 12px;background:#fffbeb;display:flex;flex-direction:column;gap:6px}
+.vpK h4{margin:0;font:800 16px Arial,sans-serif;color:#7c2d12}.vpK p{margin:0;font-size:14.5px;line-height:1.45}
+.vpB,.vpM{font:700 17px/1.55 Arial,sans-serif;color:#1e293b;background:#fff;border:1.5px solid #b0b0b8;border-radius:10px;padding:6px 10px}
+.vpM{font-weight:600;font-size:16px}.vpK .knopf{align-self:flex-start;margin-top:auto}
+.vpT{margin:6px 14px 12px;font-size:14px;color:#4f5b6e}
+body.night #sysVerf{background:#1e293b;border-color:#6b7080;color:#f1f5f9}body.night #sysVerf summary{color:#fcd34d}
+body.night .vpK{background:#1f1a0e;border-color:#b45309}body.night .vpK h4{color:#fcd34d}body.night .vpK p{color:#e2e8f0}
+body.night .vpB,body.night .vpM{background:#0f172a;color:#f1f5f9;border-color:#6b7080}body.night .vpT{color:#cbd5e1}
 </style>
 </head>
 <body>
@@ -137,6 +151,7 @@ body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
     <button type="button" class="knopf neu" id="sysNeu"></button>
     <button type="button" class="knopf neu" id="sysTextBtn"></button>
   </div>
+  <details id="sysVerf"></details>
   <div id="sysText" role="region" aria-live="polite"></div>
   <div id="sysOk" role="status"></div>
   <div class="haupt">
@@ -159,7 +174,8 @@ body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
   </div>
 </div>
 <div id="sysModal"><div id="sysModalIn"></div></div>
-<script src="system.js?v=20261210a"></script>
+<script src="textaufgaben.js?v=20261210a"></script>
+<script src="system.js?v=20261210c"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>

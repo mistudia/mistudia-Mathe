@@ -12,7 +12,7 @@ de: {
   fehler: "Bitte in jedes Feld eine Zahl eintragen (z. B. 3, −2, 1/2 oder 0,5).", graphT: "Jede Gleichung ist eine Gerade. Die Lösung ist ihr Schnittpunkt.",
   merke2: "Einsetzen: eine Gleichung nach einer Variablen auflösen und in die andere einsetzen. Gleichsetzen: beide nach derselben Variablen auflösen und gleichsetzen. Addieren: so multiplizieren, dass eine Variable beim Subtrahieren wegfällt.",
   merke3: "Gauß-Verfahren: Mit Gleichung I entfernst du x aus II und III. Dann entfernst du mit der neuen II y aus der neuen III. In der Stufenform steht unten nur noch z – rückwärts einsetzen ergibt y und x.",
-  u_auftrag: "Löse das Gleichungssystem.", pruefen: "Prüfen", weiterA: "Nächste Aufgabe", punkte: "{p} von {n} richtig",
+  u_artG: "Gleichungen", u_artT: "Textaufgaben", u_textAuf: "Stelle die Gleichungen auf und löse sie. Gib die Lösung ein:", u_gls: "Gleichungen:", u_auftrag: "Löse das Gleichungssystem.", pruefen: "Prüfen", weiterA: "Nächste Aufgabe", punkte: "{p} von {n} richtig",
   richtig: "Richtig!", nochmal: "Noch nicht richtig – versuch es noch einmal.", falsch: "Leider nicht. Die Lösung:", eingabeFehlt: "Bitte alle Felder ausfüllen."
 },
 en: {
@@ -27,7 +27,7 @@ en: {
   fehler: "Please enter a number in every field (e.g. 3, −2, 1/2 or 0.5).", graphT: "Each equation is a line. The solution is where they cross.",
   merke2: "Substitution: solve one equation for a variable and substitute it into the other. Equating: solve both for the same variable and set them equal. Elimination: multiply so that one variable drops out when subtracting.",
   merke3: "Gaussian elimination: use equation I to remove x from II and III. Then use the new II to remove y from the new III. In echelon form, the last equation only has z – substituting back gives y and x.",
-  u_auftrag: "Solve the system of equations.", pruefen: "Check", weiterA: "Next exercise", punkte: "{p} of {n} correct",
+  u_artG: "Equations", u_artT: "Word problems", u_textAuf: "Set up the equations and solve them. Enter the solution:", u_gls: "Equations:", u_auftrag: "Solve the system of equations.", pruefen: "Check", weiterA: "Next exercise", punkte: "{p} of {n} correct",
   richtig: "Correct!", nochmal: "Not quite – try once more.", falsch: "Not quite. The solution:", eingabeFehlt: "Please fill in all fields."
 },
 es: {
@@ -42,7 +42,7 @@ es: {
   fehler: "Escribe un número en cada campo (p. ej. 3, −2, 1/2 o 0,5).", graphT: "Cada ecuación es una recta. La solución es su punto de corte.",
   merke2: "Sustitución: despejar una variable en una ecuación y sustituir en la otra. Igualación: despejar la misma variable en ambas e igualar. Reducción: multiplicar para que una variable desaparezca al restar.",
   merke3: "Método de Gauss: con la ecuación I eliminas x de II y III. Luego con la nueva II eliminas y de la nueva III. En forma escalonada la última solo tiene z; sustituyendo hacia atrás obtienes y y x.",
-  u_auftrag: "Resuelve el sistema de ecuaciones.", pruefen: "Comprobar", weiterA: "Siguiente ejercicio", punkte: "{p} de {n} correctas",
+  u_artG: "Ecuaciones", u_artT: "Problemas de texto", u_textAuf: "Plantea las ecuaciones y resuélvelas. Escribe la solución:", u_gls: "Ecuaciones:", u_auftrag: "Resuelve el sistema de ecuaciones.", pruefen: "Comprobar", weiterA: "Siguiente ejercicio", punkte: "{p} de {n} correctas",
   richtig: "¡Correcto!", nochmal: "Todavía no – inténtalo otra vez.", falsch: "No. La solución:", eingabeFehlt: "Rellena todos los campos."
 },
 zh: {
@@ -57,7 +57,7 @@ zh: {
   fehler: "请在每个格子里填数（如 3、−2、1/2 或 0.5）。", graphT: "每个方程是一条直线，解就是它们的交点。",
   merke2: "代入法：由一个方程解出一个未知数，代入另一个。等值法：两个方程都解出同一个未知数，然后相等。加减法：适当相乘，相减时消去一个未知数。",
   merke3: "高斯消元法：用方程 I 消去 II 和 III 中的 x，再用新的 II 消去新的 III 中的 y。阶梯形最后一个方程只有 z，回代求出 y 和 x。",
-  u_auftrag: "解方程组。", pruefen: "检查", weiterA: "下一题", punkte: "答对 {p} / {n}",
+  u_artG: "方程", u_artT: "应用题", u_textAuf: "列出方程并求解。输入答案：", u_gls: "方程：", u_auftrag: "解方程组。", pruefen: "检查", weiterA: "下一题", punkte: "答对 {p} / {n}",
   richtig: "对了！", nochmal: "还不对——再试一次。", falsch: "不对。解：", eingabeFehlt: "请填写所有空格。"
 },
 fr: {
@@ -72,7 +72,7 @@ fr: {
   fehler: "Écris un nombre dans chaque case (p. ex. 3, −2, 1/2 ou 0,5).", graphT: "Chaque équation est une droite. La solution est leur point d’intersection.",
   merke2: "Substitution : isoler une variable dans une équation et la remplacer dans l’autre. Égalisation : isoler la même variable dans les deux et égaler. Combinaison : multiplier pour qu’une variable disparaisse en soustrayant.",
   merke3: "Pivot de Gauss : avec l’équation I, on élimine x de II et III. Puis avec la nouvelle II on élimine y de la nouvelle III. Sous forme échelonnée, la dernière ne contient plus que z – en remontant on obtient y et x.",
-  u_auftrag: "Résous le système.", pruefen: "Vérifier", weiterA: "Exercice suivant", punkte: "{p} sur {n} justes",
+  u_artG: "Équations", u_artT: "Problèmes", u_textAuf: "Pose les équations et résous-les. Écris la solution :", u_gls: "Équations :", u_auftrag: "Résous le système.", pruefen: "Vérifier", weiterA: "Exercice suivant", punkte: "{p} sur {n} justes",
   richtig: "Juste !", nochmal: "Pas encore – essaie encore une fois.", falsch: "Non. La solution :", eingabeFehlt: "Remplis tous les champs."
 },
 ru: {
@@ -87,7 +87,7 @@ ru: {
   fehler: "Введи число в каждое поле (например 3, −2, 1/2 или 0,5).", graphT: "Каждое уравнение – прямая. Решение – точка их пересечения.",
   merke2: "Подстановка: выразить переменную из одного уравнения и подставить в другое. Приравнивание: выразить одну и ту же переменную из обоих и приравнять. Сложение: умножить так, чтобы при вычитании переменная исчезла.",
   merke3: "Метод Гаусса: уравнением I исключаем x из II и III. Затем новым II исключаем y из нового III. В ступенчатом виде последнее уравнение содержит только z – обратной подстановкой находим y и x.",
-  u_auftrag: "Реши систему уравнений.", pruefen: "Проверить", weiterA: "Следующее задание", punkte: "{p} из {n} верно",
+  u_artG: "Уравнения", u_artT: "Текстовые задачи", u_textAuf: "Составь уравнения и реши их. Введи ответ:", u_gls: "Уравнения:", u_auftrag: "Реши систему уравнений.", pruefen: "Проверить", weiterA: "Следующее задание", punkte: "{p} из {n} верно",
   richtig: "Верно!", nochmal: "Пока неверно – попробуй ещё раз.", falsch: "Неверно. Решение:", eingabeFehlt: "Заполни все поля."
 },
 ar: {
@@ -102,7 +102,7 @@ ar: {
   fehler: "أدخل عددًا في كل خانة (مثل 3 أو −2 أو 1/2 أو 0.5).", graphT: "كل معادلة مستقيم، والحل نقطة تقاطعهما.",
   merke2: "التعويض: نوجد متغيرًا من معادلة ونعوضه في الأخرى. المساواة: نوجد المتغير نفسه من المعادلتين ونساوي. الحذف: نضرب بحيث يختفي متغير عند الطرح.",
   merke3: "طريقة غاوس: بالمعادلة I نحذف x من II وIII، ثم بالمعادلة II الجديدة نحذف y من III الجديدة. في الشكل الدرجي تبقى z وحدها في الأخيرة، وبالتعويض العكسي نجد y وx.",
-  u_auftrag: "حل نظام المعادلات.", pruefen: "تحقق", weiterA: "التمرين التالي", punkte: "{p} من {n} صحيحة",
+  u_artG: "معادلات", u_artT: "مسائل كلامية", u_textAuf: "كوّن المعادلات وحلّها. اكتب الحل:", u_gls: "المعادلات:", u_auftrag: "حل نظام المعادلات.", pruefen: "تحقق", weiterA: "التمرين التالي", punkte: "{p} من {n} صحيحة",
   richtig: "صحيح!", nochmal: "ليس بعد – حاول مرة أخرى.", falsch: "خطأ. الحل:", eingabeFehlt: "املأ كل الحقول."
 },
 ja: {
@@ -117,7 +117,7 @@ ja: {
   fehler: "すべてのらんに数を入れてね（例：3、−2、1/2、0.5）。", graphT: "それぞれの式は直線。解はその交点。",
   merke2: "代入法：一方の式を 1 つの文字について解き、もう一方に代入。等置法：両方を同じ文字について解いて等しいとおく。加減法：ひいたときに 1 つの文字が消えるようにかける。",
   merke3: "ガウスの消去法：式 I で II と III の x を消し、新しい II で新しい III の y を消す。階段形の最後の式は z だけ。逆にたどって y と x を求める。",
-  u_auftrag: "連立方程式を解こう。", pruefen: "確かめる", weiterA: "次の問題", punkte: "{n} 問中 {p} 問正解",
+  u_artG: "方程式", u_artT: "文章題", u_textAuf: "式を立てて解こう。答えを入力しよう：", u_gls: "式：", u_auftrag: "連立方程式を解こう。", pruefen: "確かめる", weiterA: "次の問題", punkte: "{n} 問中 {p} 問正解",
   richtig: "正解！", nochmal: "まだちがうよ――もう一度。", falsch: "ざんねん。答え：", eingabeFehlt: "すべてのらんを入力してね。"
 },
 pt: {
@@ -132,7 +132,7 @@ pt: {
   fehler: "Digite um número em cada campo (p. ex. 3, −2, 1/2 ou 0,5).", graphT: "Cada equação é uma reta. A solução é o ponto onde se cruzam.",
   merke2: "Substituição: isolar uma variável numa equação e substituir na outra. Igualação: isolar a mesma variável nas duas e igualar. Adição: multiplicar para que uma variável desapareça ao subtrair.",
   merke3: "Método de Gauss: com a equação I elimina-se x de II e III. Depois, com a nova II, elimina-se y da nova III. Na forma escalonada a última só tem z – substituindo de volta obtêm-se y e x.",
-  u_auftrag: "Resolva o sistema de equações.", pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas",
+  u_artG: "Equações", u_artT: "Problemas", u_textAuf: "Escreve as equações e resolve-as. Escreve a solução:", u_gls: "Equações:", u_auftrag: "Resolva o sistema de equações.", pruefen: "Verificar", weiterA: "Próximo exercício", punkte: "{p} de {n} certas",
   richtig: "Certo!", nochmal: "Ainda não – tente mais uma vez.", falsch: "Não. A solução:", eingabeFehlt: "Preencha todos os campos."
 },
 it: {
@@ -147,7 +147,7 @@ it: {
   fehler: "Inserisci un numero in ogni campo (ad es. 3, −2, 1/2 o 0,5).", graphT: "Ogni equazione è una retta. La soluzione è il loro punto d’intersezione.",
   merke2: "Sostituzione: ricavare una variabile da un’equazione e sostituirla nell’altra. Confronto: ricavare la stessa variabile da entrambe e uguagliare. Riduzione: moltiplicare in modo che una variabile sparisca sottraendo.",
   merke3: "Metodo di Gauss: con l’equazione I elimini x dalla II e dalla III. Poi con la nuova II elimini y dalla nuova III. Nella forma a scalini in basso resta solo z – sostituendo all’indietro si ottengono y e x.",
-  u_auftrag: "Risolvi il sistema di equazioni.", pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste",
+  u_artG: "Equazioni", u_artT: "Problemi", u_textAuf: "Imposta le equazioni e risolvile. Scrivi la soluzione:", u_gls: "Equazioni:", u_auftrag: "Risolvi il sistema di equazioni.", pruefen: "Controlla", weiterA: "Esercizio successivo", punkte: "{p} su {n} giuste",
   richtig: "Giusto!", nochmal: "Non ancora giusto – riprova.", falsch: "Purtroppo no. La soluzione:", eingabeFehlt: "Compila tutti i campi."
 }
 };

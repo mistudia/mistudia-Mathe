@@ -282,7 +282,29 @@
   // ---------- Üben ----------
   var auf = null, punkte = 0, anzahl = 0, versuche = 0, fertig = false, eing = null;
   function det3(A){ return A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]); }
+  // 🆕 10.12.2026 (Wunsch Markus): Üben auch mit Textaufgaben (Vorlagen aus /waage/textaufgaben.js); „Auf zwei/drei Waagen lösen“
+  // öffnet die Waagen-Seite mit derselben Textaufgabe – dort stellt man zuerst die Gleichungen selbst auf
+  var uArt = "gl", letzteText = "";
+  function parseLin(s){
+    var v = { x: 0, y: 0, z: 0, c: 0 };
+    String(s).replace(/−/g, "-").replace(/\s+/g, "").split("=").forEach(function(side, si){ var sg = si ? -1 : 1;
+      side.replace(/([+-]?)(\d*)([xyz]?)/g, function(m, sgn, num, va){ if(!m || (!num && !va)) return ""; var w = num === "" ? 1 : +num; if(sgn === "-") w = -w; if(va) v[va] += sg * w; else v.c -= sg * w; return ""; }); });
+    return v;
+  }
+  function neueText(){
+    var M = window.MS_TA; if(!M) return false;
+    var k = Math.random() < 0.6 ? 2 : 3, GEN = k === 2 ? M.GEN : M.GEN3, ids = Object.keys(GEN).filter(function(x){ return x !== letzteText; }), id = ids[zuf(0, ids.length - 1)], g = GEN[id](); letzteText = id;
+    if(!g.G) g.G = [g.I, g.II];
+    var roh = g.G.map(function(e){ var v = parseLin(e); return (k === 2 ? [v.x, v.y] : [v.x, v.y, v.z]).concat([v.c]).map(String); });
+    auf = { k: k, G: system(roh, k), W: k === 2 ? [g.x, g.y] : [g.x, g.y, g.z], text: { id: id, g: g } }; versuche = 0; fertig = false; eing = null; zeige(); return true;
+  }
+  function artKnoepfe(){
+    var b = $("uArt"); if(!b) return; b.innerHTML = "";
+    ["gl", "txt"].forEach(function(a){ var x = document.createElement("button"); x.type = "button"; x.textContent = t(a === "gl" ? "u_artG" : "u_artT"); x.setAttribute("aria-pressed", a === uArt ? "true" : "false");
+      x.addEventListener("click", function(){ if(uArt === a) return; uArt = a; artKnoepfe(); $("uMeld").textContent = ""; $("uMeld").className = "meldung"; neueAufgabe(); }); b.appendChild(x); });
+  }
   function neueAufgabe(){
+    if(uArt === "txt" && neueText()) return;
     var k = Math.random() < 0.55 ? 2 : 3, A, Wn;
     for(var tries = 0; tries < 500; tries++){
       Wn = []; for(var i = 0; i < k; i++) Wn.push(zuf(-5, 5));
@@ -294,6 +316,12 @@
     auf = { k: k, G: G, W: Wn }; versuche = 0; fertig = false; eing = null; zeige();
   }
   function zeige(){
+    artKnoepfe();
+    if(auf.text){
+      var TT = (window.MS_TA.T[lang] || window.MS_TA.T.de), tx = TT[auf.text.id], fu = window.MS_TA.fuell, gg = auf.text.g;
+      $("uAuftrag").innerHTML = '<div class="utext">' + fu(tx[0], gg.p) + '<div class="ul">' + tx[1] + "</div></div>" + t("u_textAuf") +
+        (fertig ? '<div class="fg" style="margin-top:8px">' + t("u_gls") + "<br>" + auf.G.map(function(E){ return f(zeile(E)); }).join("<br>") + '</div><div class="uant">' + TT.ant + " " + fu(tx[2], { x: gg.x, y: gg.y, z: gg.z }) + "</div>" : "");
+    } else
     $("uAuftrag").innerHTML = t("u_auftrag") + '<div class="fg">' + auf.G.map(function(E){ return f(zeile(E)); }).join("<br>") + "</div>";
     var h = ""; for(var i = 0; i < auf.k; i++) h += '<label class="uv" dir="ltr">' + VAR[i] + ' = <input class="zahl" id="u' + i + '" inputmode="text" autocomplete="off"' + (fertig ? " disabled" : "") + ' value="' + (eing ? eing[i] : "") + '"></label>';
     $("uFelder").innerHTML = h;
@@ -301,6 +329,7 @@
     $("uPruefen").textContent = t("pruefen"); $("uPruefen").disabled = fertig; $("uWeiter").textContent = t("weiterA"); $("uPunkteZ").textContent = t("punkte", { p: punkte, n: anzahl });
     sicht($("uLoesung"), fertig);
     waagenKnopf($("uWaagen"), auf.G);
+    if(auf.text){ var wa = $("uWaagen"); wa.setAttribute("href", "/waage/system.html?ta=" + encodeURIComponent(auf.text.id) + "&tg=" + encodeURIComponent(JSON.stringify(auf.text.g)) + "&von=gls" + (window.MS_URL_LANG ? "&lang=" + window.MS_URL_LANG : "")); }
     if(fertig){ var L = auf.k === 2 ? loese2(auf.G, "add") : loese3(auf.G); $("uWeg").innerHTML = wegHtml(L.S); sicht($("uBild"), auf.k === 2); if(auf.k === 2) graph($("uSvg"), auf.G, L.W); }
   }
   function pruefe(){
