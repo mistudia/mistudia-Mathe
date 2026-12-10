@@ -4,7 +4,7 @@
 // (dieselbe Datei wie in VocabBoss). Matrix 1–10 × 1–10, jede Aufgabe einmal, solange die Herzen reichen.
 // Keine eigenen Listen, keine Statistik, keine Fehler-Matrix (Wunsch Markus).
 // Bestenliste: Global (nur mit VocabBoss-Konto angemeldet eintragbar, SQL vocabboss/matrix_hunt.sql) + „Ich“ (dieses Gerät).
-// Rekord + „Ich“-Ergebnisse werden mit dem Konto abgeglichen (get/save_matrix_hunt_sync).
+// Rekord + „Ich“-Ergebnisse werden mit dem Konto abgeglichen (get/save_matrix_hunt_sync; seit 10.12. auch nur mit Kopplungs-Code: matrix_hunt_code.sql).
 // Richtige Antworten zählen wie andere Aufgaben (window.msRichtig → Dogdex-Tag in VocabBoss).
 // ============================================================
 (function(){
@@ -85,6 +85,7 @@
   var HKEY = "mhHist:mal";
   function hist(){ try { return JSON.parse(localStorage.getItem(HKEY) || "[]") || []; } catch(e){ return []; } }
   function sitzung(){ try { var v = window.MS_KONTO && MS_KONTO.verbindung(); return !!(v && v.sitzung); } catch(e){ return false; } }
+  function koppelCode(){ try { var v = window.MS_KONTO && MS_KONTO.verbindung(); return (v && !v.sitzung && v.code) || ""; } catch(e){ return ""; } }
   var myName = null;
   function nameOf(cl){
     if(myName) return Promise.resolve(myName);
@@ -121,8 +122,19 @@
   };
   // 🆕 01.12.2026: Rekord und „Ich“-Ergebnisse mit dem VocabBoss-Konto abgleichen (nur mit E-Mail-Anmeldung; SQL matrix_hunt.sql)
   var sync = {
-    pull: function(){ if(!sitzung() || !window.MS_KONTO) return null; return MS_KONTO.client().then(function(cl){ return cl.rpc("get_matrix_hunt_sync", { p_app: "mal" }); }).then(function(r){ return r.error ? null : r.data; }); },
-    push: function(b){ if(!sitzung() || !window.MS_KONTO) return null; return MS_KONTO.client().then(function(cl){ return cl.rpc("save_matrix_hunt_sync", { p_app: "mal", p_data: b }); }); }
+    // 10.12.2026: auch nur mit Kopplungs-Code (ohne E-Mail, z. B. Android-App) – SQL vocabboss/matrix_hunt_code.sql
+    pull: function(){
+      if(!window.MS_KONTO) return null;
+      var c = koppelCode();
+      if(!sitzung() && !c) return null;
+      return MS_KONTO.client().then(function(cl){ return sitzung() ? cl.rpc("get_matrix_hunt_sync", { p_app: "mal" }) : cl.rpc("get_matrix_hunt_sync_code", { p_code: c }); }).then(function(r){ return r.error ? null : r.data; });
+    },
+    push: function(b){
+      if(!window.MS_KONTO) return null;
+      var c = koppelCode();
+      if(!sitzung() && !c) return null;
+      return MS_KONTO.client().then(function(cl){ return sitzung() ? cl.rpc("save_matrix_hunt_sync", { p_app: "mal", p_data: b }) : cl.rpc("save_matrix_hunt_sync_code", { p_code: c, p_data: b }); });
+    }
   };
   var cfg = {
     app: "mal", ui: ui, title: "", compact: true, askBig: true, numeric: true,
