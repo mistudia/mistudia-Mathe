@@ -134,6 +134,11 @@
   if(window.MS_ZEICHEN || document.querySelector('script[src="/zeichen.js"]')) return;
   var s = document.createElement("script"); s.src = "/zeichen.js"; document.head.appendChild(s);
 })();
+// ---------- 10.12.2026: „Woher kommt das Wort?“ – Fachbegriffe mit Herkunft (/woher.js) ----------
+(function(){
+  if(window.MS_WOHER || document.querySelector('script[src^="/woher.js"]')) return;
+  var s = document.createElement("script"); s.src = "/woher.js?v=20261210a"; document.head.appendChild(s);
+})();
 // ---------- Gleichungen im Fließtext: ein „=“ pro Zeile (/fliesstext-formeln.js) ----------
 (function(){
   if(window.MS_FZ || document.querySelector('script[src="/fliesstext-formeln.js"]')) return;

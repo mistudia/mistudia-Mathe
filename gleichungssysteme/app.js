@@ -346,7 +346,7 @@
       var TT = (window.MS_TA.T[lang] || window.MS_TA.T.de), tx = TT[auf.text.id], fu = window.MS_TA.fuell, gg = auf.text.g;
       var bild = (window.MS_TA.BILD || {})[auf.text.id];
       $("uAuftrag").innerHTML = '<div class="utext">' + (bild ? '<div class="taBild">' + bild + "</div>" : "") + fu(tx[0], gg.p) + '<div class="ul">' + tx[1] + '</div><div style="clear:both"></div></div>' + t("u_textAuf") +
-        (fertig ? '<div class="fg" style="margin-top:8px">' + t("u_gls") + "<br>" + auf.G.map(function(E){ return f(zeile(E)); }).join("<br>") + '</div><div class="uant">' + TT.ant + " " + fu(tx[2], { x: gg.x, y: gg.y, z: gg.z }) + "</div>" : "");
+        (fertig ? '<div class="fg" style="margin-top:8px">' + t("u_gls") + "<br>" + auf.G.map(function(E){ return f(zeile(E)); }).join("<br>") + '</div><div class="uant">' + TT.ant + " " + fu(tx[2], { x: gg.x, y: gg.y, z: gg.z }) + "</div>" + (window.MS_TA.diagramm ? window.MS_TA.diagramm(auf.text.id, gg, lang) : "") : "");
     } else
     $("uAuftrag").innerHTML = t("u_auftrag") + '<div class="fg">' + auf.G.map(function(E){ return f(zeile(E)); }).join("<br>") + "</div>";
     var h = ""; for(var i = 0; i < auf.k; i++) h += '<label class="uv" dir="ltr">' + VAR[i] + ' = <input class="zahl" id="u' + i + '" inputmode="text" autocomplete="off"' + (fertig ? " disabled" : "") + ' value="' + (eing ? eing[i] : "") + '"></label>';

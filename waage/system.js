@@ -549,7 +549,7 @@
       A.u.forEach(function(x, i){ var f = $("taIn" + i); f.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); taPruefen(); } }); f.addEventListener("input", function(){ A.u[i] = this.value; }); });
     }
   }
-  function textAntwort(){ if(!textAuf || textAuf.phase !== "los") return ""; var T2 = taT(); return '<div class="taA">' + T2.ant + " " + taFuell(T2[textAuf.id][2], { x: textAuf.g.x, y: textAuf.g.y, z: textAuf.g.z }) + "</div>"; }
+  function textAntwort(){ if(!textAuf || textAuf.phase !== "los") return ""; var T2 = taT(); return '<div class="taA">' + T2.ant + " " + taFuell(T2[textAuf.id][2], { x: textAuf.g.x, y: textAuf.g.y, z: textAuf.g.z }) + "</div>" + (MS_TA.diagramm ? MS_TA.diagramm(textAuf.id, textAuf.g, typeof lang !== "undefined" ? lang : "de") : ""); }
   // ---------- 🆕 10.12.2026 (Wunsch Markus): Übersicht „Welches Verfahren passt?“ – je ein Beispiel, auf den Waagen ausprobieren ----------
   var VP_BSP = { add: ["2x + 3y = 12", "4x − 3y = 6"], ein: ["y = 2x − 1", "3x + y = 9"], gl: ["y = 2x + 1", "y = −x + 7"] };
   var VP_WEG = { add: ["I + II", "6x = 18", "x = 3", "y = 2"], ein: ["y → II", "3x + 2x − 1 = 9", "5x = 10", "x = 2", "y = 3"], gl: ["I = II", "2x + 1 = −x + 7", "3x = 6", "x = 2", "y = 5"] };

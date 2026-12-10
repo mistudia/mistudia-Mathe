@@ -52,12 +52,11 @@
     (o.pfeile || []).forEach(function(p){
       var x1 = X(p.von), x2 = X(p.bis), dx = x2 - x1; if(Math.abs(dx) < 2) return;
       var dir = dx > 0 ? 1 : -1, yb = y0 - 13, h = Math.min(yb - 24, Math.abs(dx) * 0.3 + 12), mx = (x1 + x2) / 2, cy = yb - 2 * h;
-      // Tangente am Ende der Kurve (Kontrollpunkt → Ende), Spitze 15 lang, 12 breit
-      var tx = x2 - mx, tyy = yb - cy, tl = Math.sqrt(tx * tx + tyy * tyy) || 1, ux = tx / tl, uy = tyy / tl, SL = 15, SB = 6;
-      var ex = x2 - ux * (SL - 2), ey = yb - uy * (SL - 2);
+      // Spitze aus /pfeil.js (gleiche Form wie überall), Linie endet in der Spitze
+      var sp = window.MS_PFEIL ? MS_PFEIL.spitze(x2, yb, mx, cy, 15, 6.5) : null;
+      var ex = sp ? sp.basis.x : x2, ey = sp ? sp.basis.y : yb;
       svg.appendChild(el("path", { d: "M" + x1.toFixed(1) + " " + yb + "Q" + mx.toFixed(1) + " " + cy.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1), "class": "pfeil " + p.cls + (p.gestr ? " gestr" : "") }));
-      var bx = x2 - ux * SL, by = yb - uy * SL;
-      svg.appendChild(el("path", { d: "M" + x2.toFixed(1) + " " + yb.toFixed(1) + "L" + (bx - uy * SB).toFixed(1) + " " + (by + ux * SB).toFixed(1) + "L" + (bx + uy * SB).toFixed(1) + " " + (by - ux * SB).toFixed(1) + "Z", "class": "spitze " + p.cls }));
+      if(sp) svg.appendChild(el("path", { d: sp.d, "class": "spitze " + p.cls }));
       svg.appendChild(el("circle", { cx: x1, cy: yb, r: 3.5, "class": "spitze " + p.cls }));
       endeBei[p.bis] = dir;
       if(p.text){
@@ -312,33 +311,28 @@
       var Z = box(ziel), quellen = strich ? [mk || row.querySelector(".vpaar")] : Array.prototype.slice.call(row.querySelectorAll(".vpz"));
       var svg = document.createElementNS(VNS, "svg"); svg.setAttribute("class", "vpfeile " + (strich ? "s" : "p"));
       svg.setAttribute("width", R.width); svg.setAttribute("height", R.height); svg.setAttribute("aria-hidden", "true");
-      var linie = "", spitzen = "";
-      // gefüllte Spitze in Richtung der Kurve am Ende (Tangente = Ende − letzter Kontrollpunkt)
-      function spitze(x, y, cx, cy){
-        var dx = x - cx, dy = y - cy, l = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / l, uy = dy / l, L = 7, B = 3.5;
-        var bx = x - ux * L, by = y - uy * L;
-        spitzen += "M" + x.toFixed(1) + " " + y.toFixed(1) + " L" + (bx - uy * B).toFixed(1) + " " + (by + ux * B).toFixed(1) + " L" + (bx + uy * B).toFixed(1) + " " + (by - ux * B).toFixed(1) + "Z ";
-        return { x: bx + ux * 1.5, y: by + uy * 1.5 }; // Linie endet in der Spitze
-      }
+      var linie = "", spitzen = "", P = window.MS_PFEIL;
+      // 10.12.2026 (Wunsch Markus): schönere Pfeile über /pfeil.js – dünn, mit Abstand zu den Kreisen, einheitliche Spitzen
       var zusammen = !strich && quellen.length > 1;
-      // Mal/Geteilt: beide Bögen treffen sich über dem Ergebnis-Vorzeichen, von dort EIN Pfeil nach unten
-      var J = { x: Z.x, y: Z.y - 11 };
-      quellen.forEach(function(q, i){
-        var A = box(q), x1, y1, x2 = Z.x, y2 = Z.y - 1;
-        if(strich && mk){ x1 = A.r + 1; y1 = A.m; } else { x1 = A.x; y1 = A.y - 1; }
-        if(zusammen){ x2 = J.x; y2 = J.y; }
-        var c1x, c1y, c2x, c2y;
-        if(Z.y - 1 > A.u + 4){ // Zeile umgebrochen: von unten nach unten
-          y1 = A.u + 1; x1 = A.x; c1x = x1; c1y = y1 + 12; c2x = x2; c2y = y2 - 12;
-        } else {
-          var top = Math.max(1, Math.min(y1, y2) - (zusammen ? (i === 0 ? 10 : 4) : 12));
-          c1x = x1 + (x2 - x1) * 0.15; c1y = top; c2x = x2 - (x2 - x1) * 0.3; c2y = zusammen ? y2 - (i === 0 ? 4 : 1) : top;
-        }
-        if(zusammen){ linie += "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + " "; return; }
-        var e = spitze(x2, y2, c2x, c2y);
-        linie += "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " + c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + e.x.toFixed(1) + " " + e.y.toFixed(1) + " ";
-      });
-      if(zusammen){ var e2 = spitze(Z.x, Z.y - 1, J.x, J.y - 6); linie += "M" + J.x.toFixed(1) + " " + J.y.toFixed(1) + " L" + e2.x.toFixed(1) + " " + e2.y.toFixed(1) + " "; }
+      if(strich){
+        var A = box(quellen[0]), umbr = Z.y - 1 > A.u + 4;
+        var b = umbr ? P.bogen(A.x, A.u + 1, Z.x, Z.y - 1, { hoehe: -10, luecke: 2 })
+                     : P.bogen(mk ? A.r + 1 : A.x, mk ? A.m : A.y - 1, Z.x, Z.y - 1, { hoehe: Math.min(14, Math.abs(Z.x - A.r) * 0.18 + 6), luecke: 3 });
+        linie += b.linie + " "; spitzen += b.spitze + " ";
+      } else {
+        // Mal/Geteilt: beide Vorzeichen führen in einem Bogen zu einem Treffpunkt über dem Ergebnis-Vorzeichen, von dort ein Pfeil nach unten.
+        // Der äußere Bogen liegt höher als der innere, damit sich die Linien nicht berühren.
+        var Jy = Z.y - 13, Jx = Z.x;
+        quellen.forEach(function(q, i){
+          var A = box(q), x1 = A.x, y1 = A.y - 2.5, n = quellen.length;
+          if(Z.y - 1 > A.u + 4){ y1 = A.u + 2.5; linie += "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " Q" + ((x1 + Jx) / 2).toFixed(1) + " " + (Math.max(y1, Jy) + 16).toFixed(1) + " " + Jx.toFixed(1) + " " + Jy.toFixed(1) + " "; return; }
+          var top = Math.max(1, Math.min(y1, Jy) - (n - i) * 7 - 2);
+          linie += "M" + x1.toFixed(1) + " " + y1.toFixed(1) + " C" + x1.toFixed(1) + " " + top.toFixed(1) + " " + (Jx - (Jx - x1) * 0.25).toFixed(1) + " " + top.toFixed(1) + " " + Jx.toFixed(1) + " " + Jy.toFixed(1) + " ";
+        });
+        var s2 = P.spitze(Z.x, Z.y - 2, Jx, Jy);
+        linie += "M" + Jx.toFixed(1) + " " + Jy.toFixed(1) + " L" + s2.basis.x.toFixed(1) + " " + s2.basis.y.toFixed(1) + " ";
+        spitzen += s2.d + " ";
+      }
       var pa = document.createElementNS(VNS, "path"); pa.setAttribute("d", linie); svg.appendChild(pa);
       var ps = document.createElementNS(VNS, "path"); ps.setAttribute("d", spitzen); ps.setAttribute("class", "spitze"); svg.appendChild(ps);
       row.appendChild(svg);
