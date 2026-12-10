@@ -105,6 +105,11 @@
     .tabs button { padding: 8px 12px; font-size: 14px; } .gleichung { font-size: 25px; } table.weg { font-size: 18px; } table.weg td.o { font-size: 15px; padding-inline-start: 10px; }
     .wahl button { padding: 7px 9px; font-size: 14px; }
   }
+  /* 10.12.2026: Gleichung aufstellen (Stufe 6) */
+  .aufstZ { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin: 8px 0; }
+  #glIn { width: min(340px, 90%); font-size: 21px; padding: 9px 12px; border: 2px solid #b0b0b8; border-radius: 12px; text-align: center; color: #1e293b; background: #fff; }
+  #glIn.gut { border-color: #15803d; background: #ecfdf3; } #glIn.schlecht { border-color: #b45309; background: #fff7ed; }
+  body.night #glIn { background: #1e293b; color: #f1f5f9; border-color: #6b7080; } body.night #glIn.gut { border-color: #86efac; background: #12301f; } body.night #glIn.schlecht { border-color: #fcd34d; background: #2a1f0a; }
 </style>
 </head>
 <body>
@@ -138,6 +143,8 @@
       <span class="punkte" id="punkte"></span>
       <p class="zeile" id="auftrag"></p>
       <div class="gleichung" id="gleichung"></div>
+      <!-- 10.12.2026: Stufe 6 – Schritt 1 Gleichung aus dem Text aufstellen -->
+      <div id="aufst" hidden><div class="aufstZ" dir="ltr"><input id="glIn" autocomplete="off" spellcheck="false"><button type="button" class="knopf" id="glPruef"></button><button type="button" class="knopf hell" id="glZeig" hidden></button></div><p class="meldung" id="glMeld"></p></div>
       <div class="antwortzeile" dir="ltr"><span id="xLbl">x =</span><input class="zahl" id="antwort" inputmode="text" autocomplete="off" spellcheck="false" data-bruch><span id="x2Lbl" hidden>x₂ =</span><input class="zahl" id="antwort2" inputmode="text" autocomplete="off" spellcheck="false" data-bruch hidden><button type="button" class="knopf" id="pruefen"></button><button type="button" class="knopf hell" id="keineBtn" hidden></button></div>
       <p class="meldung" id="meldung"></p>
       <p class="zeile" style="text-align:center"><a id="textLinkU" href="/terme/?tab=gleich" hidden></a></p>
@@ -156,8 +163,8 @@
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
 <script src="gen.js?v=20261209i"></script>
-<script src="texte.js?v=20261209h"></script>
-<script src="app.js?v=20261209i"></script>
+<script src="texte.js?v=20261210a"></script>
+<script src="app.js?v=20261210a"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>

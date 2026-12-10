@@ -119,6 +119,18 @@ body.night .taMsg{color:#86efac}body.night .taMsg.schlecht{color:#fcd34d}
   body.drei .seite .kombi button{padding:6px 10px;font-size:14px}
   body.drei .seite .kRow{gap:6px}
 }
+/* 10.12.2026: Übung im Kasten */
+#vqBox{margin:0 12px 12px;border-top:2px dashed #b0b0b8;padding-top:10px;text-align:center}
+#vqBox h4{margin:0 0 8px;font:800 16px Arial,sans-serif;color:#7c2d12}
+.vqG{display:inline-block;font:700 19px/1.6 Arial,sans-serif;color:#1e293b;background:#fff;border:2px solid #b0b0b8;border-radius:12px;padding:6px 16px;text-align:left}
+.vqW{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}
+.vqW .knopf.gut{border-color:#15803d!important;background:#ecfdf3!important;color:#14532d!important}.vqW .knopf.schlecht{border-color:#b45309!important;background:#fff7ed!important;color:#7c2d12!important}
+.vqM{font-weight:700;margin:8px auto 2px;max-width:640px}.vqM.gut{color:#15803d}.vqM.schlecht,.vqM.auch{color:#9a3412}
+.vqP{font-size:13.5px;color:#4f5b6e;margin:6px 0 0}
+.vqW .knopf:disabled{opacity:1;cursor:default}
+body.night #vqBox h4{color:#fcd34d}body.night .vqG{background:#0f172a;color:#f1f5f9;border-color:#6b7080}
+body.night .vqW .knopf.gut{background:#12301f!important;color:#bbf7d0!important;border-color:#86efac!important}body.night .vqW .knopf.schlecht{background:#2a1f0a!important;color:#fde68a!important;border-color:#fcd34d!important}
+body.night .vqM.gut{color:#86efac}body.night .vqM.schlecht,body.night .vqM.auch{color:#fcd34d}body.night .vqP{color:#cbd5e1}
 /* 10.12.2026: Übersicht „Welches Verfahren passt?“ (nur bei 2 Gleichungen) */
 #sysVerf{max-width:1000px;margin:0 auto 12px;border:2px solid #b0b0b8;border-radius:14px;background:#fff;color:#1e293b}
 #sysVerf summary{cursor:pointer;font:800 17px Arial,sans-serif;padding:10px 14px;color:#7c2d12}
@@ -175,7 +187,7 @@ body.night .vpB,body.night .vpM{background:#0f172a;color:#f1f5f9;border-color:#6
 </div>
 <div id="sysModal"><div id="sysModalIn"></div></div>
 <script src="textaufgaben.js?v=20261210a"></script>
-<script src="system.js?v=20261210c"></script>
+<script src="system.js?v=20261210d"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js"></script>
 </body>
