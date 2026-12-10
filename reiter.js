@@ -13,6 +13,9 @@
     brueche: { nach: "#titel", ueben: "header > .toolbar, #eigenePanel, main", vor: "main", dazu: ".br-karte" },
     prozent: { nach: ".sprache-box", ueben: ".app > .info, .level-box, .kopf, #aufgaben, .buttons, #ergebnis", vor: ".level-box", dazu: ".pr-karte" },
     binome: { nach: "header .sprachleiste", ueben: "header > .toolbar, main", vor: "main", dazu: "#fmKarte" },
+    graphen: { nach: "#titel", ueben: "#intro, #gTabs, #s_ablesen, #s_zeichnen", vor: "#gTabs", dazu: ".karte.so" },
+    winkel: { nach: "#titel", ueben: ".app > .tabs, #s_sch, #s_mess, #s_art, #s_par", vor: ".app > .tabs" },
+    dreieck: { nach: "#titel", ueben: ".app > .tabs, #aufgabe, .werkzeuge, .zeile2, .blattbox, .aktionen, #hinweis", vor: ".app > .tabs" },
     schriftlich: { nach: ".lang-box", ueben: "#info, .stufe-box, .art-box, #eigenBox, .aufgaben-box, .merkhilfe", vor: ".stufe-box" }
   };
   var K = KON[ordner]; if(!K) return;
@@ -162,6 +165,135 @@
         "Il termine centrale 2ab viene spesso dimenticato. (x + 3)² non è x² + 9!"],
        ["(x + 3)²", "= x² + 6x + 9"]]
     ],
+    graphen: [
+      [["Punkte ablesen", "Reading points", "Leer puntos", "读出点的坐标", "Lire des points", "Читаем точки", "قراءة النقاط", "点を読み取る", "Ler pontos", "Leggere i punti"],
+       ["Ein Punkt P(x | y): Gehe zuerst nach rechts oder links (x), dann nach oben oder unten (y).",
+        "A point P(x | y): first go right or left (x), then up or down (y).",
+        "Un punto P(x | y): primero ve a la derecha o a la izquierda (x), luego arriba o abajo (y).",
+        "点 P(x | y)：先向右或向左走（x），再向上或向下走（y）。",
+        "Un point P(x | y) : d’abord à droite ou à gauche (x), puis en haut ou en bas (y).",
+        "Точка P(x | y): сначала вправо или влево (x), потом вверх или вниз (y).",
+        "النقطة P(x | y): تحرّك أولًا يمينًا أو يسارًا (x)، ثم أعلى أو أسفل (y).",
+        "点 P(x | y)：まず右か左へ（x）、次に上か下へ（y）進みます。",
+        "Um ponto P(x | y): primeiro vá para a direita ou a esquerda (x), depois para cima ou para baixo (y).",
+        "Un punto P(x | y): prima vai a destra o a sinistra (x), poi in su o in giù (y)."],
+       "bild:koord"],
+      [["Funktionswert ablesen", "Reading a function value", "Leer un valor de la función", "读出函数值", "Lire une image", "Читаем значение функции", "قراءة قيمة الدالة", "関数の値を読み取る", "Ler um valor da função", "Leggere un valore della funzione"],
+       ["f(2) ablesen: Bei x = 2 senkrecht bis zum Graphen gehen, dann waagrecht zur y-Achse.",
+        "To read f(2): go straight up or down at x = 2 to the graph, then across to the y-axis.",
+        "Para leer f(2): en x = 2 sube o baja hasta la gráfica y luego ve en horizontal al eje y.",
+        "读 f(2)：在 x = 2 处竖直走到图像上，再水平走到 y 轴。",
+        "Pour lire f(2) : en x = 2, monter ou descendre jusqu’à la courbe, puis aller à l’horizontale jusqu’à l’axe des y.",
+        "Чтобы найти f(2): при x = 2 идём вертикально до графика, затем горизонтально к оси y.",
+        "لقراءة f(2): عند x = 2 اصعد أو انزل حتى المنحنى، ثم اتجه أفقيًا إلى محور y.",
+        "f(2) を読むには：x = 2 で縦に進んでグラフに当たったら、横に y 軸まで進みます。",
+        "Para ler f(2): em x = 2 suba ou desça até o gráfico e depois vá na horizontal até o eixo y.",
+        "Per leggere f(2): in x = 2 sali o scendi fino al grafico, poi vai in orizzontale fino all’asse y."],
+       ["f(x) = 0{,}5 · x + 1", "f(2) = 2"]],
+      [["Graph zeichnen mit Wertetabelle", "Drawing a graph with a table of values", "Dibujar la gráfica con una tabla de valores", "用数值表画图像", "Tracer la courbe avec un tableau de valeurs", "Строим график по таблице значений", "رسم المنحنى بجدول القيم", "表を使ってグラフをかく", "Desenhar o gráfico com uma tabela de valores", "Disegnare il grafico con una tabella di valori"],
+       ["Wähle einige x-Werte, rechne jeweils y = f(x) aus, trage die Punkte ein und verbinde sie.",
+        "Choose some x-values, work out y = f(x) for each, plot the points and join them.",
+        "Elige algunos valores de x, calcula y = f(x) para cada uno, marca los puntos y únelos.",
+        "选几个 x 值，分别算出 y = f(x)，描出这些点，再把它们连起来。",
+        "Choisis quelques valeurs de x, calcule y = f(x) pour chacune, place les points et relie-les.",
+        "Выбери несколько значений x, вычисли y = f(x), отметь точки и соедини их.",
+        "اختر بعض قيم x، واحسب y = f(x) لكل منها، ثم عيّن النقاط وصِل بينها.",
+        "x の値をいくつか選び、それぞれ y = f(x) を計算して点をとり、つなぎます。",
+        "Escolha alguns valores de x, calcule y = f(x) para cada um, marque os pontos e ligue-os.",
+        "Scegli alcuni valori di x, calcola y = f(x) per ciascuno, segna i punti e uniscili."],
+       ["f(x) = x² − 1", "x:   −2   −1    0    1    2", "y:    3    0   −1    0    3"]]
+    ],
+    winkel: [
+      [["Was ist ein Winkel?", "What is an angle?", "¿Qué es un ángulo?", "什么是角？", "Qu’est-ce qu’un angle ?", "Что такое угол?", "ما هي الزاوية؟", "角ってなに？", "O que é um ângulo?", "Che cos’è un angolo?"],
+       ["Zwei Strahlen (Schenkel) beginnen im selben Punkt (Scheitel). Der Winkel sagt, wie weit sie sich öffnen – gemessen in Grad (°). Eine ganze Drehung sind 360°.",
+        "Two rays (arms) start at the same point (vertex). The angle tells how far they open – measured in degrees (°). A full turn is 360°.",
+        "Dos semirrectas (lados) empiezan en el mismo punto (vértice). El ángulo dice cuánto se abren, en grados (°). Una vuelta completa son 360°.",
+        "两条射线（边）从同一点（顶点）出发。角表示它们张开的大小，单位是度（°）。转一整圈是 360°。",
+        "Deux demi-droites (côtés) partent du même point (sommet). L’angle dit de combien elles s’ouvrent – en degrés (°). Un tour complet fait 360°.",
+        "Два луча (стороны) выходят из одной точки (вершины). Угол показывает, насколько они раскрыты, – в градусах (°). Полный оборот – 360°.",
+        "شعاعان (ضلعان) يبدآن من النقطة نفسها (الرأس). الزاوية تبيّن مقدار انفتاحهما بالدرجات (°). الدورة الكاملة 360°.",
+        "2 本の半直線（辺）が同じ点（頂点）から出ています。角はその開き具合で、度（°）ではかります。1 回転は 360° です。",
+        "Duas semirretas (lados) começam no mesmo ponto (vértice). O ângulo diz quanto elas se abrem – em graus (°). Uma volta inteira tem 360°.",
+        "Due semirette (lati) partono dallo stesso punto (vertice). L’angolo dice quanto si aprono – in gradi (°). Un giro completo è 360°."],
+       null],
+      [["Winkelarten", "Kinds of angles", "Tipos de ángulos", "角的种类", "Types d’angles", "Виды углов", "أنواع الزوايا", "角の種類", "Tipos de ângulos", "Tipi di angoli"],
+       ["spitz: kleiner als 90° · recht: genau 90° · stumpf: zwischen 90° und 180° · gestreckt: 180° · überstumpf: zwischen 180° und 360° · Vollwinkel: 360°",
+        "acute: less than 90° · right: exactly 90° · obtuse: between 90° and 180° · straight: 180° · reflex: between 180° and 360° · full angle: 360°",
+        "agudo: menos de 90° · recto: exactamente 90° · obtuso: entre 90° y 180° · llano: 180° · cóncavo: entre 180° y 360° · completo: 360°",
+        "锐角：小于 90° · 直角：正好 90° · 钝角：90° 到 180° 之间 · 平角：180° · 优角：180° 到 360° 之间 · 周角：360°",
+        "aigu : moins de 90° · droit : exactement 90° · obtus : entre 90° et 180° · plat : 180° · rentrant : entre 180° et 360° · plein : 360°",
+        "острый: меньше 90° · прямой: ровно 90° · тупой: между 90° и 180° · развёрнутый: 180° · больше развёрнутого: между 180° и 360° · полный: 360°",
+        "حادة: أقل من 90° · قائمة: 90° تمامًا · منفرجة: بين 90° و180° · مستقيمة: 180° · منعكسة: بين 180° و360° · كاملة: 360°",
+        "鋭角：90° より小さい・直角：ちょうど 90°・鈍角：90° と 180° の間・平角：180°・優角：180° と 360° の間・周角：360°",
+        "agudo: menos de 90° · reto: exatamente 90° · obtuso: entre 90° e 180° · raso: 180° · côncavo: entre 180° e 360° · completo: 360°",
+        "acuto: meno di 90° · retto: esattamente 90° · ottuso: tra 90° e 180° · piatto: 180° · concavo: tra 180° e 360° · giro: 360°"],
+       "bild:winkelarten"],
+      [["Messen mit dem Geodreieck", "Measuring with a protractor", "Medir con el transportador", "用量角器测量", "Mesurer avec le rapporteur", "Измеряем транспортиром", "القياس بالمنقلة", "分度器ではかる", "Medir com o transferidor", "Misurare con il goniometro"],
+       ["Den Mittelpunkt (0) genau auf den Scheitel legen, einen Schenkel auf die 0°-Linie. Dann auf der Skala ablesen, die bei diesem Schenkel mit 0 beginnt.",
+        "Put the centre (0) exactly on the vertex and one arm on the 0° line. Then read on the scale that starts at 0 on that arm.",
+        "Coloca el centro (0) justo sobre el vértice y un lado sobre la línea de 0°. Luego lee en la escala que empieza en 0 en ese lado.",
+        "把中心点（0）对准顶点，一条边对准 0° 线。然后看从这条边的 0 开始的那一圈刻度。",
+        "Pose le centre (0) exactement sur le sommet et un côté sur la ligne 0°. Puis lis sur la graduation qui commence à 0 sur ce côté.",
+        "Совмести центр (0) с вершиной, одну сторону – с линией 0°. Читай по шкале, которая на этой стороне начинается с 0.",
+        "ضع المركز (0) على الرأس تمامًا وأحد الضلعين على خط 0°، ثم اقرأ على التدريج الذي يبدأ بـ 0 عند هذا الضلع.",
+        "中心（0）を頂点にぴったり合わせ、一方の辺を 0° の線に合わせます。その辺で 0 から始まる目もりを読みます。",
+        "Coloque o centro (0) exatamente sobre o vértice e um lado sobre a linha de 0°. Depois leia na escala que começa em 0 nesse lado.",
+        "Metti il centro (0) esattamente sul vertice e un lato sulla linea di 0°. Poi leggi sulla scala che parte da 0 su quel lato."],
+       null],
+      [["Winkel an Parallelen", "Angles at parallel lines", "Ángulos entre paralelas", "平行线上的角", "Angles et droites parallèles", "Углы при параллельных прямых", "الزوايا عند المستقيمات المتوازية", "平行線と角", "Ângulos em retas paralelas", "Angoli tra rette parallele"],
+       ["Schneidet eine Gerade zwei Parallelen, sind Stufenwinkel und Wechselwinkel gleich groß. Nebenwinkel ergeben zusammen 180°.",
+        "When a line crosses two parallels, corresponding angles and alternate angles are equal. Adjacent angles add up to 180°.",
+        "Si una recta corta dos paralelas, los ángulos correspondientes y los alternos son iguales. Los ángulos adyacentes suman 180°.",
+        "一条直线截两条平行线时，同位角相等，内错角相等；邻补角之和为 180°。",
+        "Quand une droite coupe deux parallèles, les angles correspondants et les angles alternes-internes sont égaux. Deux angles adjacents supplémentaires font 180°.",
+        "Если прямая пересекает две параллельные, соответственные и накрест лежащие углы равны. Смежные углы вместе дают 180°.",
+        "إذا قطع مستقيمٌ مستقيمين متوازيين، تتساوى الزوايا المتناظرة والزوايا المتبادلة، ومجموع الزاويتين المتجاورتين 180°.",
+        "1 本の直線が 2 本の平行線と交わるとき、同位角と錯角は等しくなります。となり合う角をたすと 180° です。",
+        "Quando uma reta corta duas paralelas, os ângulos correspondentes e os alternos são iguais. Ângulos adjacentes somam 180°.",
+        "Quando una retta taglia due parallele, gli angoli corrispondenti e quelli alterni sono uguali. Gli angoli adiacenti sommano 180°."],
+       ["α = 65°", "β = 180° − 65°", "β = 115°"]]
+    ],
+    dreieck: [
+      [["Bezeichnungen im Dreieck", "Naming the parts of a triangle", "Nombres en el triángulo", "三角形各部分的名称", "Les noms dans le triangle", "Обозначения в треугольнике", "تسميات المثلث", "三角形の名前のつけ方", "Nomes no triângulo", "I nomi nel triangolo"],
+       ["Die Ecken A, B, C werden gegen den Uhrzeigersinn benannt. Die Seite a liegt der Ecke A gegenüber, b gegenüber B, c gegenüber C. Der Winkel α liegt bei A, β bei B, γ bei C.",
+        "The corners A, B, C are named anticlockwise. Side a is opposite corner A, b opposite B, c opposite C. Angle α is at A, β at B, γ at C.",
+        "Los vértices A, B, C se nombran en sentido contrario a las agujas del reloj. El lado a está frente a A, b frente a B, c frente a C. El ángulo α está en A, β en B, γ en C.",
+        "顶点 A、B、C 按逆时针方向命名。边 a 对着顶点 A，b 对着 B，c 对着 C。角 α 在 A 处，β 在 B 处，γ 在 C 处。",
+        "Les sommets A, B, C sont nommés dans le sens inverse des aiguilles d’une montre. Le côté a est en face de A, b en face de B, c en face de C. L’angle α est en A, β en B, γ en C.",
+        "Вершины A, B, C обозначают против часовой стрелки. Сторона a лежит напротив A, b – напротив B, c – напротив C. Угол α – при A, β – при B, γ – при C.",
+        "تُسمّى الرؤوس A وB وC عكس اتجاه عقارب الساعة. الضلع a يقابل الرأس A، وb يقابل B، وc يقابل C. والزاوية α عند A، وβ عند B، وγ عند C.",
+        "頂点 A, B, C は時計の針と反対回りに名前をつけます。辺 a は A の向かい、b は B の向かい、c は C の向かいです。角 α は A、β は B、γ は C にあります。",
+        "Os vértices A, B, C são nomeados no sentido anti-horário. O lado a fica em frente ao vértice A, b em frente a B, c em frente a C. O ângulo α fica em A, β em B, γ em C.",
+        "I vertici A, B, C si nominano in senso antiorario. Il lato a è opposto ad A, b a B, c a C. L’angolo α è in A, β in B, γ in C."],
+       "bild:dreieck"],
+      [["Winkelsumme", "Angle sum", "Suma de los ángulos", "内角和", "Somme des angles", "Сумма углов", "مجموع الزوايا", "角の和", "Soma dos ângulos", "Somma degli angoli"],
+       ["In jedem Dreieck ergeben die drei Winkel zusammen 180°.", "In every triangle the three angles add up to 180°.", "En todo triángulo los tres ángulos suman 180°.", "任何三角形的三个内角之和都是 180°。", "Dans tout triangle, les trois angles font ensemble 180°.", "В любом треугольнике сумма трёх углов равна 180°.", "في كل مثلث مجموع الزوايا الثلاث 180°.", "どんな三角形でも、3 つの角をたすと 180° です。", "Em todo triângulo os três ângulos somam 180°.", "In ogni triangolo i tre angoli sommano 180°."],
+       ["α + β + γ = 180°", "50° + 60° + γ = 180°", "γ = 70°"]],
+      [["Geht das Dreieck überhaupt?", "Is the triangle possible?", "¿Existe el triángulo?", "这个三角形能画出来吗？", "Le triangle est-il possible ?", "Существует ли такой треугольник?", "هل يمكن رسم المثلث؟", "その三角形はかける？", "O triângulo é possível?", "Il triangolo è possibile?"],
+       ["Zwei Seiten zusammen müssen immer länger sein als die dritte (Dreiecksungleichung).",
+        "Any two sides together must be longer than the third (triangle inequality).",
+        "Dos lados juntos siempre deben medir más que el tercero (desigualdad triangular).",
+        "任意两边之和必须大于第三边（三角形不等式）。",
+        "Deux côtés ensemble doivent toujours être plus longs que le troisième (inégalité triangulaire).",
+        "Любые две стороны вместе должны быть длиннее третьей (неравенство треугольника).",
+        "مجموع أي ضلعين يجب أن يكون أطول من الضلع الثالث (متباينة المثلث).",
+        "2 つの辺をたした長さは、いつも残りの辺より長くなければなりません（三角不等式）。",
+        "Dois lados juntos têm sempre de ser maiores que o terceiro (desigualdade triangular).",
+        "Due lati insieme devono sempre essere più lunghi del terzo (disuguaglianza triangolare)."],
+       ["3 cm + 4 cm > 5 cm  ✓", "2 cm + 3 cm < 6 cm  ✗"]],
+      [["Wann ist ein Dreieck eindeutig?", "When is a triangle fixed?", "¿Cuándo queda determinado un triángulo?", "什么时候三角形是唯一确定的？", "Quand un triangle est-il unique ?", "Когда треугольник определён однозначно?", "متى يكون المثلث محدّدًا تمامًا؟", "三角形が 1 つに決まるのはいつ？", "Quando um triângulo fica determinado?", "Quando un triangolo è determinato?"],
+       ["Mit drei passenden Angaben: drei Seiten (SSS) · zwei Seiten und der Winkel dazwischen (SWS) · eine Seite und die zwei anliegenden Winkel (WSW) · zwei Seiten und der Winkel gegenüber der längeren (SsW).",
+        "With three suitable pieces of information: three sides (SSS) · two sides and the angle between them (SAS) · one side and the two angles next to it (ASA) · two sides and the angle opposite the longer one (SsA).",
+        "Con tres datos adecuados: tres lados (LLL) · dos lados y el ángulo entre ellos (LAL) · un lado y los dos ángulos contiguos (ALA) · dos lados y el ángulo opuesto al mayor (LLA).",
+        "给出三个合适的条件：三边（SSS）· 两边及其夹角（SAS）· 一边及两个邻角（ASA）· 两边及较长边所对的角（SsA）。",
+        "Avec trois données qui conviennent : trois côtés (CCC) · deux côtés et l’angle entre eux (CAC) · un côté et les deux angles adjacents (ACA) · deux côtés et l’angle opposé au plus long.",
+        "По трём подходящим данным: три стороны · две стороны и угол между ними · сторона и два прилежащих угла · две стороны и угол против большей из них.",
+        "بثلاث معطيات مناسبة: ثلاثة أضلاع · ضلعان والزاوية المحصورة بينهما · ضلع والزاويتان المجاورتان له · ضلعان والزاوية المقابلة للأطول.",
+        "ふさわしい 3 つの条件で決まります：3 辺 · 2 辺とその間の角 · 1 辺とその両はしの角 · 2 辺と長いほうの辺に向かい合う角。",
+        "Com três dados adequados: três lados (LLL) · dois lados e o ângulo entre eles (LAL) · um lado e os dois ângulos adjacentes (ALA) · dois lados e o ângulo oposto ao maior.",
+        "Con tre dati adatti: tre lati (LLL) · due lati e l’angolo compreso (LAL) · un lato e i due angoli adiacenti (ALA) · due lati e l’angolo opposto al maggiore."],
+       null]
+    ],
     schriftlich: [
       [["Stellen untereinander", "Digits lined up", "Cifras alineadas", "数位对齐", "Les chiffres bien alignés", "Разряд под разрядом", "المنازل فوق بعضها", "位をそろえる", "Algarismos alinhados", "Cifre in colonna"],
        ["Schreibe Einer unter Einer, Zehner unter Zehner, Hunderter unter Hunderter. Gerechnet wird von rechts nach links.",
@@ -243,13 +375,43 @@
     }
     return s + '<text x="22" y="84" text-anchor="middle" font-size="22" fill="#1f2937">+</text><line x1="14" y1="94" x2="194" y2="94" stroke="#1f2937" stroke-width="2.5"/><text x="64" y="116" text-anchor="middle" font-size="22" font-weight="bold" fill="#7c2d12">6</text><text x="116" y="116" text-anchor="middle" font-size="22" font-weight="bold" fill="#7c2d12">3</text><text x="168" y="116" text-anchor="middle" font-size="22" font-weight="bold" fill="#7c2d12">2</text></svg>';
   }
+  // weitere Bilder: Koordinatensystem, Winkelarten (rechter Winkel als Viertelkreis mit Punkt), Dreieck ABC
+  var BILD = {
+    koord: function(){
+      var s = '<svg viewBox="0 0 220 170" class="msr-bild" aria-hidden="true" dir="ltr" font-family="Arial,sans-serif"><rect width="220" height="170" rx="12" fill="#fffdf7"/>';
+      for(var i = 0; i <= 8; i++) s += '<line x1="' + (30 + i * 20) + '" y1="10" x2="' + (30 + i * 20) + '" y2="150" stroke="#ece6d8"/>';
+      for(var j = 0; j <= 7; j++) s += '<line x1="30" y1="' + (10 + j * 20) + '" x2="190" y2="' + (10 + j * 20) + '" stroke="#ece6d8"/>';
+      s += '<path d="M30 150H200M30 150V4" stroke="#1f2937" stroke-width="2"/><path d="M204 150l-8-4v8zM30 0l-4 8h8z" fill="#1f2937"/><text x="206" y="164" font-size="13" text-anchor="end">x</text><text x="16" y="12" font-size="13">y</text>';
+      s += '<path d="M30 150H90" stroke="#d97706" stroke-width="3" stroke-dasharray="5 4"/><path d="M90 150V90" stroke="#7c3aed" stroke-width="3" stroke-dasharray="5 4"/><circle cx="90" cy="90" r="6" fill="#fde047" stroke="#1f2937" stroke-width="2"/>';
+      return s + '<text x="60" y="144" font-size="13" text-anchor="middle" fill="#b45309" font-weight="bold">3</text><text x="100" y="124" font-size="13" fill="#6d28d9" font-weight="bold">3</text><text x="98" y="84" font-size="14" font-weight="bold" fill="#1f2937">P(3 | 3)</text></svg>';
+    },
+    winkelarten: function(){
+      var W = [[50, "#fde68a", 16], [90, "#fed7aa", 120], [135, "#e9d5ff", 268], [180, "#fef3c7", 430]], s = '<svg viewBox="0 0 520 110" class="msr-bild breit" aria-hidden="true" dir="ltr" font-family="Arial,sans-serif">';
+      W.forEach(function(w, i){
+        var x = w[2], y = 86, L = 70, a = w[0] * Math.PI / 180, ex = x + L * Math.cos(a), ey = y - L * Math.sin(a), r = 24;
+        if(w[0] === 90) s += '<path d="M' + x + " " + y + "h" + r + "a" + r + " " + r + " 0 0 0 -" + r + " -" + r + 'z" fill="' + w[1] + '" stroke="#7c2d12" stroke-width="1.5"/><circle cx="' + (x + 8) + '" cy="' + (y - 8) + '" r="2.6" fill="#7c2d12"/>';
+        else s += '<path d="M' + x + " " + y + "h" + r + "A" + r + " " + r + " 0 0 0 " + (x + r * Math.cos(a)).toFixed(1) + " " + (y - r * Math.sin(a)).toFixed(1) + 'z" fill="' + w[1] + '" stroke="#7c2d12" stroke-width="1.5"/>';
+        s += '<path d="M' + x + " " + y + "H" + (x + L) + "M" + x + " " + y + "L" + ex.toFixed(1) + " " + ey.toFixed(1) + '" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/><circle cx="' + x + '" cy="' + y + '" r="3" fill="#1f2937"/>';
+        s += '<text x="' + (x + 34) + '" y="104" font-size="13" text-anchor="middle" fill="#1f2937">' + w[0] + "°</text>";
+      });
+      return s + "</svg>";
+    },
+    dreieck: function(){
+      return '<svg viewBox="0 0 240 160" class="msr-bild" aria-hidden="true" dir="ltr" font-family="Arial,sans-serif"><rect width="240" height="160" rx="12" fill="#fffdf7"/>' +
+        '<path d="M40 130H200L140 30Z" fill="#fef3c7" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>' +
+        '<path d="M40 130h20a20 20 0 0 0 -3.4 -11z" fill="#fde68a"/><path d="M200 130h-20a20 20 0 0 1 9.7 -17z" fill="#fed7aa"/><path d="M140 30l-10 17a20 20 0 0 0 20 0z" fill="#e9d5ff"/>' +
+        '<text x="28" y="146" font-size="15" font-weight="bold">A</text><text x="204" y="146" font-size="15" font-weight="bold">B</text><text x="136" y="22" font-size="15" font-weight="bold">C</text>' +
+        '<text x="118" y="148" font-size="15" font-style="italic" fill="#7c2d12">c</text><text x="176" y="80" font-size="15" font-style="italic" fill="#7c2d12">a</text><text x="78" y="76" font-size="15" font-style="italic" fill="#7c2d12">b</text>' +
+        '<text x="64" y="124" font-size="13">α</text><text x="168" y="124" font-size="13">β</text><text x="135" y="58" font-size="13">γ</text></svg>';
+    }
+  };
   var css = ".msr-tabs{display:flex;gap:4px;justify-content:center;margin:10px auto 14px;background:#e3eefc;border-radius:999px;padding:4px;width:fit-content;max-width:100%;flex-wrap:wrap}" +
     ".msr-tabs button{font:700 16px system-ui,sans-serif;padding:8px 22px;border-radius:999px;border:0;background:transparent;color:#1565c0;cursor:pointer}.msr-tabs button[aria-selected=\"true\"]{background:#1565c0;color:#fff}" +
     ".msr-erkl{max-width:820px;margin:0 auto 18px;padding:0 10px;text-align:start;box-sizing:border-box}" +
     ".msr-karte{background:#fff;border:2px solid #b0b0b8;border-radius:16px;padding:12px 16px;margin:0 0 12px;color:#1f2937}.msr-karte h2{margin:0 0 6px;font-size:19px;color:#1565c0}.msr-karte p{margin:4px 0 8px;line-height:1.5;font-size:16px}" +
     ".msr-bsp{display:inline-block;background:#fffbeb;border-inline-start:4px solid #f59e0b;border-radius:8px;padding:6px 14px;font:600 18px/1.9 system-ui,sans-serif;white-space:pre;direction:ltr;unicode-bidi:isolate}.msr-bsp.mono{font-family:ui-monospace,Consolas,monospace;line-height:1.35;padding:8px 16px}" +
     ".msr-br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}.msr-br span:first-child{border-bottom:2px solid currentColor;padding:0 3px}" +
-    ".msr-stellen{width:210px;max-width:100%;display:block;margin:4px 0}.msr-los{display:block;margin:6px auto 0;font:700 16px system-ui,sans-serif;padding:10px 22px;border-radius:999px;border:0;background:#f59e0b;color:#1f2937;cursor:pointer}" +
+    ".msr-bild{width:240px;max-width:100%;display:block;margin:4px 0}.msr-bild.breit{width:480px}.msr-stellen{width:210px;max-width:100%;display:block;margin:4px 0}.msr-los{display:block;margin:6px auto 0;font:700 16px system-ui,sans-serif;padding:10px 22px;border-radius:999px;border:0;background:#f59e0b;color:#1f2937;cursor:pointer}" +
     ".msr-erkl .msw-box{margin:0 0 12px}.msr-erkl .msa-knopf{display:block;margin:0 auto 12px}" +
     "html.msr-e " + K.ueben.split(",").join(",html.msr-e ") + "{display:none !important}html:not(.msr-e) .msr-erkl{display:none}" +
     "body.night .msr-karte{background:#1b2333;color:#e5e7eb;border-color:#6b7280}body.night .msr-karte h2{color:#93c5fd}body.night .msr-bsp{background:#2a2316;color:#f3f4f6}body.night .msr-tabs{background:#1e293b}body.night .msr-tabs button{color:#93c5fd}body.night .msr-tabs button[aria-selected=\"true\"]{background:#1565c0;color:#fff}";
@@ -263,7 +425,7 @@
     var h = T.map(function(a){
       var b = a[2];
       return '<section class="msr-karte"><h2>' + esc(a[0][i]) + "</h2><p>" + esc(a[1][i]) + "</p>" +
-        (b ? '<div class="msr-bsp' + (ordner === "schriftlich" ? " mono" : "") + '">' + b.map(zeile).join("\n") + "</div>" : stellenBild()) + "</section>";
+        (typeof b === "string" ? (BILD[b.slice(5)] ? BILD[b.slice(5)]() : "") : b ? '<div class="msr-bsp' + (ordner === "schriftlich" || ordner === "graphen" ? " mono" : "") + '">' + b.map(zeile).join("\n") + "</div>" : ordner === "schriftlich" ? stellenBild() : "") + "</section>";
     }).join("");
     var inh = box.querySelector(".msr-inhalt"); inh.innerHTML = h;
     box.querySelector(".msr-los").textContent = UI.los[i];
@@ -272,6 +434,8 @@
     tab = k; try { localStorage.setItem("msReiter_" + ordner, k); } catch(e){}
     document.documentElement.classList.toggle("msr-e", k === "erkl");
     tabs.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.t === k ? "true" : "false"); });
+    // Zeichenflächen (z. B. Dreiecke konstruieren) messen sich beim Einblenden neu
+    if(k === "ueben") setTimeout(function(){ try { window.dispatchEvent(new Event("resize")); } catch(e){} }, 30);
   }
   function start(){
     var nach = document.querySelector(K.nach), vor = document.querySelector(K.vor); if(!nach || !vor) return;
