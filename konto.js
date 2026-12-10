@@ -36,6 +36,28 @@
   // Kopplungs-Code (auch für Gäste ohne E-Mail-Konto)
   var T2 = {"de": {"info": "Für jeden Tag, an dem du hier mindestens eine Aufgabe richtig löst, bekommst du in VocabBoss eine Dogdex-Karte. Den Code findest du in VocabBoss im Menü unter „Mathe-App koppeln“.", "code": "Code aus VocabBoss", "koppeln": "Koppeln", "gekoppelt": "Gekoppelt mit VocabBoss-Code {c}", "entkoppeln": "Entkoppeln", "codeFalsch": "Diesen Code gibt es nicht. Bitte prüfe ihn in VocabBoss.", "oderMail": "Oder mit E-Mail und Passwort anmelden", "toastGekoppelt": "✓ Die Mathe-App ist jetzt mit VocabBoss gekoppelt.", "toastHinweis": "Mit einem Code aus VocabBoss (Startseite) gäbe es dafür eine Dogdex-Karte."}, "en": {"info": "For every day you solve at least one task correctly here, you get a Dogdex card in VocabBoss. You find the code in VocabBoss in the menu under “Link math app”.", "code": "Code from VocabBoss", "koppeln": "Link", "gekoppelt": "Linked with VocabBoss code {c}", "entkoppeln": "Unlink", "codeFalsch": "This code does not exist. Please check it in VocabBoss.", "oderMail": "Or log in with email and password", "toastGekoppelt": "✓ The math app is now linked with VocabBoss.", "toastHinweis": "With a code from VocabBoss (start page) this would earn you a Dogdex card."}, "es": {"info": "Por cada día que resuelvas bien al menos un ejercicio aquí, recibes una carta Dogdex en VocabBoss. El código está en VocabBoss, en el menú «Vincular app de mates».", "code": "Código de VocabBoss", "koppeln": "Vincular", "gekoppelt": "Vinculada con el código de VocabBoss {c}", "entkoppeln": "Desvincular", "codeFalsch": "Ese código no existe. Compruébalo en VocabBoss.", "oderMail": "O inicia sesión con correo y contraseña", "toastGekoppelt": "✓ La app de mates ya está vinculada con VocabBoss.", "toastHinweis": "Con un código de VocabBoss (página de inicio) ganarías una carta Dogdex."}, "zh": {"info": "每天只要在这里做对至少一道题，就能在 VocabBoss 得到一张 Dogdex 卡片。代码在 VocabBoss 菜单的“关联数学应用”里。", "code": "VocabBoss 代码", "koppeln": "关联", "gekoppelt": "已关联 VocabBoss 代码 {c}", "entkoppeln": "取消关联", "codeFalsch": "没有这个代码。请在 VocabBoss 里核对。", "oderMail": "或者用邮箱和密码登录", "toastGekoppelt": "✓ 数学应用已与 VocabBoss 关联。", "toastHinweis": "输入 VocabBoss 的代码（首页），就能因此得到一张 Dogdex 卡片。"}, "fr": {"info": "Pour chaque jour où tu réussis au moins un exercice ici, tu reçois une carte Dogdex dans VocabBoss. Le code se trouve dans VocabBoss, dans le menu « Associer l’appli de maths ».", "code": "Code de VocabBoss", "koppeln": "Associer", "gekoppelt": "Associée au code VocabBoss {c}", "entkoppeln": "Dissocier", "codeFalsch": "Ce code n’existe pas. Vérifie-le dans VocabBoss.", "oderMail": "Ou connecte-toi avec e-mail et mot de passe", "toastGekoppelt": "✓ L’appli de maths est maintenant associée à VocabBoss.", "toastHinweis": "Avec un code de VocabBoss (page d’accueil), cela te rapporterait une carte Dogdex."}, "ru": {"info": "За каждый день, когда ты правильно решишь здесь хотя бы одну задачу, ты получишь карточку Dogdex в VocabBoss. Код находится в VocabBoss в меню «Связать с математикой».", "code": "Код из VocabBoss", "koppeln": "Связать", "gekoppelt": "Связано с кодом VocabBoss {c}", "entkoppeln": "Отвязать", "codeFalsch": "Такого кода нет. Проверь его в VocabBoss.", "oderMail": "Или войди с почтой и паролем", "toastGekoppelt": "✓ Приложение по математике связано с VocabBoss.", "toastHinweis": "С кодом из VocabBoss (главная страница) за это была бы карточка Dogdex."}, "ar": {"info": "عن كل يوم تحل فيه هنا مسألة واحدة على الأقل بشكل صحيح تحصل على بطاقة Dogdex في VocabBoss. تجد الرمز في VocabBoss في القائمة تحت «ربط تطبيق الرياضيات».", "code": "الرمز من VocabBoss", "koppeln": "ربط", "gekoppelt": "مرتبط برمز VocabBoss {c}", "entkoppeln": "إلغاء الربط", "codeFalsch": "هذا الرمز غير موجود. تحقق منه في VocabBoss.", "oderMail": "أو سجّل الدخول بالبريد الإلكتروني وكلمة المرور", "toastGekoppelt": "✓ تطبيق الرياضيات مرتبط الآن بـ VocabBoss.", "toastHinweis": "مع رمز من VocabBoss (الصفحة الرئيسية) كنت ستحصل على بطاقة Dogdex."}, "ja": {"info": "ここで 1 問でも正解した日ごとに、VocabBoss で Dogdex カードが 1 枚もらえます。コードは VocabBoss のメニュー「算数アプリと連携」にあります。", "code": "VocabBoss のコード", "koppeln": "連携する", "gekoppelt": "VocabBoss のコード {c} と連携中", "entkoppeln": "連携を解除", "codeFalsch": "このコードはありません。VocabBoss でたしかめてね。", "oderMail": "またはメールとパスワードでログイン", "toastGekoppelt": "✓ 算数アプリが VocabBoss と連携しました。", "toastHinweis": "VocabBoss のコード（トップページ）を入れると Dogdex カードがもらえます。"}, "pt": {"info": "Para cada dia em que você resolver certo pelo menos uma tarefa aqui, ganha uma carta Dogdex no VocabBoss. O código está no VocabBoss, no menu “Vincular app de matemática”.", "code": "Código do VocabBoss", "koppeln": "Vincular", "gekoppelt": "Vinculado ao código do VocabBoss {c}", "entkoppeln": "Desvincular", "codeFalsch": "Esse código não existe. Confira no VocabBoss.", "oderMail": "Ou entre com e-mail e senha", "toastGekoppelt": "✓ O app de matemática agora está vinculado ao VocabBoss.", "toastHinweis": "Com um código do VocabBoss (página inicial) isso valeria uma carta Dogdex."}, "it": {"info": "Per ogni giorno in cui qui risolvi giusto almeno un esercizio ricevi una carta Dogdex in VocabBoss. Il codice lo trovi in VocabBoss nel menu alla voce «Collega l’app di matematica».", "code": "Codice da VocabBoss", "koppeln": "Collega", "gekoppelt": "Collegata con il codice VocabBoss {c}", "entkoppeln": "Scollega", "codeFalsch": "Questo codice non esiste. Controllalo in VocabBoss.", "oderMail": "Oppure accedi con email e password", "toastGekoppelt": "✓ L’app di matematica ora è collegata con VocabBoss.", "toastHinweis": "Con un codice da VocabBoss (pagina iniziale) avresti ricevuto una carta Dogdex."}};
   for(var l2 in T2) for(var k2 in T2[l2]) T[l2][k2] = T2[l2][k2];
+  // 10.12.2026 (Wunsch Markus): Anmelden mit Google/Apple – dasselbe Konto wie in VocabBoss (gleiches Supabase-Projekt).
+  // ERST auf true setzen, wenn der Anbieter in Supabase eingerichtet ist UND https://math.mistudia.com/** in den
+  // Supabase-Redirect-URLs steht (Anleitung „Login mit Google/Apple + neue Zahlungsarten“). Nicht in der Android-App (IST_APP).
+  var OAUTH = { google: false, apple: false };
+  var T3 = {
+    de: { oG: "Mit Google anmelden", oA: "Mit Apple anmelden", oOder: "oder mit deinem VocabBoss-Konto über Google/Apple:", oFehl: "Die Anmeldung hat nicht geklappt. Bitte versuch es noch einmal." },
+    en: { oG: "Sign in with Google", oA: "Sign in with Apple", oOder: "or with your VocabBoss account via Google/Apple:", oFehl: "Signing in didn’t work. Please try again." },
+    es: { oG: "Iniciar sesión con Google", oA: "Iniciar sesión con Apple", oOder: "o con tu cuenta de VocabBoss mediante Google/Apple:", oFehl: "No se pudo iniciar sesión. Inténtalo de nuevo." },
+    zh: { oG: "使用 Google 登录", oA: "使用 Apple 登录", oOder: "或通过 Google/Apple 使用你的 VocabBoss 账号：", oFehl: "登录没有成功，请再试一次。" },
+    fr: { oG: "Se connecter avec Google", oA: "Se connecter avec Apple", oOder: "ou avec ton compte VocabBoss via Google/Apple :", oFehl: "La connexion n’a pas fonctionné. Réessaie." },
+    ru: { oG: "Войти через Google", oA: "Войти через Apple", oOder: "или со своим аккаунтом VocabBoss через Google/Apple:", oFehl: "Войти не получилось. Попробуй ещё раз." },
+    ar: { oG: "تسجيل الدخول باستخدام Google", oA: "تسجيل الدخول باستخدام Apple", oOder: "أو بحسابك في VocabBoss عبر Google/Apple:", oFehl: "لم ينجح تسجيل الدخول. حاول مرة أخرى." },
+    ja: { oG: "Google でログイン", oA: "Apple でログイン", oOder: "または Google/Apple で VocabBoss アカウントにログイン：", oFehl: "ログインできませんでした。もう一度お試しください。" },
+    pt: { oG: "Entrar com Google", oA: "Entrar com Apple", oOder: "ou com a tua conta VocabBoss através do Google/Apple:", oFehl: "Não foi possível entrar. Tenta outra vez." },
+    it: { oG: "Accedi con Google", oA: "Accedi con Apple", oOder: "oppure con il tuo account VocabBoss tramite Google/Apple:", oFehl: "L’accesso non è riuscito. Riprova." }
+  };
+  for(var l3 in T3) for(var k3 in T3[l3]) T[l3][k3] = T3[l3][k3];
+  var OICON = {
+    google: '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.37 12.62c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.2.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.73c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.7zM14.09 5.87c.64-.78 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.29z"/></svg>'
+  };
+  function oAn(){ return ["google", "apple"].filter(function(p){ return OAUTH[p] === true; }); }
   function lang(){ var l = window.MS_MATH_LANG || (function(){ try { return localStorage.getItem("msMathLang"); } catch(e){ return null; } })() || "de"; return T[l] ? l : "de"; }
   function tx(k, v){ var s = T[lang()][k] || T.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -85,6 +107,10 @@
     "background:#ffffff;color:#1a2233;border:3px solid #16a34a;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 15px/1.35 system-ui,sans-serif;animation:mskIn .25s ease-out}" +
     ".msk-toast.hinweis{border-color:#1565c0}.msk-toast a{flex:none;background:#16a34a;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:800}" +
     ".msk-toast.hinweis a{background:#1565c0}.msk-toast button{flex:none;border:0;background:transparent;font-size:18px;color:#4f5b6e;cursor:pointer}" +
+    ".msk-oauth{margin-top:10px}.msk-oauth p{margin:0 0 6px}.msk-oauth .msk-row{margin-top:0}" +
+    ".msk-o{display:inline-flex;align-items:center;gap:8px;font:600 15px system-ui,sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer}" +
+    ".msk-o.google{background:#ffffff;color:#1f1f1f;border:1.5px solid #8e918f}.msk-o.apple{background:#000000;color:#ffffff;border:1.5px solid #000000}" +
+    "body.night .msk-o.google{background:#131314;color:#e3e3e3}body.night .msk-o.apple{background:#ffffff;color:#000000;border-color:#ffffff}" +
     "@keyframes mskIn{from{opacity:0;transform:translate(-50%,12px)}}";
   document.head.appendChild(css);
 
@@ -172,6 +198,8 @@
         '<form class="msk-form" data-code autocomplete="off"><input name="code" required autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="' + esc(tx("code")) + '" value="' + esc(letzterCode) + '" style="text-transform:uppercase;letter-spacing:1px">' +
         '<button class="msk-btn" type="submit">' + esc(tx("koppeln")) + "</button></form>" +
         (codeMeldung ? '<p class="msk-err">' + esc(codeMeldung) + "</p>" : "") +
+        (IST_APP || !oAn().length ? "" : '<div class="msk-oauth"><p>' + esc(tx("oOder")) + '</p><div class="msk-row">' +
+          oAn().map(function(p){ return '<button type="button" class="msk-o ' + p + '" data-oauth="' + p + '">' + OICON[p] + esc(tx(p === "google" ? "oG" : "oA")) + "</button>"; }).join("") + "</div></div>") +
         (IST_APP ? "" : '<details class="msk-mail"' + (meldung ? " open" : "") + "><summary>" + esc(tx("oderMail")) + "</summary>" +
         '<form class="msk-form" data-mail autocomplete="on"><input type="email" name="email" autocomplete="username" required placeholder="' + esc(tx("mail")) + '" value="' + esc(letzteMail) + '">' +
         '<input type="password" name="password" autocomplete="current-password" required placeholder="' + esc(tx("pw")) + '">' +
@@ -202,6 +230,16 @@
           codeMeldung = ""; letzterCode = ""; ls(CODE, c); ls("msMathDogTag", ""); stand = r.data; if(stand.today) ls("msMathDogTag", heute()); zeichne();
         })
         .catch(function(){ b.disabled = false; codeMeldung = tx("fehlerNetz"); zeichne(); });
+    });
+    boxEl.querySelectorAll("[data-oauth]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var p = b.getAttribute("data-oauth"); if(oAn().indexOf(p) < 0 || IST_APP) return;
+        b.disabled = true;
+        try { sessionStorage.setItem("msOAuth", "1"); } catch(e){}
+        client().then(function(c){ return c.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.origin + "/" } }); })
+          .then(function(r){ if(r && r.error) throw r.error; })
+          .catch(function(){ b.disabled = false; try { sessionStorage.removeItem("msOAuth"); } catch(e){} meldung = tx("oFehl"); zeichne(); });
+      });
     });
     var ent = boxEl.querySelector("[data-entk]");
     if(ent) ent.addEventListener("click", function(){ codeWeg(); stand = null; zeichne(); });
@@ -249,6 +287,22 @@
     ls(CODE, c); ls("msMathDogTag", "");
     var zeig = function(){ toast(tx("toastGekoppelt")); if(boxEl){ stand = null; laden(); } };
     if(document.body) setTimeout(zeig, 300); else document.addEventListener("DOMContentLoaded", function(){ setTimeout(zeig, 300); });
+  })();
+  // Rückkehr von Google/Apple: Supabase holt die Sitzung aus der Adresse (code=… bzw. #access_token=…), dann Box neu laden
+  (function(){
+    var weg = false; try { weg = sessionStorage.getItem("msOAuth") === "1"; } catch(e){}
+    if(!weg) return;
+    var fehler = /[?&#]error(_description)?=/.test(location.href);
+    try { sessionStorage.removeItem("msOAuth"); } catch(e){}
+    var aufraeumen = function(){
+      try { var u = new URL(location.href); ["code", "error", "error_code", "error_description"].forEach(function(k){ u.searchParams.delete(k); });
+        history.replaceState(null, "", u.pathname + u.search + (/access_token|error/.test(location.hash) ? "" : location.hash)); } catch(e){}
+    };
+    client().then(function(c){ return c.auth.getSession(); }).then(function(r){
+      aufraeumen();
+      if(fehler || !(r && r.data && r.data.session)){ meldung = tx("oFehl"); if(boxEl) zeichne(); return; }
+      ls("msMathDogTag", ""); if(boxEl) laden();
+    }).catch(function(){ aufraeumen(); meldung = tx("oFehl"); if(boxEl) zeichne(); });
   })();
   window.MS_KONTO = {
     istApp: IST_APP,
