@@ -46,19 +46,30 @@
       svg.appendChild(el("line", { x1: X(v), y1: y0 - (gross ? 9 : 5), x2: X(v), y2: y0 + (gross ? 9 : 5), "class": gross ? "tick" : "tick klein" }));
       if(gross) svg.appendChild(el("text", { x: X(v), y: y0 + 28, "class": "tzahl" + (v < 0 ? " neg" : v > 0 ? " pos" : " null") }, z(v)));
     }
+    // 10.12.2026 (Wunsch Markus „Pfeile hübscher“): Sprungbögen starten und enden direkt über der Achse, Spitze zeigt auf den Punkt,
+    // Schrittweite in einem Schildchen oben am Bogen; die Zahl am Zielpunkt rückt zur Seite, damit die Spitze sie nicht verdeckt.
+    var endeBei = {};
     (o.pfeile || []).forEach(function(p){
-      var x1 = X(p.von), x2 = X(p.bis), yy = y0 - 22 - (p.ebene || 0) * 26, h = Math.min(26, Math.abs(x2 - x1) / 2 + 6);
-      if(Math.abs(x2 - x1) < 2) return;
-      var dir = x2 > x1 ? 1 : -1;
-      svg.appendChild(el("path", { d: "M" + x1 + " " + yy + "Q" + ((x1 + x2) / 2) + " " + (yy - h) + " " + (x2 - dir * 2) + " " + yy, "class": "pfeil " + p.cls + (p.gestr ? " gestr" : "") }));
-      // gefüllte, schlanke Spitze in Richtung der Kurve am Ende (Tangente vom Kontrollpunkt zur Spitze)
-      var tx = x2 - (x1 + x2) / 2, ty = h, tl = Math.sqrt(tx * tx + ty * ty) || 1, ux = tx / tl, uy = ty / tl, SL = 15, SB = 6.3, bx = x2 - ux * SL, by = yy - uy * SL, nx = x2 - ux * SL * 0.76, ny = yy - uy * SL * 0.76;
-      svg.appendChild(el("path", { d: "M" + x2.toFixed(1) + " " + yy.toFixed(1) + "L" + (bx - uy * SB).toFixed(1) + " " + (by + ux * SB).toFixed(1) + "L" + nx.toFixed(1) + " " + ny.toFixed(1) + "L" + (bx + uy * SB).toFixed(1) + " " + (by - ux * SB).toFixed(1) + "Z", "class": "spitze " + p.cls }));
-      if(p.text) svg.appendChild(el("text", { x: (x1 + x2) / 2, y: yy - h / 2 - 8, "class": "ptext " + p.cls }, p.text));
+      var x1 = X(p.von), x2 = X(p.bis), dx = x2 - x1; if(Math.abs(dx) < 2) return;
+      var dir = dx > 0 ? 1 : -1, yb = y0 - 13, h = Math.min(yb - 24, Math.abs(dx) * 0.3 + 12), mx = (x1 + x2) / 2, cy = yb - 2 * h;
+      // Tangente am Ende der Kurve (Kontrollpunkt → Ende), Spitze 15 lang, 12 breit
+      var tx = x2 - mx, tyy = yb - cy, tl = Math.sqrt(tx * tx + tyy * tyy) || 1, ux = tx / tl, uy = tyy / tl, SL = 15, SB = 6;
+      var ex = x2 - ux * (SL - 2), ey = yb - uy * (SL - 2);
+      svg.appendChild(el("path", { d: "M" + x1.toFixed(1) + " " + yb + "Q" + mx.toFixed(1) + " " + cy.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1), "class": "pfeil " + p.cls + (p.gestr ? " gestr" : "") }));
+      var bx = x2 - ux * SL, by = yb - uy * SL;
+      svg.appendChild(el("path", { d: "M" + x2.toFixed(1) + " " + yb.toFixed(1) + "L" + (bx - uy * SB).toFixed(1) + " " + (by + ux * SB).toFixed(1) + "L" + (bx + uy * SB).toFixed(1) + " " + (by - ux * SB).toFixed(1) + "Z", "class": "spitze " + p.cls }));
+      svg.appendChild(el("circle", { cx: x1, cy: yb, r: 3.5, "class": "spitze " + p.cls }));
+      endeBei[p.bis] = dir;
+      if(p.text){
+        var ty0 = yb - h, w = String(p.text).length * 8.5 + 16;
+        svg.appendChild(el("rect", { x: (mx - w / 2).toFixed(1), y: (ty0 - 13).toFixed(1), width: w.toFixed(1), height: 22, rx: 11, "class": "pschild " + p.cls }));
+        svg.appendChild(el("text", { x: mx, y: ty0 + 3, "class": "ptext " + p.cls }, p.text));
+      }
     });
     (o.marken || []).forEach(function(m){
       svg.appendChild(el("circle", { cx: X(m.v), cy: y0, r: 9, "class": "marke" + (m.cls ? " " + m.cls : "") }));
-      if(m.text != null) svg.appendChild(el("text", { x: X(m.v), y: y0 - 16, "class": "mtext" + (m.cls ? " " + m.cls : "") }, m.text));
+      var off = endeBei[m.v] ? endeBei[m.v] * 24 : 0;
+      if(m.text != null) svg.appendChild(el("text", { x: X(m.v) + off, y: y0 - (off ? 20 : 16), "class": "mtext" + (m.cls ? " " + m.cls : "") }, m.text));
     });
   }
   function bereich(werte, minSpan){
