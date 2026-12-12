@@ -815,6 +815,31 @@
       massLabels.push({ el: svg.lastChild, x: d.sx + (R + 16 * k) * Math.cos(m), y: d.sy + (R + 16 * k) * Math.sin(m), art: "w", V: { x: d.sx, y: d.sy }, P1: { x: d.x1, y: d.y1 }, P2: { x: d.x2, y: d.y2 } });
     }
   }
+  // Ecke unter dem Finger: Scheitel V (Endpunkt von mind. 2 Strecken) in der Nähe, Tipp liegt im (kleineren) Winkel zwischen zwei Strecken
+  function eckWinkel(p){
+    var best = null, bd = 30 / ppm() + 12;
+    var enden = [];
+    S.lines.forEach(function(l){ enden.push({ v: { x: l.x1, y: l.y1 }, o: { x: l.x2, y: l.y2 } }, { v: { x: l.x2, y: l.y2 }, o: { x: l.x1, y: l.y1 } }); });
+    var gleich = function(a, b){ return Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01; };
+    var winkel = function(a){ return Math.atan2(a.y, a.x); };
+    var gesehen = [];
+    enden.forEach(function(e){
+      if(gesehen.some(function(g){ return gleich(g, e.v); })) return; gesehen.push(e.v);
+      var dv = dist(p, e.v); if(dv > bd || dv < 1e-6) return;
+      var arme = enden.filter(function(x){ return gleich(x.v, e.v) && dist(x.o, e.v) > 0.5; });
+      if(arme.length < 2) return;
+      var tp = winkel({ x: p.x - e.v.x, y: p.y - e.v.y });
+      for(var i = 0; i < arme.length; i++) for(var j = i + 1; j < arme.length; j++){
+        var a1 = winkel({ x: arme[i].o.x - e.v.x, y: arme[i].o.y - e.v.y }), a2 = winkel({ x: arme[j].o.x - e.v.x, y: arme[j].o.y - e.v.y });
+        var w = a2 - a1; while(w > Math.PI) w -= 2 * Math.PI; while(w <= -Math.PI) w += 2 * Math.PI;
+        if(Math.abs(w) < 0.02 || Math.abs(Math.abs(w) - Math.PI) < 0.02) continue;
+        var u = tp - a1; while(u > Math.PI) u -= 2 * Math.PI; while(u <= -Math.PI) u += 2 * Math.PI;
+        var drin = w > 0 ? (u > 0 && u < w) : (u < 0 && u > w);
+        if(drin && (!best || dv < best.d || (Math.abs(dv - best.d) < 1e-6 && Math.abs(w) < best.w))) best = { d: dv, w: Math.abs(w), v: e.v, a: arme[i].o, b: arme[j].o };
+      }
+    });
+    return best;
+  }
   function bemMitte(d){
     if(d.t === "l") return { x: (d.x1 + d.x2) / 2, y: (d.y1 + d.y2) / 2 };
     var a1 = Math.atan2(d.y1 - d.sy, d.x1 - d.sx), a2 = Math.atan2(d.y2 - d.sy, d.x2 - d.sx), w = a2 - a1;
@@ -960,6 +985,9 @@
     drag = true;
     var pw = welt(ev), gg = gdGriff(pw);
     if(gg){ tmp.gd = { art: gg, ox: GD.x - pw.x, oy: GD.y - pw.y }; tmp.infoPos = null; return; }
+    // 12.12.2026 (Wunsch Markus): Geodreieck auch in der Mitte und unten (an der Spitze) anfassen und verschieben –
+    // nur ein schmaler Streifen an der Zeichenkante bleibt fürs Zeichnen am Lineal frei
+    if(GD.on){ var gl = gdLokal(pw), rand = 14 / ppm(); if(gl.y > rand && gl.y < 80 && Math.abs(gl.x) <= 80 - gl.y){ tmp.gd = { art: "zieh", ox: GD.x - pw.x, oy: GD.y - pw.y }; tmp.infoPos = null; return; } }
     if(tool === "hand"){ tmp.pan = { cx: ev.clientX, cy: ev.clientY, v: Object.assign({}, view) }; return; }
     runter(welt(ev));
   });
@@ -1225,6 +1253,9 @@
       poly.push({ x: P.x, y: P.y, pid: P.id }); fertig(); return;
     }
     if(tool === "bemassung"){
+      // 12.12.2026 (Meldung Markus: „Bemaßen von Winkeln klappt noch nicht so“): zusätzlich reicht ein Tipp IN die Ecke eines
+      // Winkels (nicht auf einen Punkt) – der Winkel zwischen den beiden Strecken an diesem Scheitel wird bemaßt
+      if(bemArt === "w" && !f && !(tmp.m && tmp.m.length)){ var ew = eckWinkel(p); if(ew){ merke(); S.dims.push({ t: "w", x1: ew.a.x, y1: ew.a.y, sx: ew.v.x, sy: ew.v.y, x2: ew.b.x, y2: ew.b.y }); tmp = {}; fertig(); return; } }
       var bq = f ? { x: f.x, y: f.y } : { x: p.x, y: p.y };
       tmp.m = (tmp.m || []).concat([bq]);
       if(bemArt === "l" && tmp.m.length === 2){
