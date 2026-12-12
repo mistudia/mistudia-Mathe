@@ -92,7 +92,7 @@
     // Griff zum Ein-/Ausklappen (immer als letzter Knopf, auch wenn später weitere Knöpfe dazukommen)
     var tg = document.createElement("button"); tg.type = "button"; tg.className = "ms-zl-tg"; leiste.appendChild(tg);
     var zu = null; try { zu = localStorage.getItem("msZoomZu"); } catch(e){}
-    klappen(zu === null ? window.innerWidth < 700 : zu === "1", true);
+    klappen(zu === null ? (window.innerWidth < 700 || window.innerHeight < 500) : zu === "1", true);   // 12.12.2026: auch Handy quer eingeklappt
     document.body.appendChild(leiste); document.documentElement.classList.add("ms-zl-an");
     leiste.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; if(b === tg){ klappen(!leiste.classList.contains("zu")); return; } if(b.getAttribute("data-h") === "n") setze(100); else if(b.getAttribute("data-h") === "z") suchen(); else if(b.getAttribute("data-h")) hilfe(); else setze(stufe + +b.getAttribute("data-d")); });
     document.getElementById("msZoomR").addEventListener("input", function(){ setze(+this.value); });
