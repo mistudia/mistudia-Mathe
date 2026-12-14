@@ -24,21 +24,41 @@ test.describe("Klassenseiten", () => {
     expect(f).toEqual([]);
   });
 
-  test("Klassenseiten in anderen Sprachen: Titel, Lernbereiche, Kacheln übersetzt; „Meine Klasse“ auf der Startseite", async ({ page }) => {
+  test("Sprachfassungen: eigene Adressen mit hreflang, Weiterleitung nach gemerkter Sprache, „Meine Klasse“ mit Prozent", async ({ page }) => {
     const f = await vorbereiten(page);
-    await page.addInitScript(() => { try { localStorage.setItem("msMathLang", "en"); } catch (e) {} });
+    // Englische Fassung direkt aufrufen: fertig übersetzt (auch ohne Skript), canonical und 11 hreflang-Verweise
+    const html = fs.readFileSync(path.join(ROOT, "en", "klasse", "gymnasium-8", "index.html"), "utf8");
+    expect(html).toContain('<html lang="en"');
+    expect(html).toContain('<link rel="canonical" href="https://math.mistudia.com/en/klasse/gymnasium-8/">');
+    expect((html.match(/rel="alternate" hreflang=/g) || []).length).toBe(11);
+    expect(html).toContain("Maths – Grade 8");
+    expect(html).not.toMatch(/<span class="lbT">[^<]*[äöüß]/);
+    const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+    expect(sm).toContain("https://math.mistudia.com/ar/klasse/grundschule-3-4/");
+    // gemerkte Sprache → deutsche Adresse leitet weiter
+    await page.addInitScript(() => { try { if(!sessionStorage.getItem("x")){ localStorage.setItem("msMathLang", "en"); sessionStorage.setItem("x", "1"); } } catch (e) {} });
     await page.goto("/klasse/gymnasium-8/");
+    await expect(page).toHaveURL(/\/en\/klasse\/gymnasium-8\/$/);
     await expect(page.locator("h1")).toHaveText("Maths – Grade 8");
-    await expect(page.locator("section.lb .lbT").first()).not.toHaveText(/[äöüß]/);
-    expect(await page.locator("section.lb .lbT").evaluateAll((e) => e.filter((x) => x.textContent === x.getAttribute("data-de")).length)).toBe(0);
+    // Fortschritt vortäuschen, als meine Klasse merken, Startseite rechnet Prozent selbst
+    await page.evaluate(() => localStorage.setItem("msFS", JSON.stringify({ me: "a", ep: { id: "0", t: 0 }, dev: { a: { t: 1, gb: 1, k: { linear: { r: 25, f: 0, b: 25, l: "x" } }, d: {} } }, zt: {}, s: {}, sg: 0 })));
     await page.click("#klMeine");
     await expect(page.locator("#klMeine")).toHaveAttribute("aria-pressed", "true");
-    await page.goto("/");
-    await expect(page.locator("#mkLink")).toBeVisible();
-    await expect(page.locator("#mkLink")).toHaveAttribute("href", "/klasse/gymnasium-8/");
-    await page.goto("/klasse/grundschule-3-4/?lang=ar");   // ?lang= hat Vorrang vor der gespeicherten Sprache
+    await page.goto("/?lang=en");     // (helpers.mjs stellt bei jedem Aufruf Deutsch ein – hier ausdrücklich Englisch)
+    await expect(page.locator("#mkLink")).toHaveAttribute("href", "/en/klasse/gymnasium-8/");
+    await expect(page.locator("#mkLink")).toHaveText(/ [1-9]\d? %/);
+    // Sprachwahl auf der Klassenseite: Arabisch von rechts nach links, keine automatischen Brüche
+    await page.goto("/en/klasse/grundschule-3-4/");
+    await expect(page.locator("#klSprache")).toBeVisible();
+    await page.selectOption("#klSprache", "ar");
+    await expect(page).toHaveURL(/\/ar\/klasse\/grundschule-3-4\/$/);
     expect(await page.evaluate(() => document.documentElement.dir)).toBe("rtl");
     expect(await page.locator(".msf-br").count()).toBe(0);
+    expect(await kontrastFehler(page)).toEqual([]);
+    await page.evaluate(() => MS_CORE.setzeNacht(true));          // Nachtmodus auch auf /ar/klasse/…
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => document.documentElement.classList.contains("ms-nacht"))).toBe(true);
+    expect(await kontrastFehler(page)).toEqual([]);
     expect(f).toEqual([]);
   });
 

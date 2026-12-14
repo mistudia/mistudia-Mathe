@@ -47,7 +47,7 @@
       '<p class="kfKlein">' + esc(t("kf_klein", { z: ZIEL })) + ' <a href="/fortschritt/">' + esc(t("kf_link")) + "</a></p>";
     // für „Meine Klasse“ auf der Startseite: Prozentwert merken
     window.MS_KL_PZ = proz;
-    try { var m = JSON.parse(localStorage.getItem("msMeineKlasse") || "null"); if(m && m.p === location.pathname && m.pz !== proz){ m.pz = proz; localStorage.setItem("msMeineKlasse", JSON.stringify(m)); } } catch(e){}
+    try { var m = JSON.parse(localStorage.getItem("msMeineKlasse") || "null"); if(m && m.p === document.body.getAttribute("data-basis") && m.pz !== proz){ m.pz = proz; localStorage.setItem("msMeineKlasse", JSON.stringify(m)); } } catch(e){}
   }
   function start(){
     var n = 0;

@@ -73,7 +73,7 @@
   // Stand 14.12.2026: alle 49 Themen- und Startseiten + /waage/system.html + alle /klasse/-Seiten.
   var NACHT_SEITEN = ["/", "/abbildungen/", "/strahlensatz/", "/stellenwert/", "/bruchterme/", "/wurzelfunktion/", "/signifikanz/", "/raum/", "/sachaufgaben/", "/einmaleins/", "/waage/", "/waage/system.html/", "/daten/", "/groessen/", "/brueche/", "/binome/", "/grosses-einmaleins/", "/schriftlich/", "/teilbarkeit/", "/rechengesetze/", "/potenzen/", "/symmetrie/", "/winkel/", "/flaechen/", "/negativ/", "/dreisatz/", "/prozent/", "/zinsen/", "/gleichungen/", "/terme/", "/linear/", "/quadratisch/", "/polynom/", "/rational/", "/dreieck/", "/wahrscheinlichkeit/", "/pythagoras/", "/koerper/", "/graphen/", "/schnittpunkte/", "/gleichungssysteme/", "/beruehmt/", "/geschichte/", "/berufe/", "/griechisch/", "/trigonometrie/", "/sinus/", "/exponential/", "/logarithmus/", "/vektoren/", "/matrizen/", "/differential/", "/integral/", "/kombinatorik/", "/binomial/", "/normalverteilung/"];
   function pfad(){ var p = location.pathname.replace(/index\.html$/, ""); return p.slice(-1) === "/" ? p : p + "/"; }
-  function nachtErlaubt(){ return NACHT_SEITEN.indexOf(pfad()) >= 0 || pfad().indexOf("/klasse/") === 0 || lesen("msNachtTest") === "1"; }   // /klasse/…: erzeugte Klassenseiten (Design-Tokens, geprüft in tests/klassen.spec.mjs)
+  function nachtErlaubt(){ return NACHT_SEITEN.indexOf(pfad()) >= 0 || /^\/([a-z]{2}\/)?klasse\//.test(pfad()) || lesen("msNachtTest") === "1"; }   // /klasse/… und /en/klasse/… usw.: erzeugte Klassenseiten (Design-Tokens, geprüft in tests/klassen.spec.mjs)
   function nacht(){ return nachtErlaubt() && lesen("msNacht") === "1"; }
   function nachtAnwenden(){
     var an = nacht(), h = document.documentElement;
@@ -101,7 +101,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", nachtAnwenden);
 
   window.MS_CORE = {
-    version: "20261214h",
+    version: "20261214i",
     nacht: nacht, setzeNacht: setzeNacht, nachtErlaubt: nachtErlaubt, nachtKnopf: nachtKnopf, NACHT_SEITEN: NACHT_SEITEN,
     SPRACHEN: SPRACHEN.slice(),
     sprache: sprache,

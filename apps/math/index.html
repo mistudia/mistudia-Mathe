@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="it" href="https://math.mistudia.com/?lang=it">
 <link rel="alternate" hreflang="x-default" href="https://math.mistudia.com/">
 <script>var MS_SEO = {"de":["miStudia Mathe","Üben mit Spaß – such dir eine App aus! Kostenlos üben mit miStudia, in 10 Sprachen."],"en":["miStudia Math","Practise with fun – pick an app! Free practice with miStudia, in 10 languages."],"es":["miStudia Matemáticas","Practica con diversión – ¡elige una app! Practica gratis con miStudia, en 10 idiomas."],"zh":["miStudia 数学","快乐练习——选一个应用吧！ 用 miStudia 免费练习，支持 10 种语言。"],"fr":["miStudia Maths","S’entraîner en s’amusant – choisis une appli ! S’entraîner gratuitement avec miStudia, en 10 langues."],"ru":["miStudia Математика","Учись с удовольствием – выбери приложение! Бесплатные упражнения с miStudia на 10 языках."],"ar":["miStudia الرياضيات","تعلّم بمتعة – اختر تطبيقًا! تدرّب مجانًا مع miStudia بعشر لغات."],"ja":["miStudia 算数・数学","楽しく練習――アプリを選んでね！ miStudia で無料練習（10か国語）。"],"pt":["miStudia Matemática","Pratique se divertindo – escolha um app! Pratique grátis com o miStudia, em 10 idiomas."],"it":["miStudia Matematica","Allenarsi divertendosi – scegli un’app! Esercizi gratis con miStudia, in 10 lingue."]};</script>
-<script src="/core/ms-core.js?v=20261214h"></script>
+<script src="/core/ms-core.js?v=20261214i"></script>
 <script src="/sprache-url.js"></script>
 <!-- /SEO -->
 <meta property="og:type" content="website">
@@ -423,13 +423,14 @@ function render(){
   document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"); });
   var LP = { de: "Nach Lehrplan Bayern: Schulart und Klasse wählen", en: "By Bavarian curriculum: choose school type and grade", es: "Según el currículo de Baviera: elige tipo de escuela y curso", zh: "按巴伐利亚课程标准：选择学校类型和年级", fr: "Selon le programme bavarois : choisir le type d’école et la classe", ru: "По программе Баварии: выбрать тип школы и класс", ar: "حسب منهج بافاريا: اختر نوع المدرسة والصف", ja: "バイエルン州の学習指導要領から：学校の種類と学年を選ぶ", pt: "Pelo currículo da Baviera: escolha o tipo de escola e o ano", it: "Secondo il programma bavarese: scegli tipo di scuola e classe" };
   document.getElementById("lpLink").textContent = LP[lang] || LP.de;
+  document.getElementById("lpLink").href = (lang === "de" ? "" : "/" + lang) + "/klasse/";
   meineKlasse();
   document.getElementById("suche").placeholder = u.such; document.getElementById("suche").setAttribute("aria-label", u.such);
   stufenZeichnen(); suchen(); fsKnopf();
 }
 // ---------- Übungs-Statistik (fortschritt.js): Knopf „Mein Fortschritt“ + Abzeichen an den Kacheln ----------
 function fsKnopf(){ var b = document.getElementById("fsKnopf"); if(b) b.innerHTML = window.MS_FS ? MS_FS.knopf() : ""; }
-document.addEventListener("ms-fortschritt", function(e){ if(e.detail && e.detail.sync){ stufenZeichnen(); suchen(); fsKnopf(); } });
+document.addEventListener("ms-fortschritt", function(e){ if(e.detail && e.detail.sync){ stufenZeichnen(); suchen(); fsKnopf(); meineKlasse(); } });
 // ---------- Klassenstufen (aufklappbar) ----------
 // 14.12.2026: Farben so abgedunkelt, dass weiße Schrift mindestens 4,5 : 1 Kontrast hat (Farbton gleich).
 var STUFEN = [[1, 4, "#a36907"], [5, 6, "#12883e"], [7, 8, "#0b7caf"], [9, 10, "#7c3aed"], [11, 13, "#db2777"]];
@@ -462,8 +463,25 @@ function meineKlasse(){
   try { m = JSON.parse(localStorage.getItem("msMeineKlasse") || "null"); } catch(e){}
   if(!m || !m.p || !/^\/klasse\/[a-z0-9-]+\/$/.test(m.p)){ a.hidden = true; return; }
   var T = MK[lang] || MK.de;
-  a.href = m.p; a.hidden = false;
-  a.textContent = "★ " + T[0] + ": " + (T[2][m.sa] || "") + " · " + T[1].replace("{n}", String(m.st).replace("-", "/")) + (m.pz != null ? " · " + m.pz + " %" : "") + " ›";
+  a.href = (lang === "de" ? "" : "/" + lang) + m.p; a.hidden = false;
+  function zeig(pz){ a.textContent = "★ " + T[0] + ": " + (T[2][m.sa] || "") + " · " + T[1].replace("{n}", String(m.st).replace("-", "/")) + (pz != null ? " · " + pz + " %" : "") + " ›"; }
+  zeig(m.pz);
+  // Prozent jetzt ausrechnen (wie /klasse-fortschritt.js: Mittel aus min(richtig, 25) / 25 je Übung der Klasse).
+  // Kachelliste aus /klasse/kacheln.json (immer aktuell), sonst die beim Merken gespeicherte.
+  function rechne(k){
+    var n = 0, tries = 0;
+    (function warte(){
+      if(!window.MS_FS){ if(tries++ < 50) setTimeout(warte, 100); return; }
+      if(!k || !k.length) return;
+      var K = MS_FS.summe().kacheln || {}, s = 0;
+      k.forEach(function(x){ var v = K[x]; s += v ? Math.min(v.r || 0, 25) / 25 : 0; });
+      var pz = Math.round(100 * s / k.length); zeig(pz);
+      if(pz !== m.pz){ m.pz = pz; try { localStorage.setItem("msMeineKlasse", JSON.stringify(m)); } catch(e){} }
+    })();
+  }
+  try {
+    fetch("/klasse/kacheln.json").then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ rechne(j && j[m.p] ? j[m.p] : m.k); }).catch(function(){ rechne(m.k); });
+  } catch(e){ rechne(m.k); }
 }
 function stufenZeichnen(){
   var u = UI[lang], box = document.getElementById("stufen");

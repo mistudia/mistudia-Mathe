@@ -1,43 +1,54 @@
 // tools/klassenseiten.mjs – erzeugt beim Build die Klassenseiten aus den Lehrplandaten (14.12.2026).
-// Quelle: apps/math/curriculum/by.json (Schulart → Stufe → Lernbereich → Themen) und themen.json (Thema → Kacheln),
+// Quelle: apps/math/curriculum/by.json (Schulart → Stufe → Lernbereich → Themen), themen.json (Thema → Kacheln),
+// lb-i18n.json (Lernbereichs-Titel in 9 Sprachen), klasse-texte.json (Seitentexte in 10 Sprachen),
 // Kachel-Namen und -Farben aus APPS in apps/math/index.html. Ergebnis (nur in dist/, nicht im Repo):
-//   /klasse/                       Übersicht aller Schularten und Stufen
-//   /klasse/<schulart>-<stufe>/    z. B. /klasse/gymnasium-7/, /klasse/realschule-7/, /klasse/grundschule-3-4/
-// und Einträge in dist/sitemap.xml. Sprache: Deutsch (Entscheidung 14.12.2026: neue Inhalte zuerst deutsch).
+//   /klasse/                         Übersicht (Deutsch), /en/klasse/, /fr/klasse/ … in den anderen Sprachen
+//   /klasse/<schulart>-<stufe>/      z. B. /klasse/gymnasium-7/, englisch /en/klasse/gymnasium-7/
+// Jede Seite: eigene canonical-Adresse, hreflang-Verweise auf alle 10 Sprachen + x-default (Deutsch),
+// fertig übersetzter Text (für Suchmaschinen), Einträge in dist/sitemap.xml.
+// Dazu /klasse/i18n.js (MS_KL_T: Texte für /klasse-sprache.js und /klasse-fortschritt.js)
+// und /klasse/kacheln.json (deutscher Pfad → Kacheln; die Startseite rechnet damit „Meine Klasse … %“ aus).
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
 const URL0 = "https://math.mistudia.com";
-let I18N_V = "0";   // Prüfsumme von /klasse/i18n.js, wird in klassenseiten() gesetzt
-const SA = { gs: ["grundschule", "Grundschule"], ms_r: ["mittelschule", "Mittelschule"], ms_m: ["mittelschule-m", "Mittelschule, Mittlere-Reife-Klasse"],
-  rs1: ["realschule", "Realschule (Wahlpflichtfächergruppe I)"],
-  rs23: ["realschule-ii-iii", "Realschule (Wahlpflichtfächergruppe II/III)"], gym: ["gymnasium", "Gymnasium"] };
+const LANGS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
+const LOCALE = { de: "de_DE", en: "en_GB", es: "es_ES", zh: "zh_CN", fr: "fr_FR", ru: "ru_RU", ar: "ar_SA", ja: "ja_JP", pt: "pt_BR", it: "it_IT" };
+const SA = { gs: "grundschule", ms_r: "mittelschule", ms_m: "mittelschule-m", rs1: "realschule", rs23: "realschule-ii-iii", gym: "gymnasium" };
+const HW = { "Lernbereiche 2–4 hier zusammengefasst": "gs12", "Lernbereiche wie im ISB-Dokument „Schwerpunktsetzungen R9“": "r9", "erhöhtes Anforderungsniveau": "erh" };
+let I18N_V = "0";   // Prüfsumme von /klasse/i18n.js
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const vor = (l) => (l === "de" ? "" : "/" + l);                 // Sprach-Präfix der Adresse
+const basis = (sa, st) => `/klasse/${SA[sa]}-${st}/`;            // deutsche (Basis-)Adresse
+const stufe = (st) => st.replace("-", "/");
 
 function apps(root) {
   const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const a = idx.indexOf("var APPS = ["), e = idx.indexOf("\n];", a);
   return new Function("return " + idx.slice(a + "var APPS = ".length, e + 2))();
 }
-const stufeName = (st) => "Klasse " + st.replace("-", "/");
-const pfad = (sa, st) => `/klasse/${SA[sa][0]}-${st}/`;
 
-function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen, klasse, body = "" }) {
+function seite({ lang, T, titel, beschr, basisPfad, h1, sub, inhalt, krumen, klasse, body = "" }) {
+  const kanon = vor(lang) + basisPfad;
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: krumen.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: URL0 + u })) };
+  const alt = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${URL0}${vor(l)}${basisPfad}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${URL0}${basisPfad}">`;
   return `<!DOCTYPE html>
-<!-- Automatisch erzeugt von tools/klassenseiten.mjs aus apps/math/curriculum/by.json – nicht von Hand ändern. -->
-<html lang="de">
+<!-- Automatisch erzeugt von tools/klassenseiten.mjs aus apps/math/curriculum/ – nicht von Hand ändern. -->
+<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(beschr)}">
 <link rel="canonical" href="${URL0}${kanon}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="miStudia Mathe"><meta property="og:locale" content="de_DE">
+${alt}
+<meta property="og:type" content="website"><meta property="og:site_name" content="miStudia Mathe"><meta property="og:locale" content="${LOCALE[lang]}">
 <meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschr)}"><meta property="og:url" content="${URL0}${kanon}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script src="/core/ms-core.js?v=20261214h"></script>
+<script src="/klasse/i18n.js?v=${I18N_V}"></script>
+<script src="/klasse-sprache.js?v=20261214b"></script>
+<script src="/core/ms-core.js?v=20261214i"></script>
 <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
@@ -90,81 +101,84 @@ function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen, klasse, body = "
   @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; } }
 </style>
 </head>
-<body${body}>
+<body data-basis="${basisPfad}"${body}>
 <div class="app" data-nofz data-nobr>
-  <a href="/"><img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game" width="900" height="467"></a>
-  <nav class="krumen" aria-label="Brotkrumen">${krumen.map(([n, u], i) => i < krumen.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join("")}</nav>
+  <a href="/${lang === "de" ? "" : "?lang=" + lang}"><img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game" width="900" height="467"></a>
+  <nav class="krumen" aria-label="${esc(T.krumen)}">${krumen.map(([n, u], i) => i < krumen.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join("")}</nav>
   <h1 id="titel">${esc(h1)}</h1>
   <p class="sub">${esc(sub)}</p>
 ${inhalt}
-  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
+  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">${esc(T.datenschutz)}</a></div>
 </div>
-<script src="/klasse/i18n.js?v=${I18N_V}"></script>
-<script src="/klasse-sprache.js?v=20261214a"></script>
 <script src="/home-button.js?v=20261214b"></script>
-${klasse ? '<script src="/klasse-fortschritt.js?v=20261214b"></script>\n' : ""}</body>
+${klasse ? '<script src="/klasse-fortschritt.js?v=20261214c"></script>\n' : ""}</body>
 </html>
 `;
 }
 
 export function klassenseiten(appsRoot, out) {
   const DIR = path.join(appsRoot, "curriculum");
-  const by = JSON.parse(fs.readFileSync(path.join(DIR, "by.json"), "utf8"));
-  const themen = new Map(JSON.parse(fs.readFileSync(path.join(DIR, "themen.json"), "utf8")).themen.map((t) => [t.id, t]));
+  const lies = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8"));
+  const by = lies("by.json"), TX = lies("klasse-texte.json"), LB = lies("lb-i18n.json");
+  const themen = new Map(lies("themen.json").themen.map((t) => [t.id, t]));
   const APPS = new Map(apps(appsRoot).map((a) => [a.slug, a]));
-  // Übersetzungen für /klasse-sprache.js: Lernbereichs-Titel + Kachelnamen/-beschreibungen (nur genutzte Kacheln)
-  const lbI = JSON.parse(fs.readFileSync(path.join(DIR, "lb-i18n.json"), "utf8")); delete lbI._;
-  const genutzt = {}; for (const t of themen.values()) for (const k of t.kacheln) { const a = APPS.get(k); if (a) genutzt[k] = { name: a.name, desc: a.desc }; }
-  const i18nJs = "// Automatisch erzeugt von tools/klassenseiten.mjs – Übersetzungen der Klassenseiten\nwindow.MS_KL_LB = " + JSON.stringify(lbI) + ";\nwindow.MS_KL_APPS = " + JSON.stringify(genutzt) + ";\n";
-  I18N_V = crypto.createHash("sha1").update(i18nJs).digest("hex").slice(0, 10);
-  const urls = [];
-  const kachel = (slug) => { const a = APPS.get(slug); if (!a) return "";
-    return `<a class="tile" href="/${slug}/" data-slug="${slug}"><span class="badge" style="background:${a.color};font-size:${a.badge.length > 4 ? 13 : a.badge.length > 2 ? 16 : 22}px">${esc(a.badge)}</span><span><b>${esc(a.name.de)}</b><span class="desc">${esc(a.desc.de)}</span></span></a>`; };
+  const T = (l) => TX[l] || TX.de;
+  const f = (s, v) => { for (const k in v) s = s.split("{" + k + "}").join(v[k]); return s; };
+  const lb = (titel, l) => (l === "de" ? titel : (LB[titel] || [])[LANGS.indexOf(l) - 1] || titel);
+  const saName = (sa, l) => T(l).sa[sa];
+  const kl = (st, l) => f(T(l).klasse, { n: stufe(st) });
 
-  for (const [sa, s] of Object.entries(by.schularten)) {
-    const stufen = Object.keys(s.stufen);
-    for (const st of stufen) {
-      const v = s.stufen[st], p = pfad(sa, st);
-      const wechsel = `<nav class="wechsel" data-stufen aria-label="Jahrgangsstufe">${stufen.map((x) => `<a href="${pfad(sa, x)}" data-st="${x}"${x === st ? ' aria-current="page"' : ""}>${esc(stufeName(x))}</a>`).join("")}</nav>`;
-      const andere = Object.entries(by.schularten).filter(([o, os]) => o !== sa && os.stufen[st]).map(([o, os]) => `<a href="${pfad(o, st)}" data-sa-name="${o}">${esc(SA[o][1])}</a>`);
-      let alleKacheln = new Set();
-      const lbs = v.lernbereiche.map((l) => {
-        const k = [...new Set(l.themen.flatMap((id) => themen.get(id).kacheln))];
-        k.forEach((x) => alleKacheln.add(x));
-        const titel = (l.themen.map((id) => themen.get(id).t.de));
-        return `  <section class="lb"><h2><small>${esc(l.lb)}</small><span class="lbT" data-de="${esc(l.titel)}">${esc(l.titel)}</span></h2>\n` +
-          (k.length ? `    <div class="grid">${k.map(kachel).join("")}</div>\n` : `    <p class="bald">Dazu gibt es noch keine Übung – kommt bald (${esc(titel.join(", "))}).</p>\n`) + "  </section>";
-      }).join("\n");
-      const n = alleKacheln.size, name = `${SA[sa][1]}, ${stufeName(st)}`;
-      const inhalt = wechsel + "\n" + `  <div class="kfStand" id="kfStand" hidden></div>\n` + lbs + "\n" +
-        (andere.length ? `  <p class="quelle" id="qAndere">Dieselbe Klasse an anderen Schularten: ${andere.join(" · ")}</p>\n` : "") +
-        `  <p class="quelle" id="qQuelle">Lernbereiche aus dem LehrplanPLUS Bayern (<a href="${esc(v.url)}" target="_blank" rel="noopener">Fachlehrplan ${esc(name)}</a>). Die Zuordnung der Übungen ist von miStudia.</p>`;
-      const html = seite({
-        titel: `Mathe ${SA[sa][1].replace(/ \(.*/, "")} ${stufeName(st)} Bayern – üben mit miStudia`,
-        beschr: `Mathe üben für ${name} in Bayern: ${n} kostenlose Übungen passend zum LehrplanPLUS, von ${v.lernbereiche[0].titel} bis ${v.lernbereiche[v.lernbereiche.length - 1].titel}.`,
-        kanon: p, h1: `Mathe ${stufeName(st)}`, sub: `${SA[sa][1]} · Bayern · LehrplanPLUS${v.hinweis ? " (" + v.hinweis + ")" : ""} · ${n} Übungen`,
-        inhalt, klasse: true, body: ` data-sa="${sa}" data-st="${st}" data-n="${n}" data-url="${esc(v.url)}"${v.hinweis ? ` data-hinweis="${esc(v.hinweis)}"` : ""}`, krumen: [["Mathe", "/"], ["Lehrplan Bayern", "/klasse/"], [name, p]] });
-      fs.mkdirSync(path.join(out, p), { recursive: true });
-      fs.writeFileSync(path.join(out, p, "index.html"), html);
-      urls.push(p);
+  const i18nJs = "// Automatisch erzeugt von tools/klassenseiten.mjs aus curriculum/klasse-texte.json\nwindow.MS_KL_T = " + JSON.stringify(Object.fromEntries(LANGS.map((l) => [l, TX[l]]))) + ";\n";
+  I18N_V = crypto.createHash("sha1").update(i18nJs).digest("hex").slice(0, 10);
+  const urls = [], kachelListe = {};
+  const kachel = (slug, l) => { const a = APPS.get(slug); if (!a) return "";
+    return `<a class="tile" href="/${slug}/${l === "de" ? "" : "?lang=" + l}" data-slug="${slug}"><span class="badge" style="background:${a.color};font-size:${a.badge.length > 4 ? 13 : a.badge.length > 2 ? 16 : 22}px">${esc(a.badge)}</span><span><b>${esc(a.name[l] || a.name.de)}</b><span class="desc">${esc(a.desc[l] || a.desc.de)}</span></span></a>`; };
+  const schreibe = (l, basisPfad, html) => { const p = vor(l) + basisPfad; fs.mkdirSync(path.join(out, p), { recursive: true }); fs.writeFileSync(path.join(out, p, "index.html"), html); urls.push(p); };
+
+  for (const l of LANGS) {
+    const t = T(l), mathe = [t.mathe, "/" + (l === "de" ? "" : "?lang=" + l)], lp = [t.lp, vor(l) + "/klasse/"];
+    for (const [sa, s] of Object.entries(by.schularten)) {
+      const stufen = Object.keys(s.stufen);
+      for (const st of stufen) {
+        const v = s.stufen[st], bp = basis(sa, st);
+        const wechsel = `<nav class="wechsel" aria-label="${esc(t.stufen)}">${stufen.map((x) => `<a href="${vor(l)}${basis(sa, x)}"${x === st ? ' aria-current="page"' : ""}>${esc(kl(x, l))}</a>`).join("")}</nav>`;
+        const andere = Object.entries(by.schularten).filter(([o, os]) => o !== sa && os.stufen[st]).map(([o]) => `<a href="${vor(l)}${basis(o, st)}">${esc(saName(o, l))}</a>`);
+        const alle = new Set();
+        const lbs = v.lernbereiche.map((x) => {
+          const k = [...new Set(x.themen.flatMap((id) => themen.get(id).kacheln))].filter((s) => APPS.has(s));
+          k.forEach((s) => alle.add(s));
+          return `  <section class="lb"><h2><small dir="ltr">${esc(x.lb)}</small><span class="lbT">${esc(lb(x.titel, l))}</span></h2>\n` +
+            (k.length ? `    <div class="grid">${k.map((s) => kachel(s, l)).join("")}</div>\n` : `    <p class="bald">${esc(t.bald)}</p>\n`) + "  </section>";
+        }).join("\n");
+        if (l === "de") kachelListe[bp] = [...alle];
+        const n = alle.size, name = saName(sa, l) + ", " + kl(st, l), hk = HW[v.hinweis];
+        const quelle = esc(t.quelle).replace("{link}", `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(f(t.fach, { name }))}</a>`);
+        const inhalt = wechsel + "\n" + `  <div class="kfStand" id="kfStand" hidden></div>\n` + lbs + "\n" +
+          (andere.length ? `  <p class="quelle">${esc(t.andere)} ${andere.join(" · ")}</p>\n` : "") + `  <p class="quelle">${quelle}</p>`;
+        schreibe(l, bp, seite({ lang: l, T: t, basisPfad: bp, klasse: true,
+          titel: f(t.titel, { sa: saName(sa, l).replace(/ \(.*/, ""), k: kl(st, l) }),
+          beschr: f(t.beschr, { name, n, a: lb(v.lernbereiche[0].titel, l), b: lb(v.lernbereiche[v.lernbereiche.length - 1].titel, l) }),
+          h1: f(t.h1, { n: stufe(st) }), sub: f(t.sub, { sa: saName(sa, l), h: hk ? " (" + t.hw[hk] + ")" : "", n }),
+          body: ` data-sa="${sa}" data-st="${st}"`, inhalt, krumen: [mathe, lp, [name, vor(l) + bp]] }));
+      }
     }
+    // Übersicht
+    const ueb = `  <div class="uebersicht">\n` + Object.entries(by.schularten).map(([sa, s]) =>
+      `    <h2>${esc(saName(sa, l))}</h2><nav class="wechsel" style="justify-content:flex-start">${Object.keys(s.stufen).map((st) => `<a href="${vor(l)}${basis(sa, st)}">${esc(kl(st, l))}</a>`).join("")}</nav>`).join("\n") + `\n  </div>`;
+    schreibe(l, "/klasse/", seite({ lang: l, T: t, basisPfad: "/klasse/", titel: t.ueb_titel, beschr: t.ueb_beschr, h1: t.ueb_h1, sub: t.ueb_sub, inhalt: ueb, krumen: [mathe, lp] }));
   }
-  // Übersicht
-  const ueb = `  <div class="uebersicht">\n` + Object.entries(by.schularten).map(([sa, s]) =>
-    `    <h2 data-sa-name="${sa}">${esc(SA[sa][1])}</h2><nav class="wechsel" style="justify-content:flex-start">${Object.keys(s.stufen).map((st) => `<a href="${pfad(sa, st)}" data-st="${st}">${esc(stufeName(st))}</a>`).join("")}</nav>`).join("\n") +
-    `\n  </div>\n` + (by.offen.length ? `  <p class="quelle">Noch nicht erfasst: ${esc(by.offen.join(", "))}.</p>` : "");
-  fs.mkdirSync(path.join(out, "klasse"), { recursive: true });
-  fs.writeFileSync(path.join(out, "klasse", "index.html"), seite({ titel: "Mathe nach Lehrplan Bayern – Klasse und Schulart wählen | miStudia",
-    beschr: "Kostenlose Mathe-Übungen für Bayern, sortiert nach Schulart und Jahrgangsstufe: Grundschule, Mittelschule, Realschule und Gymnasium – passend zum LehrplanPLUS.",
-    kanon: "/klasse/", h1: "Mathe nach Lehrplan Bayern", sub: "Schulart und Klasse wählen", inhalt: ueb, krumen: [["Mathe", "/"], ["Lehrplan Bayern", "/klasse/"]] }));
-  urls.unshift("/klasse/");
   fs.writeFileSync(path.join(out, "klasse", "i18n.js"), i18nJs);
-  // Sitemap ergänzen
+  fs.writeFileSync(path.join(out, "klasse", "kacheln.json"), JSON.stringify(kachelListe));
+  // Sitemap ergänzen (mit hreflang-Verweisen je Eintrag)
   const sm = path.join(out, "sitemap.xml");
   if (fs.existsSync(sm)) {
     const heute = new Date().toISOString().slice(0, 10);
-    const x = urls.map((u) => `  <url><loc>${URL0}${u}</loc><lastmod>${heute}</lastmod></url>\n`).join("");
-    fs.writeFileSync(sm, fs.readFileSync(sm, "utf8").replace("</urlset>", x + "</urlset>"));
+    const basisVon = (u) => u.replace(/^\/[a-z]{2}(?=\/klasse\/)/, "");
+    const x = urls.map((u) => `  <url><loc>${URL0}${u}</loc><lastmod>${heute}</lastmod>` +
+      LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${URL0}${vor(l)}${basisVon(u)}"/>`).join("") + `</url>\n`).join("");
+    let alt = fs.readFileSync(sm, "utf8");
+    if (!alt.includes("xmlns:xhtml")) alt = alt.replace(/<urlset([^>]*)>/, '<urlset$1 xmlns:xhtml="http://www.w3.org/1999/xhtml">');
+    fs.writeFileSync(sm, alt.replace("</urlset>", x + "</urlset>"));
   }
   return urls;
 }
