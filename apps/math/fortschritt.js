@@ -116,7 +116,7 @@
     pt: { tip: "{r} certas de {n} respostas ({q} %) · melhor sequência {b}", knopf: "Meu progresso", heute: "hoje {n} ✓", folge: "{n} dias seguidos", folge1: "1 dia" },
     it: { tip: "{r} giuste su {n} risposte ({q} %) · serie migliore {b}", knopf: "I miei progressi", heute: "oggi {n} ✓", folge: "{n} giorni di fila", folge1: "1 giorno" }
   };
-  function sprache(){ var l = window.MS_MATH_LANG; if(!l) try { l = localStorage.getItem("msMathLang"); } catch(e){} return T[l] ? l : "de"; }
+  function sprache(){ if(window.MS_CORE) return MS_CORE.sprache(T); var l = window.MS_MATH_LANG; if(!l) try { l = localStorage.getItem("msMathLang"); } catch(e){} return T[l] ? l : "de"; }
   function tx(k, v){ var s = T[sprache()][k] || T.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   // Abzeichen für die Startseite: „42 ✓ · 85 %“

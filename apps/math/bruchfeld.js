@@ -24,7 +24,7 @@
     pt: ["Escrever como fração (numerador sobre denominador)", "numerador", "denominador"],
     it: ["Inserisci come frazione (numeratore sopra denominatore)", "numeratore", "denominatore"]
   };
-  function tx(i){ var l = (document.documentElement.lang || "").slice(0, 2); if(!T[l]) l = window.MS_MATH_LANG; if(!T[l]){ try { l = localStorage.getItem("msMathLang"); } catch(e){} } return (T[l] || T.de)[i]; }
+  function tx(i){ if(window.MS_CORE) return (T[MS_CORE.sprache(T)] || T.de)[i]; var l = (document.documentElement.lang || "").slice(0, 2); if(!T[l]) l = window.MS_MATH_LANG; if(!T[l]){ try { l = localStorage.getItem("msMathLang"); } catch(e){} } return (T[l] || T.de)[i]; }
   var an = false; try { an = localStorage.getItem("msBruchModus") === "1"; } catch(e){}
   var D = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
   var FELDER = [], KNOEPFE = [];

@@ -28,7 +28,7 @@
     pt: { skip: "Ir para o próximo exercício", nr: "Exercício {i} de {n}", runde: "Rodada {r}", zur: "Exercício anterior", vor: "Próximo exercício", jetzt: "Voltar ao exercício atual", blick: "Revisão", fertig: "Rodada {r} concluída: {k} de {n} certas", ok: "certo", nein: "errado", offen: "sem resposta", liste: "Exercícios desta rodada" },
     it: { skip: "Vai all’esercizio successivo", nr: "Esercizio {i} di {n}", runde: "Turno {r}", zur: "Esercizio precedente", vor: "Esercizio successivo", jetzt: "All’esercizio attuale", blick: "Riepilogo", fertig: "Turno {r} superato: {k} su {n} giuste", ok: "giuste", nein: "sbagliato", offen: "senza risposta", liste: "Esercizi di questo turno" }
   };
-  function sprache(){ var l = document.documentElement.lang; if(TX[l]) return l; try { l = localStorage.getItem("msMathLang"); } catch(e){} return TX[l] ? l : "de"; }
+  function sprache(){ if(window.MS_CORE) return MS_CORE.sprache(TX); var l = document.documentElement.lang; if(TX[l]) return l; try { l = localStorage.getItem("msMathLang"); } catch(e){} return TX[l] ? l : "de"; }
   function tx(k, o){ var s = (TX[sprache()] || TX.de)[k]; for(var x in (o || {})) s = s.split("{" + x + "}").join(o[x]); return s; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 

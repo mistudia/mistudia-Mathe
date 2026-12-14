@@ -29,13 +29,15 @@ function kopiere(von, nach) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 kopiere(QUELLE, OUT);
-// Phase 1, Schritt 3: gemeinsames Design aus packages/ui/ unter /ui/ (ohne README)
-const UI = path.join(ROOT, "packages", "ui");
-if (fs.existsSync(path.join(OUT, "ui"))) throw new Error("apps/math/ui/ würde von packages/ui/ überschrieben");
-fs.mkdirSync(path.join(OUT, "ui"), { recursive: true });
-AUSSEN.add("README.md");
-kopiere(UI, path.join(OUT, "ui"));
-AUSSEN.delete("README.md");
+// Phase 1, Schritte 3 und 4: gemeinsame Pakete unter eigener Adresse (ohne README):
+// packages/ui/ → /ui/ (Design), packages/core/ → /core/ (Sprache, Speicher)
+for (const [paket, ziel] of [["ui", "ui"], ["core", "core"]]) {
+  if (fs.existsSync(path.join(OUT, ziel))) throw new Error(`apps/math/${ziel}/ würde von packages/${paket}/ überschrieben`);
+  fs.mkdirSync(path.join(OUT, ziel), { recursive: true });
+  AUSSEN.add("README.md");
+  kopiere(path.join(ROOT, "packages", paket), path.join(OUT, ziel));
+  AUSSEN.delete("README.md");
+}
 // GitHub Pages: kein Jekyll, eigene Domain, Digital Asset Links der Android-App (TWA)
 for (const f of [".nojekyll", "CNAME", ".well-known/assetlinks.json"]) if (!fs.existsSync(path.join(OUT, f))) throw new Error(f + " fehlt in dist/");
 console.log(`dist/: ${dateien} Dateien, ${(bytes / 1048576).toFixed(1)} MB`);

@@ -13,7 +13,9 @@
             fr: "Toutes les applis de maths", ru: "Все приложения по математике", ar: "كل تطبيقات الرياضيات",
             ja: "すべての算数アプリ", pt: "Todos os apps de matemática", it: "Tutte le app di matematica" };
   var lang = null;
-  try { lang = localStorage.getItem("msMathLang"); } catch(e){}
+  // 14.12.2026: eine Regel für alle Seiten (/core/ms-core.js); alter Weg bleibt als Ersatz
+  if(window.MS_CORE) lang = MS_CORE.sprache();
+  else try { lang = localStorage.getItem("msMathLang"); } catch(e){}
   if(LANGS.indexOf(lang) < 0){
     var nl = (navigator.language || "de").slice(0, 2).toLowerCase();
     lang = LANGS.indexOf(nl) >= 0 ? nl : "de";
@@ -251,7 +253,7 @@
 (function(){
   var LEER = { de: "Bitte gib zuerst eine Antwort ein.", en: "Please enter an answer first.", es: "Primero escribe una respuesta.", zh: "请先输入答案。", fr: "Écris d’abord une réponse.", ru: "Сначала введи ответ.", ar: "اكتب إجابة أولًا.", ja: "先に答えを入力してね。", pt: "Escreve primeiro uma resposta.", it: "Prima inserisci una risposta." };
   var RE = /^[\s✓✔→▶]*(prüfen|überprüfen|antwort prüfen|kontrollieren|check|check answer|comprobar|corregir|检查|核对|检验|vérifier|проверить|تحقق|تحقّق|確かめる|確認|チェック|答え合わせ|verificar|conferir)\b/i;
-  function sprache(){ var l = "de"; try { l = localStorage.getItem("msMathLang") || window.MS_MATH_LANG || "de"; } catch(e){} return LEER[l] ? l : "de"; }
+  function sprache(){ if(window.MS_CORE) return MS_CORE.sprache(LEER); var l = "de"; try { l = localStorage.getItem("msMathLang") || window.MS_MATH_LANG || "de"; } catch(e){} return LEER[l] ? l : "de"; }
   function istPruef(b){
     if(!b || b.closest("[data-noleer]")) return false;
     var id = (b.id || "") + " " + (typeof b.className === "string" ? b.className : "");

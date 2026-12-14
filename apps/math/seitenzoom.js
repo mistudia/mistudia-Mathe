@@ -20,7 +20,7 @@
     pt: ["Aumentar ou diminuir a página", "Com o teclado: Ctrl e + (maior), Ctrl e − (menor), Ctrl e 0 (normal). No Mac, ⌘ em vez de Ctrl. Ou mantenha Ctrl premido e rode a roda do rato.", "Normal (100 %)", "Fechar", "maior", "menor", "Recolher a barra de zoom", "Abrir a barra de zoom"],
     it: ["Ingrandisci o riduci la pagina", "Con la tastiera: Ctrl e + (più grande), Ctrl e − (più piccolo), Ctrl e 0 (normale). Su Mac ⌘ invece di Ctrl. Oppure tieni premuto Ctrl e gira la rotella del mouse.", "Normale (100 %)", "Chiudi", "più grande", "più piccolo", "Chiudi la barra dello zoom", "Apri la barra dello zoom"]
   };
-  function sprache(){ var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
+  function sprache(){ if(window.MS_CORE) return MS_CORE.sprache(TX); var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
   var stufe = 100; try { stufe = +localStorage.getItem("msZoom") || 100; } catch(e){}
   var leiste;
   function setze(p){

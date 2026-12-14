@@ -58,7 +58,7 @@
     apple: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M16.37 12.62c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.2.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.73c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.7zM14.09 5.87c.64-.78 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.39-.59.68-1.11 1.77-.97 2.82 1.03.08 2.07-.52 2.71-1.29z"/></svg>'
   };
   function oAn(){ return ["google", "apple"].filter(function(p){ return OAUTH[p] === true; }); }
-  function lang(){ var l = window.MS_MATH_LANG || (function(){ try { return localStorage.getItem("msMathLang"); } catch(e){ return null; } })() || "de"; return T[l] ? l : "de"; }
+  function lang(){ if(window.MS_CORE) return MS_CORE.sprache(T); var l = window.MS_MATH_LANG || (function(){ try { return localStorage.getItem("msMathLang"); } catch(e){ return null; } })() || "de"; return T[l] ? l : "de"; }
   function tx(k, v){ var s = T[lang()][k] || T.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function ls(k, v){ try { if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }

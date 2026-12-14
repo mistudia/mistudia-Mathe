@@ -22,7 +22,7 @@
     pt: ["Copiar link para esta parte", "Link copiado ✓", "Link para esta parte:", "Dica: este botão copia um link exatamente para este lugar – para compartilhar ou para a lição de casa."],
     it: ["Copia il link a questo punto", "Link copiato ✓", "Link a questo punto:", "Suggerimento: questo pulsante copia un link proprio a questo punto – da condividere o per i compiti."]
   };
-  function sprache(){ var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
+  function sprache(){ if(window.MS_CORE) return MS_CORE.sprache(TX); var l = window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
   function aus(){ return document.body && document.body.hasAttribute("data-nolink"); }
 
   // ---------- 1) Reiter <-> Adresse ----------

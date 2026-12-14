@@ -29,7 +29,7 @@
     try {
       if(!new URLSearchParams(location.search).get("aufg")) return;
       var T = { de: "Aufgabe wird geöffnet …", en: "Opening the exercise …", es: "Abriendo el ejercicio …", zh: "正在打开题目……", fr: "Ouverture de l’exercice …", ru: "Открываем задание …", ar: "جارٍ فتح التمرين …", ja: "問題を開いています…", pt: "Abrindo o exercício …", it: "Apro l’esercizio …" };
-      var l = p; if(!l){ try { l = localStorage.getItem("msMathLang"); } catch(e){} }
+      var l = window.MS_CORE ? MS_CORE.sprache(T) : p; if(!l){ try { l = localStorage.getItem("msMathLang"); } catch(e){} }
       if(L.indexOf(l) < 0) l = String(navigator.language || "de").slice(0, 2); if(L.indexOf(l) < 0) l = "de";
       var d = document.documentElement;
       d.classList.add("ms-link-loading"); d.setAttribute("data-msload", T[l]);
