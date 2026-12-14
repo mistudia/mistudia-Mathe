@@ -20,6 +20,14 @@
   var BUCH = ["A", "B", "C", "D"];
   var PF = { r: ["→", 1, 0], l: ["←", -1, 0], o: ["↑", 0, -1], u: ["↓", 0, 1] };
 
+  // ---------- Vorlesen der Aufgabe (für Kinder, die noch nicht sicher lesen; /speakFix.js) ----------
+  var STIMME = { de: "de-DE", en: "en-GB", es: "es-ES", zh: "zh-CN", fr: "fr-FR", ru: "ru-RU", ar: "ar-SA", ja: "ja-JP", pt: "pt-BR", it: "it-IT" };
+  function sprich(text){
+    var ss = window.speechSynthesis; if(!ss || typeof SpeechSynthesisUtterance === "undefined") return false;
+    if(ss.speaking){ ss.cancel(); return true; }
+    var u = new SpeechSynthesisUtterance(text.replace(/●/g, "")); u.lang = STIMME[lang] || "de-DE"; u.rate = 0.9; ss.speak(u); return true;
+  }
+
   // ---------- Formen ----------
   var FARBEN = ["#1d4ed8", "#dc2626", "#16a34a", "#f59e0b"];
   function form(f, c, x, y, r){
@@ -253,7 +261,10 @@
     e.disabled = $("pruefBtn").disabled = $("loesBtn").disabled = fertig;
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
+  var serie = 0;
   function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+    serie = ok ? serie + 1 : 0;
+    if(ok && serie % 5 === 0 && window.vbJubel) window.vbJubel();          // Konfetti-Elefant nach 5 richtigen in Folge
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: A.wahl ? BUCH[A.l] : A.l }); zeigeAufgabe(); }
   function pruefe(){
     if(fertig || !A || A.wahl) return;
@@ -270,6 +281,7 @@
     document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = t("tab_" + b.dataset.tab); });
     $("neuZiel").textContent = t("neu"); $("zumStart").textContent = t("zurueck"); $("tCode").textContent = t("code") + ":";
     $("neuMuster").textContent = t("neuMuster"); $("weiterZeigen").textContent = t("weiterZeigen");
+    $("vlBtn").lastChild.textContent = t("vorlesen"); $("vlBtn").title = window.speechSynthesis ? "" : t("keineStimme");
     $("pruefBtn").textContent = t("pruefen"); $("loesBtn").textContent = t("loesung"); $("weiterBtn").textContent = t("weiter");
     if(S.tab !== "ueben") erkl();
     zeigeAufgabe();
@@ -289,6 +301,7 @@
   $("weiterZeigen").addEventListener("click", function(){ MUwie++; muster(false); });
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", pruefe);
+  $("vlBtn").addEventListener("click", function(){ if(A) sprich(A.frage + (A.typ === "weg" ? " " + A.code.map(function(c){ return { "→": t("r"), "←": t("l"), "↑": t("o"), "↓": t("u") }[c]; }).join(", ") : "")); });
   $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });

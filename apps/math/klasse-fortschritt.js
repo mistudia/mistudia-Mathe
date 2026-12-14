@@ -11,10 +11,11 @@
 (function(){
   "use strict";
   var ZIEL = 25;
+  function t(k, v){ return window.MS_KL ? MS_KL.t(k, v) : k; }   // Texte aus /klasse-sprache.js (10 Sprachen)
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function sterne(k){ if(!k || !k.r) return 0; var q = k.r / (k.r + k.f); return k.r >= ZIEL && q >= 0.8 ? 3 : k.r >= 10 ? 2 : 1; }
   function anteil(k){ return k ? Math.min(k.r, ZIEL) / ZIEL : 0; }
-  function sternHtml(n){ var s = ""; for(var i = 0; i < 3; i++) s += '<span class="' + (i < n ? "kfS an" : "kfS") + '">★</span>'; return '<span class="kfSterne" aria-label="' + n + ' von 3 Sternen">' + s + "</span>"; }
+  function sternHtml(n){ var s = ""; for(var i = 0; i < 3; i++) s += '<span class="' + (i < n ? "kfS an" : "kfS") + '">★</span>'; return '<span class="kfSterne" aria-label="' + esc(t("kf_sterne", { n: n })) + '">' + s + "</span>"; }
   function zeichnen(){
     if(!window.MS_FS) return;
     var K = MS_FS.summe().kacheln || {}, alle = {}, r = 0, begonnen = 0, summe = 0;
@@ -22,8 +23,8 @@
       var s = a.getAttribute("data-slug"), k = K[s], z = a.querySelector(".kfZeile");
       if(!z){ z = document.createElement("span"); z.className = "kfZeile"; (a.querySelector("span > span.desc") || a).parentNode.appendChild(z); }
       if(k && (k.r || k.f)){ var q = Math.round(100 * k.r / (k.r + k.f));
-        z.innerHTML = sternHtml(sterne(k)) + " " + esc(k.r) + " richtig · " + q + " %"; z.classList.add("geuebt"); }
-      else { z.innerHTML = sternHtml(0) + " noch nicht geübt"; z.classList.remove("geuebt"); }
+        z.innerHTML = sternHtml(sterne(k)) + " " + esc(t("kf_richtig", { r: k.r })) + " · " + q + " %"; z.classList.add("geuebt"); }
+      else { z.innerHTML = sternHtml(0) + " " + esc(t("kf_nicht")); z.classList.remove("geuebt"); }
       alle[s] = k || null;
     });
     Object.keys(alle).forEach(function(s){ var k = alle[s]; if(k && k.r){ begonnen++; r += k.r; } summe += anteil(k); });
@@ -35,15 +36,18 @@
       var p = Math.round(100 * sl.reduce(function(x, s){ return x + anteil(alle[s]); }, 0) / sl.length);
       if(!b){ b = document.createElement("span"); b.className = "kfLb"; h.appendChild(b); }
       b.textContent = p + " %"; b.className = "kfLb" + (p >= 100 ? " voll" : p > 0 ? " teil" : "");
-      b.title = "Fortschritt in diesem Lernbereich";
+      b.title = t("kf_lb");
     });
     var box = document.getElementById("kfStand"); if(!box) return;
     box.hidden = false;
-    box.innerHTML = '<h2>Dein Fortschritt in dieser Klasse</h2>' +
-      '<div class="kfBalken" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + proz + '" aria-label="Jahrgangsfortschritt"><span style="width:' + proz + '%"></span></div>' +
-      '<p class="kfText"><b>' + proz + " %</b> · " + begonnen + " von " + n + " Übungen begonnen · " + r + " richtige Antworten</p>" +
-      (r ? "" : '<p class="kfText">Noch nichts geübt – such dir unten eine Übung aus und leg los!</p>') +
-      '<p class="kfKlein">Ziel je Übung: ' + ZIEL + ' richtige Antworten. Gezählt wird auf diesem Gerät (mit VocabBoss-Konto auf allen Geräten). <a href="/fortschritt/">Mein Fortschritt</a></p>';
+    box.innerHTML = "<h2>" + esc(t("kf_h")) + "</h2>" +
+      '<div class="kfBalken" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + proz + '" aria-label="' + esc(t("kf_balken")) + '"><span style="width:' + proz + '%"></span></div>' +
+      '<p class="kfText"><b dir="ltr">' + proz + " %</b> · " + esc(t("kf_text", { b: begonnen, n: n, r: r })) + "</p>" +
+      (r ? "" : '<p class="kfText">' + esc(t("kf_leer")) + "</p>") +
+      '<p class="kfKlein">' + esc(t("kf_klein", { z: ZIEL })) + ' <a href="/fortschritt/">' + esc(t("kf_link")) + "</a></p>";
+    // für „Meine Klasse“ auf der Startseite: Prozentwert merken
+    window.MS_KL_PZ = proz;
+    try { var m = JSON.parse(localStorage.getItem("msMeineKlasse") || "null"); if(m && m.p === location.pathname && m.pz !== proz){ m.pz = proz; localStorage.setItem("msMeineKlasse", JSON.stringify(m)); } } catch(e){}
   }
   function start(){
     var n = 0;

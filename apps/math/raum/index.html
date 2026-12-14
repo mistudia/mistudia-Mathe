@@ -101,6 +101,7 @@
   .regel { font-variant-numeric: tabular-nums; background: #f1f6fd; border-radius: 8px; padding: 8px 10px; }
   .koord { display: inline-flex; align-items: center; gap: 4px; font-size: 20px; font-weight: 700; }
   .koord input { width: 4.2em; font-size: 20px; }
+  .knopf.vorlesen { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; }
   svg.bild { max-width: 100%; height: auto; display: inline-block; }
   .mitte { text-align: center; }
   .klein { font-size: 14px; } .fett { font-weight: 700; } .gross { font-size: 21px; font-weight: 700; text-align: center; }
@@ -184,6 +185,7 @@
     <div class="karte">
       <span class="stand" id="stand"></span>
       <p class="auftrag" id="auftrag"></p>
+      <button type="button" class="knopf hell vorlesen" id="vlBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span></span></button>
       <div id="uBild" class="mitte uBild"></div>
       <div class="antwortzeile" id="eingZeile">
         <input id="eingabe" inputmode="numeric" autocomplete="off" style="width:7em;font-size:22px">
@@ -199,8 +201,10 @@
   </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
-<script src="texte.js?v=20261214a"></script>
-<script src="app.js?v=20261214a"></script>
+<script src="/speakFix.js"></script>
+<script src="/jubel.js"></script>
+<script src="texte.js?v=20261214b"></script>
+<script src="app.js?v=20261214b"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>
 </html>

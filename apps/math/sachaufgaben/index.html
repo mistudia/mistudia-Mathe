@@ -115,7 +115,10 @@
   .opWahl { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
   .knopf.op { font-size: 28px; min-width: 60px; min-height: 54px; background: #fff; color: #0b1e3f; border: 2px solid #94a3b8; }
   .knopf.op[aria-pressed="true"] { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-  .stufeZeile { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
+  .knopf.vorlesen { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+  .autoZeile { font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; gap: 6px; }
+  .stufeZeile label { display: inline-flex; gap: 8px; align-items: center; }
+  .stufeZeile { display: flex; gap: 8px 18px; align-items: center; font-weight: 700; margin-bottom: 8px; flex-wrap: wrap; }
   .antwortzeile.wahl { justify-content: center; flex-wrap: wrap; }
   .knopf.wahlK { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 110px; background: #fff; color: #0b1e3f; border: 2px solid #94a3b8; font-size: 20px; }
   .knopf.wahlK.ok { border-color: #15803d; background: #dcfce7; }
@@ -160,7 +163,7 @@
     <div class="karte">
       <span class="stand" id="stand"></span>
       <p class="auftrag" id="auftrag"></p>
-      <label class="stufeZeile"><span id="stufeL"></span> <select id="stufe"></select></label>
+      <div class="stufeZeile"><label><span id="stufeL"></span> <select id="stufe"></select></label> <label class="autoZeile"><input type="checkbox" id="autoVl"> <span id="autoL"></span></label></div>
       <div id="uGesch"></div>
       <div class="antwortzeile" id="eingZeile">
         <input id="eingabe" inputmode="numeric" autocomplete="off" style="width:7em;font-size:22px">
@@ -176,8 +179,10 @@
   </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
-<script src="texte.js?v=20261214a"></script>
-<script src="app.js?v=20261214a"></script>
+<script src="/speakFix.js"></script>
+<script src="/jubel.js"></script>
+<script src="texte.js?v=20261214b"></script>
+<script src="app.js?v=20261214b"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>
 </html>

@@ -24,6 +24,24 @@ test.describe("Klassenseiten", () => {
     expect(f).toEqual([]);
   });
 
+  test("Klassenseiten in anderen Sprachen: Titel, Lernbereiche, Kacheln übersetzt; „Meine Klasse“ auf der Startseite", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.addInitScript(() => { try { localStorage.setItem("msMathLang", "en"); } catch (e) {} });
+    await page.goto("/klasse/gymnasium-8/");
+    await expect(page.locator("h1")).toHaveText("Maths – Grade 8");
+    await expect(page.locator("section.lb .lbT").first()).not.toHaveText(/[äöüß]/);
+    expect(await page.locator("section.lb .lbT").evaluateAll((e) => e.filter((x) => x.textContent === x.getAttribute("data-de")).length)).toBe(0);
+    await page.click("#klMeine");
+    await expect(page.locator("#klMeine")).toHaveAttribute("aria-pressed", "true");
+    await page.goto("/");
+    await expect(page.locator("#mkLink")).toBeVisible();
+    await expect(page.locator("#mkLink")).toHaveAttribute("href", "/klasse/gymnasium-8/");
+    await page.goto("/klasse/grundschule-3-4/?lang=ar");   // ?lang= hat Vorrang vor der gespeicherten Sprache
+    expect(await page.evaluate(() => document.documentElement.dir)).toBe("rtl");
+    expect(await page.locator(".msf-br").count()).toBe(0);
+    expect(f).toEqual([]);
+  });
+
   for (const s of seiten) {
     test(`/klasse/${s}/: lädt, Kacheln existieren, Lernbereiche vollständig, Nachtmodus lesbar`, async ({ page }) => {
       const f = await vorbereiten(page);
