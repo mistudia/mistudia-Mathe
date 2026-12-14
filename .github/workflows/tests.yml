@@ -4,6 +4,7 @@ name: Tests
 
 on:
   push:
+    branches-ignore: [main]   # auf main testet pages.yml die gebaute Fassung
   pull_request:
   workflow_dispatch:
 

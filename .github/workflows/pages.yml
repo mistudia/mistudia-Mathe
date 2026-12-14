@@ -1,0 +1,61 @@
+# Phase 1, Schritt 1 (14.12.2026): Website bauen (npm run build → dist/), gebaute Fassung testen und – sobald
+# freigeschaltet – über GitHub Actions auf GitHub Pages veröffentlichen.
+#
+# Freischalten (einmalig, durch Markus):
+#   1. Repo → Settings → Pages → Build and deployment → Source: „GitHub Actions“ (statt „Deploy from a branch“).
+#      Die eigene Domain math.mistudia.com bleibt dabei eingetragen.
+#   2. Repo → Settings → Secrets and variables → Actions → Reiter „Variables“ → New repository variable:
+#      Name PAGES_VIA_ACTIONS, Wert true
+# Bis dahin baut und testet dieser Ablauf nur; veröffentlicht wird weiter wie bisher direkt aus dem Zweig main.
+name: Bauen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm run build
+      - name: Gebaute Fassung testen
+        working-directory: tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          SITE_ROOT=../dist npm test
+        env:
+          CI: "1"
+      # v3 nimmt versteckte Ordner mit (.well-known/assetlinks.json für die Android-App)
+      - uses: actions/upload-pages-artifact@v3
+        if: vars.PAGES_VIA_ACTIONS == 'true'
+        with:
+          path: dist
+
+  veroeffentlichen:
+    needs: bauen
+    if: vars.PAGES_VIA_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

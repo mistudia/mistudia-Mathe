@@ -5,7 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// SITE_ROOT=../dist testet die gebaute Fassung (tools/build.mjs) statt der Dateien im Repo
+const HIER = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HIER, process.env.SITE_ROOT || "..");
 const PORT = Number(process.env.PORT || 8790);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml",

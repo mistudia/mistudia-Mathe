@@ -1,0 +1,11 @@
+{
+  "name": "mistudia-mathe",
+  "private": true,
+  "type": "module",
+  "description": "math.mistudia.com – Mathe-Lernplattform von miStudia. Website = Dateien im Hauptordner; npm run build erzeugt dist/ für die Veröffentlichung.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "cd tests && npm test",
+    "test:dist": "cd tests && SITE_ROOT=../dist npm test"
+  }
+}
