@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "cd tests && npm test",
-    "test:dist": "cd tests && SITE_ROOT=../dist npm test"
+    "test:dist": "cd tests && SITE_ROOT=../dist npm test",
+    "lehrplan": "node tools/lehrplan-abdeckung.mjs"
   }
 }

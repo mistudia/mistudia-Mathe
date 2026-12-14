@@ -1,0 +1,485 @@
+{
+ "stand": "2026-12-14",
+ "hinweis": "Jedes Thema genau einmal. kacheln = Ordner in apps/math/. Zuordnung ist ein Vorschlag und wird geprüft.",
+ "themen": [
+  {
+   "id": "zahlen-stellenwert",
+   "t": {
+    "de": "Große Zahlen und Stellenwertsystem"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "schriftlich-rechnen",
+   "t": {
+    "de": "Schriftliche Rechenverfahren"
+   },
+   "kacheln": [
+    "schriftlich"
+   ]
+  },
+  {
+   "id": "einmaleins",
+   "t": {
+    "de": "Einmaleins und Kopfrechnen"
+   },
+   "kacheln": [
+    "einmaleins",
+    "grosses-einmaleins"
+   ]
+  },
+  {
+   "id": "ganze-zahlen",
+   "t": {
+    "de": "Negative und ganze Zahlen"
+   },
+   "kacheln": [
+    "negativ"
+   ]
+  },
+  {
+   "id": "rechengesetze",
+   "t": {
+    "de": "Rechengesetze und Reihenfolge"
+   },
+   "kacheln": [
+    "rechengesetze"
+   ]
+  },
+  {
+   "id": "teilbarkeit",
+   "t": {
+    "de": "Teilbarkeit und Primzahlen"
+   },
+   "kacheln": [
+    "teilbarkeit"
+   ]
+  },
+  {
+   "id": "groessen",
+   "t": {
+    "de": "Größen und Einheiten"
+   },
+   "kacheln": [
+    "groessen"
+   ]
+  },
+  {
+   "id": "figuren-lage",
+   "t": {
+    "de": "Geometrische Figuren und Lagebeziehungen"
+   },
+   "kacheln": [
+    "winkel",
+    "dreieck"
+   ]
+  },
+  {
+   "id": "winkel",
+   "t": {
+    "de": "Winkel"
+   },
+   "kacheln": [
+    "winkel"
+   ]
+  },
+  {
+   "id": "symmetrie",
+   "t": {
+    "de": "Symmetrie und Achsenspiegelung"
+   },
+   "kacheln": [
+    "symmetrie"
+   ]
+  },
+  {
+   "id": "abbildungen",
+   "t": {
+    "de": "Abbildungen: Verschiebung, Drehung, zentrische Streckung"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "flaechen",
+   "t": {
+    "de": "Umfang und Flächeninhalt"
+   },
+   "kacheln": [
+    "flaechen"
+   ]
+  },
+  {
+   "id": "kreis",
+   "t": {
+    "de": "Kreis"
+   },
+   "kacheln": [
+    "flaechen"
+   ]
+  },
+  {
+   "id": "koerper",
+   "t": {
+    "de": "Körper: Oberfläche und Volumen"
+   },
+   "kacheln": [
+    "koerper"
+   ]
+  },
+  {
+   "id": "brueche",
+   "t": {
+    "de": "Brüche"
+   },
+   "kacheln": [
+    "brueche"
+   ]
+  },
+  {
+   "id": "dezimal-prozent",
+   "t": {
+    "de": "Dezimalzahlen, Brüche und Prozent umwandeln"
+   },
+   "kacheln": [
+    "prozent"
+   ]
+  },
+  {
+   "id": "prozentrechnung",
+   "t": {
+    "de": "Prozentrechnung"
+   },
+   "kacheln": [
+    "zinsen",
+    "prozent"
+   ]
+  },
+  {
+   "id": "zinsrechnung",
+   "t": {
+    "de": "Zinsrechnung"
+   },
+   "kacheln": [
+    "zinsen"
+   ]
+  },
+  {
+   "id": "proportionalitaet",
+   "t": {
+    "de": "Proportionalität und Dreisatz"
+   },
+   "kacheln": [
+    "dreisatz"
+   ]
+  },
+  {
+   "id": "terme",
+   "t": {
+    "de": "Terme mit Variablen"
+   },
+   "kacheln": [
+    "terme",
+    "binome"
+   ]
+  },
+  {
+   "id": "lineare-gleichungen",
+   "t": {
+    "de": "Lineare Gleichungen"
+   },
+   "kacheln": [
+    "gleichungen",
+    "waage"
+   ]
+  },
+  {
+   "id": "ungleichungen",
+   "t": {
+    "de": "Ungleichungen"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "daten",
+   "t": {
+    "de": "Daten, Diagramme und Kenngrößen"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "kombinatorik",
+   "t": {
+    "de": "Kombinatorik und Zählprinzip"
+   },
+   "kacheln": [
+    "kombinatorik"
+   ]
+  },
+  {
+   "id": "wahrscheinlichkeit",
+   "t": {
+    "de": "Zufall und Wahrscheinlichkeit"
+   },
+   "kacheln": [
+    "wahrscheinlichkeit"
+   ]
+  },
+  {
+   "id": "dreiecke",
+   "t": {
+    "de": "Dreiecke und Konstruktionen"
+   },
+   "kacheln": [
+    "dreieck"
+   ]
+  },
+  {
+   "id": "vierecke",
+   "t": {
+    "de": "Vierecke"
+   },
+   "kacheln": [
+    "flaechen"
+   ]
+  },
+  {
+   "id": "funktionsbegriff",
+   "t": {
+    "de": "Funktionen und Graphen"
+   },
+   "kacheln": [
+    "graphen"
+   ]
+  },
+  {
+   "id": "lineare-funktionen",
+   "t": {
+    "de": "Lineare Funktionen"
+   },
+   "kacheln": [
+    "linear",
+    "schnittpunkte"
+   ]
+  },
+  {
+   "id": "gebrochen-rationale-funktionen",
+   "t": {
+    "de": "Gebrochen-rationale Funktionen"
+   },
+   "kacheln": [
+    "rational"
+   ]
+  },
+  {
+   "id": "bruchterme",
+   "t": {
+    "de": "Bruchterme und Bruchgleichungen"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "gleichungssysteme",
+   "t": {
+    "de": "Lineare Gleichungssysteme"
+   },
+   "kacheln": [
+    "gleichungssysteme"
+   ]
+  },
+  {
+   "id": "wurzeln",
+   "t": {
+    "de": "Quadratwurzeln und reelle Zahlen"
+   },
+   "kacheln": [
+    "potenzen"
+   ]
+  },
+  {
+   "id": "quadratische-funktionen",
+   "t": {
+    "de": "Quadratische Funktionen und Gleichungen"
+   },
+   "kacheln": [
+    "quadratisch"
+   ]
+  },
+  {
+   "id": "aehnlichkeit",
+   "t": {
+    "de": "Ähnlichkeit und Strahlensatz"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "potenzen",
+   "t": {
+    "de": "Potenzen"
+   },
+   "kacheln": [
+    "potenzen"
+   ]
+  },
+  {
+   "id": "potenzfunktionen",
+   "t": {
+    "de": "Potenzfunktionen"
+   },
+   "kacheln": [
+    "polynom"
+   ]
+  },
+  {
+   "id": "pythagoras",
+   "t": {
+    "de": "Satz des Pythagoras"
+   },
+   "kacheln": [
+    "pythagoras"
+   ]
+  },
+  {
+   "id": "trigonometrie",
+   "t": {
+    "de": "Trigonometrie"
+   },
+   "kacheln": [
+    "trigonometrie"
+   ]
+  },
+  {
+   "id": "sinusfunktion",
+   "t": {
+    "de": "Sinus- und Kosinusfunktion"
+   },
+   "kacheln": [
+    "sinus"
+   ]
+  },
+  {
+   "id": "exponentialfunktion",
+   "t": {
+    "de": "Exponentielles Wachstum"
+   },
+   "kacheln": [
+    "exponential"
+   ]
+  },
+  {
+   "id": "logarithmus",
+   "t": {
+    "de": "Logarithmus"
+   },
+   "kacheln": [
+    "logarithmus"
+   ]
+  },
+  {
+   "id": "ganzrationale-funktionen",
+   "t": {
+    "de": "Ganzrationale Funktionen"
+   },
+   "kacheln": [
+    "polynom"
+   ]
+  },
+  {
+   "id": "raumgeometrie",
+   "t": {
+    "de": "Raumgeometrie"
+   },
+   "kacheln": [
+    "koerper",
+    "vektoren"
+   ]
+  },
+  {
+   "id": "vektoren",
+   "t": {
+    "de": "Vektoren"
+   },
+   "kacheln": [
+    "vektoren"
+   ]
+  },
+  {
+   "id": "grenzwerte",
+   "t": {
+    "de": "Grenzwerte und Asymptoten"
+   },
+   "kacheln": [
+    "rational"
+   ]
+  },
+  {
+   "id": "differentialrechnung",
+   "t": {
+    "de": "Differentialrechnung"
+   },
+   "kacheln": [
+    "differential"
+   ]
+  },
+  {
+   "id": "bedingte-wahrscheinlichkeit",
+   "t": {
+    "de": "Bedingte Wahrscheinlichkeit"
+   },
+   "kacheln": [
+    "wahrscheinlichkeit"
+   ]
+  },
+  {
+   "id": "binomialverteilung",
+   "t": {
+    "de": "Binomialverteilung"
+   },
+   "kacheln": [
+    "binomial"
+   ]
+  },
+  {
+   "id": "normalverteilung",
+   "t": {
+    "de": "Normalverteilung"
+   },
+   "kacheln": [
+    "normalverteilung"
+   ]
+  },
+  {
+   "id": "integralrechnung",
+   "t": {
+    "de": "Integralrechnung"
+   },
+   "kacheln": [
+    "integral"
+   ]
+  },
+  {
+   "id": "matrizen",
+   "t": {
+    "de": "Matrizen"
+   },
+   "kacheln": [
+    "matrizen"
+   ]
+  },
+  {
+   "id": "ortslinien",
+   "t": {
+    "de": "Geometrische Ortslinien"
+   },
+   "kacheln": [
+    "dreieck"
+   ]
+  },
+  {
+   "id": "raum-orientierung",
+   "t": {
+    "de": "Sich im Raum orientieren, Muster"
+   },
+   "kacheln": []
+  }
+ ]
+}

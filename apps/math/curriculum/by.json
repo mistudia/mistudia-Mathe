@@ -1,0 +1,1202 @@
+{
+ "land": "by",
+ "quelle": "LehrplanPLUS Bayern",
+ "stand": "2026-12-14",
+ "hinweis": "Nur Zuordnungen: Schulart → Jahrgangsstufe → Lernbereich → Themen-IDs aus themen.json. Lernbereichs-Überschriften wörtlich aus dem LehrplanPLUS; die Themen-Zuordnung ist ein Vorschlag.",
+ "schularten": {
+  "gs": {
+   "name": "Grundschule",
+   "stufen": {
+    "3-4": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/4/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M3/4 1.1",
+       "titel": "Zahlen strukturiert darstellen und Zahlbeziehungen formulieren",
+       "themen": [
+        "zahlen-stellenwert",
+        "teilbarkeit"
+       ]
+      },
+      {
+       "lb": "M3/4 1.2",
+       "titel": "Im Zahlenraum bis zur Million rechnen und Strukturen nutzen",
+       "themen": [
+        "schriftlich-rechnen",
+        "einmaleins"
+       ]
+      },
+      {
+       "lb": "M3/4 1.3",
+       "titel": "Sachsituationen und Mathematik in Beziehung setzen",
+       "themen": [
+        "proportionalitaet"
+       ]
+      },
+      {
+       "lb": "M3/4 2.1",
+       "titel": "Sich im Raum orientieren",
+       "themen": [
+        "raum-orientierung"
+       ]
+      },
+      {
+       "lb": "M3/4 2.2",
+       "titel": "Geometrische Figuren benennen und darstellen",
+       "themen": [
+        "figuren-lage"
+       ]
+      },
+      {
+       "lb": "M3/4 2.3",
+       "titel": "Geometrische Abbildungen beschreiben und darstellen",
+       "themen": [
+        "symmetrie"
+       ]
+      },
+      {
+       "lb": "M3/4 2.4",
+       "titel": "Geometrische Muster untersuchen und erstellen",
+       "themen": [
+        "raum-orientierung"
+       ]
+      },
+      {
+       "lb": "M3/4 2.5",
+       "titel": "Rauminhalte bestimmen und vergleichen",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M3/4 3.1",
+       "titel": "Messhandlungen durchführen",
+       "themen": [
+        "groessen"
+       ]
+      },
+      {
+       "lb": "M3/4 3.2",
+       "titel": "Größen strukturieren und Größenvorstellungen nutzen",
+       "themen": [
+        "groessen"
+       ]
+      },
+      {
+       "lb": "M3/4 3.3",
+       "titel": "Mit Größen in Sachsituationen umgehen",
+       "themen": [
+        "groessen"
+       ]
+      },
+      {
+       "lb": "M3/4 4.1",
+       "titel": "Daten erfassen und strukturiert darstellen",
+       "themen": [
+        "daten"
+       ]
+      },
+      {
+       "lb": "M3/4 4.2",
+       "titel": "Zufallsexperimente durchführen und Wahrscheinlichkeiten vergleichen",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "ms_r": {
+   "name": "Mittelschule (Regelklasse)",
+   "stufen": {
+    "5": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/5/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M5 1.1",
+       "titel": "Der Zahlenraum über eine Milliarde hinaus",
+       "themen": [
+        "zahlen-stellenwert"
+       ]
+      },
+      {
+       "lb": "M5 1.2",
+       "titel": "Grundrechenarten im Bereich der natürlichen Zahlen",
+       "themen": [
+        "schriftlich-rechnen",
+        "rechengesetze"
+       ]
+      },
+      {
+       "lb": "M5 2",
+       "titel": "Ganze Zahlen",
+       "themen": [
+        "ganze-zahlen"
+       ]
+      },
+      {
+       "lb": "M5 3",
+       "titel": "Geometrische Figuren und Lagebeziehungen",
+       "themen": [
+        "figuren-lage"
+       ]
+      },
+      {
+       "lb": "M5 4",
+       "titel": "Flächeninhalt – Rechtecke",
+       "themen": [
+        "flaechen"
+       ]
+      },
+      {
+       "lb": "M5 5",
+       "titel": "Größen im Alltag",
+       "themen": [
+        "groessen"
+       ]
+      },
+      {
+       "lb": "M5 6",
+       "titel": "Daten",
+       "themen": [
+        "daten"
+       ]
+      },
+      {
+       "lb": "M5 7",
+       "titel": "Gleichungen und Formeln",
+       "themen": [
+        "lineare-gleichungen"
+       ]
+      }
+     ]
+    },
+    "6": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/6/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M6 1.1",
+       "titel": "Erweiterung des Zahlbereichs auf Bruchzahlen",
+       "themen": [
+        "brueche",
+        "dezimal-prozent"
+       ]
+      },
+      {
+       "lb": "M6 1.2",
+       "titel": "Rechnen mit Bruchzahlen",
+       "themen": [
+        "brueche"
+       ]
+      },
+      {
+       "lb": "M6 2.1",
+       "titel": "Erweiterung des Zahlbereichs auf rationale Zahlen",
+       "themen": [
+        "ganze-zahlen"
+       ]
+      },
+      {
+       "lb": "M6 2.2",
+       "titel": "Grundrechenarten im Bereich der rationalen Zahlen",
+       "themen": [
+        "ganze-zahlen",
+        "rechengesetze"
+       ]
+      },
+      {
+       "lb": "M6 3",
+       "titel": "Geometrische Figuren, Körper und Lagebeziehungen",
+       "themen": [
+        "figuren-lage",
+        "winkel",
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M6 4",
+       "titel": "Flächeninhalt – Oberflächeninhalt von Quadern",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M6 5",
+       "titel": "Rauminhalt – Quader",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M6 6",
+       "titel": "Daten",
+       "themen": [
+        "daten"
+       ]
+      },
+      {
+       "lb": "M6 7",
+       "titel": "Gleichungen und Formeln",
+       "themen": [
+        "lineare-gleichungen",
+        "terme"
+       ]
+      }
+     ]
+    },
+    "7": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/7/mathematik/regelklasse",
+     "lernbereiche": [
+      {
+       "lb": "M7 1",
+       "titel": "Prozentrechnung",
+       "themen": [
+        "prozentrechnung"
+       ]
+      },
+      {
+       "lb": "M7 2",
+       "titel": "Rationale Zahlen – Rechenregeln",
+       "themen": [
+        "ganze-zahlen",
+        "rechengesetze"
+       ]
+      },
+      {
+       "lb": "M7 3",
+       "titel": "Geometrische Figuren, Körper und Lagebeziehungen",
+       "themen": [
+        "figuren-lage",
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M7 4",
+       "titel": "Flächeninhalt – Parallelogramme und Dreiecke",
+       "themen": [
+        "flaechen"
+       ]
+      },
+      {
+       "lb": "M7 5",
+       "titel": "Rauminhalt – gerade Prismen",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M7 6",
+       "titel": "Diagramme und statistische Kennwerte",
+       "themen": [
+        "daten"
+       ]
+      },
+      {
+       "lb": "M7 7",
+       "titel": "Gleichungen",
+       "themen": [
+        "lineare-gleichungen"
+       ]
+      },
+      {
+       "lb": "M7 8",
+       "titel": "Proportionalität",
+       "themen": [
+        "proportionalitaet"
+       ]
+      }
+     ]
+    },
+    "8": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/8/mathematik/regelklasse",
+     "lernbereiche": [
+      {
+       "lb": "M8 1",
+       "titel": "Prozentrechnung",
+       "themen": [
+        "prozentrechnung"
+       ]
+      },
+      {
+       "lb": "M8 2",
+       "titel": "Quadratzahlen und Quadratwurzeln",
+       "themen": [
+        "wurzeln"
+       ]
+      },
+      {
+       "lb": "M8 3",
+       "titel": "Geometrische Figuren, Körper und Lagebeziehungen",
+       "themen": [
+        "figuren-lage",
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M8 4",
+       "titel": "Flächeninhalt – Kreise",
+       "themen": [
+        "kreis"
+       ]
+      },
+      {
+       "lb": "M8 5",
+       "titel": "Rauminhalt – Zylinder",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M8 6",
+       "titel": "Zufallsexperimente",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      },
+      {
+       "lb": "M8 7",
+       "titel": "Gleichungen",
+       "themen": [
+        "lineare-gleichungen"
+       ]
+      },
+      {
+       "lb": "M8 8",
+       "titel": "Funktionale Zusammenhänge",
+       "themen": [
+        "lineare-funktionen",
+        "proportionalitaet"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "ms_m": {
+   "name": "Mittelschule (Mittlere-Reife-Klasse)",
+   "stufen": {
+    "10": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/10/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M10 1",
+       "titel": "Potenzen und Wurzeln",
+       "themen": [
+        "potenzen",
+        "wurzeln"
+       ]
+      },
+      {
+       "lb": "M10 2",
+       "titel": "Exponentialfunktion",
+       "themen": [
+        "exponentialfunktion"
+       ]
+      },
+      {
+       "lb": "M10 3",
+       "titel": "Ähnliche Figuren",
+       "themen": [
+        "aehnlichkeit"
+       ]
+      },
+      {
+       "lb": "M10 4",
+       "titel": "Trigonometrie",
+       "themen": [
+        "trigonometrie"
+       ]
+      },
+      {
+       "lb": "M10 5",
+       "titel": "Flächeninhalt und Rauminhalt – Kugeln",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M10 6",
+       "titel": "Beschreibende Statistik und Wahrscheinlichkeiten",
+       "themen": [
+        "daten",
+        "wahrscheinlichkeit"
+       ]
+      },
+      {
+       "lb": "M10 7",
+       "titel": "Funktionale Zusammenhänge",
+       "themen": [
+        "lineare-funktionen",
+        "quadratische-funktionen"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "rs1": {
+   "name": "Realschule (Wahlpflichtfächergruppe I)",
+   "stufen": {
+    "5": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/5/mathematik/mathe",
+     "lernbereiche": [
+      {
+       "lb": "M5 1.1",
+       "titel": "Natürliche Zahlen im Dezimalsystem",
+       "themen": [
+        "zahlen-stellenwert"
+       ]
+      },
+      {
+       "lb": "M5 1.2",
+       "titel": "Andere Zahlensysteme",
+       "themen": [
+        "zahlen-stellenwert"
+       ]
+      },
+      {
+       "lb": "M5 1.3",
+       "titel": "Grundrechenarten und Rechengesetze",
+       "themen": [
+        "schriftlich-rechnen",
+        "rechengesetze",
+        "teilbarkeit"
+       ]
+      },
+      {
+       "lb": "M5 1.4",
+       "titel": "Kombinatorik",
+       "themen": [
+        "kombinatorik"
+       ]
+      },
+      {
+       "lb": "M5 2",
+       "titel": "Ganze Zahlen",
+       "themen": [
+        "ganze-zahlen"
+       ]
+      },
+      {
+       "lb": "M5 3",
+       "titel": "Geometrische Grundvorstellungen und Grundbegriffe",
+       "themen": [
+        "figuren-lage",
+        "winkel"
+       ]
+      },
+      {
+       "lb": "M5 4",
+       "titel": "Größen",
+       "themen": [
+        "groessen"
+       ]
+      },
+      {
+       "lb": "M5 5",
+       "titel": "Umfang und Flächeninhalt ebener Figuren",
+       "themen": [
+        "flaechen"
+       ]
+      },
+      {
+       "lb": "M5 6",
+       "titel": "Auswertung von Daten",
+       "themen": [
+        "daten"
+       ]
+      }
+     ]
+    },
+    "6": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/6/mathematik/mathe",
+     "lernbereiche": [
+      {
+       "lb": "M6 1",
+       "titel": "Rationale Zahlen",
+       "themen": [
+        "brueche",
+        "dezimal-prozent",
+        "ganze-zahlen"
+       ]
+      },
+      {
+       "lb": "M6 2",
+       "titel": "Achsenspiegelung und Symmetrie",
+       "themen": [
+        "symmetrie"
+       ]
+      },
+      {
+       "lb": "M6 3",
+       "titel": "Flächeninhalt ebener Figuren",
+       "themen": [
+        "flaechen"
+       ]
+      },
+      {
+       "lb": "M6 4",
+       "titel": "Raumgeometrie",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M6 5",
+       "titel": "Terme und Gleichungen",
+       "themen": [
+        "terme",
+        "lineare-gleichungen"
+       ]
+      },
+      {
+       "lb": "M6 6",
+       "titel": "Direkte Proportionalität",
+       "themen": [
+        "proportionalitaet"
+       ]
+      }
+     ]
+    },
+    "7": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/mathematik/wpfg1",
+     "lernbereiche": [
+      {
+       "lb": "M7 1",
+       "titel": "Potenzen",
+       "themen": [
+        "potenzen"
+       ]
+      },
+      {
+       "lb": "M7 2",
+       "titel": "Parallelverschiebung",
+       "themen": [
+        "abbildungen"
+       ]
+      },
+      {
+       "lb": "M7 3",
+       "titel": "Dreiecke",
+       "themen": [
+        "dreiecke"
+       ]
+      },
+      {
+       "lb": "M7 4",
+       "titel": "Raumgeometrie",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M7 5",
+       "titel": "Geometrische Ortslinien und Ortsbereiche",
+       "themen": [
+        "ortslinien"
+       ]
+      },
+      {
+       "lb": "M7 6",
+       "titel": "Terme, Gleichungen und Ungleichungen",
+       "themen": [
+        "terme",
+        "lineare-gleichungen",
+        "ungleichungen"
+       ]
+      },
+      {
+       "lb": "M7 7",
+       "titel": "Proportionalitäten",
+       "themen": [
+        "proportionalitaet"
+       ]
+      },
+      {
+       "lb": "M7 8",
+       "titel": "Auswertung von Daten",
+       "themen": [
+        "daten"
+       ]
+      }
+     ]
+    },
+    "8": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/mathematik/wpfg1",
+     "lernbereiche": [
+      {
+       "lb": "M8 1",
+       "titel": "Vierecke",
+       "themen": [
+        "vierecke"
+       ]
+      },
+      {
+       "lb": "M8 2",
+       "titel": "Drehung",
+       "themen": [
+        "abbildungen"
+       ]
+      },
+      {
+       "lb": "M8 3",
+       "titel": "Raumgeometrie",
+       "themen": [
+        "raumgeometrie"
+       ]
+      },
+      {
+       "lb": "M8 4",
+       "titel": "Terme, Gleichungen und Ungleichungen",
+       "themen": [
+        "terme",
+        "lineare-gleichungen",
+        "ungleichungen"
+       ]
+      },
+      {
+       "lb": "M8 5",
+       "titel": "Bruchterme und Bruchgleichungen",
+       "themen": [
+        "bruchterme"
+       ]
+      },
+      {
+       "lb": "M8 6",
+       "titel": "Funktionen",
+       "themen": [
+        "funktionsbegriff",
+        "lineare-funktionen"
+       ]
+      },
+      {
+       "lb": "M8 7",
+       "titel": "Daten und Zufall",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      }
+     ]
+    },
+    "9": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/9/mathematik/wpfg1",
+     "lernbereiche": [
+      {
+       "lb": "M9 1",
+       "titel": "Reelle Zahlen",
+       "themen": [
+        "wurzeln"
+       ]
+      },
+      {
+       "lb": "M9 2",
+       "titel": "Zentrische Streckung",
+       "themen": [
+        "abbildungen",
+        "aehnlichkeit"
+       ]
+      },
+      {
+       "lb": "M9 3",
+       "titel": "Rechtwinklige Dreiecke",
+       "themen": [
+        "pythagoras",
+        "trigonometrie"
+       ]
+      },
+      {
+       "lb": "M9 4",
+       "titel": "Kreis",
+       "themen": [
+        "kreis"
+       ]
+      },
+      {
+       "lb": "M9 5",
+       "titel": "Raumgeometrie",
+       "themen": [
+        "raumgeometrie",
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M9 6",
+       "titel": "Systeme linearer Gleichungen",
+       "themen": [
+        "gleichungssysteme"
+       ]
+      },
+      {
+       "lb": "M9 7",
+       "titel": "Quadratische Funktionen und quadratische Gleichungen",
+       "themen": [
+        "quadratische-funktionen"
+       ]
+      },
+      {
+       "lb": "M9 8",
+       "titel": "Daten und Zufall",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      }
+     ]
+    },
+    "10": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/10/mathematik/wpfg1",
+     "lernbereiche": [
+      {
+       "lb": "M10 1",
+       "titel": "Trigonometrie",
+       "themen": [
+        "trigonometrie",
+        "sinusfunktion"
+       ]
+      },
+      {
+       "lb": "M10 2",
+       "titel": "Abbildungen",
+       "themen": [
+        "abbildungen",
+        "vektoren"
+       ]
+      },
+      {
+       "lb": "M10 3",
+       "titel": "Potenzen und Potenzfunktionen",
+       "themen": [
+        "potenzen",
+        "potenzfunktionen"
+       ]
+      },
+      {
+       "lb": "M10 4",
+       "titel": "Exponentialfunktionen, Logarithmen und Logarithmusfunktionen",
+       "themen": [
+        "exponentialfunktion",
+        "logarithmus"
+       ]
+      },
+      {
+       "lb": "M10 5",
+       "titel": "Daten und Zufall",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "gym": {
+   "name": "Gymnasium",
+   "stufen": {
+    "5": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/5/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M5 1.1",
+       "titel": "Natürliche Zahlen und ihre Erweiterung zu den ganzen Zahlen",
+       "themen": [
+        "zahlen-stellenwert",
+        "ganze-zahlen"
+       ]
+      },
+      {
+       "lb": "M5 1.2",
+       "titel": "Addition und Subtraktion ganzer Zahlen",
+       "themen": [
+        "ganze-zahlen",
+        "schriftlich-rechnen"
+       ]
+      },
+      {
+       "lb": "M5 2",
+       "titel": "Geometrische Figuren und Lagebeziehungen",
+       "themen": [
+        "figuren-lage",
+        "winkel"
+       ]
+      },
+      {
+       "lb": "M5 3.1",
+       "titel": "Multiplikation und Division ganzer Zahlen",
+       "themen": [
+        "ganze-zahlen",
+        "schriftlich-rechnen"
+       ]
+      },
+      {
+       "lb": "M5 3.2",
+       "titel": "Verbindung der Grundrechenarten bei ganzen Zahlen",
+       "themen": [
+        "rechengesetze"
+       ]
+      },
+      {
+       "lb": "M5 4.1",
+       "titel": "Geld, Länge, Masse und Zeit",
+       "themen": [
+        "groessen"
+       ]
+      },
+      {
+       "lb": "M5 4.2",
+       "titel": "Flächeninhalt",
+       "themen": [
+        "flaechen"
+       ]
+      }
+     ]
+    },
+    "6": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/6/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M6 1.1",
+       "titel": "Bruchteile und Bruchzahlen",
+       "themen": [
+        "brueche"
+       ]
+      },
+      {
+       "lb": "M6 1.2",
+       "titel": "Dezimalbrüche",
+       "themen": [
+        "dezimal-prozent"
+       ]
+      },
+      {
+       "lb": "M6 1.3",
+       "titel": "Addition und Subtraktion rationaler Zahlen",
+       "themen": [
+        "brueche",
+        "ganze-zahlen"
+       ]
+      },
+      {
+       "lb": "M6 1.4",
+       "titel": "Multiplikation und Division rationaler Zahlen",
+       "themen": [
+        "brueche",
+        "ganze-zahlen"
+       ]
+      },
+      {
+       "lb": "M6 1.5",
+       "titel": "Verbindung der Grundrechenarten bei rationalen Zahlen",
+       "themen": [
+        "rechengesetze"
+       ]
+      },
+      {
+       "lb": "M6 2.1",
+       "titel": "Flächeninhalt",
+       "themen": [
+        "flaechen"
+       ]
+      },
+      {
+       "lb": "M6 2.2",
+       "titel": "Volumen",
+       "themen": [
+        "koerper"
+       ]
+      },
+      {
+       "lb": "M6 3",
+       "titel": "Prozentrechnung, Daten und Diagramme",
+       "themen": [
+        "prozentrechnung",
+        "daten"
+       ]
+      }
+     ]
+    },
+    "7": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/7/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M7 1.1",
+       "titel": "Aufstellen und Interpretieren von Termen",
+       "themen": [
+        "terme"
+       ]
+      },
+      {
+       "lb": "M7 1.2",
+       "titel": "Umformen von Termen",
+       "themen": [
+        "terme"
+       ]
+      },
+      {
+       "lb": "M7 2.1",
+       "titel": "Achsen- und punktsymmetrische Figuren",
+       "themen": [
+        "symmetrie"
+       ]
+      },
+      {
+       "lb": "M7 2.2",
+       "titel": "Winkelbetrachtungen an Figuren",
+       "themen": [
+        "winkel"
+       ]
+      },
+      {
+       "lb": "M7 3",
+       "titel": "Lineare Gleichungen und Vertiefung der Prozentrechnung",
+       "themen": [
+        "lineare-gleichungen",
+        "prozentrechnung"
+       ]
+      },
+      {
+       "lb": "M7 4",
+       "titel": "Kenngrößen von Daten",
+       "themen": [
+        "daten"
+       ]
+      },
+      {
+       "lb": "M7 5",
+       "titel": "Kongruenz, besondere Dreiecke und Dreieckskonstruktionen",
+       "themen": [
+        "dreiecke"
+       ]
+      }
+     ]
+    },
+    "8": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M8 1",
+       "titel": "Funktion und Term",
+       "themen": [
+        "funktionsbegriff"
+       ]
+      },
+      {
+       "lb": "M8 2",
+       "titel": "Lineare Funktionen",
+       "themen": [
+        "lineare-funktionen",
+        "ungleichungen"
+       ]
+      },
+      {
+       "lb": "M8 3",
+       "titel": "Elementare gebrochen-rationale Funktionen",
+       "themen": [
+        "gebrochen-rationale-funktionen"
+       ]
+      },
+      {
+       "lb": "M8 4",
+       "titel": "Bruchterme und Bruchgleichungen",
+       "themen": [
+        "bruchterme"
+       ]
+      },
+      {
+       "lb": "M8 5",
+       "titel": "Laplace-Experimente",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      },
+      {
+       "lb": "M8 6",
+       "titel": "Lineare Gleichungssysteme",
+       "themen": [
+        "gleichungssysteme"
+       ]
+      },
+      {
+       "lb": "M8 7",
+       "titel": "Kreis und Zylinder",
+       "themen": [
+        "kreis",
+        "koerper"
+       ]
+      }
+     ]
+    },
+    "9": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M9 1",
+       "titel": "Quadratwurzeln",
+       "themen": [
+        "wurzeln"
+       ]
+      },
+      {
+       "lb": "M9 2.1",
+       "titel": "Quadratische Funktionen und quadratische Gleichungen",
+       "themen": [
+        "quadratische-funktionen"
+       ]
+      },
+      {
+       "lb": "M9 2.2",
+       "titel": "Quadratische Funktionen in Anwendungen",
+       "themen": [
+        "quadratische-funktionen"
+       ]
+      },
+      {
+       "lb": "M9 3",
+       "titel": "Wahrscheinlichkeit verknüpfter Ereignisse",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      },
+      {
+       "lb": "M9 4",
+       "titel": "Ähnlichkeit und Strahlensatz",
+       "themen": [
+        "aehnlichkeit"
+       ]
+      },
+      {
+       "lb": "M9 5",
+       "titel": "Potenzfunktionen mit natürlichen Exponenten und Erweiterung des Potenzbegriffs",
+       "themen": [
+        "potenzfunktionen",
+        "potenzen"
+       ]
+      },
+      {
+       "lb": "M9 6",
+       "titel": "Satz des Pythagoras",
+       "themen": [
+        "pythagoras"
+       ]
+      },
+      {
+       "lb": "M9 7.1",
+       "titel": "Trigonometrie am rechtwinkligen Dreieck",
+       "themen": [
+        "trigonometrie"
+       ]
+      },
+      {
+       "lb": "M9 7.2",
+       "titel": "Sinus- und Kosinussatz",
+       "themen": [
+        "trigonometrie"
+       ]
+      }
+     ]
+    },
+    "10": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M10 1",
+       "titel": "Exponentielles Wachstum und Logarithmus",
+       "themen": [
+        "exponentialfunktion",
+        "logarithmus"
+       ]
+      },
+      {
+       "lb": "M10 2",
+       "titel": "Zusammengesetzte Zufallsexperimente und stochastische Simulationen",
+       "themen": [
+        "wahrscheinlichkeit"
+       ]
+      },
+      {
+       "lb": "M10 3",
+       "titel": "Sinus- und Kosinusfunktion",
+       "themen": [
+        "sinusfunktion"
+       ]
+      },
+      {
+       "lb": "M10 4",
+       "titel": "Ganzrationale Funktionen",
+       "themen": [
+        "ganzrationale-funktionen"
+       ]
+      },
+      {
+       "lb": "M10 5",
+       "titel": "Fortführung der Raumgeometrie",
+       "themen": [
+        "raumgeometrie",
+        "koerper"
+       ]
+      }
+     ]
+    },
+    "11": {
+     "url": "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/mathematik",
+     "lernbereiche": [
+      {
+       "lb": "M11 1",
+       "titel": "Spezielle Eigenschaften von Funktionen",
+       "themen": [
+        "ganzrationale-funktionen",
+        "funktionsbegriff"
+       ]
+      },
+      {
+       "lb": "M11 2",
+       "titel": "Gebrochen-rationale Funktionen – Grenzwerte und Asymptoten",
+       "themen": [
+        "gebrochen-rationale-funktionen",
+        "grenzwerte"
+       ]
+      },
+      {
+       "lb": "M11 3",
+       "titel": "Bedingte Wahrscheinlichkeit und stochastische Unabhängigkeit",
+       "themen": [
+        "bedingte-wahrscheinlichkeit"
+       ]
+      },
+      {
+       "lb": "M11 4.1",
+       "titel": "Lokales und globales Differenzieren",
+       "themen": [
+        "differentialrechnung"
+       ]
+      },
+      {
+       "lb": "M11 4.2",
+       "titel": "Anwendung der Differentialrechnung bei der Untersuchung ganzrationaler Funktionen",
+       "themen": [
+        "differentialrechnung",
+        "ganzrationale-funktionen"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ },
+ "offen": [
+  "Grundschule 1/2",
+  "Mittelschule Regelklasse 9",
+  "Mittelschule Mittlere-Reife-Klasse 7–9",
+  "Realschule Wahlpflichtfächergruppe II/III",
+  "Gymnasium 12 und 13"
+ ],
+ "ohneLehrplan": {
+  "kacheln": [
+   "matrizen",
+   "beruehmt",
+   "geschichte",
+   "berufe",
+   "griechisch"
+  ],
+  "hinweis": "Zusatzangebote außerhalb des bayerischen Lehrplans bzw. fächerübergreifend; werden auf den Klassenseiten nicht angezeigt."
+ }
+}
