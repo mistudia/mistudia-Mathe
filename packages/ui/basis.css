@@ -1,0 +1,40 @@
+/* ============================================================
+   miStudia Designsystem – Bausteine (Phase 1, Schritt 3, 14.12.2026)
+   Braucht /ui/tokens.css. Alle Klassen mit Präfix ms-ui-, damit sie
+   nirgends von selbst wirken und mit bestehenden Klassen (ms-home-btn,
+   ms-x, …) nicht zusammenstoßen.
+   ============================================================ */
+@font-face {
+  font-family: "Fredoka";
+  src: url("/ui/fonts/fredoka-700.woff") format("woff");
+  font-weight: 600 700; font-style: normal; font-display: swap;
+}
+
+.ms-ui-heading { font-family: var(--ms-font-head); font-weight: 700; line-height: 1.15; color: var(--ms-ink); }
+
+.ms-ui-card {
+  background: var(--ms-surface); color: var(--ms-ink);
+  border: 1px solid var(--ms-line); border-radius: var(--ms-r-card);
+  box-shadow: var(--ms-shadow-card);
+}
+
+/* Knopf-Stufen: Haupt (türkis), Standard (blau), Neben (Rahmen), leise */
+.ms-ui-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ms-s2);
+  min-height: 44px; padding: 0 var(--ms-s4);
+  border-radius: var(--ms-r-btn); border: 1.5px solid transparent;
+  font: 700 var(--ms-fs-md)/1 var(--ms-font-body); cursor: pointer; text-decoration: none;
+  transition: transform .12s ease, background-color .12s ease;
+}
+.ms-ui-btn:focus-visible { outline: var(--ms-focus); outline-offset: 2px; }
+.ms-ui-btn--play { background: linear-gradient(180deg, var(--ms-teal-light), var(--ms-teal)); color: var(--ms-on-teal); }
+.ms-ui-btn--primary { background: var(--ms-blue); color: #fff; }
+.ms-ui-btn--secondary { background: transparent; color: var(--ms-blue); border-color: var(--ms-blue); }
+.ms-ui-btn--quiet { background: transparent; color: var(--ms-blue); padding: 0 var(--ms-s2); }
+
+/* Kleine Markierung (Klassenstufe, Anzahl) */
+.ms-ui-chip {
+  display: inline-block; font: 700 var(--ms-fs-xs)/1.4 var(--ms-font-body);
+  color: var(--ms-navy-2); background: var(--ms-surface-soft);
+  border-radius: var(--ms-r-pill); padding: 2px 8px;
+}

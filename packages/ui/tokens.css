@@ -1,0 +1,69 @@
+/* ============================================================
+   miStudia Designsystem – Grundwerte (Phase 1, Schritt 3, 14.12.2026)
+   ------------------------------------------------------------
+   Gemeinsam für Mathe und später Physik. Werte 1:1 aus VocabBoss
+   (css/tokens.css), nur mit neutralem Präfix --ms- statt --vb-.
+   Veröffentlicht unter /ui/tokens.css (tools/build.mjs kopiert
+   packages/ui/ nach dist/ui/). Diese Datei definiert nur Variablen –
+   sie ändert an keiner Seite etwas, solange die Seite sie nicht nutzt.
+   Nachtmodus (später): body.night überschreibt Flächen und Text.
+   ============================================================ */
+:root {
+  /* Markenfarben */
+  --ms-navy: #0B1E3F;        /* Dunkelblau: Überschriften, dunkle Flächen */
+  --ms-navy-2: #14408F;      /* Verlauf Dunkelblau → Blau */
+  --ms-blue: #1E6FE8;        /* kräftiges Blau: Hauptknöpfe, Links */
+  --ms-blue-logo: #3B9CE8;   /* Logo-Blau: Hervorhebungen, Fokus */
+  --ms-teal: #17C3B2;        /* Türkis: Üben / Weiter */
+  --ms-teal-light: #3BEAD6;
+  --ms-on-teal: #04302B;     /* Schrift auf türkisen Knöpfen */
+  --ms-gold: #F5A623;        /* nur Belohnungen: Medaillen, Rekorde */
+  --ms-green: #22A35A;       /* nur „richtig“ */
+  --ms-red: #E5484D;         /* nur „falsch“ */
+
+  /* Flächen und Text (Tag) */
+  --ms-bg: #F2F5FA;
+  --ms-surface: #FFFFFF;
+  --ms-surface-soft: #E9F0FB;
+  --ms-ink: #0B1E3F;
+  --ms-ink-muted: #4A5B78;
+  --ms-line: #D5DDEA;
+  --ms-border: #B0B0B8;      /* Eingabefelder, Kartenränder (Projektregel: genug Kontrast) */
+
+  /* Schrift */
+  --ms-font-head: "Fredoka", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ms-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ms-fs-xs: 12px;
+  --ms-fs-sm: 14px;
+  --ms-fs-md: 16px;
+  --ms-fs-lg: 20px;
+  --ms-fs-xl: 28px;
+
+  /* Abstände (8er-Raster) */
+  --ms-s1: 4px;
+  --ms-s2: 8px;
+  --ms-s3: 12px;
+  --ms-s4: 16px;
+  --ms-s5: 24px;
+  --ms-s6: 32px;
+  --ms-s7: 48px;
+
+  /* Radien und Schatten */
+  --ms-r-sm: 10px;
+  --ms-r-btn: 12px;
+  --ms-r-card: 20px;
+  --ms-r-pill: 999px;
+  --ms-shadow-card: 0 2px 0 rgba(11,30,63,.04), 0 8px 24px rgba(11,30,63,.06);
+  --ms-shadow-hover: 0 2px 0 rgba(11,30,63,.04), 0 12px 28px rgba(11,30,63,.12);
+  --ms-focus: 3px solid var(--ms-blue-logo);
+}
+
+body.night {
+  --ms-bg: #0E1A30;
+  --ms-surface: #16243F;
+  --ms-surface-soft: #1D2E4F;
+  --ms-ink: #EAF2FF;
+  --ms-ink-muted: #A9B8D4;
+  --ms-line: #2A3B5C;
+  --ms-border: #5A6080;
+}
