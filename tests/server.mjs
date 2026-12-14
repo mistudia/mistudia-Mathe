@@ -1,5 +1,5 @@
 // tests/server.mjs – kleiner statischer Server für die Tests (ohne Abhängigkeiten).
-// Liefert das Repo aus wie GitHub Pages: Ordner → index.html, sonst 404.
+// Liefert apps/math/ (oder SITE_ROOT) aus wie GitHub Pages: Ordner → index.html, sonst 404.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 // SITE_ROOT=../dist testet die gebaute Fassung (tools/build.mjs) statt der Dateien im Repo
 const HIER = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HIER, process.env.SITE_ROOT || "..");
+const ROOT = path.resolve(HIER, process.env.SITE_ROOT || "../apps/math");
 const PORT = Number(process.env.PORT || 8790);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml",

@@ -1,5 +1,10 @@
 # miStudia Mathe
 
+**Aufbau seit 14.12.2026 (Phase 1, Schritt 2):** Alle Seiten der Website liegen in `apps/math/`.
+`npm run build` legt sie 1:1 nach `dist/` (gleiche Adressen wie vorher), der Workflow `.github/workflows/pages.yml`
+testet `dist/` und veröffentlicht erst danach. Ordnerangaben unten sind relativ zu `apps/math/`.
+Hauptordner: `apps/` (Seiten), `tests/` (Playwright), `tools/` (Build), später `packages/` (gemeinsamer Kern, Design).
+
 Startmenü (`index.html`) + 7 Mathe-Apps als Unterordner, eine Domain → eine Android-App.
 
 | Ordner | Quelle (eigenes Repo) |
