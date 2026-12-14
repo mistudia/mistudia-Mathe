@@ -1,0 +1,59 @@
+/* ============================================================
+   miStudia Designsystem – Nachtmodus (14.12.2026)
+   Aktiv, wenn /core/ms-core.js <html class="ms-nacht"> und <body class="night"> setzt –
+   das passiert nur auf Seiten, die in MS_CORE.NACHT_SEITEN freigegeben sind
+   (jede Seite besteht vorher die Kontrastprüfung in tests/nacht.spec.mjs).
+   Die bestehenden body.night-Regeln der gemeinsamen Skripte (konto, reiter, vorschlag …)
+   greifen dadurch automatisch mit.
+   ============================================================ */
+html.ms-nacht { color-scheme: dark; background: var(--ms-bg); }
+
+/* Seitengrund sofort dunkel (kein heller Blitz). Die Farbvariablen der Seiten (--text, --blue …) bleiben
+   unverändert: Schrift und helle Flächen färbt /core/nacht-faerben.js nach gemessenem Kontrast um, und
+   Zeichenflächen („Papier“) behalten so ihre Tagfarben. */
+html.ms-nacht body {
+  background: var(--ms-bg) !important;
+  color: var(--ms-ink);
+}
+
+/* Flächen: Seitenkarte der Themen, Karten und Stufen der Startseite */
+html.ms-nacht body :is(.app, .stufe, .tile, .vb-promo, .suche input) {
+  background: var(--ms-surface);
+  color: var(--ms-ink);
+  border-color: var(--ms-line);
+}
+html.ms-nacht body :is(h1, h2, h3, .tile b, .stufe > summary, .vb-promo b, h1#titel, .centerHeader h1) { color: var(--ms-ink); }
+html.ms-nacht body :is(.tile span.desc, .sub, .vb-promo small, footer, .treffer-info) { color: var(--ms-ink-muted); }
+html.ms-nacht body :is(.tile span.grade, .stufe > summary .anz) { background: var(--ms-surface-soft); color: #C9DBFF; }
+html.ms-nacht body footer a { color: #8AB8FF; }
+
+/* Eingaben */
+html.ms-nacht body :is(input:not([type=range]):not([type=checkbox]):not([type=radio]), select, textarea) {
+  background: var(--ms-bg);
+  color: var(--ms-ink);
+  border-color: var(--ms-border);
+}
+html.ms-nacht body ::placeholder { color: #8796B3; }
+
+/* Kopfzeile (kopf.css) und Startseiten-Knopf */
+html.ms-nacht body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) { background: var(--ms-surface-soft); border-color: var(--ms-line); }
+html.ms-nacht body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) button { color: #C9DBFF; }
+html.ms-nacht body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) button:hover { background: var(--ms-surface); }
+html.ms-nacht body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) button[aria-selected="true"] { background: var(--ms-blue); color: #fff; }
+html.ms-nacht body .ms-home-btn { background: var(--ms-surface); color: #8AB8FF; border-color: #8AB8FF; }
+
+/* Logo: helles Bild auf dunkler Seite bekommt eine helle Karte, damit es nicht wie ein Loch wirkt */
+html.ms-nacht body :is(img.logo, #logoOben, header img.logo) { background: #fff; border-radius: 16px; }
+
+/* Schalter ☾ / ☀ (MS_CORE.nachtKnopf) */
+.ms-nacht-btn {
+  position: fixed; top: 10px; top: max(10px, env(safe-area-inset-top)); left: 62px; z-index: 2147483000;
+  width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--ms-surface, #fff); color: var(--ms-navy, #0B1E3F); border: 2px solid var(--ms-border, #B0B0B8);
+  font: 700 20px/1 system-ui, sans-serif; cursor: pointer; box-shadow: var(--ms-shadow-card); padding: 0;
+}
+.ms-nacht-btn:focus-visible { outline: 3px solid var(--ms-blue-logo, #3B9CE8); outline-offset: 2px; }
+html.ms-nacht .ms-nacht-btn { background: var(--ms-surface); color: #FCD34D; border-color: var(--ms-border); }
+.ms-nacht-btn.ms-nacht-btn--start { left: auto; right: 10px; }
+[dir="rtl"] .ms-nacht-btn.ms-nacht-btn--start { right: auto; left: 10px; }
+@media print { .ms-nacht-btn { display: none !important; } }

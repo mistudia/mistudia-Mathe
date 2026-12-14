@@ -5,9 +5,14 @@ Beim lokalen Testen liefert `tests/server.mjs` den Ordner unter derselben Adress
 
 | Datei | Inhalt |
 |---|---|
+| `nacht-faerben.js` | Nachtmodus für Seiten mit fest eingetragenen Farben: blasse Flächen abdunkeln, Schrift bis 4,5 : 1 aufhellen, Zeichenflächen als weißes Papier. Wird nur geladen, wenn der Nachtmodus an ist. |
 | `ms-core.js` | `window.MS_CORE`: eine Regel für die Sprache (`sprache()`, `t()`, `rtl()`), sicherer Zugriff auf localStorage (`lesen`, `schreiben`, `lesenJSON`, `schreibenJSON`). Lädt auf jeder Seite vor `/sprache-url.js`. |
 
 ## Stand 14.12.2026
+
+- Nachtmodus: `MS_CORE.nacht()`, `setzeNacht()`, `nachtKnopf()`; gespeichert in `msNacht`. Freigegeben nur für die Seiten in
+  `NACHT_SEITEN` (41 von 46). Jede freigegebene Seite muss `tests/nacht.spec.mjs` bestehen (nachts nicht mehr
+  Kontrastfehler als am Tag, Startansicht und „Üben“). Noch nicht: einmaleins, waage (eigener Nachtmodus), groessen, brueche, binome.
 
 - Umgestellt auf `MS_CORE.sprache`: die gemeinsamen Skripte im Hauptordner von `apps/math/`
   (home-button, fortschritt, konto, seitenzoom, bereichslink, aufgaben-verlauf, griechisch-tipp, bruchfeld,

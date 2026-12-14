@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="it" href="https://math.mistudia.com/?lang=it">
 <link rel="alternate" hreflang="x-default" href="https://math.mistudia.com/">
 <script>var MS_SEO = {"de":["miStudia Mathe","Üben mit Spaß – such dir eine App aus! Kostenlos üben mit miStudia, in 10 Sprachen."],"en":["miStudia Math","Practise with fun – pick an app! Free practice with miStudia, in 10 languages."],"es":["miStudia Matemáticas","Practica con diversión – ¡elige una app! Practica gratis con miStudia, en 10 idiomas."],"zh":["miStudia 数学","快乐练习——选一个应用吧！ 用 miStudia 免费练习，支持 10 种语言。"],"fr":["miStudia Maths","S’entraîner en s’amusant – choisis une appli ! S’entraîner gratuitement avec miStudia, en 10 langues."],"ru":["miStudia Математика","Учись с удовольствием – выбери приложение! Бесплатные упражнения с miStudia на 10 языках."],"ar":["miStudia الرياضيات","تعلّم بمتعة – اختر تطبيقًا! تدرّب مجانًا مع miStudia بعشر لغات."],"ja":["miStudia 算数・数学","楽しく練習――アプリを選んでね！ miStudia で無料練習（10か国語）。"],"pt":["miStudia Matemática","Pratique se divertindo – escolha um app! Pratique grátis com o miStudia, em 10 idiomas."],"it":["miStudia Matematica","Allenarsi divertendosi – scegli un’app! Esercizi gratis con miStudia, in 10 lingue."]};</script>
-<script src="/core/ms-core.js?v=20261214a"></script>
+<script src="/core/ms-core.js?v=20261214c"></script>
 <script src="/sprache-url.js"></script>
 <!-- /SEO -->
 <meta property="og:type" content="website">
@@ -44,6 +44,7 @@
 <meta name="theme-color" content="#FFC629">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
 <link rel="stylesheet" href="/ui/basis.css?v=20261214b">
+<link rel="stylesheet" href="/ui/nacht.css?v=20261214b">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=20261208">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
@@ -116,7 +117,7 @@
   .vb-promo small { display: block; color: var(--ms-ink-muted); font-size: 13px; }
   main h2 { font-family: var(--ms-font-head); font-weight: 700; color: var(--ms-navy); }
   footer { text-align: center; font-size: 13px; color: var(--muted); padding: 22px 0 8px; }
-  footer a { color: var(--blue); }
+  footer a { color: var(--ms-navy-2); }  /* 14.12.2026: --ms-blue hatte auf --ms-bg nur 4,28 : 1 */
 </style>
 </head>
 <body>
@@ -375,6 +376,7 @@ function render(){
   document.getElementById("vbPromoS").textContent = vb[1];
   document.getElementById("vbPromo").href = "https://vocabboss.com/?ui=" + lang;
   window.MS_MATH_LANG = lang;
+  if(window.MS_CORE && MS_CORE.nachtKnopf){ var nk = document.querySelector(".ms-nacht-btn"); if(nk) nk.remove(); MS_CORE.nachtKnopf(true); }
   if(window.MS_KONTO) MS_KONTO.box(document.getElementById("konto"));
   document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"); });
   document.getElementById("suche").placeholder = u.such; document.getElementById("suche").setAttribute("aria-label", u.such);

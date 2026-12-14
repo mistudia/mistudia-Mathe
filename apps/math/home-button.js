@@ -60,6 +60,9 @@
   // Übungs-Statistik (richtig/falsch je Kachel, Serien, Bestzeiten)
   if(!window.MS_FS){ var fj = document.createElement("script"); fj.src = "/fortschritt.js"; document.head.appendChild(fj); }
 
+  // 14.12.2026: Nachtmodus-Schalter neben dem Startseiten-Knopf (nur auf freigegebenen Seiten, /core/ms-core.js)
+  if(window.MS_CORE && MS_CORE.nachtKnopf){ if(document.body) MS_CORE.nachtKnopf(); else document.addEventListener("DOMContentLoaded", function(){ MS_CORE.nachtKnopf(); }); }
+
   var A = window.MS_LANG;
   if(A){
     if(A.hide){

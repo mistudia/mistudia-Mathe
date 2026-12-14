@@ -15,6 +15,7 @@
 //   .lesen(k, ersatz)    localStorage lesen, ohne Fehler (privater Modus, gesperrt …)
 //   .schreiben(k, wert)  localStorage schreiben, gibt true/false zurück
 //   .lesenJSON(k, ersatz) / .schreibenJSON(k, wert)
+//   .nacht() / .setzeNacht(an) / .nachtKnopf(start?)  Nachtmodus, nur auf freigegebenen Seiten (NACHT_SEITEN)
 //   .t(tabelle, schluessel, werte?)  Text in der aktuellen Sprache, Ersatz Deutsch,
 //                        Platzhalter {n} usw. aus werte
 //
@@ -66,8 +67,40 @@
     return s;
   }
 
+  // ---------- Nachtmodus (14.12.2026) ----------
+  // Nur auf freigegebenen Seiten (bestehen die Kontrastprüfung tests/nacht.spec.mjs). Gespeichert in "msNacht".
+  // "msNachtTest" = "1" schaltet die Freigabe für alle Seiten frei – nur für die Prüfung, nicht für Nutzer.
+  // Stand 14.12.2026: 41 Seiten. Noch nicht: einmaleins, waage (eigener Nachtmodus), groessen, brueche, binome.
+  var NACHT_SEITEN = ["/", "/grosses-einmaleins/", "/schriftlich/", "/teilbarkeit/", "/rechengesetze/", "/potenzen/", "/symmetrie/", "/winkel/", "/flaechen/", "/negativ/", "/dreisatz/", "/prozent/", "/zinsen/", "/gleichungen/", "/terme/", "/linear/", "/quadratisch/", "/polynom/", "/rational/", "/dreieck/", "/wahrscheinlichkeit/", "/pythagoras/", "/koerper/", "/graphen/", "/schnittpunkte/", "/gleichungssysteme/", "/beruehmt/", "/geschichte/", "/berufe/", "/griechisch/", "/trigonometrie/", "/sinus/", "/exponential/", "/logarithmus/", "/vektoren/", "/matrizen/", "/differential/", "/integral/", "/kombinatorik/", "/binomial/", "/normalverteilung/"];
+  function pfad(){ var p = location.pathname.replace(/index\.html$/, ""); return p.slice(-1) === "/" ? p : p + "/"; }
+  function nachtErlaubt(){ return NACHT_SEITEN.indexOf(pfad()) >= 0 || lesen("msNachtTest") === "1"; }
+  function nacht(){ return nachtErlaubt() && lesen("msNacht") === "1"; }
+  function nachtAnwenden(){
+    var an = nacht(), h = document.documentElement;
+    h.classList.toggle("ms-nacht", an);
+    if (document.body) document.body.classList.toggle("night", an);
+    if (an && !window.MS_NACHT_FAERBEN && !document.getElementById("msNachtFaerben")) {
+      var sc = document.createElement("script"); sc.id = "msNachtFaerben"; sc.src = "/core/nacht-faerben.js?v=20261214b"; (document.head || document.documentElement).appendChild(sc);
+    }
+    try { document.dispatchEvent(new CustomEvent("ms-nacht", { detail: an })); } catch (e) {}
+  }
+  function setzeNacht(an){ schreiben("msNacht", an ? "1" : "0"); nachtAnwenden(); }
+  var NACHT_TX = { de: ["Nachtmodus", "Tagmodus"], en: ["Dark mode", "Light mode"], es: ["Modo noche", "Modo día"], zh: ["夜间模式", "日间模式"],
+    fr: ["Mode nuit", "Mode jour"], ru: ["Ночной режим", "Дневной режим"], ar: ["الوضع الليلي", "الوضع النهاري"], ja: ["ダークモード", "ライトモード"],
+    pt: ["Modo noturno", "Modo diurno"], it: ["Modalità notte", "Modalità giorno"] };
+  function nachtKnopf(start){
+    if (!nachtErlaubt() || document.querySelector(".ms-nacht-btn")) return null;
+    var k = document.createElement("button"); k.type = "button"; k.className = "ms-nacht-btn" + (start ? " ms-nacht-btn--start" : "");
+    function beschriften(){ var an = nacht(), tx = NACHT_TX[sprache(NACHT_TX)]; k.textContent = an ? "\u2600" : "\u263E"; k.title = tx[an ? 1 : 0]; k.setAttribute("aria-label", tx[an ? 1 : 0]); k.setAttribute("aria-pressed", an ? "true" : "false"); }
+    k.addEventListener("click", function(){ setzeNacht(!nacht()); beschriften(); });
+    beschriften(); document.body.appendChild(k); return k;
+  }
+  nachtAnwenden();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", nachtAnwenden);
+
   window.MS_CORE = {
-    version: "20261214a",
+    version: "20261214c",
+    nacht: nacht, setzeNacht: setzeNacht, nachtErlaubt: nachtErlaubt, nachtKnopf: nachtKnopf, NACHT_SEITEN: NACHT_SEITEN,
     SPRACHEN: SPRACHEN.slice(),
     sprache: sprache,
     rtl: function(l){ return (l || sprache()) === "ar"; },
