@@ -131,7 +131,7 @@ var FU = (function(){
 
   // ---------- Eingaben lesen ----------
   function zahlLesen(s){
-    s = String(s || "").trim().replace(/^x\s*=\s*/i, "");
+    s = String(s || "").trim().replace(/^x\s*[₀-₉0-9]*\s*=\s*/i, "");
     if(!s) throw { code: "uLeer" };
     var p = FK.parse(s); if(FK.grad(p) > 0) throw { code: "uLesen" };
     return p[0];
@@ -140,7 +140,9 @@ var FU = (function(){
     s = String(s || "").trim();
     if(/^(∅|\{\s*\}|-|—|–)$/.test(s) || s.toLowerCase() === t("keine").toLowerCase()) return [];
     if(!s) throw { code: "uLeer" };
-    var teile = s.split(/[;|]/).map(function(x){ return x.trim(); }).filter(Boolean);
+    // 14.12.2026: „x = 6“ bzw. „x₁ = 1; x₂ = 2“ zulassen – vorher wurde eine einzelne Lösung mit „x =“ an den Leerzeichen zerlegt und abgelehnt
+    var teile = s.split(/[;|]/).map(function(x){ return x.trim().replace(/^x\s*[₀-₉0-9]*\s*=\s*/i, "").trim(); }).filter(Boolean);
+    if(!teile.length) throw { code: "uLeer" };
     if(teile.length === 1 && /\s/.test(teile[0]) && !/[+*\/^]/.test(teile[0].replace(/^-/, ""))) teile = teile[0].split(/\s+/);
     return teile.map(zahlLesen);
   }

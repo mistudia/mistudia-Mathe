@@ -23,6 +23,6 @@ GEN_N=2000 npm test    # mehr Zufallsaufgaben je Generator
 ## Bekannte Punkte
 
 - `/einmaleins/medaille.png` fehlt (wird per `onerror` ausgeblendet) – in `helpers.mjs` als bekannt eingetragen.
-- Nullstellen-Antwort „x = 6“ (eine Lösung mit „x =“) wird in `funktionen/ueben.js` abgelehnt – Test mit `test.fail()` in `generatoren.spec.mjs`; nach der Behebung `test.fail()` entfernen.
+- Nullstellen-Antwort „x = 6“ wurde bis 14.12.2026 abgelehnt – behoben in `funktionen/ueben.js`, eigener Test in `generatoren.spec.mjs`.
 
 Neue Kacheln werden automatisch mitgetestet, sobald sie im Array `APPS` der Startseite stehen.

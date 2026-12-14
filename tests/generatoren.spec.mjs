@@ -127,18 +127,22 @@ test("MS_TERM: Ausmultiplizieren ändert den Wert nicht", async ({ page }) => {
   expect(fehler).toEqual([]);
 });
 
-// Bekannter Fehler (gefunden 14.12.2026 durch diese Tests): Eine EINZELNE Lösung in der Form „x = 6“ wird bei
-// Mengen-Antworten (Nullstellen) abgelehnt – mengeLesen() in funktionen/ueben.js trennt „x = 6“ an den Leerzeichen
-// in „x“, „=“, „6“. „6“ allein und „x = 1; x = 2“ funktionieren. test.fail(): Dieser Test MUSS scheitern, solange der
-// Fehler besteht. Sobald er behoben ist, meldet Playwright „expected to fail, but passed“ → dann test.fail() entfernen.
-test("Bekannter Fehler: Nullstelle als „x = 6“ wird nicht erkannt", async ({ page }) => {
-  test.fail();
-  await vorbereiten(page);
-  await page.goto("/linear/");
-  const ok = await page.evaluate(() => {
-    let a; do { a = FU.GEN.linear(); } while (!a.schritte.some((s) => s.art === "zahlen" && s.soll.length === 1));
-    const st = a.schritte.find((s) => s.art === "zahlen" && s.soll.length === 1);
-    try { return FU.pruefe(st, { a: "x = " + FK.btxt(st.soll[0]) }); } catch (e) { return false; }
+// Behoben 14.12.2026 (vorher abgelehnt, gefunden durch diese Tests): Nullstellen-Antworten mit „x =“ bzw. „x₁ =“.
+test("FU: Nullstellen auch als „x = 6“ und „x₁ = …; x₂ = …“", async ({ page }) => {
+  const fehler = await vorbereiten(page);
+  await page.goto("/quadratisch/");
+  const erg = await page.evaluate(() => {
+    const out = [];
+    for (let i = 0; i < 200; i++) {
+      const a = FU.GEN.quadratisch();
+      for (const st of a.schritte.filter((s) => s.art === "zahlen" && s.soll.length)) {
+        const formen = [st.soll.map((x) => "x = " + FK.btxt(x)).join("; "), st.soll.map((x, j) => `x${"₁₂₃"[j]} = ` + FK.btxt(x)).join("; ")];
+        for (const f of formen) { let ok = false; try { ok = FU.pruefe(st, { a: f }); } catch (e) {} if (!ok) out.push(`${a.text}: „${f}“ nicht erkannt`); }
+      }
+      if (out.length > 10) break;
+    }
+    return out;
   });
-  expect(ok).toBe(true);
+  expect(erg).toEqual([]);
+  expect(fehler).toEqual([]);
 });
