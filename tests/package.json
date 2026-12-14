@@ -1,0 +1,14 @@
+{
+  "name": "mistudia-mathe-tests",
+  "private": true,
+  "type": "module",
+  "description": "Rauch- und Generator-Tests für math.mistudia.com (Phase 0 des Modernisierungsplans). Ändert nichts an der Website.",
+  "scripts": {
+    "test": "playwright test",
+    "test:handy": "playwright test --project=handy",
+    "server": "node server.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
