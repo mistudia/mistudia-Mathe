@@ -6,7 +6,7 @@
    Die bestehenden body.night-Regeln der gemeinsamen Skripte (konto, reiter, vorschlag …)
    greifen dadurch automatisch mit.
    ============================================================ */
-html.ms-nacht { color-scheme: dark; background: var(--ms-bg); }
+html.ms-nacht { color-scheme: dark; background: #0E1A30; }   /* Wert von --ms-bg aus body.night (tokens.css) – die Variable gilt erst ab body */
 
 /* Seitengrund sofort dunkel (kein heller Blitz). Die Farbvariablen der Seiten (--text, --blue …) bleiben
    unverändert: Schrift und helle Flächen färbt /core/nacht-faerben.js nach gemessenem Kontrast um, und

@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="it" href="https://math.mistudia.com/?lang=it">
 <link rel="alternate" hreflang="x-default" href="https://math.mistudia.com/">
 <script>var MS_SEO = {"de":["miStudia Mathe","Üben mit Spaß – such dir eine App aus! Kostenlos üben mit miStudia, in 10 Sprachen."],"en":["miStudia Math","Practise with fun – pick an app! Free practice with miStudia, in 10 languages."],"es":["miStudia Matemáticas","Practica con diversión – ¡elige una app! Practica gratis con miStudia, en 10 idiomas."],"zh":["miStudia 数学","快乐练习——选一个应用吧！ 用 miStudia 免费练习，支持 10 种语言。"],"fr":["miStudia Maths","S’entraîner en s’amusant – choisis une appli ! S’entraîner gratuitement avec miStudia, en 10 langues."],"ru":["miStudia Математика","Учись с удовольствием – выбери приложение! Бесплатные упражнения с miStudia на 10 языках."],"ar":["miStudia الرياضيات","تعلّم بمتعة – اختر تطبيقًا! تدرّب مجانًا مع miStudia بعشر لغات."],"ja":["miStudia 算数・数学","楽しく練習――アプリを選んでね！ miStudia で無料練習（10か国語）。"],"pt":["miStudia Matemática","Pratique se divertindo – escolha um app! Pratique grátis com o miStudia, em 10 idiomas."],"it":["miStudia Matematica","Allenarsi divertendosi – scegli un’app! Esercizi gratis con miStudia, in 10 lingue."]};</script>
-<script src="/core/ms-core.js?v=20261214g"></script>
+<script src="/core/ms-core.js?v=20261214h"></script>
 <script src="/sprache-url.js"></script>
 <!-- /SEO -->
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
 <meta name="theme-color" content="#FFC629">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
 <link rel="stylesheet" href="/ui/basis.css?v=20261214b">
-<link rel="stylesheet" href="/ui/nacht.css?v=20261214c">
+<link rel="stylesheet" href="/ui/nacht.css?v=20261214d">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=20261208">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
@@ -293,6 +293,14 @@ var APPS = [
     name: { de: "Signifikanztest", en: "Hypothesis Test", es: "Contraste de hipótesis", zh: "假设检验", fr: "Test d’hypothèse", ru: "Проверка гипотез", ar: "اختبار الفرضيات", ja: "仮説検定", pt: "Teste de hipóteses", it: "Test d’ipotesi" },
     desc: { de: "Einseitiger Binomialtest: Ablehnungsbereich, Entscheidung, Fehler 1. und 2. Art", en: "One-tailed binomial test: critical region, decision, type I and II errors", es: "Contraste binomial unilateral: región de rechazo, decisión, errores de tipo I y II", zh: "单侧二项检验：拒绝域、判断、第一类和第二类错误", fr: "Test binomial unilatéral : zone de rejet, décision, risques de 1re et 2e espèce", ru: "Односторонний биномиальный тест: критическая область, решение, ошибки I и II рода", ar: "اختبار ذو الحدين من جهة واحدة: منطقة الرفض والقرار والخطأ من النوعين", ja: "片側の二項検定：棄却域、判断、第1種・第2種の誤り", pt: "Teste binomial unilateral: região crítica, decisão, erros do tipo I e II", it: "Test binomiale unilaterale: regione di rifiuto, decisione, errori di I e II specie" },
     grade: { de: "Klasse 13", en: "Grade 13", es: "Curso 13", zh: "13年级", fr: "Terminale", ru: "13 класс", ar: "الصف 13", ja: "高3", pt: "12º ano", it: "Classe 13" } },
+  { slug: "raum", badge: "↑→", color: "#0369a1",
+    name: { de: "Raum & Muster", en: "Space & Patterns", es: "Espacio y patrones", zh: "空间与规律", fr: "Espace et motifs", ru: "Пространство и узоры", ar: "المكان والأنماط", ja: "空間ともよう", pt: "Espaço e padrões", it: "Spazio e sequenze" },
+    desc: { de: "Wege mit Pfeilen, Würfelbauten mit Bauplan und Ansichten, Muster fortsetzen", en: "Paths with arrows, cube buildings with plans and views, continuing patterns", es: "Caminos con flechas, construcciones con cubos, planos y vistas, continuar patrones", zh: "用箭头描述路线、积木搭建图和三视图、接着画规律", fr: "Chemins fléchés, constructions de cubes avec plan et vues, continuer des motifs", ru: "Пути стрелками, постройки из кубиков с планом и видами, продолжение узоров", ar: "مسارات بالأسهم، مبانٍ من المكعبات بمخطط ومناظر، إكمال الأنماط", ja: "矢印で道じゅん、つみ木の設計図と見え方、もようの続き", pt: "Caminhos com setas, construções com cubos, planta e vistas, continuar padrões", it: "Percorsi con frecce, costruzioni con cubi, pianta e viste, continuare sequenze" },
+    grade: { de: "Klasse 1–4", en: "Grade 1–4", es: "Curso 1–4", zh: "1–4年级", fr: "CP–CM1", ru: "1–4 класс", ar: "الصف 1–4", ja: "小1〜小4", pt: "1º–4º ano", it: "Classi 1–4" } },
+  { slug: "sachaufgaben", badge: "?=", color: "#a21caf",
+    name: { de: "Sachaufgaben & Rechengeschichten", en: "Word Problems & Number Stories", es: "Problemas y cuentos matemáticos", zh: "应用题与数学故事", fr: "Problèmes et histoires de calcul", ru: "Текстовые задачи и истории", ar: "المسائل اللفظية وقصص الحساب", ja: "文章題とお話の算数", pt: "Problemas e histórias de contas", it: "Problemi e storie di calcolo" },
+    desc: { de: "Lösungsplan mit Frage, Rechnung und Antwortsatz, passende Rechnung finden", en: "Solving plan with question, calculation and answer sentence, finding the right calculation", es: "Plan con pregunta, operación y respuesta, elegir la operación correcta", zh: "按问题、算式、答句解题，找出合适的算式", fr: "Plan de résolution avec question, calcul et phrase réponse, trouver le bon calcul", ru: "План решения: вопрос, пример, ответ; выбор подходящего примера", ar: "خطة الحل بالسؤال والعملية وجملة الإجابة، واختيار العملية المناسبة", ja: "問い・式・答えのとき方、お話に合う式えらび", pt: "Plano com pergunta, conta e resposta, escolher a conta certa", it: "Piano con domanda, calcolo e risposta, scegliere il calcolo giusto" },
+    grade: { de: "Klasse 1–4", en: "Grade 1–4", es: "Curso 1–4", zh: "1–4年级", fr: "CP–CM1", ru: "1–4 класс", ar: "الصف 1–4", ja: "小1〜小4", pt: "1º–4º ano", it: "Classi 1–4" } },
   { slug: "pythagoras", badge: "a²+b²", color: "#0b7caf",
     name: { de: "Satz des Pythagoras", en: "Pythagoras’ Theorem", es: "Teorema de Pitágoras", zh: "勾股定理", fr: "Théorème de Pythagore", ru: "Теорема Пифагора", ar: "مبرهنة فيثاغورس", ja: "三平方の定理", pt: "Teorema de Pitágoras", it: "Teorema di Pitagora" },
     desc: { de: "Entdecken, Puzzle-Beweis, Rechner und Alltagsaufgaben", en: "Explore, puzzle proof, calculator and real-life tasks", es: "Descubrir, demostración con puzle, calculadora y problemas cotidianos", zh: "探索、拼图证明、计算器和生活问题", fr: "Découvrir, preuve-puzzle, calculatrice et problèmes concrets", ru: "Исследование, доказательство-пазл, калькулятор и задачи из жизни", ar: "اكتشاف وبرهان بالتركيب وحاسبة ومسائل من الحياة", ja: "発見・パズルの証明・計算・身近な問題", pt: "Descobrir, prova-puzzle, calculadora e problemas do dia a dia", it: "Scoprire, dimostrazione a puzzle, calcolatrice ed esercizi della vita reale" },

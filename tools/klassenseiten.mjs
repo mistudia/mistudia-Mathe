@@ -21,7 +21,7 @@ function apps(root) {
 const stufeName = (st) => "Klasse " + st.replace("-", "/");
 const pfad = (sa, st) => `/klasse/${SA[sa][0]}-${st}/`;
 
-function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen }) {
+function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen, klasse }) {
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: krumen.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: URL0 + u })) };
   return `<!DOCTYPE html>
 <!-- Automatisch erzeugt von tools/klassenseiten.mjs aus apps/math/curriculum/by.json – nicht von Hand ändern. -->
@@ -35,12 +35,12 @@ function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen }) {
 <meta property="og:type" content="website"><meta property="og:site_name" content="miStudia Mathe"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschr)}"><meta property="og:url" content="${URL0}${kanon}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script src="/core/ms-core.js?v=20261214g"></script>
+<script src="/core/ms-core.js?v=20261214h"></script>
 <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
 <link rel="stylesheet" href="/ui/basis.css?v=20261214b">
-<link rel="stylesheet" href="/home-button.css?v=20261214e">
+<link rel="stylesheet" href="/home-button.css?v=20261214f">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--ms-bg); color: var(--ms-ink); font-family: var(--ms-font-body); padding: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
@@ -66,13 +66,26 @@ function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen }) {
   .bald { color: var(--ms-ink-muted); font-style: italic; margin: 2px 0; }
   .quelle { font-size: 13px; color: var(--ms-ink-muted); margin: 16px 0 0; }
   .uebersicht h2 { font: 700 20px var(--ms-font-head); color: var(--ms-navy); margin: 18px 0 8px; }
+  .kfStand { border: 2px solid var(--ms-blue); border-radius: var(--ms-r-card); padding: 12px 14px; margin: 0 0 14px; background: var(--ms-surface); }
+  .kfStand h2 { font: 700 18px/1.3 var(--ms-font-head); color: var(--ms-navy); margin: 0 0 8px; }
+  .kfBalken { height: 16px; border-radius: 999px; background: var(--ms-surface-soft); border: 1px solid #b0b0b8; overflow: hidden; }
+  .kfBalken span { display: block; height: 100%; background: #15803d; border-radius: 999px; min-width: 2px; }
+  .kfText { margin: 8px 0 0; color: var(--ms-ink); }
+  .kfKlein { margin: 6px 0 0; font-size: 13px; color: var(--ms-ink-muted); }
+  .kfKlein a { color: var(--ms-navy-2); font-weight: 700; }
+  .kfZeile { display: block; font-size: 13px; color: var(--ms-ink-muted); margin-top: 3px; }
+  .kfZeile.geuebt { color: #166534; font-weight: 700; }
+  .kfSterne { letter-spacing: 1px; }
+  .kfS { color: #64748b; } .kfS.an { color: #b45309; }
+  .kfLb { display: inline-block; font: 700 13px var(--ms-font-body); border-radius: var(--ms-r-pill); padding: 2px 8px; margin-inline-start: 8px; vertical-align: 2px; background: var(--ms-surface-soft); color: var(--ms-ink-muted); }
+  .kfLb.teil { background: #fef3c7; color: #92400e; } .kfLb.voll { background: #dcfce7; color: #166534; }
   .footer { text-align: center; color: var(--ms-ink-muted); font-size: 13px; margin-top: 14px; }
   .footer a { color: var(--ms-navy-2); }
   @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; } }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" data-nofz>
   <a href="/"><img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game" width="900" height="467"></a>
   <nav class="krumen" aria-label="Brotkrumen">${krumen.map(([n, u], i) => i < krumen.length - 1 ? `<a href="${u}">${esc(n)}</a> › ` : esc(n)).join("")}</nav>
   <h1 id="titel">${esc(h1)}</h1>
@@ -81,7 +94,7 @@ ${inhalt}
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
 </div>
 <script src="/home-button.js?v=20261214b"></script>
-</body>
+${klasse ? '<script src="/klasse-fortschritt.js?v=20261214a"></script>\n' : ""}</body>
 </html>
 `;
 }
@@ -93,7 +106,7 @@ export function klassenseiten(appsRoot, out) {
   const APPS = new Map(apps(appsRoot).map((a) => [a.slug, a]));
   const urls = [];
   const kachel = (slug) => { const a = APPS.get(slug); if (!a) return "";
-    return `<a class="tile" href="/${slug}/"><span class="badge" style="background:${a.color};font-size:${a.badge.length > 4 ? 13 : a.badge.length > 2 ? 16 : 22}px">${esc(a.badge)}</span><span><b>${esc(a.name.de)}</b><span class="desc">${esc(a.desc.de)}</span></span></a>`; };
+    return `<a class="tile" href="/${slug}/" data-slug="${slug}"><span class="badge" style="background:${a.color};font-size:${a.badge.length > 4 ? 13 : a.badge.length > 2 ? 16 : 22}px">${esc(a.badge)}</span><span><b>${esc(a.name.de)}</b><span class="desc">${esc(a.desc.de)}</span></span></a>`; };
 
   for (const [sa, s] of Object.entries(by.schularten)) {
     const stufen = Object.keys(s.stufen);
@@ -110,14 +123,14 @@ export function klassenseiten(appsRoot, out) {
           (k.length ? `    <div class="grid">${k.map(kachel).join("")}</div>\n` : `    <p class="bald">Dazu gibt es noch keine Übung – kommt bald (${esc(titel.join(", "))}).</p>\n`) + "  </section>";
       }).join("\n");
       const n = alleKacheln.size, name = `${SA[sa][1]}, ${stufeName(st)}`;
-      const inhalt = wechsel + "\n" + lbs + "\n" +
+      const inhalt = wechsel + "\n" + `  <div class="kfStand" id="kfStand" hidden></div>\n` + lbs + "\n" +
         (andere.length ? `  <p class="quelle">Dieselbe Klasse an anderen Schularten: ${andere.join(" · ")}</p>\n` : "") +
         `  <p class="quelle">Lernbereiche aus dem LehrplanPLUS Bayern (<a href="${esc(v.url)}" target="_blank" rel="noopener">Fachlehrplan ${esc(name)}</a>). Die Zuordnung der Übungen ist von miStudia.</p>`;
       const html = seite({
         titel: `Mathe ${SA[sa][1].replace(/ \(.*/, "")} ${stufeName(st)} Bayern – üben mit miStudia`,
         beschr: `Mathe üben für ${name} in Bayern: ${n} kostenlose Übungen passend zum LehrplanPLUS, von ${v.lernbereiche[0].titel} bis ${v.lernbereiche[v.lernbereiche.length - 1].titel}.`,
         kanon: p, h1: `Mathe ${stufeName(st)}`, sub: `${SA[sa][1]} · Bayern · LehrplanPLUS${v.hinweis ? " (" + v.hinweis + ")" : ""} · ${n} Übungen`,
-        inhalt, krumen: [["Mathe", "/"], ["Lehrplan Bayern", "/klasse/"], [name, p]] });
+        inhalt, klasse: true, krumen: [["Mathe", "/"], ["Lehrplan Bayern", "/klasse/"], [name, p]] });
       fs.mkdirSync(path.join(out, p), { recursive: true });
       fs.writeFileSync(path.join(out, p, "index.html"), html);
       urls.push(p);
@@ -126,7 +139,7 @@ export function klassenseiten(appsRoot, out) {
   // Übersicht
   const ueb = `  <div class="uebersicht">\n` + Object.entries(by.schularten).map(([sa, s]) =>
     `    <h2>${esc(SA[sa][1])}</h2><nav class="wechsel" style="justify-content:flex-start">${Object.keys(s.stufen).map((st) => `<a href="${pfad(sa, st)}">${esc(stufeName(st))}</a>`).join("")}</nav>`).join("\n") +
-    `\n  </div>\n  <p class="quelle">Noch nicht erfasst: ${esc(by.offen.join(", "))}.</p>`;
+    `\n  </div>\n` + (by.offen.length ? `  <p class="quelle">Noch nicht erfasst: ${esc(by.offen.join(", "))}.</p>` : "");
   fs.mkdirSync(path.join(out, "klasse"), { recursive: true });
   fs.writeFileSync(path.join(out, "klasse", "index.html"), seite({ titel: "Mathe nach Lehrplan Bayern – Klasse und Schulart wählen | miStudia",
     beschr: "Kostenlose Mathe-Übungen für Bayern, sortiert nach Schulart und Jahrgangsstufe: Grundschule, Mittelschule, Realschule und Gymnasium – passend zum LehrplanPLUS.",

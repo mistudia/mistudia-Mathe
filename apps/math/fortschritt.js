@@ -34,7 +34,7 @@
   function slug(){
     var p = location.pathname.split("/").filter(Boolean)[0] || "";
     if(p === "einmaleins" && /[?&]gross=1/.test(location.search)) return "grosses-einmaleins";
-    if(p === "index.html" || p === "fortschritt" || p === "privacy.html") return "";
+    if(p === "index.html" || p === "fortschritt" || p === "privacy.html" || p === "klasse") return "";
     return p;
   }
 

@@ -489,14 +489,18 @@
    "t": {
     "de": "Sich im Raum orientieren, Muster"
    },
-   "kacheln": []
+   "kacheln": [
+    "raum"
+   ]
   },
   {
    "id": "sachsituationen",
    "t": {
     "de": "Sachaufgaben und Rechengeschichten"
    },
-   "kacheln": []
+   "kacheln": [
+    "sachaufgaben"
+   ]
   },
   {
    "id": "signifikanztest",

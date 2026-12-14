@@ -33,6 +33,9 @@ test.describe("Klassenseiten", () => {
       const ziele = await page.locator("a.tile").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
       for (const z of ziele) expect(fs.existsSync(path.join(ROOT, z, "index.html")), z).toBe(true);
       expect(await page.locator("section.lb").count()).toBeGreaterThan(3);
+      // Fortschritt: Übersicht und eine Zeile je Kachel (klasse-fortschritt.js)
+      await expect(page.locator("#kfStand")).toBeVisible();
+      expect(await page.locator("a.tile .kfZeile").count()).toBe(ziele.length);
       expect(await kontrastFehler(page)).toEqual([]);
       await page.evaluate(() => MS_CORE.setzeNacht(true));
       await page.waitForTimeout(300);
