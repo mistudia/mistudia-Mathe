@@ -6,6 +6,7 @@
 //  2. Danach wird jede Schrift so weit aufgehellt, bis sie auf ihrem Hintergrund
 //     mindestens 4,5 : 1 Kontrast hat (Farbton bleibt erhalten).
 //  3. Zeichenflächen (canvas), Bilder und SVG-Inhalte bleiben unverändert („Papier“).
+//     data-ms-nacht-aus: Bereich zeichnet sich nachts selbst (z. B. Mathe-Waage) – kein Papier, keine Umfärbung.
 // Alles wird mit data-ms-n gemerkt und beim Ausschalten zurückgesetzt. Neue Inhalte
 // (z. B. nächste Aufgabe) färbt ein MutationObserver nach.
 // ============================================================
@@ -65,7 +66,7 @@
     if (wurzel.nodeType !== 1) return;
     var cs = /^(CANVAS|svg)$/i.test(wurzel.tagName) ? [wurzel] : [].slice.call(wurzel.querySelectorAll("canvas, svg"));
     cs.forEach(function(c){
-      if (c.closest("[data-ms-papier], .ms-nacht-btn, .ms-home-btn") || (c.parentElement && c.parentElement.closest("svg"))) return;
+      if (c.closest("[data-ms-papier], [data-ms-nacht-aus], .ms-nacht-btn, .ms-home-btn") || (c.parentElement && c.parentElement.closest("svg"))) return;
       var r = c.getBoundingClientRect(); if (r.width < 150 || r.height < 120) return;
       var ziel = c, p = c.parentElement;
       if (p && p !== document.body && !p.classList.contains("app")) { var q = p.getBoundingClientRect(); if (q.width * q.height <= r.width * r.height * 1.3) ziel = p; }

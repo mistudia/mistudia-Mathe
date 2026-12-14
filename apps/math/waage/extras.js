@@ -99,7 +99,8 @@
     "body.night .ms-zeichen{background:#1f2636;color:#e8ecf4;border-color:#5b6478}" +
     "body.night .nachtKnopf{background:#1e293b;color:#fcd34d;border-color:#6b7080}";
   document.head.appendChild(css);
-  var rh = document.querySelector(".rightHeader");
+  // 14.12.2026: Nachtmodus über den gemeinsamen Schalter (/core/ms-core.js, ☾ oben links). Der eigene Knopf nur noch ohne Kern.
+  var rh = window.MS_CORE ? null : document.querySelector(".rightHeader");
   if(rh){
     rh.style.setProperty("display", "flex", "important");   // war in der Kachel ausgeblendet
     var b = document.createElement("button"); b.type = "button"; b.className = "nachtKnopf"; b.textContent = "☾";
@@ -115,7 +116,8 @@
     window.MS_LANG = window.MS_LANG || {};
     window.MS_LANG.apply = function(l){ if(basis) basis(l); titel(); };
   }
-  try { if(localStorage.getItem("msWaageNacht") === "1"){ document.body.classList.add("night"); redraw(); } } catch(x){}
+  if(window.MS_CORE){ document.addEventListener("ms-nacht", function(){ redraw(); }); if(document.body.classList.contains("night")) redraw(); }
+  else try { if(localStorage.getItem("msWaageNacht") === "1"){ document.body.classList.add("night"); redraw(); } } catch(x){}
   // Breite geändert (Handy drehen, Fenster) → neu zeichnen (schmales/breites Layout)
   var rt = null, plan = function(){ clearTimeout(rt); rt = setTimeout(redraw, 120); };
   window.addEventListener("resize", plan);

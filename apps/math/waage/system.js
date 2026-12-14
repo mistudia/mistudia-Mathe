@@ -660,8 +660,12 @@
     $("sysLoes").addEventListener("click", zeigeLoesung);
     $("sysProbe").addEventListener("click", zeigeProbe);
     $("sysModal").addEventListener("click", function(e){ if(e.target === this || e.target.id === "sysModalX") this.style.display = "none"; });
+    // 14.12.2026: Nachtmodus über den gemeinsamen Schalter (/core/ms-core.js); eigener Knopf nur noch ohne Kern
+    if(window.MS_CORE){ $("sysNacht").hidden = true; document.addEventListener("ms-nacht", function(){ render(); }); }
+    else {
     $("sysNacht").addEventListener("click", function(){ var an = !document.body.classList.contains("night"); document.body.classList.toggle("night", an); try { localStorage.setItem("msWaageNacht", an ? "1" : "0"); } catch(x){} render(); });
     try { if(localStorage.getItem("msWaageNacht") === "1") document.body.classList.add("night"); } catch(x){}
+    }
     var P = new URLSearchParams(location.search), TG = null;
     try { if(P.get("ta") && P.get("tg")){ TG = JSON.parse(P.get("tg")); if(!(TG && TG.G && TG.G.length >= 2 && TG.p && (TA_GEN[P.get("ta")] || TA_GEN3[P.get("ta")]))) TG = null; } } catch(e){ TG = null; }
     if(TG){ setzeN(TG.G.length); neueAufgabe(); texte(); taLetzte = P.get("ta"); textStart(P.get("ta"), TG); return; }

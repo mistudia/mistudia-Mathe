@@ -43,7 +43,7 @@ test.describe("Nachtmodus", () => {
   test("nicht freigegebene Seite: kein Schalter, kein Nachtmodus", async ({ page }) => {
     await vorbereiten(page);
     await page.addInitScript(() => { try { localStorage.setItem("msNacht", "1"); } catch (e) {} });
-    await page.goto("/waage/");
+    await page.goto("/fortschritt/");   // Statistikseite: (noch) nicht freigegeben
     await expect(page.locator(".ms-nacht-btn")).toHaveCount(0);
     await expect(page.locator("html")).not.toHaveClass(/ms-nacht/);
   });

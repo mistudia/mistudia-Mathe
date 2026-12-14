@@ -97,7 +97,9 @@
    "t": {
     "de": "Abbildungen: Verschiebung, Drehung, zentrische Streckung"
    },
-   "kacheln": []
+   "kacheln": [
+    "abbildungen"
+   ]
   },
   {
    "id": "flaechen",
@@ -311,7 +313,9 @@
    "t": {
     "de": "Ähnlichkeit und Strahlensatz"
    },
-   "kacheln": []
+   "kacheln": [
+    "strahlensatz"
+   ]
   },
   {
    "id": "potenzen",
@@ -480,6 +484,27 @@
    "id": "raum-orientierung",
    "t": {
     "de": "Sich im Raum orientieren, Muster"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "sachsituationen",
+   "t": {
+    "de": "Sachaufgaben und Rechengeschichten"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "signifikanztest",
+   "t": {
+    "de": "Signifikanztest"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "wurzelfunktion",
+   "t": {
+    "de": "Wurzelfunktion"
    },
    "kacheln": []
   }

@@ -9,7 +9,8 @@ import path from "node:path";
 
 const URL0 = "https://math.mistudia.com";
 const SA = { gs: ["grundschule", "Grundschule"], ms_r: ["mittelschule", "Mittelschule"], ms_m: ["mittelschule-m", "Mittelschule, Mittlere-Reife-Klasse"],
-  rs1: ["realschule", "Realschule (Wahlpflichtfächergruppe I)"], gym: ["gymnasium", "Gymnasium"] };
+  rs1: ["realschule", "Realschule (Wahlpflichtfächergruppe I)"],
+  rs23: ["realschule-ii-iii", "Realschule (Wahlpflichtfächergruppe II/III)"], gym: ["gymnasium", "Gymnasium"] };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function apps(root) {
@@ -34,7 +35,7 @@ function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen }) {
 <meta property="og:type" content="website"><meta property="og:site_name" content="miStudia Mathe"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschr)}"><meta property="og:url" content="${URL0}${kanon}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script src="/core/ms-core.js?v=20261214d"></script>
+<script src="/core/ms-core.js?v=20261214f"></script>
 <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
@@ -115,7 +116,7 @@ export function klassenseiten(appsRoot, out) {
       const html = seite({
         titel: `Mathe ${SA[sa][1].replace(/ \(.*/, "")} ${stufeName(st)} Bayern – üben mit miStudia`,
         beschr: `Mathe üben für ${name} in Bayern: ${n} kostenlose Übungen passend zum LehrplanPLUS, von ${v.lernbereiche[0].titel} bis ${v.lernbereiche[v.lernbereiche.length - 1].titel}.`,
-        kanon: p, h1: `Mathe ${stufeName(st)}`, sub: `${SA[sa][1]} · Bayern · LehrplanPLUS · ${n} Übungen`,
+        kanon: p, h1: `Mathe ${stufeName(st)}`, sub: `${SA[sa][1]} · Bayern · LehrplanPLUS${v.hinweis ? " (" + v.hinweis + ")" : ""} · ${n} Übungen`,
         inhalt, krumen: [["Mathe", "/"], ["Lehrplan Bayern", "/klasse/"], [name, p]] });
       fs.mkdirSync(path.join(out, p), { recursive: true });
       fs.writeFileSync(path.join(out, p, "index.html"), html);
