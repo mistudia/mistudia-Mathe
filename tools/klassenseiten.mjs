@@ -35,7 +35,7 @@ function seite({ titel, beschr, kanon, h1, sub, inhalt, krumen }) {
 <meta property="og:type" content="website"><meta property="og:site_name" content="miStudia Mathe"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschr)}"><meta property="og:url" content="${URL0}${kanon}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<script src="/core/ms-core.js?v=20261214f"></script>
+<script src="/core/ms-core.js?v=20261214g"></script>
 <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">

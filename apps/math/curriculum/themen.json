@@ -7,7 +7,9 @@
    "t": {
     "de": "Große Zahlen und Stellenwertsystem"
    },
-   "kacheln": []
+   "kacheln": [
+    "stellenwert"
+   ]
   },
   {
    "id": "schriftlich-rechnen",
@@ -279,7 +281,9 @@
    "t": {
     "de": "Bruchterme und Bruchgleichungen"
    },
-   "kacheln": []
+   "kacheln": [
+    "bruchterme"
+   ]
   },
   {
    "id": "gleichungssysteme",
@@ -499,14 +503,18 @@
    "t": {
     "de": "Signifikanztest"
    },
-   "kacheln": []
+   "kacheln": [
+    "signifikanz"
+   ]
   },
   {
    "id": "wurzelfunktion",
    "t": {
     "de": "Wurzelfunktion"
    },
-   "kacheln": []
+   "kacheln": [
+    "wurzelfunktion"
+   ]
   }
  ]
 }

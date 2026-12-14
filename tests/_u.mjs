@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+const slug = process.argv[2];
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 420, height: 1100 } });
+await p.goto(`http://localhost:8790/${slug}/?tab=ueben`); await p.waitForTimeout(600);
+if (process.argv[3]) console.log(await p.evaluate(process.argv[3]));
+await p.click("#loesBtn"); await p.waitForTimeout(200);
+await p.screenshot({ path: `/tmp/${slug}-ueben-mobil.png` });
+await p.goto(`http://localhost:8790/${slug}/?tab=gleich`); await p.waitForTimeout(600);
+await p.screenshot({ path: `/tmp/${slug}-mobil.png`, fullPage: true });
+await b.close();
