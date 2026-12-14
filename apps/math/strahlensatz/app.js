@@ -81,17 +81,32 @@
   // ---------- Üben ----------
   var A = null, richtig = 0, anzahl = 0, fertig = false;
   var DREI = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [4, 5, 7], [2, 3, 4]];
-  function neueAufgabe(){
-    fertig = false; var typ = wahl(["s1", "s2", "s2r", "aehn", "fl", "baum"]), k = wahl([1.5, 2, 2.5, 3]);
-    A = { typ: typ, e: "cm" };
+  function erzeugeA(){
+    var typ = wahl(["s1", "s2", "s2r", "aehn", "fl", "baum"]), k = wahl([1.5, 2, 2.5, 3]);
+    var A = { typ: typ, e: "cm" };
     if(typ === "s1"){ A.a = 2 * zuf(1, 3); A.a2 = A.a * k; A.b = zuf(2, 7); A.l = A.b * k; }
     else if(typ === "s2"){ A.a = 2 * zuf(1, 3); A.a2 = A.a * k; A.c = zuf(2, 6); A.l = A.c * k; }
     else if(typ === "s2r"){ A.a = zuf(2, 6); A.a2 = A.a * k; A.c = 2 * zuf(1, 3); A.c2 = A.c * k; A.l = A.a; }
     else if(typ === "aehn"){ var d = wahl(DREI); k = wahl([2, 3, 1.5]); A.s1 = d[0]; A.s2 = d[1]; A.s3 = d[2]; A.t1 = d[0] * k; A.k = k; A.l = d[2] * k; }
     else if(typ === "fl"){ A.f = wahl([6, 8, 10, 12, 15, 20]); A.k = wahl([2, 3, 1.5]); A.l = A.f * A.k * A.k; A.e = "cm²"; }
     else { A.h = wahl([1, 1.5, 2]); A.s = wahl([1, 1.5, 2, 2.5]); var m = wahl([4, 5, 6, 8]); A.s2 = A.s * m; A.l = A.h * m; A.e = "m"; }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.strahlensatz", topics: ["aehnlichkeit"], levels: [1],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return String(A.l); }
+  }) : null;
+  function checkA(A, ans){
+    var v = lies(ans == null ? "" : ans);
+    if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(v - A.l) < 0.011 };
+  }
+
   function werte(){ var v = {}; ["a", "a2", "b", "c", "c2", "s1", "s2", "s3", "t1", "k", "f", "h", "s", "l"].forEach(function(n){ if(A[n] != null) v[n] = z(A[n]); }); return v; }
   function zeigeAufgabe(){
     if(!A) return;
@@ -103,11 +118,11 @@
     $("eingabe").setAttribute("aria-label", t("antwort")); $("eingabe").placeholder = t("antwort");
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
-  function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: z(A.l) + " " + A.e }); zeigeAufgabe(); }
-  function pruefe(){ if(fertig || !A) return; var v = lies($("eingabe").value);
-    if(!isFinite(v)){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    ende(Math.abs(v - A.l) < 0.011); }
+  function pruefe(){ if(fertig || !A) return;
+    var r = checkA(A, $("eingabe").value); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok); }
 
   // ---------- Sprache, Reiter ----------
   function alles(){
@@ -127,7 +142,7 @@
   }
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", pruefe);
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });
   window.MS_LANG = { apply: function(l){ if(SR[l]){ lang = l; alles(); } } };

@@ -73,11 +73,10 @@
 
   // ---------- Üben ----------
   var A = null, richtig = 0, anzahl = 0, fertig = false;
-  function neueAufgabe(){
-    fertig = false;
+  function erzeugeA(){
     var a = wahl([1, 1, 2, 3, -1, -2, 0.5]), c = zuf(-5, 5), d = zuf(-5, 5), typ = wahl(["D", "S", "wert", "wert", "gl", "gl"]), k = zuf(0, 4);
     if(a === 0.5) k = wahl([0, 2, 4]);
-    A = { typ: typ, a: a, c: c, d: d, term: termTxt(a, c, d) };
+    var A = { typ: typ, a: a, c: c, d: d, term: termTxt(a, c, d) };
     if(typ === "D"){ A.frage = t("a_D"); A.l = [c]; A.weg = inner(c) + " ≥ 0 ⇒ x ≥ " + z(c); }
     else if(typ === "S"){ A.frage = t("a_S"); A.l = [c, d]; A.paar = true; A.weg = "S(" + z(c) + " | " + z(d) + ")"; }
     else if(typ === "wert"){ var x = c + k * k; A.frage = t("a_wert", { x: z(x) }); A.l = [a * k + d];
@@ -87,8 +86,26 @@
         A.weg = z(a) + "·√(…) = " + z(y0 - d) + " ⇒ √(…) = " + z((y0 - d) / a) + " < 0 ⇒ " + t("keine"); }
       else { var y = a * k + d; A.frage = t("a_gl", { y: z(y) }); A.l = [c + k * k];
         A.weg = z(a) + "·√(" + inner(c) + ") = " + z(y - d) + " ⇒ √(" + inner(c) + ") = " + k + " ⇒ " + inner(c) + " = " + (k * k) + " ⇒ x = " + z(c + k * k); } }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.wurzelfunktion", topics: ["wurzelfunktion"], levels: [1],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return A.l === null ? "∅" : A.paar ? "(" + A.l[0] + " | " + A.l[1] + ")" : String(A.l[0]); }
+  }) : null;
+  function checkA(A, ans){
+    var roh = String(ans == null ? "" : ans).trim();
+    if(roh === "∅") return { ok: A.l === null };
+    if(!roh) return { ok: false, ungueltig: "leer" };
+    var L = A.typ === "S" ? zahlen(roh.replace(/^\s*S/i, "")) : zahlen(roh.replace(/^\s*x\s*=/i, ""));
+    if(!L || L.length !== (A.paar ? 2 : 1)) return { ok: false, ungueltig: A.paar ? "tipp_S" : "leer" };
+    return { ok: A.l !== null && L.every(function(v, i){ return Math.abs(v - A.l[i]) < 1e-9; }) };
+  }
+
   function soll(){ return A.l === null ? t("keine") : A.paar ? "(" + z(A.l[0]) + " | " + z(A.l[1]) + ")" : z(A.l[0]); }
   function zeigeAufgabe(){
     if(!A) return;
@@ -100,7 +117,7 @@
     e.disabled = $("pruefBtn").disabled = $("loesBtn").disabled = $("keineBtn").disabled = fertig;
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
-  function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: soll() }); zeigeAufgabe(); }
   function zahlen(s){
     var L = String(s).replace(/[−–]/g, "-").replace(/[()|;]/g, " ").replace(/^\s*[a-zA-Z]+\s*=?/, " ").trim().split(/\s+/).filter(Boolean);
@@ -109,12 +126,8 @@
   }
   function pruefe(keine){
     if(fertig || !A) return;
-    if(keine){ ende(A.l === null); return; }
-    var roh = $("eingabe").value.trim();
-    if(!roh){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    var L = A.typ === "S" ? zahlen(roh.replace(/^\s*S/i, "")) : zahlen(roh.replace(/^\s*x\s*=/i, ""));
-    if(!L || L.length !== (A.paar ? 2 : 1)){ $("meldung").className = "meldung"; $("meldung").textContent = A.paar ? t("tipp_S") : t("leer"); return; }
-    ende(A.l !== null && L.every(function(v, i){ return Math.abs(v - A.l[i]) < 1e-9; }));
+    var r = checkA(A, keine ? "∅" : $("eingabe").value); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok);
   }
 
   // ---------- Sprache, Reiter, Regler ----------
@@ -141,7 +154,7 @@
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", function(){ pruefe(false); });
   $("keineBtn").addEventListener("click", function(){ pruefe(true); });
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(false); } });
   window.MS_LANG = { apply: function(l){ if(WF[l]){ lang = l; alles(); } } };

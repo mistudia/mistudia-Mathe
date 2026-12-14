@@ -104,10 +104,9 @@
 
   // ---------- Üben ----------
   var A = null, richtig = 0, anzahl = 0, fertig = false;
-  function neueAufgabe(){
-    fertig = false;
+  function erzeugeA(){
     var typ = wahl(["D", "D", "t1", "t2", "t3", "t4", "wert"]), g;
-    A = { typ: typ };
+    var A = { typ: typ };
     if(typ === "D"){
       var v = zuf(0, 2);
       if(v === 0){ var b = zuf(-6, 6), e; do e = zuf(-6, 6); while(e === -b);
@@ -129,8 +128,24 @@
       else { g = { typ: "t4", a: nz(-6, 6), b: nz(-6, 6), c: nz(-6, 6), d: 0 }; while(g.c === g.a) g.c = nz(-6, 6); }
       A.g = g; A.html = formel(g); A.r = loese(g); A.L = A.r.L; A.frage = t("a_loes");
     }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.bruchterme", topics: ["bruchterme"], levels: [1],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return A.L === "alle" ? "" : A.L.length ? A.L.map(qtxt).join("; ") : "∅"; }
+  }) : null;
+  function checkA(A, ans){
+    var roh = String(ans == null ? "" : ans); if(!roh.trim()) return { ok: false, ungueltig: "leer" };
+    var L = lies(roh); if(!L) return { ok: false, ungueltig: "tipp" };
+    var ziel = A.L === "alle" ? null : A.L;
+    return { ok: !!ziel && ziel.length === L.length && ziel.every(function(z){ return L.some(function(x){ return gleich(x, z); }); }) };
+  }
+
   function soll(){ return A.einzeln ? qtxt(A.L[0]) : A.typ === "D" ? Dtxt(A.L) : A.r.Ltxt; }
   function zeigeAufgabe(){
     if(!A) return;
@@ -143,7 +158,7 @@
     e.disabled = $("pruefBtn").disabled = $("loesBtn").disabled = $("keineBtn").disabled = fertig;
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
-  function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: soll() }); zeigeAufgabe(); }
   function lies(s){
     s = String(s).trim().replace(/[{}]/g, "").replace(/^x\s*=|[\s]*x\s*=/gi, " ");
@@ -160,12 +175,8 @@
   }
   function pruefe(leerGewollt){
     if(fertig || !A) return;
-    var roh = $("eingabe").value, L;
-    if(leerGewollt) L = [];
-    else { if(!roh.trim()){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-      L = lies(roh); if(!L){ $("meldung").className = "meldung"; $("meldung").textContent = t("tipp"); return; } }
-    var ziel = A.L === "alle" ? null : A.L;
-    ende(!!ziel && ziel.length === L.length && ziel.every(function(z){ return L.some(function(x){ return gleich(x, z); }); }));
+    var r = checkA(A, leerGewollt ? "∅" : $("eingabe").value); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok);
   }
 
   // ---------- Sprache, Reiter, Regler ----------
@@ -200,7 +211,7 @@
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", function(){ pruefe(false); });
   $("keineBtn").addEventListener("click", function(){ pruefe(true); });
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(false); } });
   window.MS_LANG = { apply: function(l){ if(BT[l]){ lang = l; alles(); } } };

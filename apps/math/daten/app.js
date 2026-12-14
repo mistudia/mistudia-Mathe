@@ -156,9 +156,9 @@
   var A = null, richtig = 0, anzahl = 0, fertig = false;
   var TYPEN = ["lesen", "winkel", "prozent", "mittel", "median", "spann", "modal"];
   function liste(n, lo, hi){ var L = []; for(var k = 0; k < n; k++) L.push(zuf(lo, hi)); return L; }
-  function neueAufgabe(){
-    fertig = false; var typ = wahl(TYPEN), set = wahl(Object.keys(SETS)), a, n, L;
-    A = { typ: typ, einheit: "", set: set, ki: zuf(0, 4) };
+  function erzeugeA(){
+    var typ = wahl(TYPEN), set = wahl(Object.keys(SETS)), a, n, L;
+    var A = { typ: typ, einheit: "", set: set, ki: zuf(0, 4) };
     if(typ === "lesen"){ var W = liste(5, 1, 10); A.W = W; A.l = W[A.ki]; }
     else if(typ === "winkel"){ n = wahl([12, 18, 20, 24, 30, 36, 40]); a = zuf(1, n - 1); while(a * 360 % n) a = zuf(1, n - 1); A.a = a; A.n = n; A.l = a * 360 / n; A.einheit = "°"; }
     else if(typ === "prozent"){ n = wahl([10, 20, 25, 40, 50]); a = zuf(1, n - 1); while(a * 100 % n) a = zuf(1, n - 1); A.a = a; A.n = n; A.l = a * 100 / n; A.einheit = "%"; }
@@ -172,8 +172,18 @@
         A.l = w; A.m = m; }
       A.L = L;
     }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js) ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.daten", topics: ["daten"], levels: [1],
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return String(A.l); }
+  }) : null;
+  function checkA(A, ans){ var v = lies(ans == null ? "" : ans); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.l) < 0.011 }; }
+
   // Lösungsweg in der aktuellen Sprache (auch nach Sprachwechsel)
   function loesText(){
     var N = t(A.set), k = N[A.ki], s;
@@ -202,9 +212,9 @@
   }
   function pruefe(){
     if(fertig || !A) return;
-    var v = lies($("eingabe").value), m = $("meldung");
-    if(!isFinite(v)){ m.className = "meldung"; m.textContent = t("leer"); return; }
-    var ok = Math.abs(v - A.l) < 0.011;
+    var r = checkA(A, $("eingabe").value), m = $("meldung");
+    if(r.ungueltig){ m.className = "meldung"; m.textContent = t(r.ungueltig); return; }
+    var ok = r.ok; if(TASK && A.__t) MS_TASK.melde(A, ok);
     fertig = true; anzahl++; if(ok) richtig++;
     m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.textContent = ok ? t("richtig") : t("falsch", { l: z(A.l) + (A.einheit ? " " + A.einheit : "") });
@@ -213,6 +223,7 @@
   }
   function loesungZeigen(){
     if(fertig || !A) return;
+    if(TASK && A.__t) MS_TASK.melde(A, false, { shown: true });
     fertig = true; anzahl++;
     var m = $("meldung"); m.className = "meldung schlecht"; m.textContent = t("falsch", { l: z(A.l) + (A.einheit ? " " + A.einheit : "") });
     $("uLoes").textContent = loesText(); $("eingabe").disabled = true; $("pruefBtn").disabled = true; $("loesBtn").disabled = true;

@@ -92,18 +92,33 @@
 
   // ---------- Üben ----------
   var A = null, richtig = 0, anzahl = 0, fertig = false;
-  function neueAufgabe(){
-    fertig = false; var typ = wahl(["ver", "vek", "dreh0", "drehZ", "str0", "strZ"]), x = zuf(-5, 5), y = zuf(-5, 5);
+  function erzeugeA(){
+    var typ = wahl(["ver", "vek", "dreh0", "drehZ", "str0", "strZ"]), x = zuf(-5, 5), y = zuf(-5, 5);
     if(!x && !y) x = 2;
-    A = { typ: typ, x: x, y: y };
+    var A = { typ: typ, x: x, y: y };
     if(typ === "ver"){ A.a = zuf(-5, 5); A.b = zuf(-5, 5); A.l = [x + A.a, y + A.b]; }
     else if(typ === "vek"){ A.x2 = zuf(-6, 6); A.y2 = zuf(-6, 6); A.l = [A.x2 - x, A.y2 - y]; }
     else if(typ === "dreh0"){ A.w = wahl([90, 180, 270]); A.l = A.w === 90 ? [-y, x] : A.w === 180 ? [-x, -y] : [y, -x]; }
     else if(typ === "drehZ"){ A.zx = zuf(-3, 3); A.zy = zuf(-3, 3); A.l = [2 * A.zx - x, 2 * A.zy - y]; }
     else if(typ === "str0"){ A.k = wahl([2, 3, -1, -2, 0.5]); if(A.k === 0.5){ x = 2 * zuf(-3, 3) || 2; y = 2 * zuf(-3, 3); A.x = x; A.y = y; } A.l = [A.k * x, A.k * y]; }
     else { A.zx = zuf(-2, 2); A.zy = zuf(-2, 2); if(!A.zx && !A.zy) A.zx = 1; A.k = wahl([2, 3, -1]); A.l = [A.zx + A.k * (x - A.zx), A.zy + A.k * (y - A.zy)]; }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.abbildungen", topics: ["abbildungen"], levels: [1],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return [String(A.l[0]), String(A.l[1])]; }
+  }) : null;
+  function checkA(A, ans){
+    var x = lies(ans && ans[0]), y = lies(ans && ans[1]);
+    if(!isFinite(x) || !isFinite(y)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(x - A.l[0]) < 0.011 && Math.abs(y - A.l[1]) < 0.011 };
+  }
+
   function loesText(){
     function zk(w){ return w < 0 ? "(" + z(w) + ")" : z(w); }   // negative Zahlen in Rechnungen in Klammern
     var v = { x: zk(A.x), y: zk(A.y), a: zk(A.a), b: zk(A.b), x2: z(A.x2), y2: z(A.y2), k: zk(A.k), rx: z(A.l[0]), ry: z(A.l[1]) };
@@ -118,7 +133,7 @@
     $("ex").disabled = $("ey").disabled = $("pruefBtn").disabled = $("loesBtn").disabled = fertig;
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
-  function ende(ok){
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt });
     fertig = true; anzahl++; if(ok) richtig++;
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.textContent = ok ? t("richtig") : t("falsch", { l: pt(A.l) });
@@ -126,9 +141,8 @@
   }
   function pruefe(){
     if(fertig || !A) return;
-    var x = lies($("ex").value), y = lies($("ey").value);
-    if(!isFinite(x) || !isFinite(y)){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    ende(Math.abs(x - A.l[0]) < 0.011 && Math.abs(y - A.l[1]) < 0.011);
+    var r = checkA(A, [$("ex").value, $("ey").value]); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok);
   }
 
   // ---------- Sprache, Reiter ----------
@@ -149,7 +163,7 @@
   }
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", pruefe);
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   ["ex", "ey"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } }); });
   window.MS_LANG = { apply: function(l){ if(AB[l]){ lang = l; alles(); } } };

@@ -62,6 +62,42 @@ test.describe("Klassenseiten", () => {
     expect(f).toEqual([]);
   });
 
+  test("Themenseiten: Übungen, Klassen-Links, Sprachfassungen, Kontrast Tag/Nacht", async ({ page }) => {
+    const f = await vorbereiten(page);
+    const themen = fs.readdirSync(path.join(ROOT, "thema")).filter((d) => fs.existsSync(path.join(ROOT, "thema", d, "index.html")));
+    expect(themen.length).toBeGreaterThan(50);
+    await page.goto("/thema/");
+    const links = await page.locator(".thAlle a").evaluateAll((a) => a.map((x) => x.getAttribute("href")));
+    for (const t of themen) expect(links, t).toContain(`/thema/${t}/`);
+    for (const t of themen) {
+      const html = fs.readFileSync(path.join(ROOT, "thema", t, "index.html"), "utf8");
+      expect((html.match(/rel="alternate" hreflang=/g) || []).length, t).toBe(11);
+      for (const [, z] of html.matchAll(/<a (?:class="tile" )?href="(\/[^"?#]*\/)/g)) if (!/^\/(thema\/|$)/.test(z) || z.startsWith("/thema/")) expect(fs.existsSync(path.join(ROOT, z, "index.html")), `${t} → ${z}`).toBe(true);
+    }
+    await page.goto("/thema/lineare-gleichungen/");
+    await expect(page.locator("a.tile")).not.toHaveCount(0);
+    await expect(page.locator(".thKl a").first()).toHaveAttribute("href", /^\/klasse\//);
+    expect(await kontrastFehler(page)).toEqual([]);
+    await page.evaluate(() => MS_CORE.setzeNacht(true)); await page.waitForTimeout(300);
+    expect(await kontrastFehler(page)).toEqual([]);
+    const en = fs.readFileSync(path.join(ROOT, "en", "thema", "lineare-gleichungen", "index.html"), "utf8");
+    expect(en).toContain("<h1 id=\"titel\">Linear equations</h1>");
+    // Klassenseiten verlinken die Themen
+    const kl = fs.readFileSync(path.join(ROOT, "klasse", "gymnasium-7", "index.html"), "utf8");
+    expect(kl).toMatch(/class="thLinks">Thema: <a href="\/thema\/[a-z-]+\/"/);
+    expect(f).toEqual([]);
+  });
+
+  test("ohne gemerkte Sprache bleibt die deutsche Seite deutsch (auch bei englischem Browser – Suchmaschinen)", async ({ browser, baseURL }) => {
+    const ctx = await browser.newContext({ locale: "en-US", baseURL });
+    const page = await ctx.newPage();
+    for (const u of ["/klasse/gymnasium-7/", "/thema/lineare-gleichungen/"]) {
+      await page.goto(u); await page.waitForTimeout(800);
+      expect(new URL(page.url()).pathname).toBe(u);
+    }
+    await ctx.close();
+  });
+
   for (const s of seiten) {
     test(`/klasse/${s}/: lädt, Kacheln existieren, Lernbereiche vollständig, Nachtmodus lesbar`, async ({ page }) => {
       const f = await vorbereiten(page);

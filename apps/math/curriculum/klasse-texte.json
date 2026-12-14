@@ -44,7 +44,18 @@
   "mk_merken": "☆ Als meine Klasse merken",
   "mk_ist": "★ Meine Klasse",
   "beschr": "Mathe üben für {name} in Bayern: {n} kostenlose Übungen passend zum LehrplanPLUS, von {a} bis {b}.",
-  "ueb_beschr": "Kostenlose Mathe-Übungen für Bayern, sortiert nach Schulart und Jahrgangsstufe: Grundschule, Mittelschule, Realschule und Gymnasium – passend zum LehrplanPLUS."
+  "ueb_beschr": "Kostenlose Mathe-Übungen für Bayern, sortiert nach Schulart und Jahrgangsstufe: Grundschule, Mittelschule, Realschule und Gymnasium – passend zum LehrplanPLUS.",
+  "themen": "Themen",
+  "themen_h1": "Alle Mathe-Themen",
+  "themen_sub": "Von der Grundschule bis zum Abitur – jedes Thema mit Übungen und den passenden Klassen",
+  "themen_titel": "Alle Mathe-Themen – kostenlos üben | miStudia",
+  "themen_beschr": "Alle Mathe-Themen von der Grundschule bis zum Abitur, mit kostenlosen Übungen und den Klassen, in denen sie in Bayern vorkommen.",
+  "thema_titel": "{t} – Mathe üben | miStudia",
+  "thema_beschr": "{t}: {n} kostenlose Übungen und alle Klassen, in denen das Thema in Bayern vorkommt.",
+  "thema_sub": "Thema · {n} Übungen · in {k} Klassen",
+  "thema_uebungen": "Übungen",
+  "thema_klassen": "In diesen Klassen kommt das Thema vor",
+  "thema_link": "Thema"
  },
  "en": {
   "mathe": "Maths",
@@ -90,7 +101,18 @@
   "mk_merken": "☆ Save as my grade",
   "mk_ist": "★ My grade",
   "beschr": "Practise maths for {name} in Bavaria: {n} free exercises matching the LehrplanPLUS curriculum, from {a} to {b}.",
-  "ueb_beschr": "Free maths exercises for Bavaria, sorted by school type and grade: primary school, Mittelschule, Realschule and Gymnasium – matching the LehrplanPLUS curriculum."
+  "ueb_beschr": "Free maths exercises for Bavaria, sorted by school type and grade: primary school, Mittelschule, Realschule and Gymnasium – matching the LehrplanPLUS curriculum.",
+  "themen": "Topics",
+  "themen_h1": "All maths topics",
+  "themen_sub": "From primary school to A level – each topic with exercises and the matching grades",
+  "themen_titel": "All maths topics – free practice | miStudia",
+  "themen_beschr": "All maths topics from primary school to the Abitur, with free exercises and the grades in which they appear in Bavaria.",
+  "thema_titel": "{t} – maths practice | miStudia",
+  "thema_beschr": "{t}: {n} free exercises and all grades in which this topic appears in Bavaria.",
+  "thema_sub": "Topic · {n} exercises · in {k} grades",
+  "thema_uebungen": "Exercises",
+  "thema_klassen": "Grades in which this topic appears",
+  "thema_link": "Topic"
  },
  "es": {
   "mathe": "Matemáticas",
@@ -136,7 +158,18 @@
   "mk_merken": "☆ Guardar como mi curso",
   "mk_ist": "★ Mi curso",
   "beschr": "Practica matemáticas de {name} en Baviera: {n} ejercicios gratis según el LehrplanPLUS, desde {a} hasta {b}.",
-  "ueb_beschr": "Ejercicios de matemáticas gratis para Baviera, por tipo de escuela y curso: primaria, Mittelschule, Realschule y Gymnasium, según el LehrplanPLUS."
+  "ueb_beschr": "Ejercicios de matemáticas gratis para Baviera, por tipo de escuela y curso: primaria, Mittelschule, Realschule y Gymnasium, según el LehrplanPLUS.",
+  "themen": "Temas",
+  "themen_h1": "Todos los temas de matemáticas",
+  "themen_sub": "De primaria al bachillerato: cada tema con ejercicios y los cursos correspondientes",
+  "themen_titel": "Todos los temas de matemáticas – practica gratis | miStudia",
+  "themen_beschr": "Todos los temas de matemáticas de primaria al bachillerato, con ejercicios gratis y los cursos en que aparecen en Baviera.",
+  "thema_titel": "{t} – practicar matemáticas | miStudia",
+  "thema_beschr": "{t}: {n} ejercicios gratis y todos los cursos en que aparece el tema en Baviera.",
+  "thema_sub": "Tema · {n} ejercicios · en {k} cursos",
+  "thema_uebungen": "Ejercicios",
+  "thema_klassen": "Cursos en los que aparece el tema",
+  "thema_link": "Tema"
  },
  "zh": {
   "mathe": "数学",
@@ -182,7 +215,18 @@
   "mk_merken": "☆ 设为我的年级",
   "mk_ist": "★ 我的年级",
   "beschr": "{name}（巴伐利亚）数学练习：{n} 个免费练习，对应 LehrplanPLUS，从“{a}”到“{b}”。",
-  "ueb_beschr": "巴伐利亚免费数学练习，按学校类型和年级分类：小学、Mittelschule、Realschule 和 Gymnasium，对应 LehrplanPLUS。"
+  "ueb_beschr": "巴伐利亚免费数学练习，按学校类型和年级分类：小学、Mittelschule、Realschule 和 Gymnasium，对应 LehrplanPLUS。",
+  "themen": "主题",
+  "themen_h1": "全部数学主题",
+  "themen_sub": "从小学到高中毕业——每个主题都有练习和对应年级",
+  "themen_titel": "全部数学主题 – 免费练习 | miStudia",
+  "themen_beschr": "从小学到高中毕业的全部数学主题，附免费练习以及在巴伐利亚出现的年级。",
+  "thema_titel": "{t} – 数学练习 | miStudia",
+  "thema_beschr": "{t}：{n} 个免费练习，以及该主题在巴伐利亚出现的所有年级。",
+  "thema_sub": "主题 · {n} 个练习 · 出现在 {k} 个年级",
+  "thema_uebungen": "练习",
+  "thema_klassen": "出现该主题的年级",
+  "thema_link": "主题"
  },
  "fr": {
   "mathe": "Maths",
@@ -228,7 +272,18 @@
   "mk_merken": "☆ Enregistrer comme ma classe",
   "mk_ist": "★ Ma classe",
   "beschr": "Exercices de maths pour {name} en Bavière : {n} exercices gratuits conformes au LehrplanPLUS, de « {a} » à « {b} ».",
-  "ueb_beschr": "Exercices de maths gratuits pour la Bavière, par type d’école et par classe : primaire, Mittelschule, Realschule et Gymnasium – conformes au LehrplanPLUS."
+  "ueb_beschr": "Exercices de maths gratuits pour la Bavière, par type d’école et par classe : primaire, Mittelschule, Realschule et Gymnasium – conformes au LehrplanPLUS.",
+  "themen": "Thèmes",
+  "themen_h1": "Tous les thèmes de maths",
+  "themen_sub": "Du primaire au baccalauréat – chaque thème avec ses exercices et les classes concernées",
+  "themen_titel": "Tous les thèmes de maths – exercices gratuits | miStudia",
+  "themen_beschr": "Tous les thèmes de maths du primaire au baccalauréat, avec des exercices gratuits et les classes où ils apparaissent en Bavière.",
+  "thema_titel": "{t} – exercices de maths | miStudia",
+  "thema_beschr": "{t} : {n} exercices gratuits et toutes les classes où ce thème apparaît en Bavière.",
+  "thema_sub": "Thème · {n} exercices · dans {k} classes",
+  "thema_uebungen": "Exercices",
+  "thema_klassen": "Classes où ce thème apparaît",
+  "thema_link": "Thème"
  },
  "ru": {
   "mathe": "Математика",
@@ -274,7 +329,18 @@
   "mk_merken": "☆ Запомнить как мой класс",
   "mk_ist": "★ Мой класс",
   "beschr": "Математика для {name} в Баварии: {n} бесплатных упражнений по программе LehrplanPLUS, от «{a}» до «{b}».",
-  "ueb_beschr": "Бесплатные упражнения по математике для Баварии по типу школы и классу: начальная школа, Mittelschule, Realschule и гимназия – по программе LehrplanPLUS."
+  "ueb_beschr": "Бесплатные упражнения по математике для Баварии по типу школы и классу: начальная школа, Mittelschule, Realschule и гимназия – по программе LehrplanPLUS.",
+  "themen": "Темы",
+  "themen_h1": "Все темы по математике",
+  "themen_sub": "От начальной школы до аттестата – каждая тема с упражнениями и классами",
+  "themen_titel": "Все темы по математике – бесплатные упражнения | miStudia",
+  "themen_beschr": "Все темы по математике от начальной школы до аттестата зрелости, с бесплатными упражнениями и классами, где они изучаются в Баварии.",
+  "thema_titel": "{t} – упражнения по математике | miStudia",
+  "thema_beschr": "{t}: бесплатных упражнений – {n}, и все классы, где эта тема изучается в Баварии.",
+  "thema_sub": "Тема · упражнений: {n} · классов: {k}",
+  "thema_uebungen": "Упражнения",
+  "thema_klassen": "В каких классах изучается тема",
+  "thema_link": "Тема"
  },
  "ar": {
   "mathe": "الرياضيات",
@@ -320,7 +386,18 @@
   "mk_merken": "☆ احفظه كصفّي",
   "mk_ist": "★ صفّي",
   "beschr": "تمرّن على الرياضيات لـ {name} في بافاريا: {n} تمارين مجانية وفق منهج LehrplanPLUS، من «{a}» إلى «{b}».",
-  "ueb_beschr": "تمارين رياضيات مجانية لبافاريا مرتبة حسب نوع المدرسة والصف: الابتدائية وMittelschule وRealschule وGymnasium – وفق منهج LehrplanPLUS."
+  "ueb_beschr": "تمارين رياضيات مجانية لبافاريا مرتبة حسب نوع المدرسة والصف: الابتدائية وMittelschule وRealschule وGymnasium – وفق منهج LehrplanPLUS.",
+  "themen": "المواضيع",
+  "themen_h1": "كل مواضيع الرياضيات",
+  "themen_sub": "من الابتدائية حتى الثانوية العامة – كل موضوع مع تمارينه وصفوفه",
+  "themen_titel": "كل مواضيع الرياضيات – تمارين مجانية | miStudia",
+  "themen_beschr": "كل مواضيع الرياضيات من الابتدائية حتى الثانوية العامة، مع تمارين مجانية والصفوف التي تُدرَّس فيها في بافاريا.",
+  "thema_titel": "{t} – تمارين رياضيات | miStudia",
+  "thema_beschr": "{t}: {n} تمارين مجانية وكل الصفوف التي يُدرَّس فيها هذا الموضوع في بافاريا.",
+  "thema_sub": "موضوع · {n} تمارين · في {k} صفوف",
+  "thema_uebungen": "التمارين",
+  "thema_klassen": "الصفوف التي يُدرَّس فيها الموضوع",
+  "thema_link": "الموضوع"
  },
  "ja": {
   "mathe": "算数・数学",
@@ -366,7 +443,18 @@
   "mk_merken": "☆ わたしの学年にする",
   "mk_ist": "★ わたしの学年",
   "beschr": "バイエルン州 {name} の算数・数学を練習：LehrplanPLUS に合った無料の練習 {n} こ（「{a}」から「{b}」まで）。",
-  "ueb_beschr": "バイエルン州の無料算数・数学練習。学校の種類と学年別：基礎学校、ミッテルシューレ、実科学校、ギムナジウム（LehrplanPLUS 対応）。"
+  "ueb_beschr": "バイエルン州の無料算数・数学練習。学校の種類と学年別：基礎学校、ミッテルシューレ、実科学校、ギムナジウム（LehrplanPLUS 対応）。",
+  "themen": "テーマ",
+  "themen_h1": "算数・数学の全テーマ",
+  "themen_sub": "小学校から高校卒業まで――各テーマの練習と学年",
+  "themen_titel": "算数・数学の全テーマ – 無料で練習 | miStudia",
+  "themen_beschr": "小学校から高校卒業までの算数・数学の全テーマ。無料の練習と、バイエルン州で学ぶ学年つき。",
+  "thema_titel": "{t} – 算数・数学の練習 | miStudia",
+  "thema_beschr": "{t}：無料の練習 {n} こと、バイエルン州でこのテーマを学ぶすべての学年。",
+  "thema_sub": "テーマ · 練習 {n} こ · {k} 学年",
+  "thema_uebungen": "練習",
+  "thema_klassen": "このテーマを学ぶ学年",
+  "thema_link": "テーマ"
  },
  "pt": {
   "mathe": "Matemática",
@@ -412,7 +500,18 @@
   "mk_merken": "☆ Salvar como meu ano",
   "mk_ist": "★ Meu ano",
   "beschr": "Pratique matemática de {name} na Baviera: {n} exercícios grátis conforme o LehrplanPLUS, de “{a}” a “{b}”.",
-  "ueb_beschr": "Exercícios de matemática grátis para a Baviera, por tipo de escola e ano: fundamental, Mittelschule, Realschule e Gymnasium – conforme o LehrplanPLUS."
+  "ueb_beschr": "Exercícios de matemática grátis para a Baviera, por tipo de escola e ano: fundamental, Mittelschule, Realschule e Gymnasium – conforme o LehrplanPLUS.",
+  "themen": "Temas",
+  "themen_h1": "Todos os temas de matemática",
+  "themen_sub": "Do ensino fundamental ao ensino médio – cada tema com exercícios e os anos correspondentes",
+  "themen_titel": "Todos os temas de matemática – pratique grátis | miStudia",
+  "themen_beschr": "Todos os temas de matemática do fundamental ao Abitur, com exercícios grátis e os anos em que aparecem na Baviera.",
+  "thema_titel": "{t} – praticar matemática | miStudia",
+  "thema_beschr": "{t}: {n} exercícios grátis e todos os anos em que o tema aparece na Baviera.",
+  "thema_sub": "Tema · {n} exercícios · em {k} anos",
+  "thema_uebungen": "Exercícios",
+  "thema_klassen": "Anos em que o tema aparece",
+  "thema_link": "Tema"
  },
  "it": {
   "mathe": "Matematica",
@@ -458,6 +557,17 @@
   "mk_merken": "☆ Salva come la mia classe",
   "mk_ist": "★ La mia classe",
   "beschr": "Esercizi di matematica per {name} in Baviera: {n} esercizi gratuiti secondo il LehrplanPLUS, da «{a}» a «{b}».",
-  "ueb_beschr": "Esercizi di matematica gratuiti per la Baviera, per tipo di scuola e classe: primaria, Mittelschule, Realschule e Gymnasium – secondo il LehrplanPLUS."
+  "ueb_beschr": "Esercizi di matematica gratuiti per la Baviera, per tipo di scuola e classe: primaria, Mittelschule, Realschule e Gymnasium – secondo il LehrplanPLUS.",
+  "themen": "Argomenti",
+  "themen_h1": "Tutti gli argomenti di matematica",
+  "themen_sub": "Dalla primaria alla maturità – ogni argomento con esercizi e classi corrispondenti",
+  "themen_titel": "Tutti gli argomenti di matematica – esercizi gratis | miStudia",
+  "themen_beschr": "Tutti gli argomenti di matematica dalla primaria alla maturità, con esercizi gratuiti e le classi in cui compaiono in Baviera.",
+  "thema_titel": "{t} – esercizi di matematica | miStudia",
+  "thema_beschr": "{t}: {n} esercizi gratuiti e tutte le classi in cui l’argomento compare in Baviera.",
+  "thema_sub": "Argomento · {n} esercizi · in {k} classi",
+  "thema_uebungen": "Esercizi",
+  "thema_klassen": "Classi in cui compare l’argomento",
+  "thema_link": "Argomento"
  }
 }

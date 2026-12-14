@@ -31,8 +31,8 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 kopiere(QUELLE, OUT);
 // Phase 1, Schritte 3 und 4: gemeinsame Pakete unter eigener Adresse (ohne README):
-// packages/ui/ → /ui/ (Design), packages/core/ → /core/ (Sprache, Speicher)
-for (const [paket, ziel] of [["ui", "ui"], ["core", "core"]]) {
+// packages/ui/ → /ui/ (Design), packages/core/ → /core/ (Sprache, Speicher), packages/learning/ → /learning/ (Aufgaben-Engine)
+for (const [paket, ziel] of [["ui", "ui"], ["core", "core"], ["learning", "learning"]]) {
   if (fs.existsSync(path.join(OUT, ziel))) throw new Error(`apps/math/${ziel}/ würde von packages/${paket}/ überschrieben`);
   fs.mkdirSync(path.join(OUT, ziel), { recursive: true });
   AUSSEN.add("README.md");

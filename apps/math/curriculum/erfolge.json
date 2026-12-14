@@ -1,0 +1,134 @@
+{
+ "_": "Erfolge (Phase 4). Die Datenbank (sql/learning_phase4.sql, _learning_record) vergibt sie als <fach>.<id>, z. B. math.serie_7, mit je 50 XP. Neue Erfolge hier UND in der SQL-Funktion ergänzen.",
+ "xp": 50,
+ "erfolge": [
+  {
+   "id": "erste_aufgabe",
+   "regel": "1 richtige Aufgabe",
+   "name": {
+    "de": "Erste Aufgabe gelöst",
+    "en": "First task solved",
+    "es": "Primer ejercicio resuelto",
+    "zh": "解出第一道题",
+    "fr": "Premier exercice résolu",
+    "ru": "Первая задача решена",
+    "ar": "أول تمرين محلول",
+    "ja": "はじめての正解",
+    "pt": "Primeiro exercício resolvido",
+    "it": "Primo esercizio risolto"
+   }
+  },
+  {
+   "id": "aufgaben_100",
+   "regel": "100 richtige Aufgaben",
+   "name": {
+    "de": "100 Aufgaben",
+    "en": "100 tasks",
+    "es": "100 ejercicios",
+    "zh": "100 道题",
+    "fr": "100 exercices",
+    "ru": "100 задач",
+    "ar": "100 تمرين",
+    "ja": "100 問",
+    "pt": "100 exercícios",
+    "it": "100 esercizi"
+   }
+  },
+  {
+   "id": "aufgaben_1000",
+   "regel": "1000 richtige Aufgaben",
+   "name": {
+    "de": "1000 Aufgaben",
+    "en": "1000 tasks",
+    "es": "1000 ejercicios",
+    "zh": "1000 道题",
+    "fr": "1000 exercices",
+    "ru": "1000 задач",
+    "ar": "1000 تمرين",
+    "ja": "1000 問",
+    "pt": "1000 exercícios",
+    "it": "1000 esercizi"
+   }
+  },
+  {
+   "id": "erstes_thema_sicher",
+   "regel": "Meisterschaft 3 in einem Thema",
+   "name": {
+    "de": "Erstes Thema sicher",
+    "en": "First topic secure",
+    "es": "Primer tema dominado",
+    "zh": "第一个主题已掌握",
+    "fr": "Premier thème acquis",
+    "ru": "Первая тема усвоена",
+    "ar": "أول موضوع مُتقن",
+    "ja": "はじめてのテーマ「たしか」",
+    "pt": "Primeiro tema seguro",
+    "it": "Primo argomento sicuro"
+   }
+  },
+  {
+   "id": "erstes_thema_gemeistert",
+   "regel": "Meisterschaft 4 in einem Thema",
+   "name": {
+    "de": "Erstes Thema gemeistert",
+    "en": "First topic mastered",
+    "es": "Primer tema superado",
+    "zh": "第一个主题已精通",
+    "fr": "Premier thème maîtrisé",
+    "ru": "Первая тема освоена",
+    "ar": "أول موضوع متقَن تمامًا",
+    "ja": "はじめてのテーマ「マスター」",
+    "pt": "Primeiro tema dominado",
+    "it": "Primo argomento padroneggiato"
+   }
+  },
+  {
+   "id": "wiederholungen_100",
+   "regel": "100 richtige Wiederholungen",
+   "name": {
+    "de": "100 Wiederholungen",
+    "en": "100 reviews",
+    "es": "100 repasos",
+    "zh": "100 次复习",
+    "fr": "100 révisions",
+    "ru": "100 повторений",
+    "ar": "100 مراجعة",
+    "ja": "100 回の復習",
+    "pt": "100 revisões",
+    "it": "100 ripassi"
+   }
+  },
+  {
+   "id": "serie_7",
+   "regel": "an 7 Tagen in Folge mindestens 1 richtig",
+   "name": {
+    "de": "7 Tage in Folge",
+    "en": "7-day streak",
+    "es": "7 días seguidos",
+    "zh": "连续 7 天",
+    "fr": "7 jours d’affilée",
+    "ru": "7 дней подряд",
+    "ar": "7 أيام متتالية",
+    "ja": "7 日連続",
+    "pt": "7 dias seguidos",
+    "it": "7 giorni di fila"
+   }
+  },
+  {
+   "id": "serie_30",
+   "regel": "an 30 Tagen in Folge mindestens 1 richtig",
+   "name": {
+    "de": "30 Tage in Folge",
+    "en": "30-day streak",
+    "es": "30 días seguidos",
+    "zh": "连续 30 天",
+    "fr": "30 jours d’affilée",
+    "ru": "30 дней подряд",
+    "ar": "30 يومًا متتاليًا",
+    "ja": "30 日連続",
+    "pt": "30 dias seguidos",
+    "it": "30 giorni di fila"
+   }
+  }
+ ]
+}

@@ -85,11 +85,10 @@
 
   // ---------- Üben ----------
   var A = null, richtig = 0, anzahl = 0, fertig = false;
-  function neueAufgabe(){
-    fertig = false;
+  function erzeugeA(){
     var g, r; do { g = { n: wahl([20, 25, 30, 40, 50, 80, 100]), p0: wahl([0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7]), alpha: wahl([0.05, 0.05, 0.1, 0.01]), dir: wahl(["links", "rechts"]) };
       r = ablehnung(g.n, g.p0, g.alpha, g.dir); } while(r.k === null || r.k === 0 || r.k === g.n);
-    A = { g: g, r: r, typ: wahl(["k", "k", "ent", "f1", "f2"]) };
+    var A = { g: g, r: r, typ: wahl(["k", "k", "ent", "f1", "f2"]) };
     A.setup = "n = " + g.n + "   " + hyp(g.p0, g.dir) + "   α = " + z(g.alpha * 100) + " %";
     var gr = g.dir === "rechts" ? "P(X ≥ " + (r.k - 1) + ")" : "P(X ≤ " + (r.k + 1) + ")";
     var begr = Pform(r) + " = " + pz(r.a) + " ≤ " + pz(g.alpha) + ";  " + gr + " = " + pz(r.nachbar) + " > " + pz(g.alpha);
@@ -100,8 +99,25 @@
     else { var d = wahl([0.1, 0.15, 0.2]), p1 = Math.round((g.dir === "rechts" ? g.p0 + d : g.p0 - d) * 100) / 100; A.p1 = p1;
       var beta = 1 - summe(B(g.n, p1), r.von, r.bis); A.frage = t("a_f2", { p1: z(p1) }); A.zusatz = Atxt(r, g.n); A.l = beta * 100; A.soll = pz(beta);
       A.weg = "β = P(X ∈ Ā) = " + (r.von === 0 ? "P(X ≥ " + (r.bis + 1) + ")" : "P(X ≤ " + (r.von - 1) + ")") + " = " + pz(beta) + " (p = " + z(p1) + ")"; }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.signifikanztest", topics: ["signifikanztest"], levels: [1],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return A.typ === "ent" ? (A.l ? "abl" : "nabl") : A.typ === "k" ? String(A.l) : String(Math.round(A.l * 10) / 10); }
+  }) : null;
+  function checkA(A, ans){
+    if(A.typ === "ent") return ans === "abl" || ans === "nabl" ? { ok: (ans === "abl") === A.l } : { ok: false, ungueltig: "leer" };
+    var roh = String(ans == null ? "" : ans).trim().replace(/[−–]/g, "-").replace(/%|k\s*=|α′?\s*=|β\s*=/gi, "").trim().replace(",", ".");
+    if(!roh) return { ok: false, ungueltig: "leer" };
+    var v = Number(roh); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: A.typ === "k" ? v === A.l : Math.abs(v - Math.round(A.l * 10) / 10) < 0.051 };
+  }
+
   function zeigeAufgabe(){
     if(!A) return;
     $("auftrag").textContent = A.frage; $("uSetup").textContent = A.setup; $("uZusatz").textContent = A.zusatz;
@@ -114,14 +130,12 @@
     e.disabled = $("pruefBtn").disabled = $("loesBtn").disabled = $("ablBtn").disabled = $("nablBtn").disabled = fertig;
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
-  function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: A.soll }); zeigeAufgabe(); }
   function pruefe(){
     if(fertig || !A || A.typ === "ent") return;
-    var roh = $("eingabe").value.trim().replace(/[−–]/g, "-").replace(/%|k\s*=|α′?\s*=|β\s*=/gi, "").trim().replace(",", ".");
-    if(!roh){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    var v = Number(roh); if(!isFinite(v)){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    ende(A.typ === "k" ? v === A.l : Math.abs(v - Math.round(A.l * 10) / 10) < 0.051);
+    var r = checkA(A, $("eingabe").value); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok);
   }
 
   // ---------- Sprache, Reiter, Regler ----------
@@ -155,7 +169,7 @@
   $("pruefBtn").addEventListener("click", pruefe);
   $("ablBtn").addEventListener("click", function(){ if(!fertig && A) ende(A.l === true); });
   $("nablBtn").addEventListener("click", function(){ if(!fertig && A) ende(A.l === false); });
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });
   window.MS_LANG = { apply: function(l){ if(SG[l]){ lang = l; alles(); } } };

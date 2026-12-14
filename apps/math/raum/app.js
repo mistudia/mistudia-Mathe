@@ -191,10 +191,9 @@
     } while(n < 4 || n > 16);
     return P;
   }
-  function neueAufgabe(){
-    fertig = false;
+  function erzeugeA(){
     var typ = wahl(["weg", "weg", "wuerfel", "ansicht", "form", "zahl", "pl"]);
-    A = { typ: typ, wahl: false };
+    var A = { typ: typ, wahl: false };
     if(typ === "weg"){
       var cols = 6, rows = 5, st, pos, code, L;
       do { st = { x: zuf(0, cols - 1), y: zuf(0, rows - 1) }; pos = { x: st.x, y: st.y }; code = []; L = [{ x: st.x, y: st.y }];
@@ -223,8 +222,24 @@
       o = mischen(o.slice(0, 4)); A.M = M; A.opts = o; A.l = o.findIndex(function(x){ return gleichF(x, nx); }); A.frage = t("a_form"); A.wahl = 4;
     } else if(typ === "zahl"){ A.M = zahlMuster(); A.l = A.M.reihe[A.M.zeig]; A.frage = t("a_zahl"); }
     else { A.M = plMuster(); A.l = A.M.reihe[3]; A.frage = t("a_pl"); }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.raum-muster", topics: ["raum-orientierung"], levels: [1],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return A.wahl ? A.l : String(A.l); }
+  }) : null;
+  function checkA(A, ans){
+    if(A.wahl) return { ok: ans === A.l };
+    var roh = String(ans == null ? "" : ans).trim();
+    if(!/^\d+$/.test(roh)) return { ok: false, ungueltig: "leer" };
+    return { ok: Number(roh) === A.l };
+  }
+
   function bildAufgabe(loesung){
     if(A.typ === "weg"){
       var s = "", m0 = mitte(A.st);
@@ -262,15 +277,14 @@
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
   var serie = 0;
-  function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
     serie = ok ? serie + 1 : 0;
     if(ok && serie % 5 === 0 && window.vbJubel) window.vbJubel();          // Konfetti-Elefant nach 5 richtigen in Folge
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: A.wahl ? BUCH[A.l] : A.l }); zeigeAufgabe(); }
   function pruefe(){
     if(fertig || !A || A.wahl) return;
-    var roh = $("eingabe").value.trim();
-    if(!/^\d+$/.test(roh)){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    ende(Number(roh) === A.l);
+    var r = checkA(A, $("eingabe").value); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok);
   }
 
   // ---------- Sprache, Reiter ----------
@@ -302,7 +316,7 @@
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", pruefe);
   $("vlBtn").addEventListener("click", function(){ if(A) sprich(A.frage + (A.typ === "weg" ? " " + A.code.map(function(c){ return { "→": t("r"), "←": t("l"), "↑": t("o"), "↓": t("u") }[c]; }).join(", ") : "")); });
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });
   window.MS_LANG = { apply: function(l){ if(RM[l]){ lang = l; alles(); } } };

@@ -137,9 +137,31 @@
     }).join("");
     $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; stufenKnoepfe(); neueAufgabe(); }); });
   }
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Stufen 1–5 und 7 linear, 8 quadratisch (6 = Textaufgaben, noch ohne) ----------
+  function lesZahl(s){ s = String(s == null ? "" : s).replace(/\s/g, "").replace(/^x[₁₂12]?=/i, "").replace(/[−–]/g, "-").replace(",", ".").replace(/[÷:]/g, "/");
+    var m = /^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(s); if(m) return (m[1] ? -1 : 1) * Number(m[2]) / Number(m[3]);
+    return s === "" ? NaN : Number(s); }
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.gleichung.linear", topics: ["lineare-gleichungen"], levels: [1, 2, 3, 4, 5, 7],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return MS_GL.neu(level); }); },
+    check: function(A, ans){ var v = lesZahl(ans); if(!isFinite(v)) return { ok: false, ungueltig: true }; return { ok: Math.abs(v - A.x) < 1e-6 }; },
+    answer: function(A){ return String(A.x); }
+  }) : null;
+  var TASK_Q = window.MS_TASK ? MS_TASK.register({
+    id: "math.gleichung.quadratisch", topics: ["quadratische-funktionen"], levels: [8],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return MS_GL.neu(8); }); },
+    // Antwort: Liste der Lösungen (Reihenfolge egal) oder "∅" für „keine Lösung“
+    check: function(A, ans){
+      if(ans === "∅") return { ok: A.loes.length === 0 };
+      var vs = (ans || []).filter(function(x){ return String(x).trim(); }).map(lesZahl);
+      if(!vs.length || vs.some(function(v){ return !isFinite(v); })) return { ok: false, ungueltig: true };
+      return { ok: A.loes.length > 0 && vs.every(function(v){ return A.loes.some(function(l){ return Math.abs(v - l) < 1e-6; }); }) && A.loes.every(function(l){ return vs.some(function(v){ return Math.abs(v - l) < 1e-6; }); }) };
+    },
+    answer: function(A){ return A.loes.length ? A.loes.map(String) : "∅"; }
+  }) : null;
   function neueAufgabe(){
     var st = stufe === 0 ? Math.floor(Math.random() * 7) + 1 : stufe;   // „Gemischt“ = Stufen 1–7
-    A = st === 6 ? textAufgabe() : MS_GL.neu(st); beantwortet = false; zweiterV = false;
+    A = st === 6 ? textAufgabe() : TASK ? MS_TASK.erzeuge(st === 8 ? TASK_Q.id : TASK.id, { level: st }) : MS_GL.neu(st); beantwortet = false; zweiterV = false;
     zeige();
     $("antwort").value = ""; $("antwort2").value = ""; try { (A.stufe === 6 ? $("glIn") : $("antwort")).focus({ preventScroll: true }); } catch(e){}   // Bruch-Eingabe: /bruchfeld.js (data-bruch)
   }
@@ -183,7 +205,7 @@
     if(!isFinite(v)) return;
     var ok = Math.abs(v - A.x) < 1e-6;
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; }
-    beantwortet = true; anzahl++;
+    beantwortet = true; anzahl++; if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung");
     if(ok){ punkte++; serie++; m.className = "meldung gut"; m.innerHTML = t("richtig") + " " + bdi("x = " + loesTxt(A)) + (serie >= 5 && serie % 5 === 0 ? " " + t("serie", { n: serie }) : "");
       if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); }
@@ -202,7 +224,7 @@
       ok = A.loes.length > 0 && vs.every(function(v){ return A.loes.some(function(l){ return Math.abs(v - l) < 1e-6; }); }) && A.loes.every(function(l){ return vs.some(function(v){ return Math.abs(v - l) < 1e-6; }); });
     }
     if(!ok && !zweiterV){ zweiterV = true; msNochmal($("meldung")); return; }
-    beantwortet = true; anzahl++;
+    beantwortet = true; anzahl++; if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung");
     if(ok){ punkte++; serie++; m.className = "meldung gut"; m.innerHTML = t("richtig") + " " + bdi(mengeTxt(A)) + (serie >= 5 && serie % 5 === 0 ? " " + t("serie", { n: serie }) : "");
       if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); }

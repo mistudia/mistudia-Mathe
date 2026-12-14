@@ -47,8 +47,8 @@ ${alt}
 <meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschr)}"><meta property="og:url" content="${URL0}${kanon}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/klasse/i18n.js?v=${I18N_V}"></script>
-<script src="/klasse-sprache.js?v=20261214b"></script>
-<script src="/core/ms-core.js?v=20261214i"></script>
+<script src="/klasse-sprache.js?v=20261214c"></script>
+<script src="/core/ms-core.js?v=20261214j"></script>
 <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
@@ -96,6 +96,14 @@ ${alt}
   .klLeiste select { padding: 4px 8px; border: 1px solid #b0b0b8; border-radius: 10px; background: var(--ms-surface); color: var(--ms-ink); font: inherit; font-size: 14px; }
   .klMeine { padding: 6px 12px; border-radius: var(--ms-r-pill); border: 2px solid var(--ms-blue); background: var(--ms-surface); color: var(--ms-navy-2); font-weight: 700; font-size: 14px; cursor: pointer; }
   .klMeine[aria-pressed="true"] { background: var(--ms-blue); color: #fff; }
+  .thLinks { font-size: 13px; color: var(--ms-ink-muted); margin: -2px 0 8px; }
+  .thLinks a, .thKl a, .thAlle a { color: var(--ms-navy-2); font-weight: 700; }
+  .thKlassen h2 { font: 700 18px/1.3 var(--ms-font-head); color: var(--ms-navy); margin: 18px 0 6px; }
+  .thKlassen h3 { font: 700 15px var(--ms-font-body); color: var(--ms-navy); margin: 12px 0 4px; }
+  .thKl { margin: 0; padding-inline-start: 20px; line-height: 1.7; }
+  .thKl small { color: var(--ms-navy-2); background: var(--ms-surface-soft); border-radius: var(--ms-r-pill); padding: 1px 6px; margin: 0 4px; }
+  .thAlle { columns: 2 260px; padding-inline-start: 20px; line-height: 1.8; }
+  .thAlle small { color: var(--ms-ink-muted); }
   .footer { text-align: center; color: var(--ms-ink-muted); font-size: 13px; margin-top: 14px; }
   .footer a { color: var(--ms-navy-2); }
   @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; } }
@@ -119,7 +127,7 @@ ${klasse ? '<script src="/klasse-fortschritt.js?v=20261214c"></script>\n' : ""}<
 export function klassenseiten(appsRoot, out) {
   const DIR = path.join(appsRoot, "curriculum");
   const lies = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8"));
-  const by = lies("by.json"), TX = lies("klasse-texte.json"), LB = lies("lb-i18n.json");
+  const by = lies("by.json"), TX = lies("klasse-texte.json"), LB = lies("lb-i18n.json"), TI = lies("themen-i18n.json");
   const themen = new Map(lies("themen.json").themen.map((t) => [t.id, t]));
   const APPS = new Map(apps(appsRoot).map((a) => [a.slug, a]));
   const T = (l) => TX[l] || TX.de;
@@ -127,6 +135,11 @@ export function klassenseiten(appsRoot, out) {
   const lb = (titel, l) => (l === "de" ? titel : (LB[titel] || [])[LANGS.indexOf(l) - 1] || titel);
   const saName = (sa, l) => T(l).sa[sa];
   const kl = (st, l) => f(T(l).klasse, { n: stufe(st) });
+  const thName = (id, l) => { const de = themen.get(id).t.de; return l === "de" ? de : (TI[de] || [])[LANGS.indexOf(l) - 1] || de; };
+  // Thema → Vorkommen in den Klassen (für die Themenseiten /thema/<id>/)
+  const vorkommen = new Map();
+  for (const [sa, s] of Object.entries(by.schularten)) for (const [st, v] of Object.entries(s.stufen)) for (const x of v.lernbereiche)
+    for (const id of x.themen) { if (!vorkommen.has(id)) vorkommen.set(id, []); vorkommen.get(id).push({ sa, st, lb: x.lb, titel: x.titel }); }
 
   const i18nJs = "// Automatisch erzeugt von tools/klassenseiten.mjs aus curriculum/klasse-texte.json\nwindow.MS_KL_T = " + JSON.stringify(Object.fromEntries(LANGS.map((l) => [l, TX[l]]))) + ";\n";
   I18N_V = crypto.createHash("sha1").update(i18nJs).digest("hex").slice(0, 10);
@@ -147,7 +160,9 @@ export function klassenseiten(appsRoot, out) {
         const lbs = v.lernbereiche.map((x) => {
           const k = [...new Set(x.themen.flatMap((id) => themen.get(id).kacheln))].filter((s) => APPS.has(s));
           k.forEach((s) => alle.add(s));
+          const thLinks = x.themen.map((id) => `<a href="${vor(l)}/thema/${id}/">${esc(thName(id, l))}</a>`).join(" · ");
           return `  <section class="lb"><h2><small dir="ltr">${esc(x.lb)}</small><span class="lbT">${esc(lb(x.titel, l))}</span></h2>\n` +
+            `    <p class="thLinks">${esc(t.thema_link)}: ${thLinks}</p>\n` +
             (k.length ? `    <div class="grid">${k.map((s) => kachel(s, l)).join("")}</div>\n` : `    <p class="bald">${esc(t.bald)}</p>\n`) + "  </section>";
         }).join("\n");
         if (l === "de") kachelListe[bp] = [...alle];
@@ -165,7 +180,29 @@ export function klassenseiten(appsRoot, out) {
     // Übersicht
     const ueb = `  <div class="uebersicht">\n` + Object.entries(by.schularten).map(([sa, s]) =>
       `    <h2>${esc(saName(sa, l))}</h2><nav class="wechsel" style="justify-content:flex-start">${Object.keys(s.stufen).map((st) => `<a href="${vor(l)}${basis(sa, st)}">${esc(kl(st, l))}</a>`).join("")}</nav>`).join("\n") + `\n  </div>`;
-    schreibe(l, "/klasse/", seite({ lang: l, T: t, basisPfad: "/klasse/", titel: t.ueb_titel, beschr: t.ueb_beschr, h1: t.ueb_h1, sub: t.ueb_sub, inhalt: ueb, krumen: [mathe, lp] }));
+    schreibe(l, "/klasse/", seite({ lang: l, T: t, basisPfad: "/klasse/", titel: t.ueb_titel, beschr: t.ueb_beschr, h1: t.ueb_h1, sub: t.ueb_sub,
+      inhalt: ueb + `\n  <p class="quelle"><a href="${vor(l)}/thema/">${esc(t.themen_h1)} ›</a></p>`, krumen: [mathe, lp] }));
+
+    // Themenseiten: /thema/<id>/ – Übungen des Themas und alle Klassen, in denen es vorkommt
+    const tp = [t.themen, vor(l) + "/thema/"], liste = [];
+    for (const [id, th] of themen) {
+      const vk = vorkommen.get(id) || []; if (!vk.length) continue;
+      const k = th.kacheln.filter((s) => APPS.has(s)), name = thName(id, l), bp = `/thema/${id}/`;
+      const nKl = new Set(vk.map((v) => v.sa + v.st)).size;
+      liste.push([id, name, k.length, nKl]);
+      const nachSa = {}; vk.forEach((v) => (nachSa[v.sa] = nachSa[v.sa] || []).push(v));
+      const klassen = Object.entries(nachSa).map(([sa, L]) => `    <h3>${esc(saName(sa, l))}</h3>\n    <ul class="thKl">${L.map((v) =>
+        `<li><a href="${vor(l)}${basis(sa, v.st)}">${esc(kl(v.st, l))}</a> <small dir="ltr">${esc(v.lb)}</small> ${esc(lb(v.titel, l))}</li>`).join("")}</ul>`).join("\n");
+      const inhalt = `  <section class="lb"><h2><span class="lbT">${esc(t.thema_uebungen)}</span></h2>\n` +
+        (k.length ? `    <div class="grid">${k.map((s) => kachel(s, l)).join("")}</div>\n` : `    <p class="bald">${esc(t.bald)}</p>\n`) + "  </section>\n" +
+        `  <section class="thKlassen"><h2>${esc(t.thema_klassen)}</h2>\n${klassen}\n  </section>`;
+      schreibe(l, bp, seite({ lang: l, T: t, basisPfad: bp, klasse: true, body: ` data-thema="${id}"`,
+        titel: f(t.thema_titel, { t: name }), beschr: f(t.thema_beschr, { t: name, n: k.length }),
+        h1: name, sub: f(t.thema_sub, { n: k.length, k: nKl }), inhalt, krumen: [mathe, tp, [name, vor(l) + bp]] }));
+    }
+    const themenListe = `  <ul class="thAlle">${liste.map(([id, name, n]) => `<li><a href="${vor(l)}/thema/${id}/">${esc(name)}</a> <small>(${n})</small></li>`).join("")}</ul>`;
+    schreibe(l, "/thema/", seite({ lang: l, T: t, basisPfad: "/thema/", titel: t.themen_titel, beschr: t.themen_beschr, h1: t.themen_h1, sub: t.themen_sub,
+      inhalt: themenListe + `\n  <p class="quelle"><a href="${vor(l)}/klasse/">${esc(t.ueb_h1)} ›</a></p>`, krumen: [mathe, tp] }));
   }
   fs.writeFileSync(path.join(out, "klasse", "i18n.js"), i18nJs);
   fs.writeFileSync(path.join(out, "klasse", "kacheln.json"), JSON.stringify(kachelListe));
@@ -173,7 +210,7 @@ export function klassenseiten(appsRoot, out) {
   const sm = path.join(out, "sitemap.xml");
   if (fs.existsSync(sm)) {
     const heute = new Date().toISOString().slice(0, 10);
-    const basisVon = (u) => u.replace(/^\/[a-z]{2}(?=\/klasse\/)/, "");
+    const basisVon = (u) => u.replace(/^\/[a-z]{2}(?=\/(klasse|thema)\/)/, "");
     const x = urls.map((u) => `  <url><loc>${URL0}${u}</loc><lastmod>${heute}</lastmod>` +
       LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${URL0}${vor(l)}${basisVon(u)}"/>`).join("") + `</url>\n`).join("");
     let alt = fs.readFileSync(sm, "utf8");

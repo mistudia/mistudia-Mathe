@@ -85,14 +85,29 @@
 
   // ---------- Üben ----------
   var A = null, richtig = 0, anzahl = 0, fertig = false, BUCH = ["A", "B", "C"];
-  function neueAufgabe(){
-    fertig = false;
-    var V = erzeuge(wahl(opsFuer(S.stufe)), S.stufe);
-    A = { V: V, typ: Math.random() < 0.35 ? "passt" : "rechnen" };
+  function erzeugeA(st){
+    var V = erzeuge(wahl(opsFuer(st)), st);
+    var A = { V: V, typ: Math.random() < 0.35 ? "passt" : "rechnen" };
     if(A.typ === "passt"){ A.opts = mischen([V.ok].concat(V.falsch)); A.l = A.opts.indexOf(V.ok); }
-    zeigeAufgabe();
-    if(auto()) sprich(vorleseText(V, false), document.querySelector('[data-vl="ueb"]'));
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id, { level: S.stufe }) : erzeugeA(S.stufe); zeigeAufgabe();
+    if(auto()) sprich(vorleseText(A.V, false), document.querySelector('[data-vl="ueb"]')); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.sachaufgaben", topics: ["sachsituationen"], levels: [1, 2],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return A.typ === "passt" ? A.l : String(A.V.x); }
+  }) : null;
+  function checkA(A, ans){
+    if(A.typ === "passt") return { ok: ans === A.l };
+    var roh = String(ans == null ? "" : ans).replace(/[^\d]/g, "");
+    if(!roh) return { ok: false, ungueltig: "leer" };
+    return { ok: Number(roh) === A.V.x };
+  }
+
   function zeigeAufgabe(){
     if(!A) return;
     var V = A.V;
@@ -110,15 +125,14 @@
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
   var serie = 0;
-  function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
     serie = ok ? serie + 1 : 0;
     if(ok && serie % 5 === 0 && window.vbJubel) window.vbJubel();          // Konfetti-Elefant nach 5 richtigen in Folge
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: A.typ === "passt" ? BUCH[A.l] + ": " + A.V.ok : A.V.x }); zeigeAufgabe(); }
   function pruefe(){
     if(fertig || !A || A.typ === "passt") return;
-    var roh = $("eingabe").value.replace(/[^\d]/g, "");
-    if(!roh){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    ende(Number(roh) === A.V.x);
+    var r = checkA(A, $("eingabe").value); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok);
   }
 
   // ---------- Sprache, Reiter ----------
@@ -155,7 +169,7 @@
   $("stufe").addEventListener("change", function(){ S.stufe = +this.value; neueAufgabe(); });
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", pruefe);
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });
   window.MS_LANG = { apply: function(l){ if(SA[l]){ lang = l; alles(); } } };

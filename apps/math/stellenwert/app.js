@@ -68,18 +68,34 @@
 
   // ---------- Üben ----------
   var A = null, richtig = 0, anzahl = 0, fertig = false;
-  function neueAufgabe(){
-    fertig = false; var typ = wahl(["stelle", "runden", "roemD", "roemR", "binD", "binB"]);
-    A = { typ: typ };
+  function erzeugeA(){
+    var typ = wahl(["stelle", "runden", "roemD", "roemR", "binD", "binB"]);
+    var A = { typ: typ };
     if(typ === "stelle"){ var n = zuf(1000000, 999999999), s = String(n), i = zuf(0, s.length - 2); while(s[i] === "0") i = zuf(0, s.length - 2);
       A.z = n; A.d = s[i]; A.l = +s[i] * Math.pow(10, s.length - 1 - i);
       // Ziffer nur einmal in der Zahl, sonst wäre die Frage mehrdeutig
-      if(s.split(s[i]).length > 2) return neueAufgabe(); }
+      if(s.split(s[i]).length > 2) return erzeugeA(); }
     else if(typ === "runden"){ A.rs = zuf(0, 5); A.z = zuf(Math.pow(10, A.rs + 2), 99999999); var st = Math.pow(10, A.rs + 1); A.l = Math.round(A.z / st) * st; }
     else if(typ === "roemD" || typ === "roemR"){ A.z = zuf(1, 3999); A.r = roemisch(A.z).r; A.l = typ === "roemD" ? A.z : A.r; }
     else { A.z = zuf(2, 255); A.b = A.z.toString(2); A.l = typ === "binD" ? A.z : A.b; }
-    zeigeAufgabe();
+    return A;
   }
+  function neueAufgabe(){ fertig = false; A = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA(); zeigeAufgabe(); }
+
+  // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({
+    id: "math.stellenwert", topics: ["zahlen-stellenwert"], levels: [1],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return String(A.l); }
+  }) : null;
+  function checkA(A, ans){
+    var roh = String(ans == null ? "" : ans).trim(); if(!roh) return { ok: false, ungueltig: "leer" };
+    if(A.typ === "roemR") return { ok: roh.toUpperCase().replace(/\s/g, "") === A.l };
+    if(A.typ === "binB") return { ok: roh.replace(/[\s₂]/g, "").replace(/^0+(?=.)/, "") === A.l };
+    return { ok: ganz(roh) === A.l };
+  }
+
   function loesText(){
     if(A.typ === "stelle") return A.d + " · " + g(Math.pow(10, String(A.l).length - 1)) + " = " + g(A.l);
     if(A.typ === "runden") return g(A.z) + " ≈ " + g(A.l);
@@ -97,18 +113,13 @@
     e.disabled = $("pruefBtn").disabled = $("loesBtn").disabled = fertig;
     $("stand").textContent = t("punkte", { p: richtig, n: anzahl });
   }
-  function ende(ok){ fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.textContent = ok ? t("richtig") : t("falsch", { l: typeof A.l === "number" ? g(A.l) : A.l + (A.typ === "binB" ? "₂" : "") }); zeigeAufgabe(); }
   function pruefe(){
     if(fertig || !A) return;
-    var roh = $("eingabe").value.trim();
-    if(!roh){ $("meldung").className = "meldung"; $("meldung").textContent = t("leer"); return; }
-    var ok;
-    if(A.typ === "roemR") ok = roh.toUpperCase().replace(/\s/g, "") === A.l;
-    else if(A.typ === "binB") ok = roh.replace(/[\s₂]/g, "").replace(/^0+(?=.)/, "") === A.l;
-    else ok = ganz(roh) === A.l;
-    ende(ok);
+    var r = checkA(A, $("eingabe").value); if(r.ungueltig){ $("meldung").className = "meldung"; $("meldung").textContent = t(r.ungueltig); return; }
+    ende(r.ok);
   }
 
   // ---------- Sprache, Reiter, Eingaben ----------
@@ -141,7 +152,7 @@
   $("binIn").addEventListener("input", function(){ var s = this.value.replace(/\s/g, ""), ok = /^[01]{1,10}$/.test(s); hinweis("binIn", ok); if(ok){ S.bin = parseInt(s, 2); $("binDez").value = S.bin; systeme(); } });
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("pruefBtn").addEventListener("click", pruefe);
-  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false); });
+  $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });
   window.MS_LANG = { apply: function(l){ if(SW[l]){ lang = l; alles(); } } };

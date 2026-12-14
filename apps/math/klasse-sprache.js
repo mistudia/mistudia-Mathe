@@ -28,7 +28,9 @@
 
   function t(k, v){ var s = (T[seite] || T.de || {})[k]; if(s == null) s = (T.de || {})[k]; if(s == null) return k; if(v && typeof s === "string") for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   window.MS_KL = { t: t, lang: function(){ return seite; } };
-  window.MS_LANG = { apply: function(l){ if(l !== seite && LANGS.indexOf(l) >= 0){ schreib("msMathLang", l); geh(l); } } };
+  // home-button.js ruft apply beim Laden mit der Browsersprache auf – das darf NICHT umleiten (sonst landen
+  // Suchmaschinen mit englischem Browser auf /en/…). Gewechselt wird nur, wenn diese Sprache ausdrücklich gemerkt ist.
+  window.MS_LANG = { apply: function(l){ if(l !== seite && LANGS.indexOf(l) >= 0 && lies("msMathLang") === l) geh(l); } };
 
   function kopfleiste(){
     var bar = document.createElement("div"); bar.className = "klLeiste";

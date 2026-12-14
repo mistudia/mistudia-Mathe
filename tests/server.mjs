@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HIER, process.env.SITE_ROOT || "../apps/math");
 // Ohne SITE_ROOT (Quellordner): /ui/… und /core/… kommen aus packages/, wie es der Build nach dist/ legt
-const PAKETE = process.env.SITE_ROOT ? {} : { ui: path.resolve(HIER, "../packages/ui"), core: path.resolve(HIER, "../packages/core") };
+const PAKETE = process.env.SITE_ROOT ? {} : { ui: path.resolve(HIER, "../packages/ui"), core: path.resolve(HIER, "../packages/core"), learning: path.resolve(HIER, "../packages/learning") };
 const PORT = Number(process.env.PORT || 8790);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".json": "application/json", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml",
@@ -17,7 +17,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const paket = (p.match(/^\/(ui|core)\//) || [])[1];
+  const paket = (p.match(/^\/(ui|core|learning)\//) || [])[1];
   const basis = (paket && PAKETE[paket]) || ROOT;
   let f = basis === ROOT ? path.join(ROOT, p) : path.join(basis, p.slice(paket.length + 1));
   if (!f.startsWith(basis)) { res.writeHead(403); return res.end(); }
