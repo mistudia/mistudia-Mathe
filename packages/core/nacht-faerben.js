@@ -75,8 +75,17 @@
       ziel.setAttribute("data-ms-papier", "");
     });
   }
+  // Übergänge (transition) während des Färbens aus: sonst misst getComputedStyle Zwischenwerte
+  // (z. B. noch durchsichtiger Knopf, der gerade hell einblendet).
+  var stopp = document.createElement("style");
+  stopp.textContent = "html.ms-nacht-faerbt *, html.ms-nacht-faerbt *::before, html.ms-nacht-faerbt *::after { transition: none !important; }";
+  (document.head || document.documentElement).appendChild(stopp);
+  var stoppTimer = null;
+  function ohneUebergang(){ var h = document.documentElement; h.classList.add("ms-nacht-faerbt"); void h.offsetWidth;
+    clearTimeout(stoppTimer); stoppTimer = setTimeout(function(){ h.classList.remove("ms-nacht-faerbt"); }, 50); }
   function faerben(wurzel){
     if (!document.documentElement.classList.contains("ms-nacht")) return;
+    ohneUebergang();
     papier(wurzel);
     var liste = wurzel.nodeType === 1 ? [wurzel].concat([].slice.call(wurzel.querySelectorAll("*"))) : [];
     var mitText = [];
@@ -97,14 +106,22 @@
       if (el.getAttribute("style") === "") el.removeAttribute("style");
     });
   }
-  var offen = [], geplant = false;
+  var offen = [], geplant = false, neuTimer = null;
+  // Kommt später ein Stylesheet dazu (viele Seiten fügen Knopf- oder Leistenstile erst nach dem Laden ein),
+  // stimmen die gemessenen Farben nicht mehr: dann die ganze Seite kurz darauf neu einfärben.
+  function allesNeu(){ clearTimeout(neuTimer); neuTimer = setTimeout(function(){ if (!document.documentElement.classList.contains("ms-nacht")) return; mo.disconnect(); zuruecksetzen(); faerben(document.body); beobachten(); }, 60); }
+  function istStil(n){ return n.nodeType === 1 && n !== stopp && (n.tagName === "STYLE" || (n.tagName === "LINK" && /stylesheet/i.test(n.rel))); }
+  var moKopf = new MutationObserver(function(liste){ if (liste.some(function(m){ return [].some.call(m.addedNodes, istStil); })) allesNeu(); });
   var mo = new MutationObserver(function(liste){
-    liste.forEach(function(m){ if (m.type === "childList") m.addedNodes.forEach(function(n){ if (n.nodeType === 1) offen.push(n); }); else if (m.target.nodeType === 1) offen.push(m.target); });
+    liste.forEach(function(m){ if (m.type === "childList") m.addedNodes.forEach(function(n){ if (istStil(n)) allesNeu(); else if (n.nodeType === 1) offen.push(n); }); else if (m.target.nodeType === 1) offen.push(m.target); });
     if (!geplant && offen.length) { geplant = true; requestAnimationFrame(function(){ geplant = false; var o = offen; offen = []; mo.disconnect(); o.forEach(function(n){ if (n.isConnected) faerben(n); }); beobachten(); }); }
   });
   function beobachten(){ if (document.body) mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open"] }); }
-  function start(){ zuruecksetzen(); if (document.documentElement.classList.contains("ms-nacht")) { faerben(document.body); beobachten(); } else mo.disconnect(); }
+  function start(){ zuruecksetzen(); if (document.documentElement.classList.contains("ms-nacht")) { faerben(document.body); beobachten(); moKopf.observe(document.head, { childList: true }); } else { mo.disconnect(); moKopf.disconnect(); } }
   window.MS_NACHT_FAERBEN = { faerben: faerben, zuruecksetzen: zuruecksetzen, start: start };
   document.addEventListener("ms-nacht", start);
+  // Nachgeladene Stylesheets (<link>) ändern Farben ohne DOM-Änderung: nach jedem fertigen Laden neu einfärben.
+  document.addEventListener("load", function(e){ if (istStil(e.target)) allesNeu(); }, true);
+  window.addEventListener("load", allesNeu);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

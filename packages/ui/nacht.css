@@ -57,3 +57,7 @@ html.ms-nacht .ms-nacht-btn { background: var(--ms-surface); color: #FCD34D; bor
 .ms-nacht-btn.ms-nacht-btn--start { left: auto; right: 10px; }
 [dir="rtl"] .ms-nacht-btn.ms-nacht-btn--start { right: auto; left: 10px; }
 @media print { .ms-nacht-btn { display: none !important; } }
+
+/* Zeichenflächen als weißes Papier (data-ms-papier, gesetzt von /core/nacht-faerben.js): dort gilt wieder die
+   dunkle Tag-Schrift der Seite, sonst würde helle Nacht-Schrift vom body auf weißem Grund geerbt. */
+html.ms-nacht body [data-ms-papier] { color: var(--text, #1a2233); }

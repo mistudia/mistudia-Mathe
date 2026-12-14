@@ -28,7 +28,7 @@
 <link rel="alternate" hreflang="it" href="https://math.mistudia.com/?lang=it">
 <link rel="alternate" hreflang="x-default" href="https://math.mistudia.com/">
 <script>var MS_SEO = {"de":["miStudia Mathe","Üben mit Spaß – such dir eine App aus! Kostenlos üben mit miStudia, in 10 Sprachen."],"en":["miStudia Math","Practise with fun – pick an app! Free practice with miStudia, in 10 languages."],"es":["miStudia Matemáticas","Practica con diversión – ¡elige una app! Practica gratis con miStudia, en 10 idiomas."],"zh":["miStudia 数学","快乐练习——选一个应用吧！ 用 miStudia 免费练习，支持 10 种语言。"],"fr":["miStudia Maths","S’entraîner en s’amusant – choisis une appli ! S’entraîner gratuitement avec miStudia, en 10 langues."],"ru":["miStudia Математика","Учись с удовольствием – выбери приложение! Бесплатные упражнения с miStudia на 10 языках."],"ar":["miStudia الرياضيات","تعلّم بمتعة – اختر تطبيقًا! تدرّب مجانًا مع miStudia بعشر لغات."],"ja":["miStudia 算数・数学","楽しく練習――アプリを選んでね！ miStudia で無料練習（10か国語）。"],"pt":["miStudia Matemática","Pratique se divertindo – escolha um app! Pratique grátis com o miStudia, em 10 idiomas."],"it":["miStudia Matematica","Allenarsi divertendosi – scegli un’app! Esercizi gratis con miStudia, in 10 lingue."]};</script>
-<script src="/core/ms-core.js?v=20261214c"></script>
+<script src="/core/ms-core.js?v=20261214d"></script>
 <script src="/sprache-url.js"></script>
 <!-- /SEO -->
 <meta property="og:type" content="website">
@@ -44,7 +44,7 @@
 <meta name="theme-color" content="#FFC629">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
 <link rel="stylesheet" href="/ui/basis.css?v=20261214b">
-<link rel="stylesheet" href="/ui/nacht.css?v=20261214b">
+<link rel="stylesheet" href="/ui/nacht.css?v=20261214c">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=20261208">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
@@ -116,6 +116,9 @@
   .vb-promo b { display: block; color: var(--ms-navy); font: 700 16px/1.25 var(--ms-font-head); }
   .vb-promo small { display: block; color: var(--ms-ink-muted); font-size: 13px; }
   main h2 { font-family: var(--ms-font-head); font-weight: 700; color: var(--ms-navy); }
+  .lp-link { text-align: center; margin: 4px 0 14px; }
+  .lp-link a { display: inline-block; padding: 8px 16px; border-radius: var(--ms-r-pill); background: var(--ms-surface-soft); color: var(--ms-navy-2); font-weight: 700; text-decoration: none; border: 1px solid var(--ms-line); }
+  .lp-link a:hover { border-color: var(--ms-blue-logo); }
   footer { text-align: center; font-size: 13px; color: var(--muted); padding: 22px 0 8px; }
   footer a { color: var(--ms-navy-2); }  /* 14.12.2026: --ms-blue hatte auf --ms-bg nur 4,28 : 1 */
 </style>
@@ -144,6 +147,7 @@
   <nav class="grid" id="treffer" hidden></nav>
   <div id="fsKnopf"></div>
   <div id="stufen"></div>
+  <p class="lp-link"><a id="lpLink" href="/klasse/"></a></p>
   <div id="konto"></div>
   <!-- Businessplan: Verknüpfung zu VocabBoss (Sprachen) -->
   <a id="vbPromo" class="vb-promo" href="https://vocabboss.com/" target="_blank" rel="noopener"><span class="vb-promo-ico" aria-hidden="true">🐘</span><span><b id="vbPromoT">Vokabeln lernen?</b><small id="vbPromoS">VocabBoss: Schulbuch-Vokabeln abfotografieren und gegen die Klasse spielen</small></span></a>
@@ -161,19 +165,19 @@
 <script src="/vorschlag.js?v=20261209h" defer></script>
 <script>
 var APPS = [
-  { slug: "einmaleins", badge: "7×8", color: "#ff8a00",
+  { slug: "einmaleins", badge: "7×8", color: "#b26100",
     name: { de: "Einmaleins-Diplom", en: "Times Table Diploma", es: "Diploma de tablas", zh: "乘法表证书", fr: "Diplôme des tables", ru: "Диплом по таблице умножения", ar: "شهادة جدول الضرب", ja: "九九の賞状", pt: "Diploma da tabuada", it: "Diploma delle tabelline" },
     desc: { de: "Alle Reihen von 2 bis 10 – schaffst du das Diplom?", en: "All tables from 2 to 10 – can you earn the diploma?", es: "Todas las tablas del 2 al 10 – ¿consigues el diploma?", zh: "2到10的全部乘法表——你能拿到证书吗？", fr: "Toutes les tables de 2 à 10 – obtiendras-tu le diplôme ?", ru: "Все ряды от 2 до 10 – получишь диплом?", ar: "كل الجداول من 2 إلى 10 – هل تحصل على الشهادة؟", ja: "2の段から10の段まで――賞状をもらえるかな？", pt: "Todas as tabuadas de 2 a 10 – você consegue o diploma?", it: "Tutte le tabelline dal 2 al 10 – riesci a prendere il diploma?" },
     grade: { de: "Klasse 2–4", en: "Grade 2–4", es: "Curso 2–4", zh: "2–4年级", fr: "CE1–CM1", ru: "2–4 класс", ar: "الصف 2–4", ja: "2〜4年生", pt: "2º–4º ano", it: "Classi 2–4" } },
-  { slug: "grosses-einmaleins", badge: "13×17", color: "#ea580c",
+  { slug: "grosses-einmaleins", badge: "13×17", color: "#cd4d0b",
     name: { de: "Großes Einmaleins", en: "Big Times Tables", es: "Tablas grandes", zh: "大乘法表", fr: "Grandes tables de multiplication", ru: "Большая таблица умножения", ar: "جدول الضرب الكبير", ja: "大きなかけ算", pt: "Tabuada grande", it: "Tabelline grandi" },
     desc: { de: "11 bis 20: Tabelle mit Rechenwegen, Tricks und Üben", en: "11 to 20: table with worked steps, tricks and practice", es: "Del 11 al 20: tabla con cálculos, trucos y práctica", zh: "11 到 20：带算法的表格、技巧和练习", fr: "De 11 à 20 : tableau avec calculs, astuces et exercices", ru: "От 11 до 20: таблица с решениями, приёмы и тренировка", ar: "من 11 إلى 20: جدول بطرق الحساب وحيل وتمارين", ja: "11〜20：計算のしかた付きの表、コツ、練習", pt: "De 11 a 20: tabela com cálculos, truques e prática", it: "Dall’11 al 20: tabella con procedimenti, trucchi ed esercizi" },
     grade: { de: "Klasse 4–6", en: "Grade 4–6", es: "Curso 4–6", zh: "4–6年级", fr: "CM1–6e", ru: "4–6 класс", ar: "الصف 4–6", ja: "4〜6年生", pt: "4º–6º ano", it: "Classi 4–6" } },
-  { slug: "schriftlich", badge: "+ −", color: "#2fbf55",
+  { slug: "schriftlich", badge: "+ −", color: "#21863b",
     name: { de: "Schriftlich rechnen", en: "Written Calculation", es: "Cálculo escrito", zh: "竖式计算", fr: "Calcul posé", ru: "Письменные вычисления", ar: "الحساب الكتابي", ja: "筆算", pt: "Contas armadas", it: "Calcolo in colonna" },
     desc: { de: "Plus, minus, mal und geteilt untereinander rechnen", en: "Column addition, subtraction, multiplication, division", es: "Sumar, restar, multiplicar y dividir en columna", zh: "列竖式做加减乘除", fr: "Additions, soustractions, multiplications, divisions posées", ru: "Сложение, вычитание, умножение и деление столбиком", ar: "الجمع والطرح والضرب والقسمة عموديًا", ja: "たし算・ひき算・かけ算・わり算を筆算で", pt: "Somar, subtrair, multiplicar e dividir armando a conta", it: "Addizione, sottrazione, moltiplicazione e divisione in colonna" },
     grade: { de: "Klasse 3–5", en: "Grade 3–5", es: "Curso 3–5", zh: "3–5年级", fr: "CE2–6e", ru: "3–5 класс", ar: "الصف 3–5", ja: "3〜5年生", pt: "3º–5º ano", it: "Classi 3–5" } },
-  { slug: "groessen", badge: "cm", color: "#14b8b0",
+  { slug: "groessen", badge: "cm", color: "#0e817b",
     name: { de: "Größen umwandeln", en: "Unit Converter", es: "Convertir unidades", zh: "单位换算", fr: "Conversions d’unités", ru: "Перевод величин", ar: "تحويل الوحدات", ja: "単位の換算", pt: "Converter unidades", it: "Conversione di grandezze" },
     desc: { de: "Länge, Fläche, Volumen, Gewicht und Zeit", en: "Length, area, volume, weight and time", es: "Longitud, área, volumen, peso y tiempo", zh: "长度、面积、体积、重量和时间", fr: "Longueurs, aires, volumes, masses et durées", ru: "Длина, площадь, объём, масса и время", ar: "الطول والمساحة والحجم والوزن والوقت", ja: "長さ・面積・体積・重さ・時間", pt: "Comprimento, área, volume, massa e tempo", it: "Lunghezza, area, volume, peso e tempo" },
     grade: { de: "Klasse 3–7", en: "Grade 3–7", es: "Curso 3–7", zh: "3–7年级", fr: "CE2–5e", ru: "3–7 класс", ar: "الصف 3–7", ja: "3〜7年生", pt: "3º–7º ano", it: "Classi 3–7" } },
@@ -185,11 +189,11 @@ var APPS = [
     name: { de: "Rechengesetze & Reihenfolge", en: "Laws & Order of Operations", es: "Propiedades y jerarquía", zh: "运算律与运算顺序", fr: "Propriétés et priorités", ru: "Законы и порядок действий", ar: "قوانين الحساب وترتيب العمليات", ja: "計算のきまりと順序", pt: "Propriedades e ordem das operações", it: "Proprietà delle operazioni e ordine" },
     desc: { de: "Klammer, Potenz, Punkt vor Strich – Schritt für Schritt, Kommutativ-, Assoziativ- und Distributivgesetz", en: "Brackets, powers, × before + – step by step; commutative, associative and distributive laws", es: "Paréntesis, potencias, · antes que + – paso a paso; propiedades conmutativa, asociativa y distributiva", zh: "括号、乘方、先乘除后加减——一步一步；交换律、结合律、分配律", fr: "Parenthèses, puissances, · avant + – étape par étape ; commutativité, associativité, distributivité", ru: "Скобки, степени, · раньше + – по шагам; переместительный, сочетательный и распределительный законы", ar: "الأقواس والقوى والضرب قبل الجمع – خطوة بخطوة؛ خواص الإبدال والتجميع والتوزيع", ja: "かっこ・累乗・かけ算が先——一歩ずつ；交換・結合・分配法則", pt: "Parênteses, potências, · antes de + – passo a passo; propriedades comutativa, associativa e distributiva", it: "Parentesi, potenze, prima moltiplicazioni e divisioni – passo per passo, proprietà commutativa, associativa e distributiva" },
     grade: { de: "Klasse 5–7", en: "Grade 5–7", es: "Curso 5–7", zh: "5–7年级", fr: "CM2–5e", ru: "5–7 класс", ar: "الصف 5–7", ja: "小5〜中1", pt: "5º–7º ano", it: "Classi 5–7" } },
-  { slug: "potenzen", badge: "aⁿ √", color: "#ea580c",
+  { slug: "potenzen", badge: "aⁿ √", color: "#cd4d0b",
     name: { de: "Potenzen & Wurzeln", en: "Powers & Roots", es: "Potencias y raíces", zh: "乘方与开方", fr: "Puissances et racines", ru: "Степени и корни", ar: "القوى والجذور", ja: "累乗と平方根", pt: "Potências e raízes", it: "Potenze e radici" },
     desc: { de: "Hochzahlen, Potenzleiter, Zehnerpotenzen, Potenzgesetze, Quadrat- und Kubikwurzeln", en: "Exponents, power ladder, powers of ten, laws of exponents, square and cube roots", es: "Exponentes, escalera de potencias, potencias de diez, propiedades, raíces cuadradas y cúbicas", zh: "指数、乘方阶梯、10 的幂、幂的运算法则、平方根与立方根", fr: "Exposants, échelle des puissances, puissances de dix, règles de calcul, racines carrées et cubiques", ru: "Показатели, лестница степеней, степени десяти, свойства степеней, квадратные и кубические корни", ar: "الأسس وسلّم القوى وقوى العشرة وقوانين القوى والجذور التربيعية والتكعيبية", ja: "指数・累乗のはしご・10 の累乗・指数法則・平方根と立方根", pt: "Expoentes, escada das potências, potências de dez, regras, raízes quadradas e cúbicas", it: "Esponenti, scala delle potenze, potenze di dieci, proprietà delle potenze, radici quadrate e cubiche" },
     grade: { de: "Klasse 5–10", en: "Grade 5–10", es: "Curso 5–10", zh: "5–10年级", fr: "CM2–2de", ru: "5–10 класс", ar: "الصف 5–10", ja: "小5〜高1", pt: "5º–10º ano", it: "Classi 5–10" } },
-  { slug: "symmetrie", badge: "▷|◁", color: "#ca8a04",
+  { slug: "symmetrie", badge: "▷|◁", color: "#9d6b03",
     name: { de: "Symmetrie", en: "Symmetry", es: "Simetría", zh: "对称", fr: "Symétrie", ru: "Симметрия", ar: "التماثل", ja: "対称", pt: "Simetria", it: "Simmetria" },
     desc: { de: "Spiegeln, Figuren, Drehungen, Koordinaten und Graphen", en: "Mirroring, shapes, rotations, coordinates and graphs", es: "Reflejar, figuras, giros, coordenadas y gráficas", zh: "镜像、图形、旋转、坐标和函数图像", fr: "Symétriser, figures, rotations, coordonnées et courbes", ru: "Отражение, фигуры, повороты, координаты и графики", ar: "الانعكاس والأشكال والدوران والإحداثيات والمنحنيات", ja: "うつす・図形・回転・座標・グラフ", pt: "Refletir, figuras, rotações, coordenadas e gráficos", it: "Riflessioni, figure, rotazioni, coordinate e grafici" },
     grade: { de: "Klasse 5–10", en: "Grade 5–10", es: "Curso 5–10", zh: "5–10年级", fr: "CM2–2de", ru: "5–10 класс", ar: "الصف 5–10", ja: "小5〜高1", pt: "5º–10º ano", it: "Classi 5–10" } },
@@ -201,15 +205,15 @@ var APPS = [
     name: { de: "Umfang & Flächen", en: "Perimeter & Area", es: "Perímetro y área", zh: "周长与面积", fr: "Périmètre et aire", ru: "Периметр и площадь", ar: "المحيط والمساحة", ja: "まわりの長さと面積", pt: "Perímetro e área", it: "Perimetro e aree" },
     desc: { de: "Vierecke, Dreiecke und Kreis – mit „Warum?“-Animation", en: "Quadrilaterals, triangles and circles – with “why?” animations", es: "Cuadriláteros, triángulos y círculo, con animación «¿por qué?»", zh: "四边形、三角形和圆——附“为什么”动画", fr: "Quadrilatères, triangles et disque – avec animation « pourquoi ? »", ru: "Четырёхугольники, треугольники и круг – с анимацией «почему?»", ar: "الرباعيات والمثلثات والدائرة – مع رسوم «لماذا؟»", ja: "四角形・三角形・円――「なぜ？」アニメつき", pt: "Quadriláteros, triângulos e círculo – com animação «porquê?»", it: "Quadrilateri, triangoli e cerchio – con animazione «Perché?»" },
     grade: { de: "Klasse 5–9", en: "Grade 5–9", es: "Curso 5–9", zh: "5–9年级", fr: "CM2–3e", ru: "5–9 класс", ar: "الصف 5–9", ja: "小5〜中3", pt: "5º–9º ano", it: "Classi 5–9" } },
-  { slug: "brueche", badge: "¾", color: "#ff4f9a",
+  { slug: "brueche", badge: "¾", color: "#e80063",
     name: { de: "Bruchrechnen", en: "Fractions", es: "Fracciones", zh: "分数计算", fr: "Fractions", ru: "Дроби", ar: "الكسور", ja: "分数の計算", pt: "Frações", it: "Frazioni" },
     desc: { de: "Kürzen, addieren, multiplizieren und mehr", en: "Simplify, add, multiply and more", es: "Simplificar, sumar, multiplicar y más", zh: "约分、加法、乘法等", fr: "Simplifier, additionner, multiplier et plus", ru: "Сокращение, сложение, умножение и многое другое", ar: "الاختصار والجمع والضرب والمزيد", ja: "約分・たし算・かけ算など", pt: "Simplificar, somar, multiplicar e mais", it: "Semplificare, sommare, moltiplicare e altro" },
     grade: { de: "Klasse 5–7", en: "Grade 5–7", es: "Curso 5–7", zh: "5–7年级", fr: "6e–4e", ru: "5–7 класс", ar: "الصف 5–7", ja: "5〜7年生", pt: "5º–7º ano", it: "Classi 5–7" } },
-  { slug: "negativ", badge: "−3", color: "#0284c7",
+  { slug: "negativ", badge: "−3", color: "#027ab8",
     name: { de: "Negative Zahlen", en: "Negative Numbers", es: "Números negativos", zh: "负数", fr: "Nombres négatifs", ru: "Отрицательные числа", ar: "الأعداد السالبة", ja: "負の数", pt: "Números negativos", it: "Numeri negativi" },
     desc: { de: "Zahlenstrahl, Thermometer und Rechnen mit Minus", en: "Number line, thermometer and calculating with minus", es: "Recta numérica, termómetro y cálculo con el menos", zh: "数轴、温度计和负数运算", fr: "Droite graduée, thermomètre et calculs avec le moins", ru: "Числовая прямая, термометр и счёт с минусом", ar: "خط الأعداد ومقياس الحرارة والحساب بالسالب", ja: "数直線・温度計と負の数の計算", pt: "Reta numérica, termómetro e cálculos com o menos", it: "Retta dei numeri, termometro e calcoli con il meno" },
     grade: { de: "Klasse 6–7", en: "Grade 6–7", es: "Curso 6–7", zh: "6–7年级", fr: "6e–5e", ru: "6–7 класс", ar: "الصف 6–7", ja: "小6〜中1", pt: "6º–7º ano", it: "Classi 6–7" } },
-  { slug: "dreisatz", badge: "a : b", color: "#0d9488",
+  { slug: "dreisatz", badge: "a : b", color: "#0b8177",
     name: { de: "Dreisatz & Zuordnungen", en: "Rule of Three & Proportions", es: "Regla de tres y proporcionalidad", zh: "比例与反比例", fr: "Règle de trois et proportionnalité", ru: "Пропорции и тройное правило", ar: "القاعدة الثلاثية والتناسب", ja: "比例・反比例", pt: "Regra de três e proporcionalidade", it: "Proporzioni e corrispondenze" },
     desc: { de: "Proportional und antiproportional – mit Tabelle und Graph", en: "Proportional and inversely proportional – with table and graph", es: "Directa e inversamente proporcional, con tabla y gráfica", zh: "正比例和反比例——配表格和图像", fr: "Proportionnel et inversement proportionnel – avec tableau et graphique", ru: "Прямая и обратная пропорциональность – с таблицей и графиком", ar: "التناسب الطردي والعكسي – مع جدول وتمثيل بياني", ja: "比例と反比例を表とグラフで", pt: "Direta e inversamente proporcional – com tabela e gráfico", it: "Proporzionalità diretta e inversa – con tabella e grafico" },
     grade: { de: "Klasse 6–7", en: "Grade 6–7", es: "Curso 6–7", zh: "6–7年级", fr: "6e–5e", ru: "6–7 класс", ar: "الصف 6–7", ja: "小6〜中1", pt: "6º–7º ano", it: "Classi 6–7" } },
@@ -217,15 +221,15 @@ var APPS = [
     name: { de: "Daten & Diagramme", en: "Data & Charts", es: "Datos y gráficos", zh: "数据与统计图", fr: "Données et diagrammes", ru: "Данные и диаграммы", ar: "البيانات والمخططات", ja: "データとグラフ", pt: "Dados e gráficos", it: "Dati e grafici" },
     desc: { de: "Säulen-, Kreis- und Streifendiagramme, Mittelwert, Median, Spannweite", en: "Column, pie and strip charts, mean, median, range", es: "Gráficos de columnas, circulares y de franja, media, mediana, rango", zh: "条形图、扇形图、百分比条形图，平均数、中位数、极差", fr: "Diagrammes en bâtons, circulaires et en bande, moyenne, médiane, étendue", ru: "Столбчатые, круговые и полосовые диаграммы, среднее, медиана, размах", ar: "مخططات الأعمدة والدائرية والشريطية، المتوسط والوسيط والمدى", ja: "棒グラフ・円グラフ・帯グラフ、平均値・中央値・範囲", pt: "Gráficos de colunas, setores e faixa, média, mediana, amplitude", it: "Grafici a colonne, a torta e a striscia, media, mediana, campo di variazione" },
     grade: { de: "Klasse 4–8", en: "Grade 4–8", es: "Curso 4–8", zh: "4–8年级", fr: "CM1–4e", ru: "4–8 класс", ar: "الصف 4–8", ja: "4〜8年生", pt: "4º–8º ano", it: "Classi 4–8" } },
-  { slug: "prozent", badge: "%", color: "#a855f7",
+  { slug: "prozent", badge: "%", color: "#9e42f6",
     name: { de: "Prozente & Dezimalzahlen", en: "Percent & Decimals", es: "Porcentajes y decimales", zh: "百分数与小数", fr: "Pourcentages et décimaux", ru: "Проценты и десятичные дроби", ar: "النسب المئوية والكسور العشرية", ja: "百分率と小数", pt: "Porcentagem e decimais", it: "Percentuali e numeri decimali" },
     desc: { de: "Dezimalzahl, Prozent und Bruch umwandeln", en: "Convert decimals, percentages and fractions", es: "Convertir decimales, porcentajes y fracciones", zh: "小数、百分数和分数互相转换", fr: "Convertir décimaux, pourcentages et fractions", ru: "Переводить десятичные дроби, проценты и обыкновенные дроби", ar: "التحويل بين الكسور العشرية والنسب المئوية والكسور", ja: "小数・百分率・分数を変換", pt: "Converter decimais, porcentagens e frações", it: "Convertire numero decimale, percentuale e frazione" },
     grade: { de: "Klasse 6–7", en: "Grade 6–7", es: "Curso 6–7", zh: "6–7年级", fr: "5e–4e", ru: "6–7 класс", ar: "الصف 6–7", ja: "6〜7年生", pt: "6º–7º ano", it: "Classi 6–7" } },
-  { slug: "zinsen", badge: "+3 %", color: "#059669",
+  { slug: "zinsen", badge: "+3 %", color: "#05875f",
     name: { de: "Prozent- & Zinsrechnung", en: "Percentages & Interest", es: "Porcentajes e intereses", zh: "百分数与利息", fr: "Pourcentages et intérêts", ru: "Проценты и вклады", ar: "النسب المئوية والفوائد", ja: "百分率と利息", pt: "Percentagens e juros", it: "Percentuali e interessi" },
     desc: { de: "Grundwert, Prozentwert, Rabatt, Zinsen und Zinseszins", en: "Whole, part, discounts, interest and compound interest", es: "Total, parte, descuentos, interés e interés compuesto", zh: "单位“1”、部分量、折扣、利息和复利", fr: "Total, part, remises, intérêts et intérêts composés", ru: "Целое, часть, скидки, простые и сложные проценты", ar: "الكل والجزء والخصومات والفائدة البسيطة والمركبة", ja: "もとにする量・比べる量・割引・利息・複利", pt: "Total, parte, descontos, juros e juros compostos", it: "Valore base, percentuale, sconto, interessi e interesse composto" },
     grade: { de: "Klasse 7–9", en: "Grade 7–9", es: "Curso 7–9", zh: "7–9年级", fr: "5e–3e", ru: "7–9 класс", ar: "الصف 7–9", ja: "中1〜中3", pt: "7º–9º ano", it: "Classi 7–9" } },
-  { slug: "waage", badge: "⚖", color: "#5b7cfa",
+  { slug: "waage", badge: "⚖", color: "#4268f9",
     name: { de: "Mathe-Waage", en: "Equation Balance", es: "Balanza de ecuaciones", zh: "方程天平", fr: "Balance des équations", ru: "Весы уравнений", ar: "ميزان المعادلات", ja: "方程式てんびん", pt: "Balança de equações", it: "Bilancia matematica" },
     desc: { de: "Gleichungen lösen mit der Waage", en: "Solve equations with a balance", es: "Resolver ecuaciones con una balanza", zh: "用天平解方程", fr: "Résoudre des équations avec une balance", ru: "Решать уравнения с помощью весов", ar: "حل المعادلات بالميزان", ja: "てんびんで方程式を解こう", pt: "Resolver equações com uma balança", it: "Risolvere equazioni con la bilancia" },
     grade: { de: "Klasse 7–8", en: "Grade 7–8", es: "Curso 7–8", zh: "7–8年级", fr: "4e–3e", ru: "7–8 класс", ar: "الصف 7–8", ja: "中1〜中2", pt: "7º–8º ano", it: "Classi 7–8" } },
@@ -237,7 +241,7 @@ var APPS = [
     name: { de: "Terme vereinfachen", en: "Simplifying Expressions", es: "Simplificar expresiones", zh: "化简式子", fr: "Réduire des expressions", ru: "Упрощение выражений", ar: "تبسيط العبارات الجبرية", ja: "式の計算", pt: "Simplificar expressões", it: "Semplificare espressioni" },
     desc: { de: "Zusammenfassen, Klammern auflösen, ausmultiplizieren, ausklammern", en: "Combine like terms, remove brackets, expand, factorise", es: "Reducir, quitar paréntesis, multiplicar, sacar factor común", zh: "合并同类项、去括号、展开、提公因式", fr: "Regrouper, supprimer les parenthèses, développer, factoriser", ru: "Подобные слагаемые, скобки, раскрытие, вынесение множителя", ar: "جمع الحدود المتشابهة وفك الأقواس وإخراج العامل المشترك", ja: "同類項・かっこ・展開・共通因数", pt: "Reduzir, tirar parênteses, desenvolver, pôr em evidência", it: "Raggruppare, togliere le parentesi, moltiplicare, raccogliere" },
     grade: { de: "Klasse 7–8", en: "Grade 7–8", es: "Curso 7–8", zh: "7–8年级", fr: "5e–4e", ru: "7–8 класс", ar: "الصف 7–8", ja: "中1〜中2", pt: "7º–8º ano", it: "Classi 7–8" } },
-  { slug: "linear", badge: "mx+t", color: "#0891b2",
+  { slug: "linear", badge: "mx+t", color: "#07819e",
     name: { de: "Lineare Funktionen", en: "Linear Functions", es: "Funciones lineales", zh: "一次函数", fr: "Fonctions affines", ru: "Линейные функции", ar: "الدوال الخطية", ja: "1次関数", pt: "Funções afins", it: "Funzioni lineari" },
     desc: { de: "Steigung, Achsenabschnitt, Gerade durch zwei Punkte", en: "Slope, intercept, line through two points", es: "Pendiente, ordenada, recta por dos puntos", zh: "斜率、截距、过两点的直线", fr: "Pente, ordonnée à l’origine, droite par deux points", ru: "Наклон, сдвиг, прямая через две точки", ar: "الميل والمقطع ومستقيم يمر بنقطتين", ja: "傾き・切片・2点を通る直線", pt: "Inclinação, coeficiente linear, reta por dois pontos", it: "Pendenza, intercetta, retta per due punti" },
     grade: { de: "Klasse 7–9", en: "Grade 7–9", es: "Curso 7–9", zh: "7–9年级", fr: "4e–2nde", ru: "7–9 класс", ar: "الصف 7–9", ja: "中1〜中3", pt: "7º–9º ano", it: "Classi 7–9" } },
@@ -245,11 +249,11 @@ var APPS = [
     name: { de: "Binomische Formeln", en: "Binomial Formulas", es: "Fórmulas binómicas", zh: "二项式公式", fr: "Identités remarquables", ru: "Формулы сокращённого умножения", ar: "المتطابقات الشهيرة", ja: "乗法公式", pt: "Produtos notáveis", it: "Prodotti notevoli" },
     desc: { de: "Klammern ausmultiplizieren Schritt für Schritt", en: "Expand brackets step by step", es: "Multiplicar paréntesis paso a paso", zh: "一步步展开括号", fr: "Développer pas à pas", ru: "Раскрывать скобки шаг за шагом", ar: "فك الأقواس خطوة بخطوة", ja: "かっこの展開をステップごとに", pt: "Expandir parênteses passo a passo", it: "Moltiplicare le parentesi passo per passo" },
     grade: { de: "Klasse 8–9", en: "Grade 8–9", es: "Curso 8–9", zh: "8–9年级", fr: "3e–2nde", ru: "8–9 класс", ar: "الصف 8–9", ja: "中2〜中3", pt: "8º–9º ano", it: "Classi 8–9" } },
-  { slug: "quadratisch", badge: "x²", color: "#65a30d",
+  { slug: "quadratisch", badge: "x²", color: "#51820a",
     name: { de: "Quadratische Funktionen", en: "Quadratic Functions", es: "Funciones cuadráticas", zh: "二次函数", fr: "Fonctions du second degré", ru: "Квадратичные функции", ar: "الدوال التربيعية", ja: "2次関数", pt: "Funções quadráticas", it: "1877" },
     desc: { de: "Scheitelpunkt, Nullstellen mit abc-Formel, Parabel verschieben", en: "Vertex, zeros with the quadratic formula, moving the parabola", es: "Vértice, ceros con la fórmula general, mover la parábola", zh: "顶点、用求根公式求零点、平移抛物线", fr: "Sommet, zéros avec le discriminant, déplacer la parabole", ru: "Вершина, нули по формуле корней, сдвиг параболы", ar: "الرأس والأصفار بالقانون العام وتحريك القطع", ja: "頂点・解の公式で零点・放物線を動かす", pt: "Vértice, zeros com Bhaskara, mover a parábola", it: "Vertice, zeri con la formula risolutiva, traslare la parabola" },
     grade: { de: "Klasse 9–10", en: "Grade 9–10", es: "Curso 9–10", zh: "9–10年级", fr: "2nde–1re", ru: "8–9 класс", ar: "الصف 9–10", ja: "中3〜高1", pt: "9º ano–1º EM", it: "Classi 9–10" } },
-  { slug: "polynom", badge: "x³", color: "#d97706",
+  { slug: "polynom", badge: "x³", color: "#b16105",
     name: { de: "Polynomfunktionen", en: "Polynomial Functions", es: "Funciones polinómicas", zh: "多项式函数", fr: "Fonctions polynômes", ru: "Многочлены", ar: "كثيرات الحدود", ja: "多項式関数", pt: "Funções polinomiais", it: "Funzioni polinomiali" },
     desc: { de: "Kurvendiskussion: Nullstellen, Hoch-, Tief- und Wendepunkte", en: "Curve sketching: zeros, maxima, minima, inflection points", es: "Estudio: ceros, máximos, mínimos, puntos de inflexión", zh: "函数分析：零点、极值点、拐点", fr: "Étude : zéros, maximums, minimums, points d’inflexion", ru: "Исследование: нули, максимумы, минимумы, перегибы", ar: "دراسة الدالة: الأصفار والقيم القصوى ونقاط الانعطاف", ja: "零点・極大・極小・変曲点を調べる", pt: "Estudo: zeros, máximos, mínimos, inflexões", it: "Studio di funzione: zeri, massimi, minimi e flessi" },
     grade: { de: "Klasse 10–12", en: "Grade 10–12", es: "Curso 10–12", zh: "10–12年级", fr: "1re–Terminale", ru: "10–11 класс", ar: "الصف 10–12", ja: "高2〜高3", pt: "1º–3º ano EM", it: "Classi 10–12" } },
@@ -265,11 +269,11 @@ var APPS = [
     name: { de: "Wahrscheinlichkeit", en: "Probability", es: "Probabilidad", zh: "概率", fr: "Probabilités", ru: "Вероятность", ar: "الاحتمالات", ja: "確率", pt: "Probabilidades", it: "Probabilità" },
     desc: { de: "Baumdiagramme, Pfad- und Summenregel, Simulation", en: "Tree diagrams, product and sum rule, simulation", es: "Diagramas de árbol, reglas del producto y de la suma, simulación", zh: "树状图、乘法与加法法则、模拟", fr: "Arbres, règles du produit et de la somme, simulation", ru: "Деревья, правила умножения и сложения, моделирование", ar: "المخططات الشجرية وقاعدتا الضرب والجمع والمحاكاة", ja: "樹形図・積の法則と和の法則・シミュレーション", pt: "Diagramas em árvore, regras do produto e da soma, simulação", it: "Diagrammi ad albero, regola del prodotto e della somma, simulazione" },
     grade: { de: "Klasse 8–10", en: "Grade 8–10", es: "Curso 8–10", zh: "8–10年级", fr: "4e–2de", ru: "8–10 класс", ar: "الصف 8–10", ja: "中2〜高1", pt: "8º–10º ano", it: "Classi 8–10" } },
-  { slug: "pythagoras", badge: "a²+b²", color: "#0ea5e9",
+  { slug: "pythagoras", badge: "a²+b²", color: "#0b7caf",
     name: { de: "Satz des Pythagoras", en: "Pythagoras’ Theorem", es: "Teorema de Pitágoras", zh: "勾股定理", fr: "Théorème de Pythagore", ru: "Теорема Пифагора", ar: "مبرهنة فيثاغورس", ja: "三平方の定理", pt: "Teorema de Pitágoras", it: "Teorema di Pitagora" },
     desc: { de: "Entdecken, Puzzle-Beweis, Rechner und Alltagsaufgaben", en: "Explore, puzzle proof, calculator and real-life tasks", es: "Descubrir, demostración con puzle, calculadora y problemas cotidianos", zh: "探索、拼图证明、计算器和生活问题", fr: "Découvrir, preuve-puzzle, calculatrice et problèmes concrets", ru: "Исследование, доказательство-пазл, калькулятор и задачи из жизни", ar: "اكتشاف وبرهان بالتركيب وحاسبة ومسائل من الحياة", ja: "発見・パズルの証明・計算・身近な問題", pt: "Descobrir, prova-puzzle, calculadora e problemas do dia a dia", it: "Scoprire, dimostrazione a puzzle, calcolatrice ed esercizi della vita reale" },
     grade: { de: "Klasse 8–9", en: "Grade 8–9", es: "Curso 8–9", zh: "8–9年级", fr: "4e–3e", ru: "8–9 класс", ar: "الصف 8–9", ja: "中3", pt: "8º–9º ano", it: "Classi 8–9" } },
-  { slug: "koerper", badge: "V", color: "#f97316",
+  { slug: "koerper", badge: "V", color: "#c35305",
     name: { de: "Körper", en: "Solids", es: "Cuerpos geométricos", zh: "立体图形", fr: "Solides", ru: "Геометрические тела", ar: "المجسمات", ja: "立体", pt: "Sólidos geométricos", it: "Solidi" },
     desc: { de: "Volumen und Oberfläche – Grundkörper, zusammengesetzte Körper, drehbar in 3D", en: "Volume and surface area – basic and composite solids, rotatable in 3D", es: "Volumen y área – cuerpos básicos y compuestos, giratorios en 3D", zh: "体积和表面积——基本立体和组合体，可 3D 旋转", fr: "Volume et aire – solides de base et composés, à tourner en 3D", ru: "Объём и площадь поверхности – простые и составные тела, вращение в 3D", ar: "الحجم والمساحة الكلية – مجسمات أساسية ومركبة قابلة للتدوير ثلاثي الأبعاد", ja: "体積と表面積――基本の立体と組み合わせた立体、3D で回せる", pt: "Volume e área total – sólidos básicos e compostos, giratórios em 3D", it: "Volume e superficie – solidi base, solidi composti, ruotabili in 3D" },
     grade: { de: "Klasse 7–10", en: "Grade 7–10", es: "Curso 7–10", zh: "7–10年级", fr: "5e–2de", ru: "7–10 класс", ar: "الصف 7–10", ja: "中1〜高1", pt: "7º–10º ano", it: "Classi 7–10" } },
@@ -281,11 +285,11 @@ var APPS = [
     name: { de: "Schnittpunkte", en: "Intersections", es: "Puntos de intersección", zh: "交点", fr: "Points d’intersection", ru: "Точки пересечения", ar: "نقاط التقاطع", ja: "交点", pt: "Pontos de interseção", it: "Punti d’intersezione" },
     desc: { de: "Gerade, Parabel, Parabel – gleichsetzen, lösen, Sekante, Tangente, Passante", en: "Lines and parabolas – set equal, solve, secant, tangent, no intersection", es: "Rectas y parábolas – igualar, resolver, secante, tangente, exterior", zh: "直线与抛物线——联立、求解、割线、切线、相离", fr: "Droites et paraboles – égaler, résoudre, sécante, tangente, extérieure", ru: "Прямые и параболы – приравнять, решить, секущая, касательная", ar: "المستقيمات والقطوع المكافئة – المساواة والحل والقاطع والمماس", ja: "直線と放物線――等しいとおいて解く、交わる・接する・交わらない", pt: "Retas e parábolas – igualar, resolver, secante, tangente, exterior", it: "Retta, parabola, parabola – uguagliare, risolvere, secante, tangente, esterna" },
     grade: { de: "Klasse 9–11", en: "Grade 9–11", es: "Curso 9–11", zh: "9–11年级", fr: "3e–1re", ru: "8–10 класс", ar: "الصف 9–11", ja: "中3〜高2", pt: "9º ano–2º EM", it: "Classi 9–11" } },
-  { slug: "gleichungssysteme", badge: "I · II", color: "#0891b2",
+  { slug: "gleichungssysteme", badge: "I · II", color: "#07819e",
     name: { de: "Gleichungssysteme", en: "Systems of Equations", es: "Sistemas de ecuaciones", zh: "方程组", fr: "Systèmes d’équations", ru: "Системы уравнений", ar: "أنظمة المعادلات", ja: "連立方程式", pt: "Sistemas de equações", it: "Sistemi di equazioni" },
     desc: { de: "2 und 3 Unbekannte – Einsetzen, Gleichsetzen, Addieren, Gauß-Verfahren", en: "2 and 3 unknowns – substitution, equating, elimination, Gaussian elimination", es: "2 y 3 incógnitas – sustitución, igualación, reducción, Gauss", zh: "2 个和 3 个未知数——代入、等值、加减、高斯消元", fr: "2 et 3 inconnues – substitution, égalisation, combinaison, Gauss", ru: "2 и 3 неизвестных – подстановка, приравнивание, сложение, метод Гаусса", ar: "مجهولان و3 مجاهيل – التعويض والمساواة والحذف وطريقة غاوس", ja: "未知数 2 つと 3 つ――代入法・等置法・加減法・ガウス", pt: "2 e 3 incógnitas – substituição, igualação, adição, Gauss", it: "2 e 3 incognite – sostituzione, confronto, riduzione, metodo di Gauss" },
     grade: { de: "Klasse 8–11", en: "Grade 8–11", es: "Curso 8–11", zh: "8–11年级", fr: "4e–1re", ru: "7–10 класс", ar: "الصف 8–11", ja: "中2〜高2", pt: "8º ano–2º EM", it: "Classi 8–11" } },
-  { slug: "beruehmt", badge: "Σ π", color: "#b8860b",
+  { slug: "beruehmt", badge: "Σ π", color: "#966d09",
     name: { de: "Berühmte Aufgaben", en: "Famous Problems", es: "Problemas famosos", zh: "著名数学题", fr: "Problèmes célèbres", ru: "Знаменитые задачи", ar: "مسائل مشهورة", ja: "有名な問題", pt: "Problemas famosos", it: "Problemi famosi" },
     desc: { de: "Gauß, Archimedes, Einstein, Curie, Turing, Vierfarbensatz u. a. – Geschichte, Ausprobieren, selbst rechnen", en: "Gauss, Archimedes, Einstein, Curie, Turing, four colour theorem and more – story, try it out, work it out", es: "Gauss, Arquímedes, Einstein, Curie, Turing, cuatro colores y más: historia, probar y calcular", zh: "高斯、阿基米德、爱因斯坦、居里、图灵、四色定理等——故事、动手试、自己算", fr: "Gauss, Archimède, Einstein, Curie, Turing, quatre couleurs… – histoire, essai, calcul", ru: "Гаусс, Архимед, Эйнштейн, Кюри, Тьюринг, четыре краски и др. – история, опыт, расчёт", ar: "غاوس، أرخميدس، أينشتاين، كوري، تورنغ، الألوان الأربعة وغيرهم – القصة والتجربة والحساب", ja: "ガウス、アルキメデス、アインシュタイン、キュリー、チューリング、四色定理など――おはなし・実験・計算", pt: "Gauss, Arquimedes, Einstein, Curie, Turing, quatro cores e mais – história, experimentar, calcular", it: "Gauss, Archimede, Einstein, Curie, Turing, teorema dei quattro colori e altri – storia, prove, calcoli da fare" },
     grade: { de: "Klasse 4–10", en: "Grade 4–10", es: "Curso 4–10", zh: "4–10年级", fr: "CM1–Seconde", ru: "4–10 класс", ar: "الصف 4–10", ja: "小4〜高1", pt: "4º–10º ano", it: "Classi 4–10" } },
@@ -305,7 +309,7 @@ var APPS = [
     name: { de: "Trigonometrie", en: "Trigonometry", es: "Trigonometría", zh: "三角函数", fr: "Trigonométrie", ru: "Тригонометрия", ar: "حساب المثلثات", ja: "三角比", pt: "Trigonometria", it: "Trigonometria" },
     desc: { de: "Einheitskreis, sin, cos, tan im rechtwinkligen Dreieck", en: "Unit circle, sin, cos, tan in the right triangle", es: "Circunferencia unidad; seno, coseno y tangente en el triángulo rectángulo", zh: "单位圆，直角三角形中的 sin、cos、tan", fr: "Cercle trigonométrique, sin, cos, tan dans le triangle rectangle", ru: "Единичная окружность, sin, cos, tg в прямоугольном треугольнике", ar: "دائرة الوحدة و sin و cos و tan في المثلث القائم", ja: "単位円と直角三角形の sin・cos・tan", pt: "Círculo trigonométrico, sen, cos, tan no triângulo retângulo", it: "Circonferenza goniometrica, sin, cos, tan nel triangolo rettangolo" },
     grade: { de: "Klasse 9–10", en: "Grade 9–10", es: "Curso 9–10", zh: "9–10年级", fr: "3e–2de", ru: "8–9 класс", ar: "الصف 9–10", ja: "中3〜高1", pt: "9º–10º ano", it: "Classi 9–10" } },
-  { slug: "sinus", badge: "sin", color: "#e5484d",
+  { slug: "sinus", badge: "sin", color: "#e12d33",
     name: { de: "Sinusfunktionen", en: "Sine Functions", es: "Funciones seno", zh: "正弦函数", fr: "Fonctions sinus", ru: "Синусоиды", ar: "دوال الجيب", ja: "正弦関数", pt: "Funções seno", it: "Funzioni sinusoidali" },
     desc: { de: "Parameter a, b, c, d ausprobieren – im Vergleich zu sin(x)", en: "Try the parameters a, b, c, d – compared with sin(x)", es: "Prueba los parámetros a, b, c, d – comparados con sin(x)", zh: "试试参数 a、b、c、d——与 sin(x) 比较", fr: "Essaie les paramètres a, b, c, d – par rapport à sin(x)", ru: "Попробуй параметры a, b, c, d – по сравнению с sin(x)", ar: "جرّب المعاملات a وb وc وd – مقارنةً بـ sin(x)", ja: "パラメーター a, b, c, d を動かして sin(x) とくらべよう", pt: "Experimente os parâmetros a, b, c, d – comparados com sin(x)", it: "Prova i parametri a, b, c, d – a confronto con sin(x)" },
     grade: { de: "Klasse 10–11", en: "Grade 10–11", es: "Curso 10–11", zh: "10–11年级", fr: "2nde–1re", ru: "10–11 класс", ar: "الصف 10–11", ja: "高1〜高2", pt: "1º–2º ano EM", it: "Classi 10–11" } },
@@ -321,7 +325,7 @@ var APPS = [
     name: { de: "Vektorrechnung", en: "Vectors", es: "Vectores", zh: "向量", fr: "Vecteurs", ru: "Векторы", ar: "المتجهات", ja: "ベクトル", pt: "Vetores", it: "Calcolo vettoriale" },
     desc: { de: "Vektoren ziehen, Skalar- und Kreuzprodukt, Geraden im Raum", en: "Drag vectors, dot and cross product, lines in space", es: "Arrastrar vectores, producto escalar y vectorial, rectas en el espacio", zh: "拖动向量、数量积与向量积、空间直线", fr: "Vecteurs à déplacer, produits scalaire et vectoriel, droites de l’espace", ru: "Векторы, скалярное и векторное произведение, прямые в пространстве", ar: "سحب المتجهات والضرب القياسي والاتجاهي والمستقيمات في الفضاء", ja: "ベクトルを動かす・内積と外積・空間の直線", pt: "Arrastar vetores, produto escalar e vetorial, retas no espaço", it: "Trascinare vettori, prodotto scalare e vettoriale, rette nello spazio" },
     grade: { de: "Klasse 11–13", en: "Grade 11–13", es: "Curso 11–12", zh: "11–12年级", fr: "1re–Tle", ru: "10–11 класс", ar: "الصف 11–12", ja: "高2〜高3", pt: "11º–12º ano", it: "Classi 11–13" } },
-  { slug: "matrizen", badge: "[a b]", color: "#0891b2",
+  { slug: "matrizen", badge: "[a b]", color: "#07819e",
     name: { de: "Matrizen", en: "Matrices", es: "Matrices", zh: "矩阵", fr: "Matrices", ru: "Матрицы", ar: "المصفوفات", ja: "行列", pt: "Matrizes", it: "Matrici" },
     desc: { de: "Rechnen mit Matrizen, Falksches Schema, Determinante, Inverse und Abbildungen", en: "Matrix arithmetic, multiplication scheme, determinant, inverse and transformations", es: "Operaciones con matrices, multiplicación, determinante, inversa y transformaciones", zh: "矩阵运算、乘法、行列式、逆矩阵与线性变换", fr: "Calcul matriciel, produit, déterminant, inverse et transformations", ru: "Действия с матрицами, умножение, определитель, обратная матрица и преобразования", ar: "العمليات على المصفوفات والضرب والمحدِّد والمعكوس والتحويلات", ja: "行列の計算・かけ算・行列式・逆行列・1次変換", pt: "Cálculo com matrizes, multiplicação, determinante, inversa e transformações", it: "Calcolo con le matrici, schema di Falk, determinante, inversa e trasformazioni" },
     grade: { de: "Klasse 11–13", en: "Grade 11–13", es: "Curso 11–13", zh: "11–13年级", fr: "1re–Tle", ru: "11–13 класс", ar: "الصف 11–13", ja: "高2〜高3", pt: "11º–12º ano", it: "Classi 11–13" } },
@@ -383,6 +387,8 @@ function render(){
   if(window.MS_CORE && MS_CORE.nachtKnopf){ var nk = document.querySelector(".ms-nacht-btn"); if(nk) nk.remove(); MS_CORE.nachtKnopf(true); }
   if(window.MS_KONTO) MS_KONTO.box(document.getElementById("konto"));
   document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"); });
+  var LP = { de: "Nach Lehrplan Bayern: Schulart und Klasse wählen", en: "By Bavarian curriculum: choose school type and grade (in German)", es: "Según el plan de estudios de Baviera: elige tipo de escuela y curso (en alemán)", zh: "按巴伐利亚教学大纲：选择学校类型和年级（德语）", fr: "Selon le programme bavarois : choisir le type d’école et la classe (en allemand)", ru: "По учебному плану Баварии: выбрать тип школы и класс (на немецком)", ar: "حسب منهج بافاريا: اختر نوع المدرسة والصف (بالألمانية)", ja: "バイエルン州の学習指導要領から：学校の種類と学年を選ぶ（ドイツ語）", pt: "Pelo currículo da Baviera: escolha o tipo de escola e o ano (em alemão)", it: "Secondo il programma bavarese: scegli tipo di scuola e classe (in tedesco)" };
+  document.getElementById("lpLink").textContent = LP[lang] || LP.de;
   document.getElementById("suche").placeholder = u.such; document.getElementById("suche").setAttribute("aria-label", u.such);
   stufenZeichnen(); suchen(); fsKnopf();
 }
@@ -390,7 +396,8 @@ function render(){
 function fsKnopf(){ var b = document.getElementById("fsKnopf"); if(b) b.innerHTML = window.MS_FS ? MS_FS.knopf() : ""; }
 document.addEventListener("ms-fortschritt", function(e){ if(e.detail && e.detail.sync){ stufenZeichnen(); suchen(); fsKnopf(); } });
 // ---------- Klassenstufen (aufklappbar) ----------
-var STUFEN = [[1, 4, "#f59e0b"], [5, 6, "#16a34a"], [7, 8, "#0ea5e9"], [9, 10, "#7c3aed"], [11, 13, "#db2777"]];
+// 14.12.2026: Farben so abgedunkelt, dass weiße Schrift mindestens 4,5 : 1 Kontrast hat (Farbton gleich).
+var STUFEN = [[1, 4, "#a36907"], [5, 6, "#12883e"], [7, 8, "#0b7caf"], [9, 10, "#7c3aed"], [11, 13, "#db2777"]];
 function klassen(a){ var m = a.grade.de.match(/(\d+)\s*[–-]\s*(\d+)/) || a.grade.de.match(/(\d+)/); return m ? [+m[1], +(m[2] || m[1])] : [1, 13]; }
 function kachel(a, extra){
   // 09.12.2026: Ziel „/…“ = eigene Unterseite (z. B. /waage/system.html), „#…“ = Sprungmarke in der Kachel

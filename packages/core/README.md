@@ -10,9 +10,9 @@ Beim lokalen Testen liefert `tests/server.mjs` den Ordner unter derselben Adress
 
 ## Stand 14.12.2026
 
-- Nachtmodus: `MS_CORE.nacht()`, `setzeNacht()`, `nachtKnopf()`; gespeichert in `msNacht`. Freigegeben nur für die Seiten in
-  `NACHT_SEITEN` (41 von 46). Jede freigegebene Seite muss `tests/nacht.spec.mjs` bestehen (nachts nicht mehr
-  Kontrastfehler als am Tag, Startansicht und „Üben“). Noch nicht: einmaleins, waage (eigener Nachtmodus), groessen, brueche, binome.
+- Nachtmodus: `MS_CORE.nacht()`, `setzeNacht()`, `nachtKnopf()`; gespeichert in `msNacht`. Freigegeben für die Seiten in
+  `NACHT_SEITEN` (45 von 47) und alle erzeugten `/klasse/`-Seiten. Jede freigegebene Seite muss `tests/nacht.spec.mjs` bestehen (nachts nicht mehr
+  Kontrastfehler als am Tag, Startansicht und „Üben“). Noch nicht: einmaleins, waage (eigener Nachtmodus). Der Färber färbt neu, wenn Stylesheets nachgeladen werden, und schaltet Übergänge beim Messen kurz ab.
 
 - Umgestellt auf `MS_CORE.sprache`: die gemeinsamen Skripte im Hauptordner von `apps/math/`
   (home-button, fortschritt, konto, seitenzoom, bereichslink, aufgaben-verlauf, griechisch-tipp, bruchfeld,

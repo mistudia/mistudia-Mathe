@@ -6,6 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { klassenseiten } from "./klassenseiten.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -38,6 +39,10 @@ for (const [paket, ziel] of [["ui", "ui"], ["core", "core"]]) {
   kopiere(path.join(ROOT, "packages", paket), path.join(OUT, ziel));
   AUSSEN.delete("README.md");
 }
+// Phase 2: Klassenseiten aus den Lehrplandaten (nur in dist/)
+if (fs.existsSync(path.join(OUT, "klasse"))) throw new Error("apps/math/klasse/ würde von den Klassenseiten überschrieben");
+const kl = klassenseiten(QUELLE, OUT);
+console.log(`Klassenseiten: ${kl.length}`);
 // GitHub Pages: kein Jekyll, eigene Domain, Digital Asset Links der Android-App (TWA)
 for (const f of [".nojekyll", "CNAME", ".well-known/assetlinks.json"]) if (!fs.existsSync(path.join(OUT, f))) throw new Error(f + " fehlt in dist/");
 console.log(`dist/: ${dateien} Dateien, ${(bytes / 1048576).toFixed(1)} MB`);

@@ -70,17 +70,17 @@
   // ---------- Nachtmodus (14.12.2026) ----------
   // Nur auf freigegebenen Seiten (bestehen die Kontrastprüfung tests/nacht.spec.mjs). Gespeichert in "msNacht".
   // "msNachtTest" = "1" schaltet die Freigabe für alle Seiten frei – nur für die Prüfung, nicht für Nutzer.
-  // Stand 14.12.2026: 42 Seiten (mit /daten/). Noch nicht: einmaleins, waage (eigener Nachtmodus), groessen, brueche, binome.
-  var NACHT_SEITEN = ["/", "/daten/", "/grosses-einmaleins/", "/schriftlich/", "/teilbarkeit/", "/rechengesetze/", "/potenzen/", "/symmetrie/", "/winkel/", "/flaechen/", "/negativ/", "/dreisatz/", "/prozent/", "/zinsen/", "/gleichungen/", "/terme/", "/linear/", "/quadratisch/", "/polynom/", "/rational/", "/dreieck/", "/wahrscheinlichkeit/", "/pythagoras/", "/koerper/", "/graphen/", "/schnittpunkte/", "/gleichungssysteme/", "/beruehmt/", "/geschichte/", "/berufe/", "/griechisch/", "/trigonometrie/", "/sinus/", "/exponential/", "/logarithmus/", "/vektoren/", "/matrizen/", "/differential/", "/integral/", "/kombinatorik/", "/binomial/", "/normalverteilung/"];
+  // Stand 14.12.2026: 45 Seiten + alle /klasse/-Seiten. Noch nicht: einmaleins, waage (eigener Nachtmodus).
+  var NACHT_SEITEN = ["/", "/daten/", "/groessen/", "/brueche/", "/binome/", "/grosses-einmaleins/", "/schriftlich/", "/teilbarkeit/", "/rechengesetze/", "/potenzen/", "/symmetrie/", "/winkel/", "/flaechen/", "/negativ/", "/dreisatz/", "/prozent/", "/zinsen/", "/gleichungen/", "/terme/", "/linear/", "/quadratisch/", "/polynom/", "/rational/", "/dreieck/", "/wahrscheinlichkeit/", "/pythagoras/", "/koerper/", "/graphen/", "/schnittpunkte/", "/gleichungssysteme/", "/beruehmt/", "/geschichte/", "/berufe/", "/griechisch/", "/trigonometrie/", "/sinus/", "/exponential/", "/logarithmus/", "/vektoren/", "/matrizen/", "/differential/", "/integral/", "/kombinatorik/", "/binomial/", "/normalverteilung/"];
   function pfad(){ var p = location.pathname.replace(/index\.html$/, ""); return p.slice(-1) === "/" ? p : p + "/"; }
-  function nachtErlaubt(){ return NACHT_SEITEN.indexOf(pfad()) >= 0 || lesen("msNachtTest") === "1"; }
+  function nachtErlaubt(){ return NACHT_SEITEN.indexOf(pfad()) >= 0 || pfad().indexOf("/klasse/") === 0 || lesen("msNachtTest") === "1"; }   // /klasse/…: erzeugte Klassenseiten (Design-Tokens, geprüft in tests/klassen.spec.mjs)
   function nacht(){ return nachtErlaubt() && lesen("msNacht") === "1"; }
   function nachtAnwenden(){
     var an = nacht(), h = document.documentElement;
     h.classList.toggle("ms-nacht", an);
     if (document.body) document.body.classList.toggle("night", an);
     if (an && !window.MS_NACHT_FAERBEN && !document.getElementById("msNachtFaerben")) {
-      var sc = document.createElement("script"); sc.id = "msNachtFaerben"; sc.src = "/core/nacht-faerben.js?v=20261214b"; (document.head || document.documentElement).appendChild(sc);
+      var sc = document.createElement("script"); sc.id = "msNachtFaerben"; sc.src = "/core/nacht-faerben.js?v=20261214c"; (document.head || document.documentElement).appendChild(sc);
     }
     try { document.dispatchEvent(new CustomEvent("ms-nacht", { detail: an })); } catch (e) {}
   }
@@ -99,7 +99,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", nachtAnwenden);
 
   window.MS_CORE = {
-    version: "20261214c",
+    version: "20261214d",
     nacht: nacht, setzeNacht: setzeNacht, nachtErlaubt: nachtErlaubt, nachtKnopf: nachtKnopf, NACHT_SEITEN: NACHT_SEITEN,
     SPRACHEN: SPRACHEN.slice(),
     sprache: sprache,

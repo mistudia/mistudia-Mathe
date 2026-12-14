@@ -84,3 +84,8 @@ Runde 9 (18.11.): `/fliesstext-formeln.js` (über home-button.js) setzt in allen
 Runde 10: `/bewegung.js` (MS_BEW) – gleichförmige vs. gleichmäßig beschleunigte Bewegung (Tim Fahrrad / Lea Roller), Straße mit Sekundenspuren, x-t/v-t/a-t je Person, Fläche unter v-t = Weg; eingebunden in beruehmt (#galilei) und differential (Reiter Änderungsrate, #bewegung).
 
 Runde 11: home-button.js – Prüfen-Knöpfe ohne Eingabe zeigen eine rote Hinweisblase am leeren Feld (data-noleer schaltet ab, z. B. Dreieck-Konstruktion). Galilei: Fallen schwere Dinge schneller? (Gedankenexperiment, Trägheit, Luftwiderstand, Apollo 15, Fallversuch 10 m mit/ohne Luft) – texte11.js; g = gravitas/gravity auch in der Zeichen-Legende (gErd). Suche: werkzeuge/suchindex.js sammelt jetzt alle Reiter und Wörter aus den Texten, Berühmte Aufgaben mit Sprungziel (Text\u0001#seite); parallel je Sprache: `node werkzeuge/suchindex.js de` … dann `node werkzeuge/suchindex.js zusammen`. Die Startseite lädt /suchindex.js (~1,4 MB) erst beim ersten Benutzen der Suche.
+
+**Klassenseiten (Phase 2, 14.12.2026):** `npm run build` erzeugt mit `tools/klassenseiten.mjs` aus
+`apps/math/curriculum/by.json` die Seiten `/klasse/` und `/klasse/<schulart>-<stufe>/` (nur in `dist/`, nicht im Repo)
+und trägt sie in `dist/sitemap.xml` ein. Getestet in `tests/klassen.spec.mjs` (nur gegen `dist/`).
+`npm run lehrplan` zeigt die Abdeckung der Lernbereiche durch Kacheln.
