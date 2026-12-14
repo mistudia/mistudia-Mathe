@@ -230,6 +230,11 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.raum-muster", topics: ["raum-orientierung"], levels: [1],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    hints: function(A){
+      var m = { weg: "m_wege", wuerfel: "m_bauten", ansicht: "m_bauten", form: "m_muster", zahl: "m_muster", pl: "m_muster" }[A.typ], L = [t(m)];
+      if(A.typ === "zahl") L.push(A.M.mal ? t("regelMal", { d: A.M.mal }) : t("regelPlus", { d: A.M.plus }));
+      if(A.typ === "pl") L.push(A.M.reihe.slice(0, 3).join(", ") + ", …");
+      return L; },
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return A.wahl ? A.l : String(A.l); }
   }) : null;

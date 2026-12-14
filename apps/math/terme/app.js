@@ -296,6 +296,10 @@
   function nz(a, b){ var x; do { x = zuf(a, b); } while(!x); return x; }
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  function erzeugeA(){
     var typ = wahl(["zus", "zus", "prod", "klammer", "klammer", "pm", "pm", "binom", "aus", "aus"]), txt = "", V = wahl([["a", "b"], ["x", "y"], ["m", "n"]]);
     if(typ === "zus"){
       var n = zuf(4, 6), L = [];
@@ -320,8 +324,7 @@
       txt = mitV ? glied(g * r1, V[0] + "²", true) + glied(g * r2, V[0], false) : glied(g * r1, V[0], true) + glied(g * r2, "", false);
     }
     var ast = parse(txt);
-    auf = { typ: typ, txt: txt, p: expand(ast), ast: ast };
-    zeige();
+    return { typ: typ, txt: txt, p: expand(ast), ast: ast };
   }
   function zeige(){
     var A = auf, Z = $("antwortzeile");
@@ -353,10 +356,10 @@
     }
     return true;
   }
-  function pruefe(e){
-    if(beantwortet) return;
-    var ast; try { ast = parse(e); } catch(x){ $("meldung").className = "meldung schlecht"; $("meldung").textContent = fehlerText(x); return; }
-    var A = auf, p = expand(ast), gleich = pgleich(p, A.p), ok = false, hinweis = "";
+  // reine Prüfung (Aufgaben-Engine): { ok, gleich, hinweis } bzw. { ok:false, ungueltig, fehler }
+  function checkA(A, e){
+    var ast; try { ast = parse(String(e == null ? "" : e)); } catch(x){ return { ok: false, ungueltig: "lesen", fehler: x }; }
+    var p = expand(ast), gleich = pgleich(p, A.p), ok = false, hinweis = "";
     if(A.typ === "aus"){
       var R = ausklammern(A.p), ft = faktorTxt(R.G);
       var S = summanden(ast), form = S.length === 1 && S[0].n.t === "prod";
@@ -368,8 +371,17 @@
       }
       ok = gleich && form; if(gleich && !form) hinweis = t("h_nichtGanz", { f: bdi(ft) });
     } else { ok = gleich && vereinfacht(ast); if(gleich && !ok) hinweis = t("h_weiter"); }
+    return { ok: ok, gleich: gleich, hinweis: hinweis };
+  }
+  function loesA(A){ if(A.typ === "aus"){ var R = ausklammern(A.p); return faktorTxt(R.G) + "(" + ptxt(R.innen) + ")"; } return ptxt(A.p); }
+  function pruefe(e){
+    if(beantwortet) return;
+    var A = auf, C = checkA(A, e);
+    if(C.ungueltig){ $("meldung").className = "meldung schlecht"; $("meldung").textContent = fehlerText(C.fehler); return; }
+    var ok = C.ok, gleich = C.gleich, hinweis = C.hinweis;
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); if(hinweis) $("meldung").innerHTML += " " + hinweis; return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
-    var loes = A.typ === "aus" ? (function(){ var R = ausklammern(A.p); return faktorTxt(R.G) + "(" + ptxt(R.innen) + ")"; })() : ptxt(A.p);
+    if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
+    var loes = loesA(A);
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.innerHTML = ok ? t("richtig") + " " + bdi(loes) : (hinweis ? hinweis + " " : (gleich ? "" : t("h_falsch") + " ")) + t("loesung", { l: bdi(loes) });
     var L = [];
@@ -388,6 +400,18 @@
 
   // ---------- Reiter & Texte ----------
   var tab = "einfach", TABS = ["grund", "gleich", "einfach", "mult", "klammer", "ueben"];
+  // Aufgaben-Engine (14.12.2026): gleicher Startwert = gleiche Aufgabe; Runde/Wiederholen über ?aufgabe=math.terme:1:<startwert>
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.terme", topics: ["terme"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: function(A, ans){ return checkA(A, ans); },
+    answer: function(A){ return loesA(A); },
+    hints: function(A){
+      if(A.typ === "aus"){ var R = ausklammern(A.p); return [t("k_zahl") + ", " + t("k_var"), t("ggtL") + ": " + bdi(faktorTxt(R.G))]; }
+      var S = summanden(A.ast), L = [];
+      if(hatKlammer(A.ast)){ var k = S.filter(function(it){ return hatKlammer(it.n); })[0], z = verteilZeile(k); L.push(t(A.typ === "pm" ? "s_klammerMinus" : "s_klammerInfo")); if(z) L.push(bdi((k.s < 0 ? "−" : "+") + " " + esc(render(k.n)) + " = " + z)); }
+      else L.push(t("s_ordnen"));
+      return L; }
+  }) : null;
   function zeigeTab(k){
     tab = k;
     document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });

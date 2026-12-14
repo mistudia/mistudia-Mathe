@@ -168,12 +168,37 @@ var FU = (function(){
     return (st.praefix ? st.praefix + " " : "") + FK.ptxt(st.soll);
   }
 
+  // ---------- Aufgaben-Engine (14.12.2026) ----------
+  // Eine Aufgabe = alle Schritte. Antwort = Liste der Schritt-Antworten (Text bzw. { x, y } / { wahl }).
+  // Gemeldet wird, wenn alle Schritte erledigt sind: richtig = jeder Schritt im ersten Versuch; „Tipp“ zählt als Hinweis.
+  var THEMA = { linear: "lineare-funktionen", quadratisch: "quadratische-funktionen", polynom: "ganzrationale-funktionen", rational: "gebrochen-rationale-funktionen" };
+  function antwortVon(st){
+    if(st.art === "wahl") return { wahl: st.soll };
+    if(st.art === "punkt") return { x: FK.btxt(st.soll[0]), y: FK.btxt(st.soll[1]) };
+    if(st.art === "zahlen") return st.soll.length ? st.soll.map(FK.btxt).join("; ") : "∅";
+    if(st.art === "zahl") return FK.btxt(st.soll);
+    return FK.ptxt(st.soll);
+  }
+  var TASKS = {};
+  function registriere(typ){   // nur der Typ der eigenen Seite (rational braucht /funktionen/rational.js)
+    if(!window.MS_TASK || !THEMA[typ] || TASKS[typ]) return;
+    TASKS[typ] = MS_TASK.register({ id: "math.funktion." + typ, topics: [THEMA[typ]], levels: [1],
+      generate: function(seed){ return MS_TASK.mitSeed(seed, GEN[typ]); },
+      check: function(A, ans){
+        if(!Array.isArray(ans) || ans.length !== A.schritte.length) return { ok: false, ungueltig: "leer" };
+        try { return { ok: A.schritte.every(function(st, i){ var w = ans[i]; return pruefe(st, typeof w === "object" && w ? w : { a: w }); }) }; }
+        catch(e){ return { ok: false, ungueltig: e && e.code === "uLeer" ? "leer" : "lesen" }; }
+      },
+      answer: function(A){ return A.schritte.map(antwortVon); }
+    });
+  }
+
   // ---------- Oberfläche ----------
   function Uebung(box, typ, oeffnen){
     this.box = box; this.typ = typ; this.oeffnen = oeffnen; this.richtig = 0; this.gesamt = 0; this.neu();
   }
   Uebung.prototype.neu = function(){
-    this.aufg = GEN[this.typ]();
+    this.aufg = TASKS[this.typ] ? MS_TASK.erzeuge(TASKS[this.typ].id, { anzeige: false }) : GEN[this.typ]();
     this.zust = this.aufg.schritte.map(function(){ return { w: {}, versuche: 0, fertig: false, ok: false, meldung: null, tipp: false, gezeigt: false }; });
     this.render();
   };
@@ -220,8 +245,8 @@ var FU = (function(){
         if(u === "neu") self.neu();
         else if(u === "graph") self.oeffnen(self.aufg.eingabe);
         else if(u === "pruefen") self.pruefen(i);
-        else if(u === "tipp"){ self.zust[i].tipp = true; self.render(); }
-        else if(u === "zeigen"){ var z = self.zust[i]; z.gezeigt = true; z.fertig = true; z.ok = false; z.meldung = null; if(!z.versuche){ z.versuche = 1; self.gesamt++; } self.render(); }
+        else if(u === "tipp"){ if(!self.zust[i].tipp && self.aufg.__t) self.aufg.__t.hints++; self.zust[i].tipp = true; self.render(); }
+        else if(u === "zeigen"){ var z = self.zust[i]; z.gezeigt = true; z.fertig = true; z.ok = false; z.meldung = null; if(!z.versuche){ z.versuche = 1; self.gesamt++; } self.melden(); self.render(); }
         else if(u === "keine"){ self.zust[i].w.a = "∅"; self.render(); }
       });
     });
@@ -237,11 +262,17 @@ var FU = (function(){
     if(z.versuche === 1) this.gesamt++;
     if(ok){ z.ok = true; z.fertig = true; z.meldung = "uRichtig"; if(z.versuche === 1) this.richtig++; }
     else { z.meldung = "uFalsch"; if(z.versuche >= 2) z.tipp = true; }
-    this.fokus = true; this.render();
+    this.melden(); this.fokus = true; this.render();
+  };
+  Uebung.prototype.melden = function(){
+    if(!this.aufg.__t || this.aktuell() < this.zust.length) return;
+    var Z = this.zust;
+    MS_TASK.melde(this.aufg, Z.every(function(z){ return z.ok && z.versuche === 1; }), { shown: Z.some(function(z){ return z.gezeigt; }), tries: Math.max.apply(null, Z.map(function(z){ return z.versuche || 1; })) });
   };
   // Reiter „Untersuchen | Üben“ in eine Funktionsseite einbauen.
   // Erwartet #modErk, #modUeb, #erkunden, #ueben und das Formular #form mit #eingabe.
   function einbauen(typ){
+    registriere(typ);
     var bErk = document.getElementById("modErk"), bUeb = document.getElementById("modUeb");
     var erk = document.getElementById("erkunden"), box = document.getElementById("ueben"), ueb = null;
     var basis = window.MS_LANG && window.MS_LANG.apply;
@@ -267,7 +298,8 @@ var FU = (function(){
     if(window.MS_LANG) window.MS_LANG.apply = function(l){ basis(l); texte(); };
     texte();
     var start = null; try { start = sessionStorage.getItem("msFuModus"); } catch(e){}
-    if(start === "ueb") zeige("ueb");
+    var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?aufgabe=math.funktion.<typ>:1:<startwert>
+    if(start === "ueb" || (v && v.type === "math.funktion." + typ)) zeige("ueb");
   }
   return { einbauen: einbauen, Uebung: Uebung, GEN: GEN, pruefe: pruefe, loesungTxt: loesungTxt };
 })();

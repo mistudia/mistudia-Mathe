@@ -120,6 +120,8 @@
   .lp-link a { display: inline-block; padding: 8px 16px; border-radius: var(--ms-r-pill); background: var(--ms-surface-soft); color: var(--ms-navy-2); font-weight: 700; text-decoration: none; border: 1px solid var(--ms-line); }
   .lp-link a:hover { border-color: var(--ms-blue-logo); }
   .lp-link a.mk { background: var(--ms-blue); color: #fff; border-color: var(--ms-blue); margin: 0 4px 6px; }
+  .lp-link a.wh { background: #15803d; color: #fff; border-color: #15803d; margin: 0 4px 6px; }
+  .lp-link a.wh b { background: #b91c1c; border-radius: 999px; padding: 0 7px; margin-inline-start: 4px; }
   .lp-link a[hidden] { display: none; }
   footer { text-align: center; font-size: 13px; color: var(--muted); padding: 22px 0 8px; }
   footer a { color: var(--ms-navy-2); }  /* 14.12.2026: --ms-blue hatte auf --ms-bg nur 4,28 : 1 */
@@ -149,7 +151,7 @@
   <nav class="grid" id="treffer" hidden></nav>
   <div id="fsKnopf"></div>
   <div id="stufen"></div>
-  <p class="lp-link"><a id="mkLink" class="mk" href="/klasse/" hidden></a> <a id="lpLink" href="/klasse/"></a></p>
+  <p class="lp-link"><a id="mkLink" class="mk" href="/klasse/" hidden></a> <a id="whLink" class="wh" href="/wiederholen/" hidden></a> <a id="lpLink" href="/klasse/"></a></p>
   <div id="konto"></div>
   <!-- Businessplan: Verknüpfung zu VocabBoss (Sprachen) -->
   <a id="vbPromo" class="vb-promo" href="https://vocabboss.com/" target="_blank" rel="noopener"><span class="vb-promo-ico" aria-hidden="true">🐘</span><span><b id="vbPromoT">Vokabeln lernen?</b><small id="vbPromoS">VocabBoss: Schulbuch-Vokabeln abfotografieren und gegen die Klasse spielen</small></span></a>
@@ -424,13 +426,13 @@ function render(){
   var LP = { de: "Nach Lehrplan Bayern: Schulart und Klasse wählen", en: "By Bavarian curriculum: choose school type and grade", es: "Según el currículo de Baviera: elige tipo de escuela y curso", zh: "按巴伐利亚课程标准：选择学校类型和年级", fr: "Selon le programme bavarois : choisir le type d’école et la classe", ru: "По программе Баварии: выбрать тип школы и класс", ar: "حسب منهج بافاريا: اختر نوع المدرسة والصف", ja: "バイエルン州の学習指導要領から：学校の種類と学年を選ぶ", pt: "Pelo currículo da Baviera: escolha o tipo de escola e o ano", it: "Secondo il programma bavarese: scegli tipo di scuola e classe" };
   document.getElementById("lpLink").textContent = LP[lang] || LP.de;
   document.getElementById("lpLink").href = (lang === "de" ? "" : "/" + lang) + "/klasse/";
-  meineKlasse();
+  meineKlasse(); whLink();
   document.getElementById("suche").placeholder = u.such; document.getElementById("suche").setAttribute("aria-label", u.such);
   stufenZeichnen(); suchen(); fsKnopf();
 }
 // ---------- Übungs-Statistik (fortschritt.js): Knopf „Mein Fortschritt“ + Abzeichen an den Kacheln ----------
 function fsKnopf(){ var b = document.getElementById("fsKnopf"); if(b) b.innerHTML = window.MS_FS ? MS_FS.knopf() : ""; }
-document.addEventListener("ms-fortschritt", function(e){ if(e.detail && e.detail.sync){ stufenZeichnen(); suchen(); fsKnopf(); meineKlasse(); } });
+document.addEventListener("ms-fortschritt", function(e){ if(e.detail && e.detail.sync){ stufenZeichnen(); suchen(); fsKnopf(); meineKlasse(); whLink(); } });
 // ---------- Klassenstufen (aufklappbar) ----------
 // 14.12.2026: Farben so abgedunkelt, dass weiße Schrift mindestens 4,5 : 1 Kontrast hat (Farbton gleich).
 var STUFEN = [[1, 4, "#a36907"], [5, 6, "#12883e"], [7, 8, "#0b7caf"], [9, 10, "#7c3aed"], [11, 13, "#db2777"]];
@@ -458,6 +460,23 @@ var MK = {
   pt: ["Meu ano", "{n}º ano", { gs: "Fundamental I", ms_r: "Mittelschule", ms_m: "Mittelschule M", rs1: "Realschule I", rs23: "Realschule II/III", gym: "Gymnasium" }],
   it: ["La mia classe", "Classe {n}", { gs: "Primaria", ms_r: "Mittelschule", ms_m: "Mittelschule M", rs1: "Realschule I", rs23: "Realschule II/III", gym: "Gymnasium" }]
 };
+// „Wiederholen“ (14.12.2026): erscheint, sobald mit der Aufgaben-Engine geübt wurde – Level und fällige Aufgaben
+// direkt aus localStorage (msTaskFehler, msLernStand, msLernQueue von /learning/task.js und /learning/sync.js)
+var WHL = { de: ["Wiederholen", "Level {l}", "{n} fällig"], en: ["Review", "Level {l}", "{n} due"], es: ["Repasar", "Nivel {l}", "{n} pendientes"], zh: ["复习", "等级 {l}", "{n} 道到期"],
+  fr: ["Réviser", "Niveau {l}", "{n} à revoir"], ru: ["Повторение", "Уровень {l}", "{n} к повторению"], ar: ["المراجعة", "المستوى {l}", "{n} مستحقة"], ja: ["復習", "レベル {l}", "{n} 問"],
+  pt: ["Revisar", "Nível {l}", "{n} pendentes"], it: ["Ripassare", "Livello {l}", "{n} da ripassare"] };
+function whLink(){
+  var a = document.getElementById("whLink"); if(!a) return;
+  function j(k, e){ try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? e : v; } catch(x){ return e; } }
+  var F = j("msTaskFehler", []), S = j("msLernStand", null), Q = j("msLernQueue", []), L = j("msTaskLog", []);
+  if(!L.length && !F.length && !S){ a.hidden = true; return; }
+  var d = new Date(), h = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  var n = F.filter(function(f){ return !f.fixed && f.due && f.due <= h; }).length;
+  var xp = (S ? +S.xp || 0 : 0) + Q.reduce(function(s, e){ return s + (e.xp || 0); }, 0), lv = 1 + Math.floor(Math.pow(xp / 100, 2 / 3));
+  var T = WHL[lang] || WHL.de;
+  a.href = "/wiederholen/"; a.hidden = false;
+  a.innerHTML = "↻ " + esc(T[0]) + " · " + esc(T[1].replace("{l}", lv)) + (n ? " <b>" + esc(T[2].replace("{n}", n)) + "</b>" : "") + " ›";
+}
 function meineKlasse(){
   var a = document.getElementById("mkLink"), m = null;
   try { m = JSON.parse(localStorage.getItem("msMeineKlasse") || "null"); } catch(e){}

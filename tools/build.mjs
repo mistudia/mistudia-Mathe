@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { klassenseiten } from "./klassenseiten.mjs";
+import { klassenseiten, appsKurz } from "./klassenseiten.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "dist");
@@ -42,6 +42,7 @@ for (const [paket, ziel] of [["ui", "ui"], ["core", "core"], ["learning", "learn
 // Phase 2: Klassenseiten aus den Lehrplandaten (nur in dist/)
 if (fs.existsSync(path.join(OUT, "klasse"))) throw new Error("apps/math/klasse/ würde von den Klassenseiten überschrieben");
 const kl = klassenseiten(QUELLE, OUT);
+fs.writeFileSync(path.join(OUT, "learning", "apps.json"), JSON.stringify(appsKurz(QUELLE)));   // Kachel-Namen für /wiederholen/
 console.log(`Klassenseiten: ${kl.length}`);
 // GitHub Pages: kein Jekyll, eigene Domain, Digital Asset Links der Android-App (TWA)
 for (const f of [".nojekyll", "CNAME", ".well-known/assetlinks.json"]) if (!fs.existsSync(path.join(OUT, f))) throw new Error(f + " fehlt in dist/");

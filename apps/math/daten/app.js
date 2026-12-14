@@ -179,6 +179,7 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.daten", topics: ["daten"], levels: [1],
     generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    hints: function(X){ var alt = A; A = X; try { return (function(A){ return [loesText().split(z(A.l)).join("?")]; })(X); } finally { A = alt; } },   // loesText()/werte() lesen das äußere A
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return String(A.l); }
   }) : null;

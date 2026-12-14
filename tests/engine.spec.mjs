@@ -7,7 +7,7 @@
 import { test, expect } from "@playwright/test";
 import { vorbereiten } from "./helpers.mjs";
 
-const KACHELN = { gleichungen: 2, stellenwert: 1, bruchterme: 1, wurzelfunktion: 1, signifikanz: 1, raum: 1, sachaufgaben: 1, abbildungen: 1, strahlensatz: 1, daten: 1 };
+const KACHELN = { gleichungen: 2, stellenwert: 1, bruchterme: 1, wurzelfunktion: 1, signifikanz: 1, raum: 1, sachaufgaben: 1, abbildungen: 1, strahlensatz: 1, daten: 1, terme: 1, linear: 1, quadratisch: 1, polynom: 1, rational: 1 };
 const N = 300;
 
 test.describe("Aufgaben-Engine", () => {

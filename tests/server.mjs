@@ -4,6 +4,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { appsKurz } from "../tools/klassenseiten.mjs";
 
 // SITE_ROOT=../dist testet die gebaute Fassung (tools/build.mjs) statt der Dateien im Repo
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -17,6 +18,8 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 
 http.createServer((req, res) => {
   let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  // /learning/apps.json entsteht sonst erst beim Build (tools/build.mjs)
+  if (p === "/learning/apps.json" && !process.env.SITE_ROOT) { res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "no-store" }); return res.end(JSON.stringify(appsKurz(ROOT))); }
   const paket = (p.match(/^\/(ui|core|learning)\//) || [])[1];
   const basis = (paket && PAKETE[paket]) || ROOT;
   let f = basis === ROOT ? path.join(ROOT, p) : path.join(basis, p.slice(paket.length + 1));

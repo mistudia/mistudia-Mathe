@@ -136,6 +136,9 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.bruchterme", topics: ["bruchterme"], levels: [1],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    hints: function(A){
+      if(A.r) return [t("m_gleich"), A.r.schritte[0][0] + ": " + A.r.schritte[0][1]];
+      return [t("m_term")]; },
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return A.L === "alle" ? "" : A.L.length ? A.L.map(qtxt).join("; ") : "∅"; }
   }) : null;

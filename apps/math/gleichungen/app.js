@@ -145,7 +145,9 @@
     id: "math.gleichung.linear", topics: ["lineare-gleichungen"], levels: [1, 2, 3, 4, 5, 7],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return MS_GL.neu(level); }); },
     check: function(A, ans){ var v = lesZahl(ans); if(!isFinite(v)) return { ok: false, ungueltig: true }; return { ok: Math.abs(v - A.x) < 1e-6 }; },
-    answer: function(A){ return String(A.x); }
+    answer: function(A){ return String(A.x); },
+    // Hinweise: 1. erste Umformung, 2. Gleichung nach dem ersten Schritt
+    hints: function(A){ var Z = A.zeilen || [], L = []; if(Z[0] && Z[0].op) L.push(MS_GL.op(Z[0].op)); if(Z[1]) L.push('<bdi dir="ltr">' + Z[1].L + " = " + Z[1].R + "</bdi>"); return L; }
   }) : null;
   var TASK_Q = window.MS_TASK ? MS_TASK.register({
     id: "math.gleichung.quadratisch", topics: ["quadratische-funktionen"], levels: [8],
@@ -157,7 +159,9 @@
       if(!vs.length || vs.some(function(v){ return !isFinite(v); })) return { ok: false, ungueltig: true };
       return { ok: A.loes.length > 0 && vs.every(function(v){ return A.loes.some(function(l){ return Math.abs(v - l) < 1e-6; }); }) && A.loes.every(function(l){ return vs.some(function(v){ return Math.abs(v - l) < 1e-6; }); }) };
     },
-    answer: function(A){ return A.loes.length ? A.loes.map(String) : "∅"; }
+    answer: function(A){ return A.loes.length ? A.loes.map(String) : "∅"; },
+    // Hinweise: 1. erste Umformung, 2. Gleichung nach dem ersten Schritt
+    hints: function(A){ var Z = A.zeilen || [], L = []; if(Z[0] && Z[0].op) L.push(MS_GL.op(Z[0].op)); if(Z[1]) L.push('<bdi dir="ltr">' + Z[1].L + " = " + Z[1].R + "</bdi>"); return L; }
   }) : null;
   function neueAufgabe(){
     var st = stufe === 0 ? Math.floor(Math.random() * 7) + 1 : stufe;   // „Gemischt“ = Stufen 1–7
@@ -241,7 +245,7 @@
   $("glIn").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); glPruefen(); } });
   $("antwort").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(); } });   // preventDefault: sonst löst dasselbe Enter gleich „Weiter“ aus
   $("loesBtn").addEventListener("click", function(){
-    if(!beantwortet){ beantwortet = true; anzahl++; serie = 0; $("meldung").className = "meldung schlecht"; $("meldung").innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl }); }
+    if(!beantwortet){ beantwortet = true; anzahl++; serie = 0; if(TASK && A.__t) MS_TASK.melde(A, false, { shown: true }); $("meldung").className = "meldung schlecht"; $("meldung").innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl }); }
     loesungZeigen();
   });
   $("weiter").addEventListener("click", neueAufgabe);
@@ -280,7 +284,9 @@
   // Start: ?stufe=N → gleich „Üben“ mit dieser Stufe
   (function(){
     var m = /[?&]stufe=(\d)/.exec(location.search);
-    if(m && +m[1] >= 0 && +m[1] <= 8){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
+    var v = window.MS_TASK && MS_TASK.vorgabe();      // Runde/Wiederholen: ?aufgabe=math.gleichung.…:<stufe>:<startwert>
+    if(v && /^math\.gleichung\./.test(v.type)){ stufe = v.level; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
+    else if(m && +m[1] >= 0 && +m[1] <= 8){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
     else if(location.hash === "#ueben") setTimeout(function(){ zeigeTab("ueben"); }, 0);
   })();
   window.MS_GL_TEST = { textAufgabe: textAufgabe, wert: wert };   // für automatische Prüfungen

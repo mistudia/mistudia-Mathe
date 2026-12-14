@@ -23,7 +23,9 @@ const vor = (l) => (l === "de" ? "" : "/" + l);                 // Sprach-Präfi
 const basis = (sa, st) => `/klasse/${SA[sa]}-${st}/`;            // deutsche (Basis-)Adresse
 const stufe = (st) => st.replace("-", "/");
 
-function apps(root) {
+// Kurzliste der Kacheln für /learning/apps.json (Seite „Wiederholen“): slug → { n: Namen je Sprache, c: Farbe, b: Abzeichen }
+export function appsKurz(root) { const o = {}; for (const a of apps(root)) o[a.slug] = { n: a.name, c: a.color, b: a.badge }; return o; }
+export function apps(root) {
   const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const a = idx.indexOf("var APPS = ["), e = idx.indexOf("\n];", a);
   return new Function("return " + idx.slice(a + "var APPS = ".length, e + 2))();

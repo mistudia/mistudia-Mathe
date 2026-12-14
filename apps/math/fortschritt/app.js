@@ -82,6 +82,7 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia – " + t("titel"); $("titel").textContent = t("titel"); $("intro").textContent = t("intro");
     var S = MS_FS.summe();
+    $("whL").textContent = "↻ " + ({ de: "Wiederholen, Punkte und Erfolge", en: "Review, points and achievements", es: "Repasar, puntos y logros", zh: "复习、积分和成就", fr: "Réviser, points et succès", ru: "Повторение, очки и достижения", ar: "المراجعة والنقاط والإنجازات", ja: "復習・ポイント・実績", pt: "Revisar, pontos e conquistas", it: "Ripasso, punti e traguardi" }[lang] || "Wiederholen") + " ›";
     $("kzBox").innerHTML = kennzahlen(S);
     $("tageH").textContent = t("tage14");
     $("leg").innerHTML = '<span class="lg r"></span> ' + esc(t("leg_r")) + ' <span class="lg f"></span> ' + esc(t("leg_f"));

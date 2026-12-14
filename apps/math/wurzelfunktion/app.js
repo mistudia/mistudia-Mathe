@@ -94,6 +94,7 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.wurzelfunktion", topics: ["wurzelfunktion"], levels: [1],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    hints: function(A){ return A.typ === "S" ? [t("m_graph")] : [t("m_graph"), A.weg.replace(/⇒[^⇒]*$/, "⇒ …").replace(/= [^=]*$/, "= ?")]; },
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return A.l === null ? "∅" : A.paar ? "(" + A.l[0] + " | " + A.l[1] + ")" : String(A.l[0]); }
   }) : null;

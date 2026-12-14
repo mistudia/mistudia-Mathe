@@ -86,6 +86,11 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.stellenwert", topics: ["zahlen-stellenwert"], levels: [1],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    hints: function(X){ var alt = A; A = X; try { return (function(A){
+      var m = { stelle: "m_tafel", runden: "m_runden", roemD: "m_roem", roemR: "m_roem", binD: "m_bin", binB: "m_bin" }[A.typ], L = [t(m)];
+      if(A.typ === "runden"){ var s = String(A.z), p = s.length - 1 - A.rs; L.push(g(s.slice(0, p)) + " [" + s[p] + "] " + s.slice(p + 1)); }
+      else L.push(MS_TASK.ohneErgebnis(loesText()));
+      return L; })(X); } finally { A = alt; } },   // loesText()/werte() lesen das äußere A
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return String(A.l); }
   }) : null;

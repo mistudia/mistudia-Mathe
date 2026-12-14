@@ -98,6 +98,7 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.sachaufgaben", topics: ["sachsituationen"], levels: [1, 2],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    hints: function(A){ return [t("s_frage") + " " + fuelle(A.V.G.f, A.V, false), MS_TASK.ohneErgebnis(A.V.r[0])]; },
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return A.typ === "passt" ? A.l : String(A.V.x); }
   }) : null;

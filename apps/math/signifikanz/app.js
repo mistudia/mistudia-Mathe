@@ -107,6 +107,11 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.signifikanztest", topics: ["signifikanztest"], levels: [1],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    hints: function(A){
+      var L = [t(A.typ === "f2" ? "m_fehler" : "m_test")];
+      if(A.typ === "k") L.push(A.g.dir === "rechts" ? "P(X ≥ k) ≤ α" : "P(X ≤ k) ≤ α");
+      else if(A.typ !== "ent") L.push(A.weg.split(A.soll).join("?"));
+      return L; },
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return A.typ === "ent" ? (A.l ? "abl" : "nabl") : A.typ === "k" ? String(A.l) : String(Math.round(A.l * 10) / 10); }
   }) : null;

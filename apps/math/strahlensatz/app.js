@@ -98,6 +98,7 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.strahlensatz", topics: ["aehnlichkeit"], levels: [1],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
+    hints: function(X){ var alt = A; A = X; try { return (function(A){ return [t(A.typ === "aehn" || A.typ === "fl" ? "m_aehn" : "m_strahl"), MS_TASK.ohneErgebnis(t("l_" + A.typ, werte()))]; })(X); } finally { A = alt; } },   // loesText()/werte() lesen das äußere A
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return String(A.l); }
   }) : null;
