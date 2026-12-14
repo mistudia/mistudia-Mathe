@@ -70,8 +70,8 @@
   // ---------- Nachtmodus (14.12.2026) ----------
   // Nur auf freigegebenen Seiten (bestehen die Kontrastprüfung tests/nacht.spec.mjs). Gespeichert in "msNacht".
   // "msNachtTest" = "1" schaltet die Freigabe für alle Seiten frei – nur für die Prüfung, nicht für Nutzer.
-  // Stand 14.12.2026: 41 Seiten. Noch nicht: einmaleins, waage (eigener Nachtmodus), groessen, brueche, binome.
-  var NACHT_SEITEN = ["/", "/grosses-einmaleins/", "/schriftlich/", "/teilbarkeit/", "/rechengesetze/", "/potenzen/", "/symmetrie/", "/winkel/", "/flaechen/", "/negativ/", "/dreisatz/", "/prozent/", "/zinsen/", "/gleichungen/", "/terme/", "/linear/", "/quadratisch/", "/polynom/", "/rational/", "/dreieck/", "/wahrscheinlichkeit/", "/pythagoras/", "/koerper/", "/graphen/", "/schnittpunkte/", "/gleichungssysteme/", "/beruehmt/", "/geschichte/", "/berufe/", "/griechisch/", "/trigonometrie/", "/sinus/", "/exponential/", "/logarithmus/", "/vektoren/", "/matrizen/", "/differential/", "/integral/", "/kombinatorik/", "/binomial/", "/normalverteilung/"];
+  // Stand 14.12.2026: 42 Seiten (mit /daten/). Noch nicht: einmaleins, waage (eigener Nachtmodus), groessen, brueche, binome.
+  var NACHT_SEITEN = ["/", "/daten/", "/grosses-einmaleins/", "/schriftlich/", "/teilbarkeit/", "/rechengesetze/", "/potenzen/", "/symmetrie/", "/winkel/", "/flaechen/", "/negativ/", "/dreisatz/", "/prozent/", "/zinsen/", "/gleichungen/", "/terme/", "/linear/", "/quadratisch/", "/polynom/", "/rational/", "/dreieck/", "/wahrscheinlichkeit/", "/pythagoras/", "/koerper/", "/graphen/", "/schnittpunkte/", "/gleichungssysteme/", "/beruehmt/", "/geschichte/", "/berufe/", "/griechisch/", "/trigonometrie/", "/sinus/", "/exponential/", "/logarithmus/", "/vektoren/", "/matrizen/", "/differential/", "/integral/", "/kombinatorik/", "/binomial/", "/normalverteilung/"];
   function pfad(){ var p = location.pathname.replace(/index\.html$/, ""); return p.slice(-1) === "/" ? p : p + "/"; }
   function nachtErlaubt(){ return NACHT_SEITEN.indexOf(pfad()) >= 0 || lesen("msNachtTest") === "1"; }
   function nacht(){ return nachtErlaubt() && lesen("msNacht") === "1"; }

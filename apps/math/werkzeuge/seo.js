@@ -2,6 +2,7 @@
 // werkzeuge/seo.js – schreibt sitemap.xml (mit Bildern), robots.txt und in jede Kachel
 // <meta description>, canonical und Open-Graph-Angaben (aus APPS in /index.html, Deutsch).
 // Aufruf im Ordner der App: node werkzeuge/seo.js  (nach werkzeuge/bilder-export.js)
+// 14.12.2026: schreibt /core/ms-core.js vor /sprache-url.js in den SEO-Block (sonst ginge der Kern verloren).
 // ============================================================
 const fs = require("fs"), path = require("path");
 const W = path.join(__dirname, ".."), URL0 = "https://math.mistudia.com";
@@ -44,7 +45,7 @@ APPS.forEach(function(A){
     '<meta property="og:url" content="' + URL0 + "/" + k + '/">\n' +
     '<meta property="og:image" content="' + bild + '">\n' + (bilder[0] ? "" : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n') + '<meta name="twitter:card" content="summary_large_image">\n' +
     "<script>var MS_SEO = " + JSON.stringify(seoTexte(A)) + ";</script>\n" +
-    '<script src="/sprache-url.js"></script>\n' +
+    '<script src="/core/ms-core.js?v=20261214c"></script>\n<script src="/sprache-url.js"></script>\n' +
     "<!-- /SEO -->";
   h = h.replace(/(<title>[^<]*<\/title>)/, "$1" + kopf);
   fs.writeFileSync(f, h);
@@ -64,7 +65,7 @@ APPS.forEach(function(A){
     '<meta property="og:type" content="website">\n<meta property="og:site_name" content="miStudia Mathe">\n<meta property="og:locale" content="de_DE">\n' +
     '<meta property="og:title" content="' + esc(o.de[0]) + '">\n<meta property="og:description" content="' + esc(desc) + '">\n' +
     '<meta property="og:url" content="' + URL0 + U.pfad + '">\n<meta property="og:image" content="' + URL0 + "/img/beispiele/" + U.bild + '">\n<meta name="twitter:card" content="summary_large_image">\n' +
-    "<script>var MS_SEO = " + JSON.stringify(o) + ";</script>\n" + '<script src="/sprache-url.js"></script>\n' + "<!-- /SEO -->";
+    "<script>var MS_SEO = " + JSON.stringify(o) + ";</script>\n" + '<script src="/core/ms-core.js?v=20261214c"></script>\n<script src="/sprache-url.js"></script>\n' + "<!-- /SEO -->";
   h = h.replace(/(<title>[^<]*<\/title>)/, "$1" + kopf);
   fs.writeFileSync(f, h);
 });
@@ -75,7 +76,7 @@ APPS.forEach(function(A){
   const o = {}; SPR.forEach(l => { o[l] = ["miStudia " + UI[l].title, UI[l].sub + " " + ZUSATZ[l]]; });
   let h = fs.readFileSync(path.join(W, "index.html"), "utf8");
   h = h.replace(/\n?<!-- SEO -->[\s\S]*?<!-- \/SEO -->/, "").replace(/\n<link rel="canonical" href="https:\/\/math\.mistudia\.com\/">/, "");
-  h = h.replace(/(<title>[^<]*<\/title>)/, "$1\n<!-- SEO -->\n" + alternativ("/") + "<script>var MS_SEO = " + JSON.stringify(o) + ";</script>\n<script src=\"/sprache-url.js\"></script>\n<!-- /SEO -->");
+  h = h.replace(/(<title>[^<]*<\/title>)/, "$1\n<!-- SEO -->\n" + alternativ("/") + "<script>var MS_SEO = " + JSON.stringify(o) + ";</script>\n<script src=\"/core/ms-core.js?v=20261214c\"></script>\n<script src=\"/sprache-url.js\"></script>\n<!-- /SEO -->");
   fs.writeFileSync(path.join(W, "index.html"), h);
 }
 sm += "</urlset>\n";

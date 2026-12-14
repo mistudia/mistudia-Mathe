@@ -204,7 +204,9 @@
    "t": {
     "de": "Daten, Diagramme und Kenngrößen"
    },
-   "kacheln": []
+   "kacheln": [
+    "daten"
+   ]
   },
   {
    "id": "kombinatorik",

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     daten/index.html – Daten & Diagramme (miStudia Mathe), 14.12.2026
+     Säulen-, Balken-, Kreis- und Streifendiagramme aus einer Tabelle,
+     Kenngrößen (Mittelwert, Median, Modalwert, Spannweite) mit Rechenweg,
+     Übungsmodus mit 7 Aufgabentypen. Logik: app.js, Texte: texte.js (10 Sprachen).
+     Lehrplan: Thema „daten“ (apps/math/curriculum/themen.json).
+     ============================================================ -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>miStudia – Daten &amp; Diagramme</title>
+<!-- SEO -->
+<meta name="description" content="Säulen-, Kreis- und Streifendiagramme, Mittelwert, Median, Spannweite – Klasse 4–8. Kostenlos üben mit miStudia, in 10 Sprachen.">
+<link rel="alternate" hreflang="de" href="https://math.mistudia.com/daten/?lang=de">
+<link rel="alternate" hreflang="en" href="https://math.mistudia.com/daten/?lang=en">
+<link rel="alternate" hreflang="es" href="https://math.mistudia.com/daten/?lang=es">
+<link rel="alternate" hreflang="zh" href="https://math.mistudia.com/daten/?lang=zh">
+<link rel="alternate" hreflang="fr" href="https://math.mistudia.com/daten/?lang=fr">
+<link rel="alternate" hreflang="ru" href="https://math.mistudia.com/daten/?lang=ru">
+<link rel="alternate" hreflang="ar" href="https://math.mistudia.com/daten/?lang=ar">
+<link rel="alternate" hreflang="ja" href="https://math.mistudia.com/daten/?lang=ja">
+<link rel="alternate" hreflang="pt" href="https://math.mistudia.com/daten/?lang=pt">
+<link rel="alternate" hreflang="it" href="https://math.mistudia.com/daten/?lang=it">
+<link rel="alternate" hreflang="x-default" href="https://math.mistudia.com/daten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="miStudia Mathe">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Daten &amp; Diagramme – miStudia Mathe">
+<meta property="og:description" content="Säulen-, Kreis- und Streifendiagramme, Mittelwert, Median, Spannweite – Klasse 4–8. Kostenlos üben mit miStudia, in 10 Sprachen.">
+<meta property="og:url" content="https://math.mistudia.com/daten/">
+<meta property="og:image" content="https://math.mistudia.com/img/og-mathe.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>var MS_SEO = {"de":["Daten & Diagramme – miStudia Mathe","Säulen-, Kreis- und Streifendiagramme, Mittelwert, Median, Spannweite – Klasse 4–8. Kostenlos üben mit miStudia, in 10 Sprachen."],"en":["Data & Charts – miStudia Mathe","Column, pie and strip charts, mean, median, range – Grade 4–8. Free practice with miStudia, in 10 languages."],"es":["Datos y gráficos – miStudia Mathe","Gráficos de columnas, circulares y de franja, media, mediana, rango – Curso 4–8. Practica gratis con miStudia, en 10 idiomas."],"zh":["数据与统计图 – miStudia Mathe","条形图、扇形图、百分比条形图，平均数、中位数、极差 – 4–8年级. 用 miStudia 免费练习，支持 10 种语言。"],"fr":["Données et diagrammes – miStudia Mathe","Diagrammes en bâtons, circulaires et en bande, moyenne, médiane, étendue – CM1–4e. S’entraîner gratuitement avec miStudia, en 10 langues."],"ru":["Данные и диаграммы – miStudia Mathe","Столбчатые, круговые и полосовые диаграммы, среднее, медиана, размах – 4–8 класс. Бесплатные упражнения с miStudia на 10 языках."],"ar":["البيانات والمخططات – miStudia Mathe","مخططات الأعمدة والدائرية والشريطية، المتوسط والوسيط والمدى – الصف 4–8. تدرّب مجانًا مع miStudia بعشر لغات."],"ja":["データとグラフ – miStudia Mathe","棒グラフ・円グラフ・帯グラフ、平均値・中央値・範囲 – 4〜8年生. miStudia で無料練習（10か国語）。"],"pt":["Dados e gráficos – miStudia Mathe","Gráficos de colunas, setores e faixa, média, mediana, amplitude – 4º–8º ano. Pratique grátis com o miStudia, em 10 idiomas."],"it":["Dati e grafici – miStudia Mathe","Grafici a colonne, a torta e a striscia, media, mediana, campo di variazione – Classi 4–8. Esercizi gratis con miStudia, in 10 lingue."]};</script>
+<script src="/core/ms-core.js?v=20261214c"></script>
+<script src="/sprache-url.js"></script>
+<!-- /SEO -->
+<link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
+<link rel="stylesheet" href="/home-button.css?v=20261214d">
+<style>
+  :root { --blue: #1565c0; --text: #1a2233; --muted: #4f5b6e; --line: #b0b0b8; --gut: #15803d; --schlecht: #b91c1c; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #eef5ff; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .app { max-width: 1000px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.10); }
+  #logoOben { display: block; margin: 0 auto 10px; max-width: 320px; width: 100%; height: auto; }
+  h1 { text-align: center; color: var(--blue); margin: 0 0 10px; font-size: 28px; }
+  h2 { color: var(--blue); font-size: 19px; margin: 16px 0 8px; }
+  h3 { color: var(--text); font-size: 16px; margin: 6px 0; }
+  .tabs { display: flex; gap: 4px; justify-content: center; margin: 0 auto 14px; background: #e3eefc; border-radius: 999px; padding: 4px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+  .tabs button { font: 700 15px system-ui, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--blue); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--blue); color: #ffffff; }
+  .karte { border: 2px solid #c9dcf2; border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #ffffff; }
+  .reihe { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+  select, input { font: 16px system-ui, sans-serif; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); }
+  .wahl { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #e3eefc; border-radius: 12px; padding: 4px; }
+  .wahl button { font: 700 15px system-ui, sans-serif; padding: 7px 14px; border-radius: 9px; border: 0; background: transparent; color: var(--blue); cursor: pointer; }
+  .wahl button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  .knopf { font: 700 16px system-ui, sans-serif; padding: 9px 18px; border-radius: 12px; border: 0; background: var(--blue); color: #fff; cursor: pointer; }
+  .knopf.hell { background: #e3eefc; color: var(--blue); }
+  .knopf:disabled { opacity: .5; cursor: default; }
+  svg.dia { width: 100%; height: auto; display: block; max-width: 640px; margin: 0 auto; background: #fff; }
+  .tabwrap { overflow-x: auto; }
+  table.wt { border-collapse: collapse; margin: 6px 0; min-width: 100%; }
+  .wt th, .wt td { border: 1px solid var(--line); padding: 5px 8px; text-align: start; font-variant-numeric: tabular-nums; }
+  .wt th { background: #f1f6fd; }
+  .wt tr.summe td { font-weight: 700; background: #f8fafc; }
+  .wt input.name { width: 9em; padding: 4px 6px; }
+  .wt input.zahl { width: 5em; padding: 4px 6px; }
+  .merke { background: #fff8e1; border-inline-start: 4px solid #f59e0b; padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  #rechnung { font-variant-numeric: tabular-nums; line-height: 1.7; }
+  .muted { color: var(--muted); font-size: 14px; margin: 4px 0; }
+  #zahlen { width: 100%; max-width: 560px; font-size: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .chip { display: inline-block; min-width: 2.6em; text-align: center; padding: 5px 8px; border-radius: 10px; background: #e3eefc; color: #0b1e3f; font-weight: 700; }
+  .chip.mitte { background: #ea580c; color: #fff; }
+  .kenn { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+  .kk { border: 2px solid #c9dcf2; border-radius: 12px; padding: 10px 12px; background: #fbfdff; }
+  .kk p { margin: 4px 0; }
+  .auftrag { font-size: 18px; margin: 8px 0 12px; }
+  .antwortzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #eingabe { width: 8em; font-size: 20px; }
+  #einheit { font-size: 20px; font-weight: 700; }
+  .meldung { min-height: 1.4em; font-weight: 700; margin: 10px 0 4px; }
+  .meldung.gut { color: var(--gut); }
+  .meldung.schlecht { color: var(--schlecht); }
+  #uLoes { font-variant-numeric: tabular-nums; }
+  .stand { float: inline-end; color: var(--muted); font-weight: 700; }
+  .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .footer a { color: var(--blue); }
+  @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; border-radius: 14px; } .tabs button { padding: 8px 12px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game">
+  <h1 id="titel">Daten &amp; Diagramme</h1>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="dia" aria-selected="true"></button>
+    <button type="button" role="tab" data-tab="kenn" aria-selected="false"></button>
+    <button type="button" role="tab" data-tab="ueben" aria-selected="false"></button>
+  </div>
+
+  <section id="s_dia">
+    <div class="karte">
+      <div class="reihe">
+        <label for="setWahl" id="tBsp"></label> <select id="setWahl"></select>
+      </div>
+      <div class="reihe"><span id="tArt"></span>
+        <div class="wahl" id="artWahl"><button type="button" data-art="saeule" aria-pressed="true"></button><button type="button" data-art="balken" aria-pressed="false"></button><button type="button" data-art="kreis" aria-pressed="false"></button><button type="button" data-art="streifen" aria-pressed="false"></button></div>
+      </div>
+      <svg class="dia" id="dia" viewBox="0 0 600 330" role="img"></svg>
+      <p class="merke" id="merke"></p>
+      <div id="rechnung"></div>
+      <h2 id="tTab"></h2>
+      <div class="tabwrap"><table class="wt" id="tab"></table></div>
+    </div>
+  </section>
+
+  <section id="s_kenn" hidden>
+    <div class="karte">
+      <div class="reihe"><label for="kennWahl" id="tKBsp"></label> <select id="kennWahl"></select></div>
+      <h2><label for="zahlen" id="tKenn"></label></h2>
+      <input id="zahlen" autocomplete="off" inputmode="decimal">
+      <p class="muted" id="kennHinweis"></p>
+      <div id="kennErg"></div>
+      <svg class="dia" id="punkte" viewBox="0 0 600 170" role="img" aria-hidden="true"></svg>
+      <p class="merke"><span id="ausHinweis"></span> <button type="button" class="knopf hell" id="ausBtn"></button></p>
+    </div>
+  </section>
+
+  <section id="s_ueben" hidden>
+    <div class="karte">
+      <span class="stand" id="stand"></span>
+      <p class="auftrag" id="auftrag"></p>
+      <svg class="dia" id="uDia" viewBox="0 0 600 330" role="img" hidden></svg>
+      <div class="antwortzeile">
+        <input id="eingabe" inputmode="decimal" autocomplete="off"> <span id="einheit"></span>
+        <button type="button" class="knopf" id="pruefBtn"></button>
+        <button type="button" class="knopf hell" id="loesBtn"></button>
+      </div>
+      <p class="meldung" id="meldung"></p>
+      <p id="uLoes"></p>
+      <p><button type="button" class="knopf hell" id="weiterBtn"></button></p>
+    </div>
+  </section>
+  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
+</div>
+<script src="texte.js?v=20261214a"></script>
+<script src="app.js?v=20261214a"></script>
+<script src="/home-button.js?v=20261214b"></script>
+</body>
+</html>
