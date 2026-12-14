@@ -1,6 +1,8 @@
 /* 14.12.2026: gemeinsames Design (/ui/tokens.css, Werte wie VocabBoss). Alle var() mit Ersatzwert,
    damit der Knopf auch ohne tokens.css richtig aussieht. */
-@import url("/ui/tokens.css?v=20261214a");
+@import url("/ui/tokens.css?v=20261214b");
+@import url("/ui/basis.css?v=20261214b");
+@import url("/ui/kopf.css?v=20261214b");
 
 /* Zurück-zum-Startmenü-Knopf in jeder Unter-App der Mathe-App */
 .ms-home-btn {

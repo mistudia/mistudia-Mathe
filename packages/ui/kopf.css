@@ -1,0 +1,48 @@
+/* ============================================================
+   miStudia Designsystem – Kopfzeile der Themenseiten (14.12.2026)
+   Wird über /home-button.css (@import) auf allen Themenseiten geladen.
+   Gilt für: Titel (h1#titel, Mathe-Waage .centerHeader h1) und die fünf
+   Reiter-Leisten der Themen (.tabs, .modus, .msr-tabs aus reiter.js,
+   .ee-tabs aus einmaleins/tabs.js, .gr-tabs aus groessen/aufbau.js).
+   Alle fünf markieren den aktiven Reiter mit aria-selected="true".
+   "html body" vorne, damit die Regeln auch gegen Stile gewinnen, die die
+   Seiten erst beim Laden per Skript einfügen. Nur Aussehen – kein Abstand
+   und keine Größe, die das Layout verschieben könnte.
+   ============================================================ */
+
+/* Titel: Fredoka, Dunkelblau wie auf der Startseite und in VocabBoss */
+html body h1#titel,
+html body .centerHeader h1 {
+  font-family: var(--ms-font-head);
+  font-weight: 700;
+  color: var(--ms-navy);
+  letter-spacing: .2px;
+}
+
+/* Reiter-Leiste: helle Pillen-Leiste mit feinem Rand */
+html body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) {
+  background: var(--ms-surface-soft);
+  border: 1px solid var(--ms-line);
+  border-radius: var(--ms-r-pill);
+}
+html body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) button {
+  font-family: var(--ms-font-body);
+  font-weight: 700;
+  color: var(--ms-navy-2);
+  background: transparent;
+  border-radius: var(--ms-r-pill);
+  box-shadow: none;
+  transition: background-color .12s ease, color .12s ease;
+}
+html body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) button:hover {
+  background: var(--ms-surface);
+}
+html body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) button[aria-selected="true"] {
+  background: var(--ms-blue);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(30,111,232,.30);
+}
+html body :is(.tabs, .modus, .msr-tabs, .ee-tabs, .gr-tabs) button:focus-visible {
+  outline: var(--ms-focus);
+  outline-offset: 2px;
+}
