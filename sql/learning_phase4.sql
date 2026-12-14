@@ -103,7 +103,14 @@ create table if not exists public.learning_settings (
   updated_at  timestamptz not null default now()
 );
 
--- RLS: nur eigene Zeilen lesen, Schreiben ausschließlich über die Funktionen (security definer)
+-- RLS: nur eigene Zeilen lesen, Schreiben ausschließlich über die Funktionen (security definer).
+-- RLS ausdrücklich je Tabelle (der Supabase-Editor erkennt es sonst nicht und warnt „without enabling RLS“).
+alter table public.learning_topic_stats enable row level security;
+alter table public.learning_xp_events enable row level security;
+alter table public.learning_daily enable row level security;
+alter table public.learning_achievements enable row level security;
+alter table public.learning_mistakes enable row level security;
+alter table public.learning_settings enable row level security;
 do $$
 declare t text;
 begin
