@@ -444,6 +444,7 @@ src="/img/mistudia-logo-learnbygame.png"
 </div>
 
 
+<script src="/learning/task.js?v=20261214d"></script>
 <script>
 
 const texte = {
@@ -560,7 +561,7 @@ function spracheWaehlen(sprache) {
   if (sb) sb.classList.add("aktiv");
 
   texteAktualisieren();
-  neueAufgaben();
+  if (aktuelleAufgaben.length) zeigeBlatt(); else neueAufgaben();   // 14.12.2026: gleiche Aufgaben in neuer Sprache
 }
 
 
@@ -627,7 +628,10 @@ function bruchBerechnen(prozent) {
 
 
 function mischen(array) {
-  return [...array].sort(() => Math.random() - 0.5);
+  // Fisher-Yates (14.12.2026): sort mit Zufalls-Vergleich ist in V8 nicht reproduzierbar – auch bei gleichem Startwert
+  const a = [...array];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }
 
 
@@ -739,14 +743,65 @@ function aufgabenWerteErstellen() {
 
 }
 
+// ---------- Aufgaben-Engine (14.12.2026): ein Blatt = eine Aufgabe, Stufe 1 leicht · 2 mittel · 3 schwer ----------
+const LV_NAME = { 1: "leicht", 2: "mittel", 3: "schwer" }, LV_NR = { leicht: 1, mittel: 2, schwer: 3 };
+let aktuellesBlatt = null;
+function blattErzeugen(name) {
+  const alt = aktuellesLevel; aktuellesLevel = name;
+  try { return { zeilen: aufgabenWerteErstellen().map(prozent => ({ prozent, vorgabe: Math.floor(Math.random() * 3) })) }; }
+  finally { aktuellesLevel = alt; }
+}
+// reine Prüfung einer Zeile: { p, b, d } (Text wie eingegeben; das vorgegebene Feld zählt nicht)
+function zeileStimmt(a, w) {
+  const soll = a.prozent / 100, nah = (x, y) => Number.isFinite(x) && Math.abs(x - y) < 1e-10;
+  if (a.vorgabe !== 0 && !(String(w.p || "").trim() !== "" && nah(zahlAusText(String(w.p)), a.prozent))) return false;
+  if (a.vorgabe !== 1) { const b = String(w.b || ""), v = bruchWert(b); if (v === null || !nah(v, soll) || !bruchIstGekuerzt(b)) return false; }
+  if (a.vorgabe !== 2 && !(String(w.d || "").trim() !== "" && nah(zahlAusText(String(w.d)), soll))) return false;
+  return true;
+}
+const TASKP = window.MS_TASK ? MS_TASK.register({ id: "math.prozent", topics: ["dezimal-prozent"], levels: [1, 2, 3], hinweisAnker: ".buttons .loesung",
+  generate: (seed, level) => MS_TASK.mitSeed(seed, () => blattErzeugen(LV_NAME[level])),
+  check: (B, ans) => {
+    if (!Array.isArray(ans) || ans.length !== B.zeilen.length) return { ok: false, ungueltig: "leer" };
+    if (ans.every(w => !w || !(String(w.p || "") + String(w.b || "") + String(w.d || "")).trim())) return { ok: false, ungueltig: "leer" };
+    return { ok: B.zeilen.every((a, i) => zeileStimmt(a, ans[i] || {})) };
+  },
+  answer: B => B.zeilen.map(a => ({ p: String(a.prozent), b: bruchAnzeigen(a.prozent), d: String(a.prozent / 100) })),
+  hints: B => {
+    const a = B.zeilen[0], z = zahlAnzeigen;
+    const zweit = a.vorgabe === 0 ? z(a.prozent) + " % = " + z(a.prozent) + "/100 = ?"
+      : a.vorgabe === 1 ? bruchAnzeigen(a.prozent) + " = " + bruchAnzeigen(a.prozent).replace("/", " : ") + " = ?"
+      : z(a.prozent / 100) + " = " + z(a.prozent / 100) + " · 100 % = ? %";
+    return [(texte[aktuelleSprache] || texte.de).beispiel, zweit];
+  }
+}) : null;
+function alleFelderGefuellt() {
+  return aktuelleAufgaben.every((a, i) => ["prozent", "bruch", "dezimal"].every((f, k) => a.vorgabe === k || document.getElementById(f + "-" + i).value.trim() !== ""));
+}
+
 function neueAufgaben() {
+  if (TASKP) {
+    aktuellesBlatt = MS_TASK.erzeuge(TASKP.id, { level: LV_NR[aktuellesLevel] });
+    const nm = LV_NAME[aktuellesBlatt.__t.level];
+    if (nm !== aktuellesLevel) {   // Vorgabe aus Runde/Wiederholen: Stufe übernehmen
+      aktuellesLevel = nm;
+      document.querySelectorAll(".level").forEach(b => b.classList.toggle("aktiv", b.dataset.level === nm));
+    }
+    aktuelleAufgaben = aktuellesBlatt.zeilen;
+  } else {
   const werte = aufgabenWerteErstellen();
 
   aktuelleAufgaben = werte.map(prozent => ({
     prozent,
     vorgabe: Math.floor(Math.random() * 3)
   }));
+  }
 
+  zeigeBlatt();
+}
+
+// Blatt (aktuelleAufgaben) anzeigen – auch beim Sprachwechsel, ohne neue Aufgaben (sonst ginge die Vorgabe verloren)
+function zeigeBlatt() {
   const container = document.getElementById("aufgaben");
 
   container.innerHTML = "";
@@ -939,6 +994,10 @@ if (aufgabe.vorgabe !== 1) {
     if (allesRichtig) komplettRichtig++;
   });
 
+  // Ergebnis an die Engine, sobald alle Felder ausgefüllt sind (einmal je Blatt)
+  if (aktuellesBlatt && aktuellesBlatt.__t && !aktuellesBlatt.__t.gemeldet && alleFelderGefuellt())
+    MS_TASK.melde(aktuellesBlatt, komplettRichtig === aktuelleAufgaben.length);
+
   document.getElementById("ergebnis").textContent =
     texte[aktuelleSprache].ergebnis
       .replace("{richtig}", komplettRichtig)
@@ -1022,6 +1081,7 @@ function jubelChoreo(){
 }
 
 function loesungZeigen() {
+  if (aktuellesBlatt && aktuellesBlatt.__t) MS_TASK.melde(aktuellesBlatt, false, { shown: true });
   aktuelleAufgaben.forEach((aufgabe, index) => {
     if (aufgabe.vorgabe !== 0) {
       const feld = document.getElementById(`prozent-${index}`);
@@ -1075,6 +1135,6 @@ bottom:25px;
 <script src="/alltag.js"></script>
 <script src="alltag-daten.js"></script>
 <script src="/home-button.js?v=20261214b"></script>
-<script src="/reiter.js?v=20261210b"></script>
+<script src="/reiter.js?v=20261214a"></script>
 </body>
 </html>

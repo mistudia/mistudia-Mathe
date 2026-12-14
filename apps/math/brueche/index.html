@@ -778,6 +778,7 @@ mistudia.com
 
 </div>
 
+<script src="/learning/task.js?v=20261214d"></script>
 <script>
 document.getElementById("jahr").textContent=new Date().getFullYear();
 let stufe="leicht";
@@ -1329,15 +1330,69 @@ function uebernimmEigene(){
     return true;
 }
 
+// ---------- Aufgaben-Engine (14.12.2026) ----------
+// Eine Aufgabe = zwei (drei) Brüche mit allen vier Ergebnissen. Stufe 1 leicht · 2 mittel · 3 kürzen · 4 gemischt,
+// +10 = mit drittem Bruch. „Eigene“ Brüche laufen nicht über die Engine.
+const BR_NAME = { 1: "leicht", 2: "mittel", 3: "kuerzen", 4: "gemischt" }, BR_NR = { leicht: 1, mittel: 2, kuerzen: 3, gemischt: 4 };
+let aktuelleAufgabe = null;
+function paarErzeugen(stufeName, drei) {
+    const sAlt = stufe, dAlt = dreiBrueche, b = [bruch1, bruch2, bruch3];
+    stufe = stufeName; dreiBrueche = drei;
+    try { zufallsBrueche(); return { b1: bruch1, b2: bruch2, b3: bruch3 }; }
+    finally { stufe = sAlt; dreiBrueche = dAlt; [bruch1, bruch2, bruch3] = b; }
+}
+function ergebnisseVon(A) {
+    const f = [A.b1, A.b2, A.b3].filter(Boolean);
+    let p=f[0], m=f[0], ml=f[0], d=f[0];
+    for (let i=1;i<f.length;i++){ p=add(p,f[i]); m=sub(m,f[i]); ml=mul(ml,f[i]); d=divi(d,f[i]); }
+    return {plus:p, minus:m, mal:ml, geteilt:d};
+}
+function bruchText(b){ return b.n===1 ? String(b.z) : b.z+"/"+b.n; }
+const TASKB = window.MS_TASK ? MS_TASK.register({ id: "math.brueche", topics: ["brueche"], levels: [1, 2, 3, 4, 11, 12, 13, 14], hinweisAnker: "#loesung",
+    generate: (seed, level) => MS_TASK.mitSeed(seed, () => paarErzeugen(BR_NAME[level % 10], level > 10)),
+    check: (A, ans) => {
+        if (!ans || ["plus","minus","mal","geteilt"].every(k => !String(ans[k] || "").trim())) return { ok: false, ungueltig: "leer" };
+        const E = ergebnisseVon(A);
+        return { ok: ["plus","minus","mal","geteilt"].every(k => pruefeAntwort(leseBruch(String(ans[k] || "")), E[k]) === "perfekt") };
+    },
+    answer: A => { const E = ergebnisseVon(A); return { plus: bruchText(E.plus), minus: bruchText(E.minus), mal: bruchText(E.mal), geteilt: bruchText(E.geteilt) }; },
+    hints: A => {
+        const T = texte[aktivSprache] || texte.de, P = Object.assign({}, texte.de.pz, T.pz || {});
+        const f = [A.b1, A.b2, A.b3].filter(Boolean), h = f.reduce((a, b) => a * b.n / ggt(a, b.n), 1);
+        const gl = String(P.gleich1).replace(/^1\.\s*/, "");
+        const kw = f.slice(1).map(b => vorzeichenNorm(b.n, b.z)).map(k => k.z + "/" + k.n).join(", ");
+        return ["+ / − : " + gl + " → " + f.map(b => (b.z * (h / b.n)) + "/" + h).join(" ; "),
+                ": → " + P.kehrwert + " → " + kw];
+    }
+}) : null;
+
 function neueBrueche() {
 
-    let liste;
-
     if (stufe === "eigene") {
+        aktuelleAufgabe = null;
         if (!uebernimmEigene()) return;
         zeigeAufgaben();
         return;
     }
+
+    if (TASKB) {
+        aktuelleAufgabe = MS_TASK.erzeuge(TASKB.id, { level: BR_NR[stufe] + (dreiBrueche ? 10 : 0) });
+        const L = aktuelleAufgabe.__t.level, nm = BR_NAME[L % 10], dr = L > 10;
+        if (nm !== stufe || dr !== dreiBrueche) {   // Vorgabe aus Runde/Wiederholen
+            stufe = nm; dreiBrueche = dr; stufeAktiv(nm);
+            const bd = document.getElementById("btnDrei"); if (bd) bd.classList.toggle("active", dr);
+        }
+        bruch1 = aktuelleAufgabe.b1; bruch2 = aktuelleAufgabe.b2; bruch3 = aktuelleAufgabe.b3;
+        zeigeAufgaben();
+        return;
+    }
+    zufallsBrueche();
+    zeigeAufgaben();
+}
+
+function zufallsBrueche() {
+
+    let liste;
 
     if (stufe === "leicht")
         liste = leicht;
@@ -1409,8 +1464,6 @@ if (dreiBrueche) {
     // Für Subtraktion meist negatives Ergebnis erzeugen
     [bruch1, bruch2] = [bruch2, bruch1];
 }
-
-zeigeAufgaben();
 
 }
 
@@ -1597,6 +1650,9 @@ document.getElementById("pruefen").onclick = function () {
 
     });
 
+    if (aktuelleAufgabe && aktuelleAufgabe.__t && !aktuelleAufgabe.__t.gemeldet && felder.every(f => f.input.value.trim() !== ""))
+        MS_TASK.melde(aktuelleAufgabe, richtig === 4);
+
     if (richtig === 4) {
 
 if (window.msRichtig) window.msRichtig();   // VocabBoss-Konto: Dogdex-Karte für heute
@@ -1629,6 +1685,7 @@ document.getElementById("loesung").onclick = function () {
         return;
     }
 
+    if (aktuelleAufgabe && aktuelleAufgabe.__t) MS_TASK.melde(aktuelleAufgabe, false, { shown: true });
     const erg = ergebnisse();
     const l1 = erg.plus;
     const l2 = erg.minus;
@@ -2418,6 +2475,6 @@ document.addEventListener("keydown",function(e){
 <script src="/alltag.js"></script>
 <script src="alltag-daten.js"></script>
 <script src="/home-button.js?v=20261214b"></script>
-<script src="/reiter.js?v=20261210b"></script>
+<script src="/reiter.js?v=20261214a"></script>
 </body>
 </html>

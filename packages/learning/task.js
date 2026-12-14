@@ -33,7 +33,8 @@
     "math.signifikanztest": ["/signifikanz/", [1]], "math.raum-muster": ["/raum/", [1]], "math.sachaufgaben": ["/sachaufgaben/", [1, 2]],
     "math.abbildungen": ["/abbildungen/", [1]], "math.strahlensatz": ["/strahlensatz/", [1]], "math.daten": ["/daten/", [1]],
     "math.terme": ["/terme/", [1]], "math.funktion.linear": ["/linear/", [1]], "math.funktion.quadratisch": ["/quadratisch/", [1]],
-    "math.funktion.polynom": ["/polynom/", [1]], "math.funktion.rational": ["/rational/", [1]]
+    "math.funktion.polynom": ["/polynom/", [1]], "math.funktion.rational": ["/rational/", [1]],
+    "math.prozent": ["/prozent/", [1, 2, 3]], "math.brueche": ["/brueche/", [1, 2, 3, 4]]
   };
   var TX = {
     de: { hinweis: "Hinweis", hinweisN: "Hinweis {i} von {n}", runde: "Aufgabe {i} von {n}", weiter: "Nächste Aufgabe der Runde", fertig: "Runde fertig – Ergebnis ansehen" },
@@ -115,7 +116,7 @@
     task.__t.ui = stand; stand();
     if(!document.getElementById("msHinweisCss")){
       var st = document.createElement("style"); st.id = "msHinweisCss";
-      st.textContent = ".ms-hinweis{display:contents}.ms-hinweis-knopf{display:inline-flex;align-items:center;gap:6px}.ms-hinweis-box{flex-basis:100%;width:100%;background:#fef3c7;border:1px solid #d97706;border-radius:10px;padding:6px 10px;color:#1a2233;margin:4px 0}.ms-hinweis-box p{margin:4px 0}"
+      st.textContent = ".ms-hinweis{display:contents}.ms-hinweis>button.ms-hinweis-knopf{display:inline-flex;align-items:center;gap:6px;font:700 16px system-ui,sans-serif;padding:10px 16px;border-radius:12px;border:0;background:#fef3c7;color:#92400e;cursor:pointer}.ms-hinweis>button.ms-hinweis-knopf:disabled{opacity:.6;cursor:default}html.ms-nacht .ms-hinweis>button.ms-hinweis-knopf{background:#3b2f12;color:#fde68a}.ms-hinweis-box{flex-basis:100%;width:100%;background:#fef3c7;border:1px solid #d97706;border-radius:10px;padding:6px 10px;color:#1a2233;margin:4px 0}.ms-hinweis-box p{margin:4px 0}"
         + "html.ms-nacht .ms-hinweis-box{background:#3b2f12;color:#f8e7b9;border-color:#b45309}"
         + ".ms-runde{position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;background:#0b1e3f;color:#fff;border-radius:999px;padding:8px 10px 8px 16px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);font-weight:700;max-width:calc(100vw - 24px)}"
         + ".ms-runde a{background:#1e6fe8;color:#fff;border-radius:999px;padding:6px 14px;text-decoration:none;white-space:nowrap}.ms-runde .ok{color:#86efac}.ms-runde .nein{color:#fca5a5}";
@@ -192,7 +193,7 @@
     erzeuge: erzeuge, pruefe: pruefe, hinweis: hinweis, hinweise: hinweise, melde: melde, mitSeed: mitSeed, rng: rng, neuerSeed: neuerSeed,
     protokoll: function(){ return lies(LOG_KEY, []); }, fehler: fehler, faellig: faellig, fehlerVomServer: fehlerVomServer, xpVon: xpVon,
     vorgabe: function(){ return VORGABE; }, adresse: adresse, runde: runde, rundeStand: rundeStand, SEITEN: SEITEN, tag: tag,
-    ohneErgebnis: function(s){ return String(s).replace(/(=|≈)\s*[^=≈]*$/, "$1 ?"); }, version: "20261214b" };
+    ohneErgebnis: function(s){ return String(s).replace(/(=|≈)\s*[^=≈]*$/, "$1 ?"); }, version: "20261214c" };
 
   // Punkte, Level, Abgleich mit dem Konto
   if(!document.querySelector('script[src^="/learning/sync.js"]')){ var s = document.createElement("script"); s.src = "/learning/sync.js?v=20261214a"; s.defer = true; document.head.appendChild(s); }

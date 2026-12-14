@@ -418,6 +418,7 @@
   var tabs, box, tab = "ueben";
   try { tab = localStorage.getItem("msReiter_" + ordner) || "ueben"; } catch(e){}
   if(/[#&]erkl/.test(location.hash)) tab = "erkl";
+  if(/[?&](tab=ueben|aufgabe=)/.test(location.search)) tab = "ueben";   // Runde/Wiederholen (/learning/task.js) öffnet direkt die Übung
   function render(){
     var i = LI(), T = E[ordner];
     tabs.querySelector('[data-t="erkl"]').textContent = UI.erkl[i]; tabs.querySelector('[data-t="ueben"]').textContent = UI.ueben[i];
