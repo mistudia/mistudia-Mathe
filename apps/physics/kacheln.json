@@ -126,5 +126,21 @@
   },
   "c": "#be123c",
   "b": "N S"
+ },
+ "schall": {
+  "n": {
+   "de": "Schall",
+   "en": "Sound",
+   "es": "Sonido",
+   "zh": "声音",
+   "fr": "Le son",
+   "ru": "Звук",
+   "ar": "الصوت",
+   "ja": "音",
+   "pt": "Som",
+   "it": "Il suono"
+  },
+  "c": "#0891b2",
+  "b": "Hz"
  }
 }

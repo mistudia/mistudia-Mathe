@@ -63,7 +63,7 @@
     $("erfBox").parentNode.hidden = !ERF;
     if(!ERF){ $("erfBox").innerHTML = ""; return; }
     var S = window.MS_LERN ? MS_LERN.stand(FACH) : { achievements: [] }, hat = {};
-    (S.achievements || []).forEach(function(a){ hat[String(a.id || a).replace(/^math\./, "")] = 1; });
+    (S.achievements || []).forEach(function(a){ hat[String(a.id || a).replace(FACH + ".", "")] = 1; });
     $("erfBox").innerHTML = '<ul class="whErf">' + ERF.erfolge.map(function(e){
       var an = !!hat[e.id];
       return '<li class="' + (an ? "an" : "") + '"><span class="whStern" aria-hidden="true">' + (an ? "★" : "☆") + '</span><span>' + esc(e.name[lang] || e.name.de) + '</span><small>' + esc(t("erf_x", { x: ERF.xp })) + "</small></li>";
@@ -96,7 +96,7 @@
   alles();
   Promise.all([
     fetch(PHYS ? "../kacheln.json" : "/learning/apps.json").then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
-    PHYS ? Promise.resolve(null) : fetch("/curriculum/erfolge.json").then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    fetch(PHYS ? "../curriculum/erfolge.json" : "/curriculum/erfolge.json").then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
   ]).then(function(x){ APPS = x[0] || {}; ERF = x[1]; alles(); });
   // Stand frisch vom Server (wenn verbunden)
   setTimeout(function(){ if(window.MS_LERN) MS_LERN.laden(FACH); }, 1500);

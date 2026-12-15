@@ -92,7 +92,7 @@
   .kw { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; } .kw .bild { flex: 1 1 380px; margin: 0; } .teilchen { width: 170px; color: #1a2233; } html.ms-nacht .teilchen { color: #e6edf7; } svg.waerme { touch-action: none; user-select: none; }
   .regler select { font: 16px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); flex: 1 1 200px; }
   html.ms-nacht .regler select { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
-  svg.stab { touch-action: none; user-select: none; } svg .mag { cursor: grab; } svg .pol { font: 800 20px system-ui, sans-serif; fill: #ffffff; }
+  svg.stab { touch-action: none; user-select: none; } svg .mag { cursor: grab; touch-action: none; } svg .mag.zieht { cursor: grabbing; } svg .mag.zieht rect:not(.magGriff) { filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); } svg .pol { font: 800 20px system-ui, sans-serif; fill: #ffffff; }
   svg .kompass { fill: #ffffff; stroke: #64748b; stroke-width: 1.5; } svg .sued { fill: #64748b; } svg .kernF { fill: #94a3b8; }
   html.ms-nacht svg .kompass { fill: #0e1a30; stroke: #94a3b8; } html.ms-nacht svg .sued { fill: #cbd5e1; } html.ms-nacht svg .kernF { fill: #475569; }
   .auswahl { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
@@ -160,10 +160,10 @@
   </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
 </div>
-<script src="/learning/task.js?v=20261215d"></script>
-<script src="/physics-core/groessen.js?v=20261215g"></script>
+<script src="/learning/task.js?v=20261215e"></script>
+<script src="/physics-core/groessen.js?v=20261215h"></script>
 <script src="texte.js?v=20261215a"></script>
-<script src="app.js?v=20261215a"></script>
+<script src="app.js?v=20261215c"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>
 </html>

@@ -345,7 +345,9 @@
     "pt": "Oscilações e ondas",
     "it": "Oscillazioni e onde"
    },
-   "kacheln": []
+   "kacheln": [
+    "schall"
+   ]
   },
   {
    "id": "astronomie",
@@ -427,7 +429,9 @@
     "pt": "Som",
     "it": "Suono"
    },
-   "kacheln": []
+   "kacheln": [
+    "schall"
+   ]
   },
   {
    "id": "elektrische-felder",

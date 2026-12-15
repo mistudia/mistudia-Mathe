@@ -87,7 +87,9 @@
 
   // ---------- Erklärung: Zeichnen ----------
   var EIN = { a: 40, b: 45, st: "glas", raus: false, f: 4, g: 10 };
-  function pfeilDefs(){ return '<defs><marker id="ol" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="5.5" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#f59e0b"/></marker><marker id="ol2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="5.5" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#f59e0b" opacity=".45"/></marker></defs>'; }
+  // Pfeilspitzen einmal im Dokument (unsichtbares SVG), damit die IDs ol/ol2 nicht in jedem Bild doppelt stehen (15.12.2026)
+  (function(){ if(document.getElementById("ol")) return; var d = document.createElement("div"); d.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ol" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="5.5" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#f59e0b"/></marker><marker id="ol2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="5.5" refY="5.5" orient="auto"><path d="M0,0 L11,5.5 L0,11 z" fill="#f59e0b" opacity=".45"/></marker></defs></svg>'; document.body.appendChild(d.firstChild); })();
+  function pfeilDefs(){ return ""; }
   function strahl(x1, y1, x2, y2, schwach, gestr){ var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
     return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" class="strahl' + (schwach ? " schwach" : "") + (gestr ? " gestr" : "") + '"/>' +
       (gestr ? "" : '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" class="strahl' + (schwach ? " schwach" : "") + '" marker-end="url(#' + (schwach ? "ol2" : "ol") + ')"/>'); }

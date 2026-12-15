@@ -89,31 +89,45 @@
     }
     return out;
   }
+  // Das SVG wird einmal gebaut; beim Ziehen ändern sich nur Nadel-Drehungen, Feldlinien und die Lage des Magneten.
+  // So bleibt das Element unter dem Finger erhalten (Touch: sonst bricht der Zug ab) – 15.12.2026.
+  var NAD = [];
+  for(var cx = 40; cx <= 560; cx += 65) for(var cy = 40; cy <= 280; cy += 60) NAD.push([cx, cy]);
+  function magInnen(){
+    var l = SM.s > 0 ? ["#16a34a", "S", "#dc2626", "N"] : ["#dc2626", "N", "#16a34a", "S"];
+    return '<rect x="' + (-HL - 24) + '" y="' + (-HH - 24) + '" width="' + (2 * HL + 48) + '" height="' + (2 * HH + 48) + '" fill="transparent" stroke="none" class="magGriff"/>' +
+      '<rect x="' + (-HL) + '" y="' + (-HH) + '" width="' + HL + '" height="' + (2 * HH) + '" fill="' + l[0] + '" rx="4"/><rect x="0" y="' + (-HH) + '" width="' + HL + '" height="' + (2 * HH) + '" fill="' + l[2] + '" rx="4"/>' +
+      '<text x="' + (-HL / 2) + '" y="7" class="pol" text-anchor="middle">' + l[1] + '</text><text x="' + (HL / 2) + '" y="7" class="pol" text-anchor="middle">' + l[3] + "</text>";
+  }
   function stabSvg(){
-    var P = pole(), h = "";
-    if(SM.linien) h += linienPfade(P);
-    for(var cx = 40; cx <= 560; cx += 65) for(var cy = 40; cy <= 280; cy += 60){
-      if(inMagnet(cx, cy, 14)) continue;
-      var B = feld(cx, cy, P), a = Math.atan2(B[1], B[0]) * 180 / Math.PI;
-      h += '<g transform="translate(' + cx + " " + cy + ") rotate(" + a.toFixed(1) + ')" class="nadel"><circle r="15" class="kompass"/><path d="M0 -4 L13 0 L0 4 Z" fill="#dc2626"/><path d="M0 -4 L-13 0 L0 4 Z" class="sued"/></g>';
-    }
-    var xl = SM.x - HL, rot = SM.s > 0 ? [SM.x, "S", xl, "N"] : [xl, "N", SM.x, "S"];
-    h += '<g id="mag" class="mag" transform="translate(0 0)"><rect x="' + xl + '" y="' + (SM.y - HH) + '" width="' + HL + '" height="' + (2 * HH) + '" fill="' + (SM.s > 0 ? "#16a34a" : "#dc2626") + '" rx="4"/>' +
-      '<rect x="' + SM.x + '" y="' + (SM.y - HH) + '" width="' + HL + '" height="' + (2 * HH) + '" fill="' + (SM.s > 0 ? "#dc2626" : "#16a34a") + '" rx="4"/>' +
-      '<text x="' + (SM.x - HL / 2) + '" y="' + (SM.y + 7) + '" class="pol" text-anchor="middle">' + (SM.s > 0 ? "S" : "N") + '</text><text x="' + (SM.x + HL / 2) + '" y="' + (SM.y + 7) + '" class="pol" text-anchor="middle">' + (SM.s > 0 ? "N" : "S") + "</text></g>";
+    var h = '<g id="mLin"></g><g id="mNad">';
+    NAD.forEach(function(p, k){ h += '<g transform="translate(' + p[0] + " " + p[1] + ')"><g class="nadel" id="mn' + k + '"><circle r="15" class="kompass"/><path d="M0 -4 L13 0 L0 4 Z" fill="#dc2626"/><path d="M0 -4 L-13 0 L0 4 Z" class="sued"/></g></g>'; });
+    h += '</g><g id="mag" class="mag">' + magInnen() + "</g>";
     return '<svg viewBox="0 0 ' + W1 + " " + H1 + '" class="kreis stab" id="svgM" role="img" aria-label="' + esc(t("k_h")) + '">' + h + "</svg>";
   }
-  function stabZeigen(){
-    $("kBild").innerHTML = stabSvg();
-    $("mag").addEventListener("pointerdown", function(e){ e.preventDefault(); var svg = $("svgM"), r = svg.getBoundingClientRect(); ZIEH = { dx: (e.clientX - r.left) * W1 / r.width - SM.x, dy: (e.clientY - r.top) * H1 / r.height - SM.y }; });
+  function stabAktuell(){
+    var P = pole();
+    $("mLin").innerHTML = SM.linien ? linienPfade(P) : "";
+    NAD.forEach(function(p, k){
+      var n = $("mn" + k), innen = inMagnet(p[0], p[1], 14); n.parentNode.style.display = innen ? "none" : "";
+      if(!innen){ var B = feld(p[0], p[1], P); n.setAttribute("transform", "rotate(" + (Math.atan2(B[1], B[0]) * 180 / Math.PI).toFixed(1) + ")"); }
+    });
+    $("mag").setAttribute("transform", "translate(" + SM.x.toFixed(1) + " " + SM.y.toFixed(1) + ")");
   }
   var ZIEH = null, wartet = false;
-  document.addEventListener("pointermove", function(e){
-    if(!ZIEH) return; var svg = $("svgM"), r = svg.getBoundingClientRect();
-    SM.x = Math.max(HL + 4, Math.min(W1 - HL - 4, (e.clientX - r.left) * W1 / r.width - ZIEH.dx)); SM.y = Math.max(HH + 4, Math.min(H1 - HH - 4, (e.clientY - r.top) * H1 / r.height - ZIEH.dy));
-    if(!wartet){ wartet = true; requestAnimationFrame(function(){ wartet = false; stabZeigen(); }); }
-  });
-  document.addEventListener("pointerup", function(){ ZIEH = null; }); document.addEventListener("pointercancel", function(){ ZIEH = null; });
+  function stabZeigen(){
+    $("kBild").innerHTML = stabSvg(); stabAktuell();
+    var svg = $("svgM"), mag = $("mag");
+    function punkt(e){ var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * W1 / r.width, (e.clientY - r.top) * H1 / r.height]; }
+    mag.addEventListener("pointerdown", function(e){ e.preventDefault(); var q = punkt(e); ZIEH = { dx: q[0] - SM.x, dy: q[1] - SM.y, id: e.pointerId }; try { mag.setPointerCapture(e.pointerId); } catch(x){} mag.classList.add("zieht"); });
+    mag.addEventListener("pointermove", function(e){
+      if(!ZIEH || e.pointerId !== ZIEH.id) return; var q = punkt(e);
+      SM.x = Math.max(HL + 4, Math.min(W1 - HL - 4, q[0] - ZIEH.dx)); SM.y = Math.max(HH + 4, Math.min(H1 - HH - 4, q[1] - ZIEH.dy));
+      if(!wartet){ wartet = true; requestAnimationFrame(function(){ wartet = false; stabAktuell(); }); }
+    });
+    function los(){ ZIEH = null; mag.classList.remove("zieht"); }
+    mag.addEventListener("pointerup", los); mag.addEventListener("pointercancel", los); mag.addEventListener("lostpointercapture", los);
+  }
 
   // ---------- Erklärung 2: Elektromagnet ----------
   var EM = { pol: 1 };
@@ -216,8 +230,8 @@
     stand();
   }
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
-  $("kUm").addEventListener("click", function(){ SM.s = -SM.s; stabZeigen(); });
-  $("kFl").addEventListener("change", function(){ SM.linien = $("kFl").checked; stabZeigen(); });
+  $("kUm").addEventListener("click", function(){ SM.s = -SM.s; $("mag").innerHTML = magInnen(); stabAktuell(); });
+  $("kFl").addEventListener("change", function(){ SM.linien = $("kFl").checked; stabAktuell(); });
   $("eUm").addEventListener("click", function(){ EM.pol = -EM.pol; elektro(); });
   ["eN", "eI", "eK"].forEach(function(id){ $(id).addEventListener("input", elektro); $(id).addEventListener("change", elektro); });
   document.querySelectorAll("#stufen button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; stufenKnoepfe(); neueAufgabe(); }); });
