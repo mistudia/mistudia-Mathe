@@ -27,6 +27,8 @@
     return s === "" ? NaN : Number(s); }
   function zuf(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
   function wahl(L){ return L[Math.floor(Math.random() * L.length)]; }
+  // Fisher-Yates (15.12.2026): sort mit Zufallsvergleich ist bei gleichem Startwert nicht reproduzierbar (Aufgaben-Engine)
+  function mischen(L){ L = L.slice(); for(var i = L.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = L[i]; L[i] = L[j]; L[j] = x; } return L; }
   function bdi(s){ return '<bdi dir="ltr">' + s + "</bdi>"; }
   // Geld: in Japan/Russland ohne Nachkommastellen (Beträge ×100)
   function gf(){ return lang === "ja" || lang === "ru" ? 100 : 1; }
@@ -179,6 +181,14 @@
   var KS = [0.5, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 1.2, 0.8, 12];
   function neueAufgabe(){
     beantwortet = false; zweiterV = false;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: modus === "k" ? 2 : 1 }) : erzeugeA(modus);
+    var mv = TASK && auf.__t.level === 2 ? "k" : TASK ? "alle" : modus;
+    if(mv !== modus){ modus = mv; $("uModus").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.m === modus ? "true" : "false"); }); }
+    zeige();
+  }
+  // Aufgabe erzeugen (rein, ohne Anzeige) – modus „alle“ = Stufe 1, „k“ (Proportionalitätsfaktor) = Stufe 2
+  function erzeugeA(modus){
+    var auf;
     var typ = modus === "k" ? wahl(["k1", "k2", "k3", "k4", "a1", "a2", "a3", "a4", "ek", "ek", "ek"]) : wahl(["text", "text", "text", "erk", "luecke", "k1", "k2", "a1", "ek"]);
     // 09.12.2026: „Erst entscheiden, dann k berechnen“ – Tabelle proportional oder antiproportional, danach k
     if(typ === "ek") typ = wahl(["k1", "a1"]) + "ek";
@@ -186,11 +196,11 @@
     var KA = [12, 24, 36, 48, 60, 72, 120];
     function teiler(k){ var d = []; for(var i = 2; i < k; i++) if(k % i === 0 && i <= 20) d.push(i); return d; }
     var ek = /ek$/.test(typ); if(ek) typ = typ.slice(0, 2);
-    if(typ === "a1" && ek){ var kz = wahl(KA), xz = teiler(kz).sort(function(){ return Math.random() - 0.5; }).slice(0, 4).sort(function(p, q){ return p - q; }); auf = { typ: "a1", ek: true, art: "a", gew: null, xs: xz, ys: xz.map(function(v){ return kz / v; }), l: kz }; zeige(); return; }
-    if(typ === "k1" && ek){ var kp = wahl(KS), x0e = zuf(1, 3), xe = [x0e, x0e * 2, x0e * 3, x0e * 5]; if(kp === 0.5 || kp === 1.5 || kp === 2.5) xe = xe.map(function(v){ return v * 2; }); auf = { typ: "k1", ek: true, art: "p", gew: null, xs: xe, ys: xe.map(function(v){ return kp * v; }), l: kp }; zeige(); return; }
-    if(typ === "a1"){ var ka = wahl(KA), xsA = teiler(ka).sort(function(){ return Math.random() - 0.5; }).slice(0, 4).sort(function(p, q){ return p - q; }); auf = { typ: typ, xs: xsA, ys: xsA.map(function(v){ return ka / v; }), l: ka }; zeige(); return; }
-    if(typ === "a2"){ var VA = erzeuge(wahl(["tA1", "tA2", "tA3", "tA4"])); auf = { typ: typ, V: VA, l: VA.a * VA.b }; zeige(); return; }
-    if(typ === "a3" || typ === "a4"){ var kb = wahl(KA), xb = wahl(teiler(kb)); auf = { typ: typ, k: kb, x: xb, y: kb / xb, l: typ === "a3" ? kb / xb : xb }; zeige(); return; }
+    if(typ === "a1" && ek){ var kz = wahl(KA), xz = mischen(teiler(kz)).slice(0, 4).sort(function(p, q){ return p - q; }); auf = { typ: "a1", ek: true, art: "a", gew: null, xs: xz, ys: xz.map(function(v){ return kz / v; }), l: kz }; return auf; }
+    if(typ === "k1" && ek){ var kp = wahl(KS), x0e = zuf(1, 3), xe = [x0e, x0e * 2, x0e * 3, x0e * 5]; if(kp === 0.5 || kp === 1.5 || kp === 2.5) xe = xe.map(function(v){ return v * 2; }); auf = { typ: "k1", ek: true, art: "p", gew: null, xs: xe, ys: xe.map(function(v){ return kp * v; }), l: kp }; return auf; }
+    if(typ === "a1"){ var ka = wahl(KA), xsA = mischen(teiler(ka)).slice(0, 4).sort(function(p, q){ return p - q; }); auf = { typ: typ, xs: xsA, ys: xsA.map(function(v){ return ka / v; }), l: ka }; return auf; }
+    if(typ === "a2"){ var VA = erzeuge(wahl(["tA1", "tA2", "tA3", "tA4"])); auf = { typ: typ, V: VA, l: VA.a * VA.b }; return auf; }
+    if(typ === "a3" || typ === "a4"){ var kb = wahl(KA), xb = wahl(teiler(kb)); auf = { typ: typ, k: kb, x: xb, y: kb / xb, l: typ === "a3" ? kb / xb : xb }; return auf; }
     if(typ === "k1"){ var kk = wahl(KS), x0 = zuf(1, 3), xs1 = [x0, x0 * 2, x0 * 3, x0 * 5]; if(kk === 0.5 || kk === 1.5 || kk === 2.5) xs1 = xs1.map(function(v){ return v * 2; }); auf = { typ: typ, xs: xs1, ys: xs1.map(function(v){ return kk * v; }), l: kk }; }
     else if(typ === "k2"){ var V2 = erzeuge(wahl(["tP1", "tP2", "tP3", "tP4"])); auf = { typ: typ, V: V2, l: V2.b / V2.a }; }
     else if(typ === "k3" || typ === "k4"){ var k5 = wahl(KS), x5 = zuf(2, 15); auf = { typ: typ, k: k5, x: x5, y: k5 * x5, l: typ === "k3" ? k5 * x5 : x5 }; }
@@ -198,7 +208,7 @@
     else if(typ === "erk"){
       var art = wahl(["p", "a", "k"]), k = zuf(2, 9), xs, ys;
       if(art === "p"){ var b0 = zuf(1, 3); xs = [b0, b0 * 2, b0 * 3, b0 * 5]; ys = xs.map(function(x){ return k * x; }); }
-      else if(art === "a"){ var K2 = wahl([12, 24, 36, 48, 60]); xs = [1, 2, 3, 4, 6].sort(function(){ return Math.random() - 0.5; }).slice(0, 4).sort(function(x, y){ return x - y; }); ys = xs.map(function(x){ return K2 / x; }); }
+      else if(art === "a"){ var K2 = wahl([12, 24, 36, 48, 60]); xs = mischen([1, 2, 3, 4, 6]).slice(0, 4).sort(function(x, y){ return x - y; }); ys = xs.map(function(x){ return K2 / x; }); }
       else { xs = [1, 2, 3, 4]; var d = zuf(1, 3); ys = xs.map(function(x){ return k + d * x; }); } // linear, aber nicht durch 0
       auf = { typ: typ, xs: xs, ys: ys, l: art };
     } else {
@@ -206,8 +216,35 @@
       var ys3 = xs3.map(function(x){ return art2 === "p" ? k3 * x : k3 / x; }), luecke = zuf(1, 3);
       auf = { typ: typ, art: art2, xs: xs3, ys: ys3, i: luecke, l: ys3[luecke] };
     }
-    zeige();
+    return auf;
   }
+  // ---------- Aufgaben-Engine (15.12.2026) ----------
+  function checkA(A, ans){
+    if(A.typ === "erk"){ if(ans !== "p" && ans !== "a" && ans !== "k") return { ok: false, ungueltig: "leer" }; return { ok: ans === A.l }; }
+    var gew = null, w = ans;
+    if(A.ek){ if(!ans || typeof ans !== "object") return { ok: false, ungueltig: "leer" }; gew = ans.gew; w = ans.v; }
+    var v = lies(w == null ? "" : w); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    var ok = Math.abs(v - A.l) <= 0.005 * Math.max(1, Math.abs(A.l));
+    if(A.ek && gew !== A.art) ok = false;
+    return { ok: ok };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.dreisatz", topics: ["proportionalitaet"], levels: [1, 2], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level === 2 ? "k" : "alle"); }); },
+    check: checkA,
+    answer: function(A){ return A.typ === "erk" ? A.l : A.ek ? { gew: A.art, v: String(A.l) } : String(A.l); },
+    hints: function(A){
+      if(A.typ === "erk" || A.ek) return [t("quot", { k: "?" }) + " " + t("prod", { k: "?" })].concat(A.ek ? [t(A.art === "a" ? "merkA" : "merkK")] : []);
+      if(A.typ === "luecke") return [t(A.art === "p" ? "quot" : "prod", { k: "?" }), t(A.art === "p" ? "quot" : "prod", { k: bdi(z(A.art === "p" ? A.ys[0] / A.xs[0] : A.ys[0] * A.xs[0])) })];
+      if(A.typ === "text"){ var V = A.V, eins = V.art === "p" ? V.b / V.a : V.b * V.a;
+        return [t("s2") + ": " + bdi(xZelle(V, 1)) + " → ?", bdi(xZelle(V, 1)) + " → " + bdi(yZelle(V, eins))]; }
+      var x0 = A.xs && A.xs[0], y0 = A.ys && A.ys[0], W = A.V;
+      var zw = { k1: z(y0) + " : " + z(x0), a1: z(x0) + " · " + z(y0), k2: W && z(W.b) + " : " + z(W.a), a2: W && z(W.a) + " · " + z(W.b),
+        k3: z(A.k) + " · " + z(A.x), k4: z(A.y) + " : " + z(A.k), a3: z(A.k) + " : " + z(A.x), a4: z(A.k) + " : " + z(A.y) }[A.typ];
+      var lhs = /[ka][12]/.test(A.typ) ? "k" : /[ka]3/.test(A.typ) ? "y" : "x";
+      return [t(/^a/.test(A.typ) ? "merkA" : "merkK"), bdi(lhs + " = " + zw + " = ?")];
+    }
+  }) : null;
+
   function tabelleHTML(xs, ys, luecke){
     return "<tr><th>x</th>" + xs.map(function(x){ return "<td>" + z(x) + "</td>"; }).join("") + "</tr><tr><th>y</th>" + ys.map(function(y, i){ return "<td>" + (i === luecke ? "<b>?</b>" : z(y)) + "</td>"; }).join("") + "</tr>";
   }
@@ -272,6 +309,7 @@
     if(!ok && !zweiterV && msTippbar(eingabe)){ zweiterV = true; msNochmal($("meldung")); return; }
     if(auf.ek && auf.gew !== auf.art){ ok = false; ltxt = t(auf.art === "p" ? "prop" : "anti") + ", k = " + ltxt; }
     beantwortet = true; anzahl++; if(ok) punkte++;
+    if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.innerHTML = ok ? t("richtig") + " " + bdi(ltxt) : t("falsch", { l: bdi(ltxt) });
     if(auf.typ === "text"){ $("uLoes").innerHTML = dreisatzHTML(auf.V); $("uLoes").hidden = false; }
@@ -331,4 +369,6 @@
   }
   window.MS_LANG = { apply: function(l){ if(DS[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?tab=ueben&aufgabe=math.dreisatz:<stufe>:<startwert>
+    if((v && v.type === "math.dreisatz") || /[?&]tab=ueben/.test(location.search)){ if(v && v.type === "math.dreisatz") modus = v.level === 2 ? "k" : "alle"; zeigeTab("ueben"); } })();
 })();

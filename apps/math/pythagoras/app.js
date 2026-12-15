@@ -150,17 +150,41 @@
   // ---------- Reiter Üben ----------
   var TRIPEL = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [7, 24, 25], [9, 12, 15], [20, 21, 29], [12, 16, 20]];
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
+  function mischen(L){ L = L.slice(); for(var i = L.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = L[i]; L[i] = L[j]; L[j] = x; } return L; }   // Fisher-Yates (15.12.2026)
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein): Hypotenuse, Kathete, Umkehrung, Leiter, Abstand zweier Punkte, Bildschirmdiagonale
+  function erzeugeA(){
     var typ = wahl(["hyp", "hyp", "kat", "kat", "umk", "leiter", "abstand", "bild"]), A2 = { typ: typ };
     if(typ === "hyp"){ if(Math.random() < 0.5){ var T = wahl(TRIPEL); A2.a = T[0]; A2.b = T[1]; } else { A2.a = zuf(2, 12); A2.b = zuf(2, 12); } A2.l = Math.hypot(A2.a, A2.b); }
     else if(typ === "kat"){ if(Math.random() < 0.5){ var T2 = wahl(TRIPEL); A2.b = T2[0]; A2.c = T2[2]; } else { A2.b = zuf(2, 10); A2.c = A2.b + zuf(1, 8); } A2.l = Math.sqrt(A2.c * A2.c - A2.b * A2.b); }
-    else if(typ === "umk"){ var T3 = wahl(TRIPEL), k = wahl([1, 1, 2]); A2.s = [T3[0] * k, T3[1] * k, T3[2] * k]; if(Math.random() < 0.5){ A2.s[2] += wahl([-1, 1]); } A2.l = A2.s[0] * A2.s[0] + A2.s[1] * A2.s[1] === A2.s[2] * A2.s[2]; A2.s = A2.s.slice().sort(function(){ return Math.random() - 0.5; }); }
+    else if(typ === "umk"){ var T3 = wahl(TRIPEL), k = wahl([1, 1, 2]); A2.s = [T3[0] * k, T3[1] * k, T3[2] * k]; if(Math.random() < 0.5){ A2.s[2] += wahl([-1, 1]); } A2.l = A2.s[0] * A2.s[0] + A2.s[1] * A2.s[1] === A2.s[2] * A2.s[2]; A2.s = mischen(A2.s); }
     else if(typ === "leiter"){ A2.c = wahl([3, 4, 5, 6, 8]); A2.b = wahl([0.8, 1, 1.2, 1.5, 2]); A2.l = Math.sqrt(A2.c * A2.c - A2.b * A2.b); }
     else if(typ === "abstand"){ A2.P = [zuf(-4, 4), zuf(-4, 4)]; do { A2.Q = [zuf(-5, 8), zuf(-5, 8)]; } while(A2.Q[0] === A2.P[0] || A2.Q[1] === A2.P[1]); A2.l = Math.hypot(A2.Q[0] - A2.P[0], A2.Q[1] - A2.P[1]); }
     else { var T4 = wahl([[16, 9], [4, 3], [16, 10]]), f = zuf(3, 8); A2.a = T4[0] * f; A2.b = T4[1] * f; A2.l = Math.hypot(A2.a, A2.b); }
-    auf = A2; zeige();
+    return A2;
   }
+  // ---------- Aufgaben-Engine (15.12.2026) ----------
+  function checkA(A2, e){
+    if(A2.typ === "umk"){ if(e !== true && e !== false) return { ok: false, ungueltig: "leer" }; return { ok: e === A2.l }; }
+    var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(v - A2.l) <= Math.max(0.011, A2.l * 0.003) };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.pythagoras", topics: ["pythagoras"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A2){ return A2.typ === "umk" ? A2.l : String(Math.round(A2.l * 100) / 100); },
+    hints: function(A2){
+      if(A2.typ === "umk"){ var s = A2.s.slice().sort(function(x, y){ return x - y; }); return ["a² + b² = c² ?", bdi(s[0] + "² + " + s[1] + "² = ?") + " ↔ " + bdi(s[2] + "² = ?")]; }
+      if(A2.typ === "hyp" || A2.typ === "bild") return ["c² = a² + b²", bdi("c = √(" + zahl(A2.a) + "² + " + zahl(A2.b) + "²)")];
+      if(A2.typ === "kat" || A2.typ === "leiter") return ["a² = c² − b²", bdi((A2.typ === "kat" ? "a" : "h") + " = √(" + zahl(A2.c) + "² − " + zahl(A2.b) + "²)")];
+      var dx = Math.abs(A2.Q[0] - A2.P[0]), dy = Math.abs(A2.Q[1] - A2.P[1]);
+      return [t("abstandWeg", { x: bdi("?"), y: bdi("?") }), bdi("d = √(" + zahl(dx) + "² + " + zahl(dy) + "²)")];
+    }
+  }) : null;
   function pt(p){ return bdi("(" + zahl(p[0]) + " | " + zahl(p[1]) + ")"); }
   function zeige(){
     var A2 = auf, Z = $("antwortzeile"), sv = $("uSvg");
@@ -195,6 +219,7 @@
       else { var dx = A2.Q[0] - A2.P[0], dy = A2.Q[1] - A2.P[1]; L.push(t("abstandWeg", { x: bdi(zahl(Math.abs(dx))), y: bdi(zahl(Math.abs(dy))) })); L.push(bdi("d = √(" + zahl(Math.abs(dx)) + "² + " + zahl(Math.abs(dy)) + "²) = √(" + (dx * dx) + " + " + (dy * dy) + ") = √" + (dx * dx + dy * dy) + " " + (genau(A2.l) ? "=" : "≈") + " " + zahl(A2.l))); }
     }
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(TASK && A2.__t) MS_TASK.melde(A2, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     $("antwortzeile").querySelectorAll("button").forEach(function(b){ if(A2.typ === "umk") b.disabled = true; });
     $("uLauf").innerHTML = L.map(function(s){ return "<li>" + s + "</li>"; }).join(""); sicht($("uLauf"), true);
@@ -230,4 +255,6 @@
   }
   window.MS_LANG = { apply: function(l){ if(PY[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?tab=ueben&aufgabe=math.pythagoras:1:<startwert>
+    if((v && v.type === "math.pythagoras") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

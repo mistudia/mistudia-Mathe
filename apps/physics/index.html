@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     physik/index.html – Startseite miStudia Physik (Vorschau), 15.12.2026
+     Später physics.mistudia.com (eigenes Pages-Repo, siehe Plan); bis dahin unter math.mistudia.com/physik/ (noindex).
+     Kacheln (zurzeit: Bewegung) und der Lehrplan Physik Bayern aus curriculum/by.json + curriculum/themen.json.
+     Lernbereichs-Titel auf Deutsch (amtliche Bezeichnungen), Themen und Oberfläche in 10 Sprachen.
+     ============================================================ -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>miStudia Physik – Vorschau</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
+<script>window.MS_FACH = "physics";</script>
+<script src="/core/ms-core.js?v=20261215a"></script>
+<link rel="stylesheet" href="/home-button.css?v=20261214f">
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #f3efff; color: #1a2233; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 12px; }
+  .app { max-width: 1000px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.10); }
+  #logoOben { display: block; margin: 0 auto 10px; max-width: 280px; width: 100%; height: auto; }
+  h1 { text-align: center; color: #6d28d9; margin: 0 0 4px; font-size: 30px; }
+  .sub { text-align: center; color: #4f5b6e; margin: 0 0 14px; line-height: 1.45; }
+  h2 { color: #6d28d9; font-size: 20px; margin: 18px 0 8px; }
+  .kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+  a.kachel { display: flex; gap: 12px; align-items: center; text-decoration: none; color: #1a2233; border: 2px solid #ddd6fe; border-radius: 14px; padding: 12px; background: #faf8ff; }
+  a.kachel:hover, a.kachel:focus-visible { border-color: #6d28d9; }
+  .badge { flex: 0 0 52px; height: 52px; border-radius: 12px; background: #6d28d9; color: #fff; display: flex; align-items: center; justify-content: center; font: 900 22px/1 system-ui, sans-serif; }
+  .kachel b { display: block; font-size: 18px; color: #4c1d95; }
+  .kachel small { color: #4f5b6e; }
+  details.jg { border: 1px solid #b0b0b8; border-radius: 12px; padding: 6px 12px; margin: 0 0 8px; }
+  details.jg summary { font-weight: 800; cursor: pointer; color: #4c1d95; padding: 4px 0; }
+  .lb { margin: 6px 0 10px; }
+  .lb .nr { color: #4f5b6e; font-size: 13px; margin-inline-end: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip { border-radius: 999px; padding: 3px 10px; font-size: 14px; background: #ede9fe; color: #4c1d95; text-decoration: none; }
+  a.chip { background: #6d28d9; color: #fff; font-weight: 700; }
+  .muted { color: #4f5b6e; font-size: 14px; }
+  .footer { text-align: center; color: #4f5b6e; font-size: 13px; margin-top: 14px; }
+  .footer a, .muted a { color: #6d28d9; }
+  html.ms-nacht body { background: #0e1a30; }
+  html.ms-nacht .app { background: #13233f; color: #e6edf7; }
+  html.ms-nacht h1, html.ms-nacht h2 { color: #c4b5fd; }
+  html.ms-nacht .sub, html.ms-nacht .muted, html.ms-nacht .footer, html.ms-nacht .kachel small, html.ms-nacht .lb .nr { color: #c7d2e4; }
+  html.ms-nacht a.kachel { background: #1b1440; border-color: #4b3f78; color: #e6edf7; }
+  html.ms-nacht .kachel b, html.ms-nacht details.jg summary { color: #ddd6fe; }
+  html.ms-nacht details.jg { border-color: #4b5d7a; }
+  html.ms-nacht .chip { background: #241a45; color: #ddd6fe; }
+  html.ms-nacht a.chip { background: #7c3aed; color: #ffffff; }
+  html.ms-nacht .footer a, html.ms-nacht .muted a { color: #c4b5fd; }
+</style>
+</head>
+<body>
+<div class="app" data-nofz data-nobr>
+  <a href="./"><img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game" width="900" height="467"></a>
+  <h1 id="titel">miStudia Physik</h1>
+  <p class="sub" id="sub"></p>
+  <h2 id="hK"></h2>
+  <div class="kacheln">
+    <a class="kachel" href="bewegung/" data-slug="bewegung"><span class="badge" aria-hidden="true">v·t</span><span><b id="kB"></b><small id="kBt"></small></span></a>
+  </div>
+  <h2 id="hL"></h2>
+  <p class="muted" id="lInfo"></p>
+  <div id="lehrplan"></div>
+  <p class="muted"><a href="/" id="zurMathe"></a></p>
+  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var TX = {
+    de: ["Vorschau: Physik zum Üben – mit denselben Punkten, Levels und Wiederholungen wie in Mathe. Es kommen laufend Themen dazu.", "Übungen", "Bewegung", "Geschwindigkeit, Beschleunigung, Formeln mit Einheiten", "Lehrplan Physik Bayern", "Gymnasium, Jahrgangsstufen 7–11. Lila hinterlegte Themen kannst du schon üben.", "Jahrgangsstufe {n}", "‹ Zu miStudia Mathe", "Profilbereich NTG"],
+    en: ["Preview: physics practice – with the same points, levels and reviews as in maths. New topics are added all the time.", "Practice", "Motion", "Speed, acceleration, formulas with units", "Bavarian physics curriculum", "Gymnasium, grades 7–11. Topics highlighted in purple can already be practised.", "Grade {n}", "‹ To miStudia Maths", "NTG profile"],
+    es: ["Vista previa: física para practicar, con los mismos puntos, niveles y repasos que en matemáticas. Se añaden temas continuamente.", "Ejercicios", "Movimiento", "Velocidad, aceleración, fórmulas con unidades", "Currículo de física de Baviera", "Gymnasium, cursos 7–11. Los temas en morado ya se pueden practicar.", "Curso {n}", "‹ A miStudia Matemáticas", "Perfil NTG"],
+    zh: ["预览：物理练习——积分、等级和复习与数学相同。会陆续增加新主题。", "练习", "运动", "速度、加速度、带单位的公式", "巴伐利亚物理教学大纲", "文理中学 7–11 年级。紫色标出的主题已经可以练习。", "{n} 年级", "‹ 返回 miStudia 数学", "NTG 方向"],
+    fr: ["Aperçu : la physique pour s’entraîner – avec les mêmes points, niveaux et révisions qu’en maths. De nouveaux thèmes arrivent régulièrement.", "Exercices", "Mouvement", "Vitesse, accélération, formules avec unités", "Programme de physique de Bavière", "Gymnasium, classes 7 à 11. Les thèmes en violet sont déjà disponibles.", "Classe {n}", "‹ Vers miStudia Maths", "Profil NTG"],
+    ru: ["Предварительная версия: физика для тренировки – с теми же очками, уровнями и повторениями, что и в математике. Темы постоянно добавляются.", "Упражнения", "Движение", "Скорость, ускорение, формулы с единицами", "Учебный план по физике Баварии", "Гимназия, 7–11 классы. Темы, выделенные фиолетовым, уже можно тренировать.", "{n} класс", "‹ К miStudia Математика", "Профиль NTG"],
+    ar: ["معاينة: تمارين في الفيزياء – بالنقاط والمستويات والمراجعات نفسها كما في الرياضيات. تُضاف موضوعات جديدة باستمرار.", "التمارين", "الحركة", "السرعة والتسارع والقوانين مع الوحدات", "منهج الفيزياء في بافاريا", "الثانوية (Gymnasium)، الصفوف 7–11. الموضوعات البنفسجية متاحة للتمرين الآن.", "الصف {n}", "‹ إلى miStudia رياضيات", "مسار NTG"],
+    ja: ["プレビュー：物理の練習――数学と同じポイント・レベル・復習つき。テーマはどんどん増えます。", "練習", "運動", "速さ・加速度・単位つきの公式", "バイエルン州 物理 学習指導要領", "ギムナジウム 7〜11 学年。紫のテーマはもう練習できます。", "{n} 学年", "‹ miStudia 数学へ", "NTG コース"],
+    pt: ["Prévia: física para praticar – com os mesmos pontos, níveis e revisões da matemática. Novos temas chegam sempre.", "Exercícios", "Movimento", "Velocidade, aceleração, fórmulas com unidades", "Currículo de física da Baviera", "Gymnasium, séries 7–11. Os temas em roxo já podem ser praticados.", "{n}º ano", "‹ Para miStudia Matemática", "Perfil NTG"],
+    it: ["Anteprima: fisica da esercitare – con gli stessi punti, livelli e ripassi della matematica. Arrivano sempre nuovi argomenti.", "Esercizi", "Moto", "Velocità, accelerazione, formule con unità", "Programma di fisica della Baviera", "Gymnasium, classi 7–11. Gli argomenti in viola si possono già esercitare.", "Classe {n}", "‹ A miStudia Matematica", "Profilo NTG"]
+  };
+  var lang = window.MS_CORE ? MS_CORE.sprache(TX) : "de", BY = null, TH = {};
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function alles(){
+    var T = TX[lang] || TX.de;
+    document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    $("sub").textContent = T[0]; $("hK").textContent = T[1]; $("kB").textContent = T[2]; $("kBt").textContent = T[3];
+    $("hL").textContent = T[4]; $("lInfo").textContent = T[5]; $("zurMathe").textContent = T[7];
+    if(!BY) return;
+    var gy = BY.schularten.gy;
+    $("lehrplan").innerHTML = Object.keys(gy).sort(function(a, b){ return a - b; }).map(function(jg, i){
+      return '<details class="jg"' + (jg === "8" ? " open" : "") + "><summary>" + esc(T[6].replace("{n}", jg)) + "</summary>" + gy[jg].map(function(lb){
+        var chips = lb.themen.map(function(id){ var th = TH[id], n = th ? (th.name[lang] || th.name.de) : id, k = th && th.kacheln[0];
+          return k ? '<a class="chip" href="' + k + '/">' + esc(n) + " ›</a>" : '<span class="chip">' + esc(n) + "</span>"; }).join("");
+        return '<div class="lb"><span class="nr" dir="ltr">' + esc(lb.lb) + "</span><b>" + esc(lb.titel) + "</b>" + (chips ? '<div class="chips">' + chips + "</div>" : "") + "</div>";
+      }).join("") + "</details>";
+    }).join("");
+  }
+  window.MS_LANG = { apply: function(l){ if(TX[l]){ lang = l; alles(); } } };
+  alles();
+  Promise.all([fetch("curriculum/by.json").then(function(r){ return r.json(); }), fetch("curriculum/themen.json").then(function(r){ return r.json(); })])
+    .then(function(x){ BY = x[0]; x[1].themen.forEach(function(t){ TH[t.id] = t; }); alles(); }).catch(function(){});
+})();
+</script>
+<script src="/home-button.js?v=20261214b"></script>
+</body>
+</html>

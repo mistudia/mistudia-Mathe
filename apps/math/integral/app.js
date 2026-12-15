@@ -363,14 +363,21 @@
     if(Bz.null(p[gr])) p[gr] = B(gr + 1);
     return FK.trim(p);
   }
+  function mischen(L){ L = L.slice(); for(var i = L.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = L[i]; L[i] = L[j]; L[j] = x; } return L; }
   function neueAufgabe(){
     beantwortet = false; zweiterV = false;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein): Stammfunktion wählen, bestimmtes Integral, Fläche mit Vorzeichenwechsel
+  function erzeugeA(){
+    var auf;
     var typ = wahl(["stamm", "integral", "integral", "flaeche"]);
     if(typ === "stamm"){
       var p = zufPoly(zuf(1, 3), true), F = stamm(p), richtig = FK.ptxt(F);
       var falsch1 = FK.ptxt(FK.ableitung(p)), falsch2 = FK.ptxt([B(0)].concat(p)), falsch3 = FK.ptxt(FK.trim([B(0)].concat(p.map(function(c, i){ return i ? Bz.div(c, B(i)) : Bz.mul(c, B(2)); }))));
       var opt = [richtig]; [falsch1, falsch2, falsch3, FK.ptxt(FK.trim(F.map(function(c){ return Bz.mul(c, B(2)); })))].forEach(function(o){ if(opt.indexOf(o) < 0 && opt.length < 4) opt.push(o); });
-      opt.sort(function(){ return Math.random() - 0.5; });
+      opt = mischen(opt);   // Fisher-Yates statt sort-Zufall (gleicher Startwert = gleiche Reihenfolge)
       auf = { typ: typ, p: p, opt: opt, l: richtig };
     } else if(typ === "integral"){
       var q = zufPoly(zuf(1, 2), false), a = zuf(-2, 2), b = zuf(a + 1, 3), fn = ausPoly(q), I = integral(fn, { v: a, b: B(a) }, { v: b, b: B(b) });
@@ -381,8 +388,23 @@
       var R = flaechenRechnung(fn2, null, { v: a2, b: B(a2) }, { v: b2, b: B(b2) });
       auf = { typ: typ, fn: fn2, a: a2, b: b2, R: R, l: R.A };
     }
-    zeige();
+    return auf;
   }
+  // ---------- Aufgaben-Engine (15.12.2026) ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.integral", topics: ["integralrechnung"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: function(A, ans){
+      if(A.typ === "stamm"){ if(typeof ans !== "string" || A.opt.indexOf(ans) < 0) return { ok: false, ungueltig: "leer" }; return { ok: ans === A.l }; }
+      var v = lies(ans == null ? "" : ans); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+      return { ok: Math.abs(v - A.l) <= 0.011 };
+    },
+    answer: function(A){ return A.typ === "stamm" ? A.l : String(Math.round(A.l * 1000) / 1000); },
+    hints: function(A){
+      if(A.typ === "stamm") return [t("tippStamm")];
+      if(A.typ === "integral") return [t("hauptsatz"), stammBlock(A.fn)];
+      return [t("wNst") + " f(x) = 0", A.R.Z.length ? t("nullIn", { n: bdi(A.R.Z.map(stelleTxt).join("; ")) }) : t("keineNull")];
+    }
+  }) : null;
   function auftrag(){
     if(auf.typ === "stamm") return t("aufStamm", { f: bdi("<b>" + FK.ptxt(auf.p) + "</b>") });
     if(auf.typ === "integral") return t("aufInt") + " " + bdi("<b>" + int(auf.a, auf.b, "(" + auf.fn.txt + ")") + "</b>");
@@ -426,6 +448,7 @@
       }
     }
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++;
+    if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.innerHTML = ok ? t("richtig") + " " + bdi(ltxt) : t("falsch", { l: bdi(ltxt) });
     if(auf.typ === "stamm") $("antwortzeile").querySelectorAll("button").forEach(function(b){ if(b.dataset.w === auf.l) b.classList.add("gut"); else if(b.dataset.w === e) b.classList.add("schlecht"); });
@@ -484,4 +507,6 @@
   } };
   window.MS_LANG = { apply: function(l){ if(IT[l]){ lang = l; FK.setLang(l); alles(); } } };
   $("fkt").value = "x2"; alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?tab=ueben&aufgabe=math.integral:1:<startwert>
+    if((v && v.type === "math.integral") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

@@ -200,19 +200,48 @@
   // ---------- Reiter Üben ----------
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   function rv(a, b){ return [zuf(a, b), zuf(a, b), zuf(a, b)]; }
+  function mischen(L){ L = L.slice(); for(var i = L.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = L[i]; L[i] = L[j]; L[j] = x; } return L; }   // Fisher-Yates (15.12.2026)
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein): Verbindungsvektor, Betrag, Skalarprodukt, orthogonal?, Winkel, Mittelpunkt, Kreuzprodukt, Lage von Geraden
+  function erzeugeA(){
     var typ = wahl(["ab", "betrag", "skalar", "ortho", "winkel", "mitte", "kreuz", "lage"]), A = { typ: typ };
     if(typ === "ab"){ A.P = rv(-5, 6); A.Q = rv(-5, 6); A.l = sub(A.Q, A.P); A.n = 3; }
-    else if(typ === "betrag"){ var T = wahl([[1, 2, 2], [2, 3, 6], [2, 6, 9], [4, 4, 7], [1, 4, 8], [2, 10, 11], [3, 4, 12]]); A.v = T.map(function(x){ return x * wahl([1, -1]); }).sort(function(){ return Math.random() - 0.5; }); A.l = len(A.v); A.n = 1; }
+    else if(typ === "betrag"){ var T = wahl([[1, 2, 2], [2, 3, 6], [2, 6, 9], [4, 4, 7], [1, 4, 8], [2, 10, 11], [3, 4, 12]]); A.v = T.map(function(x){ return x * wahl([1, -1]); }); A.v = mischen(A.v); A.l = len(A.v); A.n = 1; }
     else if(typ === "skalar"){ A.a = rv(-5, 5); A.b = rv(-5, 5); A.l = dot(A.a, A.b); A.n = 1; }
     else if(typ === "ortho"){ A.a = rv(-4, 4); if(nullV(A.a)) A.a = [1, 2, 3]; if(Math.random() < 0.5){ var x = rv(-3, 3), k = kreuz(A.a, x); A.b = nullV(k) ? [A.a[1], -A.a[0], 0] : k; } else { A.b = rv(-4, 4); } if(nullV(A.b)) A.b = [1, 1, 1]; A.l = dot(A.a, A.b) === 0; }
     else if(typ === "winkel"){ do { A.a = rv(-4, 4); A.b = rv(-4, 4); } while(nullV(A.a) || nullV(A.b)); A.l = winkel(A.a, A.b); A.n = 1; }
     else if(typ === "mitte"){ A.P = rv(-6, 6); A.Q = rv(-6, 6); A.l = mul(0.5, add(A.P, A.Q)); A.n = 3; }
     else if(typ === "kreuz"){ A.a = rv(-3, 3); A.b = rv(-3, 3); A.l = kreuz(A.a, A.b); A.n = 3; }
     else { var art = wahl(["schnitt", "parallel", "ident", "wind"]), B = BSPG[art]; var sh = rv(-2, 2); A.p = add(B[0], sh); A.u = mul(wahl([1, -1, 2]), B[1]); A.q = add(B[2], sh); A.v = B[3]; A.l = lageBerechnen(A.p, A.u, A.q, A.v).art; }
-    auf = A; zeige();
+    return A;
   }
+  // ---------- Aufgaben-Engine (15.12.2026) ----------
+  function checkA(A, e){
+    if(A.typ === "ortho"){ if(e !== true && e !== false) return { ok: false, ungueltig: "leer" }; return { ok: e === A.l }; }
+    if(A.typ === "lage"){ if(["schnitt", "parallel", "ident", "wind"].indexOf(e) < 0) return { ok: false, ungueltig: "leer" }; return { ok: e === A.l }; }
+    if(!Array.isArray(e) || e.length !== A.n) return { ok: false, ungueltig: "leer" };
+    var v = e.map(lies); if(!v.every(isFinite)) return { ok: false, ungueltig: "leer" };
+    var ziel = Array.isArray(A.l) ? A.l : [A.l], tol = A.typ === "winkel" ? 0.15 : A.typ === "betrag" ? 0.011 : 1e-9;
+    return { ok: v.every(function(x, i){ return Math.abs(x - ziel[i]) <= tol; }) };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.vektoren", topics: ["vektoren"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ if(A.typ === "ortho" || A.typ === "lage") return A.l; return (Array.isArray(A.l) ? A.l : [A.l]).map(function(x){ return String(Math.round(x * 100) / 100); }); },
+    hints: function(A){
+      var H = { ab: ["PQ = Q − P", bdi(vk(A.Q || [0, 0, 0]) + " − " + vk(A.P || [0, 0, 0]))], betrag: ["|v| = √(v₁² + v₂² + v₃²)"], skalar: ["a · b = a₁b₁ + a₂b₂ + a₃b₃"],
+        ortho: ["a ⊥ b ⇔ a · b = 0"], winkel: ["cos α = (a · b) : (|a| · |b|)"], mitte: ["M = ½ · (P + Q)"], kreuz: ["a × b = (a₂b₃ − a₃b₂ | a₃b₁ − a₁b₃ | a₁b₂ − a₂b₁)"],
+        lage: [t("w_richt") + " u = k · v ?"] }[A.typ] || [];
+      if(A.typ === "betrag") H.push(bdi("|v| = " + btTxt(A.v).split(" = ").slice(0, 2).join(" = ")));
+      if(A.typ === "skalar" || A.typ === "ortho" || A.typ === "winkel") H.push(bdi("a · b = " + skTxt(A.a, A.b).split(" = ")[0] + " = ?"));
+      if(A.typ === "mitte") H.push(bdi("P + Q = " + vk(add(A.P, A.Q))));
+      return H.map(function(h){ return /<bdi/.test(h) ? h : bdi(h); });
+    }
+  }) : null;
   function pk(P){ return bdi("(" + P.map(function(x){ return zahl(x); }).join(" | ") + ")"); }
   function zeige(){
     var A = auf, Z = $("antwortzeile"); Z.innerHTML = "";
@@ -260,6 +289,7 @@
         L.push(bdi("a × b = " + '<span class="vk">' + zeilen.map(function(x){ return "<span>" + x + "</span>"; }).join("") + "</span> = " + vk(A.l))); }
     }
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + lt : t("falsch", { l: lt });
     if(A.typ === "ortho" || A.typ === "lage") $("antwortzeile").querySelectorAll("button").forEach(function(b){ b.disabled = true; });
     $("uLauf").innerHTML = L.map(function(s){ return "<li>" + s + "</li>"; }).join(""); sicht($("uLauf"), true);
@@ -306,4 +336,6 @@
   } };
   window.MS_LANG = { apply: function(l){ if(VK[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?tab=ueben&aufgabe=math.vektoren:1:<startwert>
+    if((v && v.type === "math.vektoren") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

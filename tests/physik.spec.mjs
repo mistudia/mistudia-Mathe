@@ -1,0 +1,159 @@
+// tests/physik.spec.mjs – 15.12.2026: Physik-Vorschau (/physik/), Größen mit Einheit (/physics-core/groessen.js),
+// Kachel „Bewegung“ mit Aufgaben-Engine (Fach physics, eigener Abgleich je Fach), Sterne je Thema auf Klassen- und
+// Themenseiten (/learning/meister.js, nur gegen dist/, dort entstehen die Seiten), neu angeschlossene Mathe-Kacheln.
+import { test, expect } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import { ROOT, vorbereiten } from "./helpers.mjs";
+import { kontrastFehler } from "./kontrast.mjs";
+
+const DIST = fs.existsSync(path.join(ROOT, "klasse", "index.html"));
+const SPRACHEN = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
+async function ereignisse(page) { await page.evaluate(() => { window.__ev = []; document.addEventListener("task:result", (e) => window.__ev.push(e.detail)); }); }
+
+test.describe("Physik-Vorschau und Größen", () => {
+  test.beforeEach(({}, info) => { test.skip(info.project.name !== "desktop", "Logik – einmal genügt"); });
+
+  test("Größen: gleiche Größe in anderer Einheit gilt, fehlende/falsche Einheit wird erkannt", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/bewegung/");
+    const r = await page.evaluate(() => {
+      const v = (a, s, o) => MS_GR.vergleiche(a, s, o).grund;
+      return [v("60 m", "60 m"), v("0,06 km", "60 m"), v("6000cm", "60 m"), v("60", "60 m"), v("60 s", "60 m"), v("59 m", "60 m"),
+        v("90 km/h", "25 m/s"), v("2,5 m/s²", "2.5 m/s^2"), v("1,2·10^3 m", "1.2 km"), v("1.2e3 m", "1,2 km"), v("12 Sekunden", "12 s"),
+        v("1.250 m", "1250 m"), v("1.250 m", "1.25 m", { lang: "en" }), v("5 kWh", "18 MJ"), v("5 parsec", "1 m"), v("", "1 m")];
+    });
+    expect(r).toEqual(["ok", "ok", "ok", "ohneEinheit", "dimension", "wert", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "ok", "unbekannt", "leer"]);
+    expect(f).toEqual([]);
+  });
+
+  test("Startseite Physik: Lehrplan Gymnasium 7–11, Kachel verlinkt, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/");
+    await expect(page.locator("details.jg")).toHaveCount(5);
+    await expect(page.locator('a.chip[href="bewegung/"]').first()).toBeVisible();
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      expect(await page.locator("html").getAttribute("dir")).toBe(l === "ar" ? "rtl" : "ltr");
+      if (l !== "de") expect(await page.locator("#kB").textContent()).not.toBe("Bewegung");
+    }
+    expect(f).toEqual([]);
+  });
+
+  test("Bewegung: Einheit fehlt → Hinweis ohne Versuch, richtige Größe in anderer Einheit → richtig, Ergebnis im Fach Physik", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/bewegung/?tab=ueben&aufgabe=physics.bewegung:2:7");
+    await ereignisse(page);
+    await expect(page.locator("#stufen button[data-s='2']")).toHaveAttribute("aria-pressed", "true");
+    const soll = await page.evaluate(() => { const A = MS_TASK.erzeuge("physics.bewegung", { seed: 7, level: 2, anzeige: false }); return { si: A.si, ges: A.ges }; });
+    await page.fill("#eingabe", String(Math.round(soll.si * 1000) / 1000).replace(".", ","));
+    await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit fehlt");
+    expect(await page.evaluate(() => window.__ev.length)).toBe(0);
+    // in SI-Einheit statt der gesuchten Einheit eingeben – gilt trotzdem
+    const si = { s: "m", v: "m/s", t: "s", a: "m/s²" }[soll.ges[0]];
+    await page.fill("#eingabe", (Math.round(soll.si * 1000) / 1000 + " " + si).replace(".", ","));
+    await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    const ev = await page.evaluate(() => window.__ev);
+    expect(ev[0]).toMatchObject({ subject: "physics", type: "physics.bewegung", level: 2, seed: 7, ok: true, topic: "geschwindigkeit" });
+    // Mathe-Kachelfortschritt bleibt unberührt
+    expect(await page.evaluate(() => Object.keys((window.MS_FS && MS_FS.summe().kacheln) || {}).filter((k) => /physik/.test(k)).length)).toBe(0);
+    // Stufe 3 läuft als eigener Typ für das Thema „beschleunigung“
+    await page.click("#stufen button[data-s='3']");
+    await page.click("#loesBtn");
+    expect((await page.evaluate(() => window.__ev))[1]).toMatchObject({ type: "physics.beschleunigung", topic: "beschleunigung", shown: true });
+    expect(f).toEqual([]);
+  });
+
+  test("Abgleich je Fach: Physik geht mit p_subject physics, Mathe getrennt", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/bewegung/?tab=ueben");
+    await page.waitForFunction(() => window.MS_LERN && window.MS_TASK);
+    await page.evaluate(() => localStorage.setItem("msLernQueue", JSON.stringify([{ id: "m1", subject: "math", type: "math.daten", topic: "daten", level: 1, seed: 1, ok: true, hintsUsed: 0, shown: false, day: "2026-12-15", nlv: 1, xp: 10 }])));
+    await page.click("#loesBtn");
+    const r = await page.evaluate(async () => {
+      const calls = [];
+      window.MS_KONTO = { verbindung: () => ({ code: "TEST" }), client: () => Promise.resolve({ rpc: (n, a) => { calls.push([n, a.p_subject, (a.p_events || []).map((e) => e.type)]); return Promise.resolve({ error: null, data: { subject: a.p_subject, xp: a.p_subject === "physics" ? 0 : 10, level: 1, today: { xp: 0 }, streak: 1, topics: {}, reviews_due: [], achievements: [] } }); } }) };
+      await MS_LERN.senden(); await MS_LERN.senden();
+      return { calls, rest: JSON.parse(localStorage.getItem("msLernQueue")).length, phys: !!localStorage.getItem("msLernStand.physics"), mathe: !!localStorage.getItem("msLernStand") };
+    });
+    expect(r.calls.map((c) => c[1]).sort()).toEqual(["math", "physics"]);
+    expect(r.calls.find((c) => c[1] === "physics")[2]).toEqual(["physics.bewegung"]);
+    expect(r).toMatchObject({ rest: 0, phys: true, mathe: true });
+    expect(f).toEqual([]);
+  });
+
+  test("Bewegung: 10 Sprachen ohne Fehler, Nachtmodus nicht kontrastärmer als der Tag", async ({ page, browser }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/bewegung/?tab=ueben");
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      const ctx = await page.locator("#ctx").textContent();
+      expect(ctx.length, l).toBeGreaterThan(5);
+      expect(ctx).not.toMatch(/undefined|\{/);
+    }
+    expect(f).toEqual([]);
+    for (const nacht of [false, true]) {
+      const p = await browser.newPage(); const fe = await vorbereiten(p);
+      await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
+      await p.goto("/physik/bewegung/?tab=ueben"); await p.waitForTimeout(400);
+      expect(await kontrastFehler(p, 50), nacht ? "Nacht" : "Tag").toEqual([]);
+      expect(await p.evaluate(() => document.documentElement.classList.contains("ms-nacht"))).toBe(nacht);
+      expect(fe).toEqual([]); await p.close();
+    }
+  });
+
+  test("Neue Mathe-Kacheln: Runde öffnet direkt Üben und meldet (Dreisatz, Integral, Pythagoras, Vektoren, berühmte Aufgaben)", async ({ page }) => {
+    const f = await vorbereiten(page);
+    for (const [typ, pfad] of [["math.dreisatz", "/dreisatz/"], ["math.integral", "/integral/"], ["math.pythagoras", "/pythagoras/"], ["math.vektoren", "/vektoren/"]]) {
+      await page.goto(`${pfad}?tab=ueben&aufgabe=${typ}:1:99`);
+      await expect.poll(() => page.evaluate(() => MS_TASK.vorgabe() && MS_TASK.vorgabe().benutzt), { message: typ }).toBe(true);
+      await expect(page.locator("#s_ueben")).toBeVisible();
+    }
+    // berühmte Aufgabe: Adresse aus MS_TASK.seite mit #Abschnitt
+    const url = await page.evaluate(() => MS_TASK.adresse("math.beruehmt.rubik", 1, 5));
+    expect(url).toBe("/beruehmt/?tab=ueben&aufgabe=math.beruehmt.rubik%3A1%3A5#rubik");
+    await page.goto(url);
+    await ereignisse(page);
+    await expect.poll(() => page.evaluate(() => MS_TASK.vorgabe().benutzt)).toBe(true);
+    await page.evaluate(() => { const A = MS_TASK.erzeuge("math.beruehmt.rubik", { seed: 5, level: 1, anzeige: false }); document.getElementById("antw").value = MS_TASK.typ("math.beruehmt.rubik").answer(A); });
+    await page.click("#pruefen");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "math.beruehmt.rubik", seed: 5, ok: true, topic: null });
+    expect(f).toEqual([]);
+  });
+});
+
+test.describe("Sterne je Thema (Klassen- und Themenseiten)", () => {
+  test.beforeEach(({}, info) => {
+    test.skip(!DIST, "nur gegen dist/ (SITE_ROOT=../dist)");
+    test.skip(info.project.name !== "desktop", "einmal genügt");
+  });
+  test("Server-Stand und lokales Protokoll ergeben Sterne hinter den Themen-Links und „Dein Stand“ auf der Themenseite", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.addInitScript(() => {
+      const log = []; for (let i = 0; i < 6; i++) log.push({ topic: "lineare-funktionen", level: 1, ok: true, shown: false, day: "2026-12-10", nlv: 6 });
+      localStorage.setItem("msTaskLog", JSON.stringify(log));
+      localStorage.setItem("msLernStand", JSON.stringify({ xp: 100, topics: { pythagoras: { c: 14, w: 1, m: 3, b: 5 } }, zeit: Date.now() }));
+    });
+    await page.goto("/klasse/gymnasium-8/");
+    const g = page.locator('a[href$="/thema/lineare-funktionen/"] + .msMeister').first();
+    await expect(g).toHaveAttribute("aria-label", "geübt");
+    await expect(g.locator(".msM.an")).toHaveCount(2);
+    await page.goto("/thema/pythagoras/");
+    await expect(page.locator("#msMBox")).toContainText("sicher");
+    await expect(page.locator("#msMBox .msM.an")).toHaveCount(3);
+    await page.goto("/en/thema/pythagoras/");
+    await expect(page.locator("#msMBox")).toContainText("confident");
+    await page.goto("/thema/vektoren/");
+    await expect(page.locator("#msMBox")).toContainText("noch nicht geübt");
+    expect(f).toEqual([]);
+  });
+  test("Sterne im Nachtmodus lesbar", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.addInitScript(() => { localStorage.setItem("msNacht", "1"); localStorage.setItem("msLernStand", JSON.stringify({ topics: { pythagoras: { c: 14, m: 3 } }, zeit: Date.now() })); });
+    await page.goto("/thema/pythagoras/"); await page.waitForTimeout(300);
+    expect(await kontrastFehler(page, 50)).toEqual([]);
+    expect(f).toEqual([]);
+  });
+});

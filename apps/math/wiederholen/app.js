@@ -13,7 +13,8 @@
   function t(k, v){ var s = (T[lang] && T[lang][k]) || T.de[k] || k; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function zahl(n){ try { return Number(n).toLocaleString(lang === "ar" ? "ar-u-nu-latn" : lang); } catch(e){ return String(n); } }
   function datum(d){ try { return new Date(d + "T12:00:00").toLocaleDateString(lang === "ar" ? "ar-u-nu-latn" : lang, { day: "numeric", month: "long" }); } catch(e){ return d; } }
-  function slug(typ){ var s = MS_TASK.SEITEN[typ]; return s ? s[0].replace(/\//g, "") : ""; }
+  function mathe(typ){ return /^math\./.test(typ); }   // Physik (Vorschau) hat später eine eigene Seite
+  function slug(typ){ var s = MS_TASK.seite(typ); return s ? s[0].replace(/\//g, "") : ""; }
   function kachel(typ){ var a = APPS[slug(typ)]; return a ? { n: a.n[lang] || a.n.de, c: a.c || "#1565c0", b: a.b || "" } : { n: slug(typ), c: "#1565c0", b: "" }; }
   function params(){ try { return new URLSearchParams(location.search); } catch(e){ return { get: function(){ return null; } }; } }
 
@@ -29,7 +30,7 @@
     $("standBox").innerHTML = h;
   }
   function whBox(){
-    var F = MS_TASK.faellig().filter(function(f){ return MS_TASK.SEITEN[f.type]; }), alle = MS_TASK.fehler(), heute = MS_TASK.tag();
+    var F = MS_TASK.faellig().filter(function(f){ return MS_TASK.seite(f.type) && mathe(f.type); }), alle = MS_TASK.fehler().filter(function(f){ return mathe(f.type); }), heute = MS_TASK.tag();
     var gruppen = {}, reihenfolge = [];
     F.forEach(function(f){ if(!gruppen[f.type]){ gruppen[f.type] = []; reihenfolge.push(f.type); } gruppen[f.type].push(f); });
     var h = "";
@@ -37,7 +38,7 @@
     else {
       h += '<ul class="whListe">' + reihenfolge.map(function(typ){
         var k = kachel(typ), st = {}; gruppen[typ].forEach(function(f){ st[f.level] = 1; });
-        var stufen = MS_TASK.SEITEN[typ][1].length > 1 ? " · " + Object.keys(st).map(function(s){ return t("stufe", { s: s }); }).join(", ") : "";
+        var stufen = MS_TASK.seite(typ)[1].length > 1 ? " · " + Object.keys(st).map(function(s){ return t("stufe", { s: s }); }).join(", ") : "";
         return '<li><span class="whBadge" style="background:' + esc(k.c) + '">' + esc(k.b) + '</span><span class="whName">' + esc(k.n) + '<small>' + esc(stufen) + '</small></span><b class="whAnz">' + esc(t("mal", { n: zahl(gruppen[typ].length) })) + "</b></li>";
       }).join("") + "</ul>";
       h += '<button type="button" class="knopf" id="whStart">' + esc(t("start", { n: zahl(Math.min(F.length, 10)) })) + "</button>";
@@ -49,7 +50,7 @@
     var b = $("whStart"); if(b) b.addEventListener("click", function(){ MS_TASK.runde(F.slice(0, 10), "wiederholen"); });
   }
   function mischen(){
-    var typen = Object.keys(MS_TASK.SEITEN), L = [], zuletzt = null;
+    var typen = Object.keys(MS_TASK.SEITEN).filter(mathe), L = [], zuletzt = null;
     for(var i = 0; i < 10; i++){
       var typ; do { typ = typen[Math.floor(Math.random() * typen.length)]; } while(typ === zuletzt && typen.length > 1);
       zuletzt = typ; var lv = MS_TASK.SEITEN[typ][1];

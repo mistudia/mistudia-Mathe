@@ -121,7 +121,8 @@ ${inhalt}
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">${esc(T.datenschutz)}</a></div>
 </div>
 <script src="/home-button.js?v=20261214b"></script>
-${klasse ? '<script src="/klasse-fortschritt.js?v=20261214c"></script>\n' : ""}</body>
+${klasse ? '<script src="/klasse-fortschritt.js?v=20261214c"></script>\n' : ""}<script src="/learning/meister.js?v=20261215a" defer></script>
+</body>
 </html>
 `;
 }

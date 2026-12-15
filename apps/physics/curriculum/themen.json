@@ -1,0 +1,379 @@
+{
+ "fach": "physics",
+ "themen": [
+  {
+   "id": "magnetismus",
+   "name": {
+    "de": "Magnetismus",
+    "en": "Magnetism",
+    "es": "Magnetismo",
+    "zh": "磁",
+    "fr": "Magnétisme",
+    "ru": "Магнетизм",
+    "ar": "المغناطيسية",
+    "ja": "磁気",
+    "pt": "Magnetismo",
+    "it": "Magnetismo"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "dichte",
+   "name": {
+    "de": "Dichte",
+    "en": "Density",
+    "es": "Densidad",
+    "zh": "密度",
+    "fr": "Masse volumique",
+    "ru": "Плотность",
+    "ar": "الكثافة",
+    "ja": "密度",
+    "pt": "Densidade",
+    "it": "Densità"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "licht-schatten",
+   "name": {
+    "de": "Licht und Schatten",
+    "en": "Light and shadow",
+    "es": "Luz y sombra",
+    "zh": "光与影",
+    "fr": "Lumière et ombre",
+    "ru": "Свет и тень",
+    "ar": "الضوء والظل",
+    "ja": "光と影",
+    "pt": "Luz e sombra",
+    "it": "Luce e ombra"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "stromkreise",
+   "name": {
+    "de": "Stromkreise",
+    "en": "Electric circuits",
+    "es": "Circuitos eléctricos",
+    "zh": "电路",
+    "fr": "Circuits électriques",
+    "ru": "Электрические цепи",
+    "ar": "الدوائر الكهربائية",
+    "ja": "電気回路",
+    "pt": "Circuitos elétricos",
+    "it": "Circuiti elettrici"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "elektrischer-strom",
+   "name": {
+    "de": "Stromstärke, Spannung, Widerstand",
+    "en": "Current, voltage, resistance",
+    "es": "Intensidad, tensión, resistencia",
+    "zh": "电流、电压、电阻",
+    "fr": "Intensité, tension, résistance",
+    "ru": "Сила тока, напряжение, сопротивление",
+    "ar": "شدة التيار والجهد والمقاومة",
+    "ja": "電流・電圧・抵抗",
+    "pt": "Corrente, tensão, resistência",
+    "it": "Corrente, tensione, resistenza"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "optik",
+   "name": {
+    "de": "Optik: Spiegel und Linsen",
+    "en": "Optics: mirrors and lenses",
+    "es": "Óptica: espejos y lentes",
+    "zh": "光学：镜子和透镜",
+    "fr": "Optique : miroirs et lentilles",
+    "ru": "Оптика: зеркала и линзы",
+    "ar": "البصريات: المرايا والعدسات",
+    "ja": "光学：鏡とレンズ",
+    "pt": "Óptica: espelhos e lentes",
+    "it": "Ottica: specchi e lenti"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "geschwindigkeit",
+   "name": {
+    "de": "Geschwindigkeit",
+    "en": "Speed and velocity",
+    "es": "Velocidad",
+    "zh": "速度",
+    "fr": "Vitesse",
+    "ru": "Скорость",
+    "ar": "السرعة",
+    "ja": "速さ",
+    "pt": "Velocidade",
+    "it": "Velocità"
+   },
+   "kacheln": [
+    "bewegung"
+   ]
+  },
+  {
+   "id": "beschleunigung",
+   "name": {
+    "de": "Beschleunigung",
+    "en": "Acceleration",
+    "es": "Aceleración",
+    "zh": "加速度",
+    "fr": "Accélération",
+    "ru": "Ускорение",
+    "ar": "التسارع",
+    "ja": "加速度",
+    "pt": "Aceleração",
+    "it": "Accelerazione"
+   },
+   "kacheln": [
+    "bewegung"
+   ]
+  },
+  {
+   "id": "kraefte",
+   "name": {
+    "de": "Kräfte",
+    "en": "Forces",
+    "es": "Fuerzas",
+    "zh": "力",
+    "fr": "Forces",
+    "ru": "Силы",
+    "ar": "القوى",
+    "ja": "力",
+    "pt": "Forças",
+    "it": "Forze"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "mechanische-energie",
+   "name": {
+    "de": "Mechanische Energie, Arbeit, Leistung",
+    "en": "Mechanical energy, work, power",
+    "es": "Energía mecánica, trabajo, potencia",
+    "zh": "机械能、功、功率",
+    "fr": "Énergie mécanique, travail, puissance",
+    "ru": "Механическая энергия, работа, мощность",
+    "ar": "الطاقة الميكانيكية والشغل والقدرة",
+    "ja": "力学的エネルギー・仕事・仕事率",
+    "pt": "Energia mecânica, trabalho, potência",
+    "it": "Energia meccanica, lavoro, potenza"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "elektrische-energie",
+   "name": {
+    "de": "Elektrische Energie",
+    "en": "Electrical energy",
+    "es": "Energía eléctrica",
+    "zh": "电能",
+    "fr": "Énergie électrique",
+    "ru": "Электрическая энергия",
+    "ar": "الطاقة الكهربائية",
+    "ja": "電気エネルギー",
+    "pt": "Energia elétrica",
+    "it": "Energia elettrica"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "atome",
+   "name": {
+    "de": "Atome und Spektren",
+    "en": "Atoms and spectra",
+    "es": "Átomos y espectros",
+    "zh": "原子与光谱",
+    "fr": "Atomes et spectres",
+    "ru": "Атомы и спектры",
+    "ar": "الذرات والأطياف",
+    "ja": "原子とスペクトル",
+    "pt": "Átomos e espectros",
+    "it": "Atomi e spettri"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "teilchenmodell",
+   "name": {
+    "de": "Teilchenmodell",
+    "en": "Particle model",
+    "es": "Modelo de partículas",
+    "zh": "粒子模型",
+    "fr": "Modèle particulaire",
+    "ru": "Модель частиц",
+    "ar": "النموذج الجسيمي",
+    "ja": "粒子モデル",
+    "pt": "Modelo de partículas",
+    "it": "Modello particellare"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "waerme-klima",
+   "name": {
+    "de": "Wärme und Klima",
+    "en": "Heat and climate",
+    "es": "Calor y clima",
+    "zh": "热与气候",
+    "fr": "Chaleur et climat",
+    "ru": "Теплота и климат",
+    "ar": "الحرارة والمناخ",
+    "ja": "熱と気候",
+    "pt": "Calor e clima",
+    "it": "Calore e clima"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "elektromagnetismus",
+   "name": {
+    "de": "Elektromagnetismus",
+    "en": "Electromagnetism",
+    "es": "Electromagnetismo",
+    "zh": "电磁学",
+    "fr": "Électromagnétisme",
+    "ru": "Электромагнетизм",
+    "ar": "الكهرومغناطيسية",
+    "ja": "電磁気",
+    "pt": "Eletromagnetismo",
+    "it": "Elettromagnetismo"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "impuls",
+   "name": {
+    "de": "Impuls und Stöße",
+    "en": "Momentum and collisions",
+    "es": "Cantidad de movimiento y choques",
+    "zh": "动量与碰撞",
+    "fr": "Quantité de mouvement et chocs",
+    "ru": "Импульс и столкновения",
+    "ar": "الزخم والتصادمات",
+    "ja": "運動量と衝突",
+    "pt": "Momento linear e colisões",
+    "it": "Quantità di moto e urti"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "bewegungsdiagramme",
+   "name": {
+    "de": "Bewegungsdiagramme",
+    "en": "Motion graphs",
+    "es": "Gráficas de movimiento",
+    "zh": "运动图像",
+    "fr": "Graphiques du mouvement",
+    "ru": "Графики движения",
+    "ar": "الرسوم البيانية للحركة",
+    "ja": "運動のグラフ",
+    "pt": "Gráficos de movimento",
+    "it": "Grafici del moto"
+   },
+   "kacheln": [
+    "bewegung"
+   ]
+  },
+  {
+   "id": "kernphysik",
+   "name": {
+    "de": "Kernphysik",
+    "en": "Nuclear physics",
+    "es": "Física nuclear",
+    "zh": "核物理",
+    "fr": "Physique nucléaire",
+    "ru": "Ядерная физика",
+    "ar": "الفيزياء النووية",
+    "ja": "原子核物理",
+    "pt": "Física nuclear",
+    "it": "Fisica nucleare"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "kreisbewegung",
+   "name": {
+    "de": "Kreisbewegung und Gravitation",
+    "en": "Circular motion and gravitation",
+    "es": "Movimiento circular y gravitación",
+    "zh": "圆周运动与引力",
+    "fr": "Mouvement circulaire et gravitation",
+    "ru": "Движение по окружности и тяготение",
+    "ar": "الحركة الدائرية والجاذبية",
+    "ja": "円運動と万有引力",
+    "pt": "Movimento circular e gravitação",
+    "it": "Moto circolare e gravitazione"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "schwingungen-wellen",
+   "name": {
+    "de": "Schwingungen und Wellen",
+    "en": "Oscillations and waves",
+    "es": "Oscilaciones y ondas",
+    "zh": "振动与波",
+    "fr": "Oscillations et ondes",
+    "ru": "Колебания и волны",
+    "ar": "الاهتزازات والموجات",
+    "ja": "振動と波",
+    "pt": "Oscilações e ondas",
+    "it": "Oscillazioni e onde"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "astronomie",
+   "name": {
+    "de": "Astronomische Weltbilder",
+    "en": "Astronomical world views",
+    "es": "Modelos astronómicos del universo",
+    "zh": "天文宇宙观",
+    "fr": "Visions astronomiques du monde",
+    "ru": "Астрономические картины мира",
+    "ar": "التصورات الفلكية للكون",
+    "ja": "天文学的世界観",
+    "pt": "Modelos astronômicos do universo",
+    "it": "Visioni astronomiche del mondo"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "relativitaet",
+   "name": {
+    "de": "Spezielle Relativitätstheorie",
+    "en": "Special relativity",
+    "es": "Relatividad especial",
+    "zh": "狭义相对论",
+    "fr": "Relativité restreinte",
+    "ru": "Специальная теория относительности",
+    "ar": "النسبية الخاصة",
+    "ja": "特殊相対性理論",
+    "pt": "Relatividade especial",
+    "it": "Relatività ristretta"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "energieversorgung",
+   "name": {
+    "de": "Energieversorgung",
+    "en": "Energy supply",
+    "es": "Suministro de energía",
+    "zh": "能源供应",
+    "fr": "Approvisionnement en énergie",
+    "ru": "Энергоснабжение",
+    "ar": "إمدادات الطاقة",
+    "ja": "エネルギー供給",
+    "pt": "Fornecimento de energia",
+    "it": "Approvvigionamento energetico"
+   },
+   "kacheln": []
+  }
+ ]
+}

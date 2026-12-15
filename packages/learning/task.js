@@ -34,7 +34,8 @@
     "math.abbildungen": ["/abbildungen/", [1]], "math.strahlensatz": ["/strahlensatz/", [1]], "math.daten": ["/daten/", [1]],
     "math.terme": ["/terme/", [1]], "math.funktion.linear": ["/linear/", [1]], "math.funktion.quadratisch": ["/quadratisch/", [1]],
     "math.funktion.polynom": ["/polynom/", [1]], "math.funktion.rational": ["/rational/", [1]],
-    "math.prozent": ["/prozent/", [1, 2, 3]], "math.brueche": ["/brueche/", [1, 2, 3, 4]]
+    "math.prozent": ["/prozent/", [1, 2, 3]], "math.brueche": ["/brueche/", [1, 2, 3, 4]],
+    "physics.bewegung": ["/physik/bewegung/", [1, 2]], "physics.beschleunigung": ["/physik/bewegung/", [3]]
   };
   var TX = {
     de: { hinweis: "Hinweis", hinweisN: "Hinweis {i} von {n}", runde: "Aufgabe {i} von {n}", weiter: "Nächste Aufgabe der Runde", fertig: "Runde fertig – Ergebnis ansehen" },
@@ -160,7 +161,7 @@
     e.review = fehlerMerken(e);
     e.xp = xpVon(e.ok, e.level, e.hintsUsed, e.shown, e.review);
     var log = lies(LOG_KEY, []); log.push(e); if(log.length > 200) log = log.slice(-200); schreib(LOG_KEY, log);
-    try { if(window.MS_FS && MS_FS.melde) MS_FS.melde(!!ok); } catch(x){}
+    try { if(e.subject === "math" && window.MS_FS && MS_FS.melde) MS_FS.melde(!!ok); } catch(x){}   // Kachel-Fortschritt nur Mathe
     try { document.dispatchEvent(new CustomEvent("task:result", { detail: e })); } catch(x){}
     if(task.__t.ui) task.__t.ui();
     rundeWeiter(e);
@@ -168,9 +169,11 @@
   }
 
   // ---------- Runden (Wiederholen, Mischrunde): Aufgaben über mehrere Seiten ----------
-  function adresse(typ, level, seed){ var s = SEITEN[typ]; return s ? s[0] + "?tab=ueben&aufgabe=" + encodeURIComponent(typ + ":" + level + ":" + seed) : null; }
+  // Seite eines Typs: feste Liste oder Muster (berühmte Aufgaben: eine Seite, Abschnitt per #schlüssel)
+  function seite(typ){ if(SEITEN[typ]) return SEITEN[typ]; var m = /^math\.beruehmt\.([a-z0-9-]+)$/.exec(typ || ""); return m ? ["/beruehmt/", [1], "#" + m[1]] : null; }
+  function adresse(typ, level, seed){ var s = seite(typ); return s ? s[0] + "?tab=ueben&aufgabe=" + encodeURIComponent(typ + ":" + level + ":" + seed) + (s[2] || "") : null; }
   function runde(items, name){
-    items = (items || []).filter(function(x){ return SEITEN[x.type]; }).map(function(x){ return { type: x.type, level: x.level, seed: x.seed, url: adresse(x.type, x.level, x.seed) }; });
+    items = (items || []).filter(function(x){ return seite(x.type); }).map(function(x){ return { type: x.type, level: x.level, seed: x.seed, url: adresse(x.type, x.level, x.seed) }; });
     if(!items.length) return false;
     schreib(RUNDE_KEY, { name: name || "", items: items, res: [], t0: Date.now() }, true);
     location.href = items[0].url;
@@ -192,9 +195,9 @@
   window.MS_TASK = { register: register, registerTaskType: register, typ: function(id){ return TYPEN[id] || null; }, typen: function(){ return Object.keys(TYPEN); },
     erzeuge: erzeuge, pruefe: pruefe, hinweis: hinweis, hinweise: hinweise, melde: melde, mitSeed: mitSeed, rng: rng, neuerSeed: neuerSeed,
     protokoll: function(){ return lies(LOG_KEY, []); }, fehler: fehler, faellig: faellig, fehlerVomServer: fehlerVomServer, xpVon: xpVon,
-    vorgabe: function(){ return VORGABE; }, adresse: adresse, runde: runde, rundeStand: rundeStand, SEITEN: SEITEN, tag: tag,
-    ohneErgebnis: function(s){ return String(s).replace(/(=|≈)\s*[^=≈]*$/, "$1 ?"); }, version: "20261214c" };
+    vorgabe: function(){ return VORGABE; }, adresse: adresse, seite: seite, runde: runde, rundeStand: rundeStand, SEITEN: SEITEN, tag: tag,
+    ohneErgebnis: function(s){ return String(s).replace(/(=|≈)\s*[^=≈]*$/, "$1 ?"); }, version: "20261215a" };
 
   // Punkte, Level, Abgleich mit dem Konto
-  if(!document.querySelector('script[src^="/learning/sync.js"]')){ var s = document.createElement("script"); s.src = "/learning/sync.js?v=20261214a"; s.defer = true; document.head.appendChild(s); }
+  if(!document.querySelector('script[src^="/learning/sync.js"]')){ var s = document.createElement("script"); s.src = "/learning/sync.js?v=20261215a"; s.defer = true; document.head.appendChild(s); }
 })();

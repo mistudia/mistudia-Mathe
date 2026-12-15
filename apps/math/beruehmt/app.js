@@ -260,6 +260,7 @@
 
   // ---------- Aufgaben ----------
   var auf = null, punkte = 0, anzahl = 0;
+  function mischen(L){ L = L.slice(); for(var i = L.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = L[i]; L[i] = L[j]; L[j] = x; } return L; }   // Fisher-Yates (15.12.2026)
   var GEN = {
     gauss: function(){
       if(Math.random() < 0.5){ var n = wahl([20, 30, 40, 50, 60, 80, 100, 200, 1000]), S = n * (n + 1) / 2;
@@ -424,7 +425,7 @@
     var land = {}, zellen = [], cx = (HX_C - 1) / 2, cy = (HX_R - 1) / 2;
     for(var r = 0; r < HX_R; r++) for(var c = 0; c < HX_C; c++){ var dx = (c - cx) / (cx + 0.6), dy = (r - cy) / (cy + 0.6); if(dx * dx + dy * dy + Math.random() * 0.25 < 1.05){ land[c + "," + r] = -1; zellen.push([c, r]); } }
     var n = zuf(11, 15), front = [], reg = 0;
-    var gemischt = zellen.slice().sort(function(){ return Math.random() - 0.5; });
+    var gemischt = mischen(zellen);
     gemischt.forEach(function(z0){ if(reg >= n) return; var k = z0[0] + "," + z0[1]; var nah = hxNach(z0[0], z0[1]).some(function(q){ return land[q[0] + "," + q[1]] >= 0; }); if(land[k] === -1 && !nah){ land[k] = reg++; front.push(z0); } });
     while(front.length){
       var i = Math.floor(Math.random() * front.length), z1 = front[i], frei = hxNach(z1[0], z1[1]).filter(function(q){ return land[q[0] + "," + q[1]] === -1; });
@@ -2157,7 +2158,22 @@
     return { q: t("rb_q4"), w: 3674160, tol: 0, l: gz(3674160), weg: ["7! = " + gz(5040), "3⁶ = " + gz(729), "N = " + gz(5040) + " · " + gz(729), "N = " + gz(3674160)] };
   };
 
-  function neueAufgabe(){ auf = GEN[akt.k](); auf.k = akt.k; auf.fertig = false; auf.versuch = 0; $("antw").value = ""; zeigeAufgabe(); }
+  // ---------- Aufgaben-Engine (15.12.2026): ein Typ je berühmter Aufgabe, math.beruehmt.<schlüssel> ----------
+  // Runde/Wiederholen öffnet /beruehmt/?aufgabe=math.beruehmt.<k>:1:<startwert>#<k> (Adresse aus MS_TASK.seite)
+  var TASKS = {};
+  if(window.MS_TASK) Object.keys(GEN).forEach(function(k){
+    if(!/^[a-z0-9-]+$/.test(k)) return;
+    TASKS[k] = MS_TASK.register({ id: "math.beruehmt." + k, topics: [], levels: [1], hinweisAnker: "#neuAuf",
+      generate: function(seed){ return MS_TASK.mitSeed(seed, GEN[k]); },
+      check: function(A, ans){ var e = lies(ans == null ? "" : String(ans)); if(!isFinite(e)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(e - A.w) <= A.tol + 1e-9 }; },
+      answer: function(A){ var s = String(A.w); return komma() ? s.replace(".", ",") : s; },   // Dezimalkomma je Sprache (lies)
+      hints: function(A){   // erster Schritt des Lösungswegs – ohne das Ergebnis
+        var W = (A.weg || []).map(String); if(W.length < 2) return [];
+        var h = W[0]; if(A.l != null && h.indexOf(String(A.l)) >= 0) h = h.replace(/=[^=]*$/, "= ?");
+        return /= \?$/.test(h) && h.split("=").length < 3 ? [] : [h]; }
+    });
+  });
+  function neueAufgabe(){ auf = TASKS[akt.k] ? MS_TASK.erzeuge(TASKS[akt.k].id) : GEN[akt.k](); auf.k = akt.k; auf.fertig = false; auf.versuch = 0; $("antw").value = ""; zeigeAufgabe(); }
   function zeigeAufgabe(){
     $("frage").textContent = auf.q;
     var m = $("meldung");
@@ -2176,6 +2192,7 @@
     var ok = Math.abs(e - auf.w) <= auf.tol + 1e-9;
     if(!ok && auf.versuch === 0 && typeof msNochmal === "function"){ auf.versuch = 1; msNochmal($("meldung")); return; }
     auf.fertig = true; auf.ok = ok; anzahl++; if(ok) punkte++;
+    if(auf.__t) MS_TASK.melde(auf, ok, { tries: auf.versuch + 1 });
     if(ok && typeof msRichtig === "function") try { msRichtig(); } catch(x){}
     zeigeLoesung(ok); $("punkte").textContent = t("punkte", { r: punkte, n: anzahl });
   }
