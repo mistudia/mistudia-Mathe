@@ -301,7 +301,9 @@
     "pt": "Momento linear e colisões",
     "it": "Quantità di moto e urti"
    },
-   "kacheln": []
+   "kacheln": [
+    "impuls"
+   ]
   },
   {
    "id": "bewegungsdiagramme",
@@ -353,7 +355,9 @@
     "pt": "Movimento circular e gravitação",
     "it": "Moto circolare e gravitazione"
    },
-   "kacheln": []
+   "kacheln": [
+    "impuls"
+   ]
   },
   {
    "id": "schwingungen-wellen",

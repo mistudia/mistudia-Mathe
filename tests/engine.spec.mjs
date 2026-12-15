@@ -9,7 +9,7 @@ import { vorbereiten } from "./helpers.mjs";
 
 const KACHELN = { gleichungen: 2, stellenwert: 1, bruchterme: 1, wurzelfunktion: 1, signifikanz: 1, raum: 1, sachaufgaben: 1, abbildungen: 1, strahlensatz: 1, daten: 1, terme: 1, linear: 1, quadratisch: 1, polynom: 1, rational: 1, prozent: 1, brueche: 1,
   dreisatz: 1, integral: 1, pythagoras: 1, vektoren: 1, beruehmt: 0, "physik/bewegung": 2,
-  zinsen: 1, exponential: 1, logarithmus: 1, binomial: 1, normalverteilung: 1, "physik/strom": 2, "physik/dichte": 2, "physik/druck": 1, "physik/optik": 1, "physik/energie": 1, "physik/waerme": 1, "physik/magnet": 1, "physik/schall": 1, "physik/hebel": 1, "physik/haushalt": 1, "physik/atom": 1, "physik/wellen": 1,
+  zinsen: 1, exponential: 1, logarithmus: 1, binomial: 1, normalverteilung: 1, "physik/strom": 2, "physik/dichte": 2, "physik/druck": 1, "physik/optik": 1, "physik/energie": 1, "physik/waerme": 1, "physik/magnet": 1, "physik/schall": 1, "physik/hebel": 1, "physik/haushalt": 1, "physik/atom": 1, "physik/wellen": 1, "physik/impuls": 1,
   potenzen: 1, wahrscheinlichkeit: 1, trigonometrie: 1, kombinatorik: 1, matrizen: 1,
   "grosses-einmaleins": 1, teilbarkeit: 1, negativ: 1, flaechen: 1, koerper: 1,
   symmetrie: 1, winkel: 1, gleichungssysteme: 1, schnittpunkte: 1, graphen: 1,

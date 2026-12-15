@@ -35,6 +35,7 @@
   def("Sv/h", 1 / 3600, mal(SV, hoch(T, -1))); def("mSv/h", 1e-3 / 3600, mal(SV, hoch(T, -1))); def("µSv/h μSv/h uSv/h", 1e-6 / 3600, mal(SV, hoch(T, -1)));
   def("m/s ms^-1", 1, V); def("km/h kmh km/std", 1 / 3.6, V); def("cm/s", 0.01, V); def("km/s", 1000, V);
   def("m/s² m/s^2 m/s2 ms^-2", 1, A_);
+  def("kgm/s Ns kgms^-1", 1, mal(M, V)); ["kgm/s", "Ns", "kgms^-1"].forEach(function(k){ E[k].sym = "kg·m/s"; }); def("rad/s", 1, hoch(T, -1)); def("U/min", 1 / 60, hoch(T, -1));   // 15.12.2026 (Kachel Impuls und Kreisbewegung): Impuls in kg·m/s = N·s, Winkelgeschwindigkeit, Drehzahl
   def("kg", 1, M); def("g", 1e-3, M); def("mg", 1e-6, M); def("t", 1000, M);
   def("N", 1, N_); def("kN", 1000, N_); def("mN", 1e-3, N_);
   def("eV", 1.602176634e-19, J_); def("keV", 1.602176634e-16, J_); def("MeV", 1.602176634e-13, J_); def("pm", 1e-12, L);   // 15.12.2026 (Kachel Wellen und Licht): Photonenenergie in eV, Röntgen-Wellenlängen in pm; GHz/THz/PHz stehen bei Hz
@@ -119,6 +120,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215k" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215l" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -206,5 +206,21 @@
   },
   "c": "#c026d3",
   "b": "λ"
+ },
+ "impuls": {
+  "n": {
+   "de": "Impuls und Kreisbewegung",
+   "en": "Momentum and circular motion",
+   "es": "Momento lineal y movimiento circular",
+   "zh": "动量与圆周运动",
+   "fr": "Quantité de mouvement et mouvement circulaire",
+   "ru": "Импульс и движение по окружности",
+   "ar": "الزخم والحركة الدائرية",
+   "ja": "運動量と円運動",
+   "pt": "Quantidade de movimento e movimento circular",
+   "it": "Quantità di moto e moto circolare"
+  },
+  "c": "#0369a1",
+  "b": "p"
  }
 }

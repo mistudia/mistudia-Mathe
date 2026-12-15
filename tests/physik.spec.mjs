@@ -298,7 +298,7 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
@@ -390,7 +390,7 @@ test.describe("Physik-Vorschau und Größen", () => {
 
   test("Flaggen auf den Physik-Kacheln: Sprache wechseln, Adresse behält tab/aufgabe, Wahl gilt seitenübergreifend", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/wiederholen/"]) {
       await page.goto(u); await expect(page.locator(".langs.klein button"), u).toHaveCount(10);
       await expect(page.locator('.langs.klein [data-l="de"]'), u).toHaveAttribute("aria-pressed", "true");
     }
@@ -435,6 +435,47 @@ test.describe("Physik-Vorschau und Größen", () => {
     await expect(page.locator("#gWerte")).toContainText("gibt es nicht");
     await page.check("#gWeiss");
     expect(await page.locator("#svgG circle.fleck").count()).toBeGreaterThan(10);
+    for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
+      await page.click(`.langs.klein [data-l="${l}"]`); await page.waitForLoadState("load"); await page.waitForTimeout(150);
+      expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
+    }
+    expect(f).toEqual([]);
+  });
+
+  test("Impuls und Kreisbewegung: p in kg·m/s oder N·s, Stoß/Rückstoß, v auf dem Kreis, Zentripetalkraft; Luftkissenbahn, Faden reißt, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/impuls/?tab=ueben&aufgabe=physics.impuls:4:3");
+    await ereignisse(page);
+    const ant = await page.evaluate(() => MS_TASK.typ("physics.impuls").answer(MS_TASK.erzeuge("physics.impuls", { seed: 3, level: 4, anzeige: false })));
+    await page.fill("#eingabe", ant.replace(/[^0-9,.].*$/s, "") + " kg"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit passt nicht");
+    await page.fill("#eingabe", ant); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.impuls", level: 4, seed: 3, ok: true, topic: "kreisbewegung", subject: "physics" });
+    const r = await page.evaluate(() => {
+      const o = [];
+      for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.impuls", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.impuls").answer(a)).ok && a.thema === (lv <= 2 ? "impuls" : "kreisbewegung")); }
+      const p = { si: 12, dim: MS_GR.einheit("kg·m/s").dim };
+      return { alle: o.every(Boolean), ns: MS_GR.vergleiche("12 N·s", p, { lang: "de" }).ok, kgms: MS_GR.vergleiche("12 kg*m/s", p, { lang: "de" }).ok };
+    });
+    expect(r).toEqual({ alle: true, ns: true, kgms: true });
+    await page.click('[data-tab="erkl"]');
+    // gleiche Massen, elastisch: A bleibt stehen, B fährt mit 0,6 m/s weiter
+    await expect(page.locator("#stWerte")).toContainText("0,6 m/s");
+    await expect(page.locator("#stWerte tr").nth(1)).toContainText("0 m/s");
+    await page.click("#stUn");
+    await expect(page.locator("#stWerte")).toContainText("0,3 m/s");
+    await expect(page.locator("#stWerte")).toContainText("verloren");
+    await page.click("#stGo");
+    await page.waitForFunction(() => document.body.dataset.stoss, null, { timeout: 8000 });
+    // Kreis: v = 2π · 1 m : 2 s = 3,14 m/s, F = 0,5 kg · v² : 1 m = 4,93 N
+    await expect(page.locator("#krWerte")).toContainText("3,14 m/s");
+    await expect(page.locator("#krF")).toContainText("4,93 N");
+    await page.click("#krRiss");
+    await expect(page.locator("#svgKr")).toHaveAttribute("data-riss", "1");
+    await expect(page.locator("#krWerte")).toContainText("geradlinig");
+    await page.click("#krNeu");
+    await expect(page.locator("#svgKr")).toHaveAttribute("data-riss", "0");
     for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
       await page.click(`.langs.klein [data-l="${l}"]`); await page.waitForLoadState("load"); await page.waitForTimeout(150);
       expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
@@ -646,7 +687,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/haushalt/", "/physik/haushalt/?tab=ueben", "/physik/atom/", "/physik/wellen/", "/physik/wellen/?tab=ueben", "/physik/atom/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/haushalt/", "/physik/haushalt/?tab=ueben", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/wellen/?tab=ueben", "/physik/impuls/", "/physik/impuls/?tab=ueben", "/physik/atom/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }
