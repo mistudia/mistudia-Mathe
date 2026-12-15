@@ -38,6 +38,10 @@
   .chip { border-radius: 999px; padding: 3px 10px; font-size: 14px; background: #ede9fe; color: #4c1d95; text-decoration: none; }
   a.chip { background: #6d28d9; color: #fff; font-weight: 700; }
   .muted { color: #4f5b6e; font-size: 14px; }
+  .sa { display: flex; flex-wrap: wrap; gap: 4px; background: #ede9fe; border-radius: 12px; padding: 4px; width: fit-content; max-width: 100%; margin: 4px 0 8px; }
+  .sa button { font: 700 14px system-ui, sans-serif; padding: 7px 12px; border-radius: 9px; border: 0; background: transparent; color: #6d28d9; cursor: pointer; }
+  .sa button[aria-pressed="true"] { background: #6d28d9; color: #fff; }
+  .niv { font-size: 12px; border-radius: 6px; padding: 1px 6px; background: #fef3c7; color: #7c2d12; margin-inline-start: 6px; }
   .footer { text-align: center; color: #4f5b6e; font-size: 13px; margin-top: 14px; }
   .footer a, .muted a { color: #6d28d9; }
   html.ms-nacht body { background: #0e1a30; }
@@ -50,6 +54,8 @@
   html.ms-nacht .chip { background: #241a45; color: #ddd6fe; }
   html.ms-nacht a.chip { background: #7c3aed; color: #ffffff; }
   html.ms-nacht .footer a, html.ms-nacht .muted a { color: #c4b5fd; }
+  html.ms-nacht .sa { background: #241a45; } html.ms-nacht .sa button { color: #ddd6fe; } html.ms-nacht .sa button[aria-pressed="true"] { background: #7c3aed; color: #fff; }
+  html.ms-nacht .niv { background: #3b2f12; color: #fde68a; }
 </style>
 </head>
 <body>
@@ -60,11 +66,13 @@
   <h2 id="hK"></h2>
   <div class="kacheln">
     <a class="kachel" href="bewegung/" data-slug="bewegung"><span class="badge" aria-hidden="true">v·t</span><span><b id="kB"></b><small id="kBt"></small></span></a>
+    <a class="kachel" href="strom/" data-slug="strom"><span class="badge" aria-hidden="true" style="background:#b45309">U·I</span><span><b id="kS"></b><small id="kSt"></small></span></a>
   </div>
   <h2 id="hL"></h2>
+  <div class="sa" id="saWahl" role="group"></div>
   <p class="muted" id="lInfo"></p>
   <div id="lehrplan"></div>
-  <p class="muted"><a href="/" id="zurMathe"></a></p>
+  <p class="muted"><a href="https://math.mistudia.com/" id="zurMathe"></a></p>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
 </div>
 <script>
@@ -82,6 +90,9 @@
     pt: ["Prévia: física para praticar – com os mesmos pontos, níveis e revisões da matemática. Novos temas chegam sempre.", "Exercícios", "Movimento", "Velocidade, aceleração, fórmulas com unidades", "Currículo de física da Baviera", "Gymnasium, séries 7–11. Os temas em roxo já podem ser praticados.", "{n}º ano", "‹ Para miStudia Matemática", "Perfil NTG"],
     it: ["Anteprima: fisica da esercitare – con gli stessi punti, livelli e ripassi della matematica. Arrivano sempre nuovi argomenti.", "Esercizi", "Moto", "Velocità, accelerazione, formule con unità", "Programma di fisica della Baviera", "Gymnasium, classi 7–11. Gli argomenti in viola si possono già esercitare.", "Classe {n}", "‹ A miStudia Matematica", "Profilo NTG"]
   };
+  var EXT = {"de": ["Elektrischer Strom", "Spannung, Stromstärke, Widerstand, Schaltungen, Leistung", "Gymnasium", "Realschule I", "Realschule II/III", "Mittelschule", "grundlegend und erhöht", "nur erhöht", "Gymnasium, Jahrgangsstufen 7–13.", "Realschule, Wahlpflichtfächergruppe I (Physik ab Jahrgangsstufe 7).", "Realschule, Wahlpflichtfächergruppen II und III (Physik ab Jahrgangsstufe 8).", "Mittelschule: Physik ist Teil von „Natur und Technik“ – hier nur die physikalischen Teile.", "Lila hinterlegte Themen kannst du schon üben."], "en": ["Electric current", "Voltage, current, resistance, circuits, power", "Gymnasium", "Realschule I", "Realschule II/III", "Mittelschule", "basic and advanced", "advanced only", "Gymnasium, grades 7–13.", "Realschule, elective group I (physics from grade 7).", "Realschule, elective groups II and III (physics from grade 8).", "Mittelschule: physics is part of “Natur und Technik” – only the physics parts are shown.", "Topics highlighted in purple can already be practised."], "es": ["Corriente eléctrica", "Tensión, intensidad, resistencia, circuitos, potencia", "Gymnasium", "Realschule I", "Realschule II/III", "Mittelschule", "básico y avanzado", "solo avanzado", "Gymnasium, cursos 7–13.", "Realschule, grupo optativo I (física desde el curso 7).", "Realschule, grupos optativos II y III (física desde el curso 8).", "Mittelschule: la física forma parte de «Natur und Technik»; aquí solo las partes de física.", "Los temas en morado ya se pueden practicar."], "zh": ["电流", "电压、电流、电阻、电路、功率", "文理中学", "实科中学 I", "实科中学 II/III", "普通中学", "基础与提高", "仅提高", "文理中学 7–13 年级。", "实科中学，选修组 I（7 年级起学物理）。", "实科中学，选修组 II 和 III（8 年级起学物理）。", "普通中学：物理属于“自然与技术”课程——这里只列出物理部分。", "紫色标出的主题已经可以练习。"], "fr": ["Courant électrique", "Tension, intensité, résistance, circuits, puissance", "Gymnasium", "Realschule I", "Realschule II/III", "Mittelschule", "de base et approfondi", "approfondi seulement", "Gymnasium, classes 7 à 13.", "Realschule, groupe d’options I (physique dès la classe 7).", "Realschule, groupes d’options II et III (physique dès la classe 8).", "Mittelschule : la physique fait partie de « Natur und Technik » – seules les parties de physique sont affichées.", "Les thèmes en violet sont déjà disponibles."], "ru": ["Электрический ток", "Напряжение, сила тока, сопротивление, цепи, мощность", "Гимназия", "Реальная школа I", "Реальная школа II/III", "Средняя школа (Mittelschule)", "базовый и углублённый", "только углублённый", "Гимназия, 7–13 классы.", "Реальная школа, профильная группа I (физика с 7 класса).", "Реальная школа, профильные группы II и III (физика с 8 класса).", "Mittelschule: физика входит в предмет «Natur und Technik» – здесь только физические разделы.", "Темы, выделенные фиолетовым, уже можно тренировать."], "ar": ["التيار الكهربائي", "الجهد وشدة التيار والمقاومة والدوائر والقدرة", "الثانوية (Gymnasium)", "المدرسة الإعدادية (Realschule) I", "المدرسة الإعدادية (Realschule) II/III", "المدرسة المتوسطة (Mittelschule)", "أساسي ومتقدم", "متقدم فقط", "Gymnasium، الصفوف 7–13.", "Realschule، المجموعة الاختيارية I (الفيزياء من الصف 7).", "Realschule، المجموعتان الاختياريتان II وIII (الفيزياء من الصف 8).", "Mittelschule: الفيزياء جزء من مادة «Natur und Technik» – هنا الأجزاء الفيزيائية فقط.", "الموضوعات البنفسجية متاحة للتمرين الآن."], "ja": ["電流", "電圧・電流・抵抗・回路・電力", "ギムナジウム", "実科学校 I", "実科学校 II/III", "基幹学校（Mittelschule）", "基礎と発展", "発展のみ", "ギムナジウム 7〜13 学年。", "実科学校 選択グループ I（7 学年から物理）。", "実科学校 選択グループ II・III（8 学年から物理）。", "Mittelschule：物理は「自然と技術」の一部――ここでは物理の部分だけを表示します。", "紫のテーマはもう練習できます。"], "pt": ["Corrente elétrica", "Tensão, corrente, resistência, circuitos, potência", "Gymnasium", "Realschule I", "Realschule II/III", "Mittelschule", "básico e avançado", "só avançado", "Gymnasium, séries 7–13.", "Realschule, grupo de opções I (física a partir da 7ª série).", "Realschule, grupos de opções II e III (física a partir da 8ª série).", "Mittelschule: a física faz parte de “Natur und Technik” – aqui só as partes de física.", "Os temas em roxo já podem ser praticados."], "it": ["Corrente elettrica", "Tensione, corrente, resistenza, circuiti, potenza", "Gymnasium", "Realschule I", "Realschule II/III", "Mittelschule", "base e avanzato", "solo avanzato", "Gymnasium, classi 7–13.", "Realschule, gruppo opzionale I (fisica dalla classe 7).", "Realschule, gruppi opzionali II e III (fisica dalla classe 8).", "Mittelschule: la fisica fa parte di «Natur und Technik» – qui solo le parti di fisica.", "Gli argomenti in viola si possono già esercitare."]};
+  var SA = ["gy", "rs1", "rs23", "ms"], sa = "gy";
+  try { var gw = localStorage.getItem("msPhysikSchulart"); if(SA.indexOf(gw) >= 0) sa = gw; } catch(e){}
   var lang = window.MS_CORE ? MS_CORE.sprache(TX) : "de", BY = null, TH = {};
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -89,14 +100,19 @@
     var T = TX[lang] || TX.de;
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("sub").textContent = T[0]; $("hK").textContent = T[1]; $("kB").textContent = T[2]; $("kBt").textContent = T[3];
-    $("hL").textContent = T[4]; $("lInfo").textContent = T[5]; $("zurMathe").textContent = T[7];
+    var X = EXT[lang] || EXT.de;
+    $("kS").textContent = X[0]; $("kSt").textContent = X[1];
+    $("hL").textContent = T[4]; $("zurMathe").textContent = T[7];
+    $("saWahl").innerHTML = SA.map(function(k, i){ return '<button type="button" data-sa="' + k + '" aria-pressed="' + (k === sa) + '">' + esc(X[2 + i]) + "</button>"; }).join("");
+    $("saWahl").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ sa = b.dataset.sa; try { localStorage.setItem("msPhysikSchulart", sa); } catch(e){} alles(); }); });
+    $("lInfo").textContent = X[8 + SA.indexOf(sa)] + " " + X[12];
     if(!BY) return;
-    var gy = BY.schularten.gy;
+    var gy = BY.schularten[sa] || {}, offen = sa === "ms" ? "7" : "8";
     $("lehrplan").innerHTML = Object.keys(gy).sort(function(a, b){ return a - b; }).map(function(jg, i){
-      return '<details class="jg"' + (jg === "8" ? " open" : "") + "><summary>" + esc(T[6].replace("{n}", jg)) + "</summary>" + gy[jg].map(function(lb){
+      return '<details class="jg"' + (jg === offen ? " open" : "") + "><summary>" + esc(T[6].replace("{n}", jg)) + "</summary>" + gy[jg].map(function(lb){
         var chips = lb.themen.map(function(id){ var th = TH[id], n = th ? (th.name[lang] || th.name.de) : id, k = th && th.kacheln[0];
           return k ? '<a class="chip" href="' + k + '/">' + esc(n) + " ›</a>" : '<span class="chip">' + esc(n) + "</span>"; }).join("");
-        return '<div class="lb"><span class="nr" dir="ltr">' + esc(lb.lb) + "</span><b>" + esc(lb.titel) + "</b>" + (chips ? '<div class="chips">' + chips + "</div>" : "") + "</div>";
+        return '<div class="lb"><span class="nr" dir="ltr">' + esc(lb.lb) + "</span><b>" + esc(lb.titel) + "</b>" + (lb.niveau ? '<span class="niv">' + esc(lb.niveau === "eA" ? X[7] : X[6]) + "</span>" : "") + (chips ? '<div class="chips">' + chips + "</div>" : "") + "</div>";
       }).join("") + "</details>";
     }).join("");
   }

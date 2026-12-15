@@ -8,7 +8,8 @@ import { test, expect } from "@playwright/test";
 import { vorbereiten } from "./helpers.mjs";
 
 const KACHELN = { gleichungen: 2, stellenwert: 1, bruchterme: 1, wurzelfunktion: 1, signifikanz: 1, raum: 1, sachaufgaben: 1, abbildungen: 1, strahlensatz: 1, daten: 1, terme: 1, linear: 1, quadratisch: 1, polynom: 1, rational: 1, prozent: 1, brueche: 1,
-  dreisatz: 1, integral: 1, pythagoras: 1, vektoren: 1, beruehmt: 0, "physik/bewegung": 2 };   // 0 = mindestens einer (je berühmte Aufgabe ein Typ)
+  dreisatz: 1, integral: 1, pythagoras: 1, vektoren: 1, beruehmt: 0, "physik/bewegung": 2,
+  zinsen: 1, exponential: 1, logarithmus: 1, binomial: 1, normalverteilung: 1, "physik/strom": 2 };   // 0 = mindestens einer (je berühmte Aufgabe ein Typ)
 const N = 300;
 
 test.describe("Aufgaben-Engine", () => {

@@ -15,7 +15,7 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
 
   test("Hinweise: alle Typen liefern Texte ohne Fehler, Knopf zeigt sie in Stufen und zählt sie", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const k of ["gleichungen", "stellenwert", "bruchterme", "wurzelfunktion", "signifikanz", "raum", "sachaufgaben", "abbildungen", "strahlensatz", "daten", "terme", "prozent", "brueche", "dreisatz", "integral", "pythagoras", "vektoren", "physik/bewegung"]) {
+    for (const k of ["gleichungen", "stellenwert", "bruchterme", "wurzelfunktion", "signifikanz", "raum", "sachaufgaben", "abbildungen", "strahlensatz", "daten", "terme", "prozent", "brueche", "dreisatz", "integral", "pythagoras", "vektoren", "physik/bewegung", "physik/strom", "zinsen", "exponential", "logarithmus", "binomial", "normalverteilung"]) {
       await page.goto(`/${k}/`);
       await page.waitForFunction(() => window.MS_TASK && MS_TASK.typen().length > 0);
       const r = await page.evaluate(() => {

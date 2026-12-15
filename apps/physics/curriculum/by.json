@@ -1,52 +1,967 @@
 {
-  "fach": "physics",
-  "land": "by",
-  "stand": "2026-12-15",
-  "hinweis": "LehrplanPLUS Bayern, Physik. Gymnasium (G9) Jgst. 7–11 vollständig nach Lernbereichen; Jgst. 9 nach dem ISB-Plakat (Reihenfolge) und dem Fachlehrplan Ph9 1.1/1.2. Noch offen: Gymnasium 12/13 (gA/eA), Realschule 7–10 (Wahlpflichtfächergruppen I und II/III), Mittelschule (Natur und Technik).",
-  "quellen": [
-    "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/physik",
-    "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/physik",
-    "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik",
-    "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/physik",
-    "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Physik/lpp9_gy_ph_plakat_a1_190326.pdf",
-    "https://www.distanzunterricht.bayern.de/fileadmin/user_upload/lernenzuhause/NUT_Ph_Schwerpunktsetzungen_7-10.pdf"
-  ],
-  "schularten": {
-    "gy": {
-      "7": [
-        { "lb": "NT7 1.1", "titel": "Physikalische Spielregeln der Natur", "inhalte": ["Permanentmagnete", "Magnetismus", "Erdmagnetfeld", "Dichte"], "themen": ["magnetismus", "dichte"] },
-        { "lb": "NT7 1.2", "titel": "Optische Phänomene", "inhalte": ["Lichtausbreitung", "Schatten", "Farben", "Sehvorgang", "Mondphasen"], "themen": ["licht-schatten"] },
-        { "lb": "NT7 1.3", "titel": "Elektrische Stromkreise", "inhalte": ["Kern-Hülle-Modell", "elektrostatische Phänomene", "Strom als bewegte Ladungen", "Schaltungen"], "themen": ["stromkreise"] }
-      ],
-      "8": [
-        { "lb": "Ph8 1", "titel": "Elektrischer Strom", "inhalte": ["Stromstärke", "Spannung", "Widerstand", "Kennlinien", "Reihen- und Parallelschaltung", "Haushaltsinstallation"], "themen": ["elektrischer-strom"] },
-        { "lb": "Ph8 2", "titel": "Optik", "inhalte": ["Reflexionsgesetz", "Brechung", "Sammellinse", "reelle und virtuelle Bilder", "Auge", "Totalreflexion"], "themen": ["optik"] },
-        { "lb": "Ph8 3.1", "titel": "Dynamik zweidimensionaler Bewegungen", "inhalte": ["Geschwindigkeit", "Geschwindigkeitspfeil", "Beschleunigung", "zweites Newton’sches Gesetz", "F = m · a"], "themen": ["geschwindigkeit", "beschleunigung"] },
-        { "lb": "Ph8 3.2", "titel": "Kräfte und ihre Wirkungen", "inhalte": ["Gewichtskraft", "freier Fall", "Kräfteaddition", "Reibung", "Kräftegleichgewicht", "schiefe Ebene", "Hooke’scher Bereich"], "themen": ["kraefte"] },
-        { "lb": "Ph8 4", "titel": "Profilbereich am NTG", "inhalte": ["Solarzellen", "Elektrizitätsquellen", "optische Instrumente", "Geschwindigkeiten im Sport"], "themen": [], "profil": "ntg" }
-      ],
-      "9": [
-        { "lb": "Ph9 1.1", "titel": "Mechanische Energie", "inhalte": ["Energieerhaltung", "Arbeit = Kraft · Weg", "Hubarbeit", "Leistung"], "themen": ["mechanische-energie"] },
-        { "lb": "Ph9 1.2", "titel": "Elektrische Energie", "inhalte": ["Elementarladung", "Ladung und Stromstärke", "elektrische Leistung", "Wirkungsgrad"], "themen": ["elektrische-energie"] },
-        { "lb": "Ph9", "titel": "Atome", "inhalte": ["Photonenmodell", "Energiestufenmodell", "Emissions- und Absorptionsspektren"], "themen": ["atome"] },
-        { "lb": "Ph9", "titel": "Teilchenmodell", "inhalte": ["mittlere kinetische Energie", "innere Energie", "Aggregatzustände", "Gasdruck"], "themen": ["teilchenmodell"] },
-        { "lb": "Ph9", "titel": "Thermischer Energietransport, Einflüsse auf unser Klima", "inhalte": ["Wärme", "Treibhauseffekt", "Strahlungsgleichgewicht", "Klimaschutz"], "themen": ["waerme-klima"] }
-      ],
-      "10": [
-        { "lb": "Ph10 1", "titel": "Elektromagnetismus", "inhalte": ["Magnetfeld", "Feldlinien", "Elektromotor", "Induktion", "Transformator"], "themen": ["elektromagnetismus"] },
-        { "lb": "Ph10 2", "titel": "Impulserhaltung in der Mechanik", "inhalte": ["Stoßvorgänge", "Impulserhaltungssatz", "Wechselwirkungsgesetz"], "themen": ["impuls"] },
-        { "lb": "Ph10 3", "titel": "Bewegungen und ihre Modellierung in der Physik", "inhalte": ["Zeit-Ort-Diagramm", "Zeit-Geschwindigkeit-Diagramm", "Bewegungsfunktionen", "waagrechter Wurf"], "themen": ["bewegungsdiagramme", "beschleunigung"] },
-        { "lb": "Ph10 4", "titel": "Kernphysik", "inhalte": ["Zerfallsgleichungen", "Halbwertszeit", "Masse-Energie-Äquivalenz", "Kernreaktor"], "themen": ["kernphysik"] },
-        { "lb": "Ph10 5", "titel": "Profilbereich am NTG", "inhalte": ["Halbleiter", "Physik im Sport", "Physik des Fliegens", "Radioaktivität in der Medizin"], "themen": [], "profil": "ntg" }
-      ],
-      "11": [
-        { "lb": "Ph11 1", "titel": "Kreisbewegung", "inhalte": ["Winkelgeschwindigkeit", "Zentripetalkraft", "Gravitationsgesetz"], "themen": ["kreisbewegung"] },
-        { "lb": "Ph11 2", "titel": "Schwingungen und Wellen", "inhalte": ["harmonische Schwingung", "Fadenpendel", "Wellenlänge und Frequenz", "Interferenz", "Doppelspalt"], "themen": ["schwingungen-wellen"] },
-        { "lb": "Ph11 3.1", "titel": "Astronomische Weltbilder", "inhalte": ["geozentrisch und heliozentrisch", "Kepler’sche Gesetze", "Urknall", "Expansion des Universums"], "themen": ["astronomie"] },
-        { "lb": "Ph11 3.2", "titel": "Einblick in die spezielle Relativitätstheorie", "inhalte": ["Einstein’sche Postulate", "Zeitdilatation", "Längenkontraktion"], "themen": ["relativitaet"] },
-        { "lb": "Ph11 3.3", "titel": "Energieversorgung", "inhalte": ["Wirkungsgrad", "Energiequellen", "Energiespeicherung", "Energieeffizienz"], "themen": ["energieversorgung"] },
-        { "lb": "Ph11 4", "titel": "Profilbereich am NTG", "inhalte": ["Methode der kleinen Schritte", "Photovoltaik", "Akustik", "Computermodellierung"], "themen": [], "profil": "ntg" }
-      ]
+ "fach": "physics",
+ "land": "by",
+ "stand": "2026-12-15",
+ "hinweis": "LehrplanPLUS Bayern, Physik. Gymnasium (G9) Jgst. 7–13 (12/13: niveau gA = grundlegend, eA = erhöht, beide = in beiden), Jgst. 9 nach dem ISB-Plakat (Reihenfolge) und Ph9 1.1/1.2. Realschule 7–10 getrennt nach Wahlpflichtfächergruppe I (rs1, Physik ab 7) und II/III (rs23, Physik ab 8). Mittelschule: nur die physikalischen Teile des Fachs Natur und Technik (Regelklasse 6–9, Mittlere-Reife-Klasse 10); Jgst. 5 nicht erreichbar.",
+ "quellen": [
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/8/physik",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/9/physik",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/10/physik",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/11/physik",
+  "https://www.isb.bayern.de/fileadmin/user_upload/Gymnasium/Faecher/Physik/lpp9_gy_ph_plakat_a1_190326.pdf",
+  "https://www.distanzunterricht.bayern.de/fileadmin/user_upload/lernenzuhause/NUT_Ph_Schwerpunktsetzungen_7-10.pdf",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/grundlegend",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/erhoeht",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/physik/grundlegend",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/13/physik/erhoeht",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/7/physik/wpfg1",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg1",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/9/physik/wpfg1",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/10/physik/wpfg1",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/8/physik/wpfg2-3",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/9/physik/wpfg2-3",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/realschule/10/physik/wpfg2-3",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/6/nt",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/7/nt/regelklasse",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/8/nt/regelklasse",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/9/nt/regelklasse",
+  "https://www.lehrplanplus.bayern.de/fachlehrplan/mittelschule/10/nt/mittlere-reife-klasse"
+ ],
+ "schularten": {
+  "gy": {
+   "7": [
+    {
+     "lb": "NT7 1.1",
+     "titel": "Physikalische Spielregeln der Natur",
+     "inhalte": [
+      "Permanentmagnete",
+      "Magnetismus",
+      "Erdmagnetfeld",
+      "Dichte"
+     ],
+     "themen": [
+      "magnetismus",
+      "dichte"
+     ]
+    },
+    {
+     "lb": "NT7 1.2",
+     "titel": "Optische Phänomene",
+     "inhalte": [
+      "Lichtausbreitung",
+      "Schatten",
+      "Farben",
+      "Sehvorgang",
+      "Mondphasen"
+     ],
+     "themen": [
+      "licht-schatten"
+     ]
+    },
+    {
+     "lb": "NT7 1.3",
+     "titel": "Elektrische Stromkreise",
+     "inhalte": [
+      "Kern-Hülle-Modell",
+      "elektrostatische Phänomene",
+      "Strom als bewegte Ladungen",
+      "Schaltungen"
+     ],
+     "themen": [
+      "stromkreise"
+     ]
     }
+   ],
+   "8": [
+    {
+     "lb": "Ph8 1",
+     "titel": "Elektrischer Strom",
+     "inhalte": [
+      "Stromstärke",
+      "Spannung",
+      "Widerstand",
+      "Kennlinien",
+      "Reihen- und Parallelschaltung",
+      "Haushaltsinstallation"
+     ],
+     "themen": [
+      "elektrischer-strom"
+     ]
+    },
+    {
+     "lb": "Ph8 2",
+     "titel": "Optik",
+     "inhalte": [
+      "Reflexionsgesetz",
+      "Brechung",
+      "Sammellinse",
+      "reelle und virtuelle Bilder",
+      "Auge",
+      "Totalreflexion"
+     ],
+     "themen": [
+      "optik"
+     ]
+    },
+    {
+     "lb": "Ph8 3.1",
+     "titel": "Dynamik zweidimensionaler Bewegungen",
+     "inhalte": [
+      "Geschwindigkeit",
+      "Geschwindigkeitspfeil",
+      "Beschleunigung",
+      "zweites Newton’sches Gesetz",
+      "F = m · a"
+     ],
+     "themen": [
+      "geschwindigkeit",
+      "beschleunigung"
+     ]
+    },
+    {
+     "lb": "Ph8 3.2",
+     "titel": "Kräfte und ihre Wirkungen",
+     "inhalte": [
+      "Gewichtskraft",
+      "freier Fall",
+      "Kräfteaddition",
+      "Reibung",
+      "Kräftegleichgewicht",
+      "schiefe Ebene",
+      "Hooke’scher Bereich"
+     ],
+     "themen": [
+      "kraefte"
+     ]
+    },
+    {
+     "lb": "Ph8 4",
+     "titel": "Profilbereich am NTG",
+     "inhalte": [
+      "Solarzellen",
+      "Elektrizitätsquellen",
+      "optische Instrumente",
+      "Geschwindigkeiten im Sport"
+     ],
+     "themen": [],
+     "profil": "ntg"
+    }
+   ],
+   "9": [
+    {
+     "lb": "Ph9 1.1",
+     "titel": "Mechanische Energie",
+     "inhalte": [
+      "Energieerhaltung",
+      "Arbeit = Kraft · Weg",
+      "Hubarbeit",
+      "Leistung"
+     ],
+     "themen": [
+      "mechanische-energie"
+     ]
+    },
+    {
+     "lb": "Ph9 1.2",
+     "titel": "Elektrische Energie",
+     "inhalte": [
+      "Elementarladung",
+      "Ladung und Stromstärke",
+      "elektrische Leistung",
+      "Wirkungsgrad"
+     ],
+     "themen": [
+      "elektrische-energie"
+     ]
+    },
+    {
+     "lb": "Ph9",
+     "titel": "Atome",
+     "inhalte": [
+      "Photonenmodell",
+      "Energiestufenmodell",
+      "Emissions- und Absorptionsspektren"
+     ],
+     "themen": [
+      "atome"
+     ]
+    },
+    {
+     "lb": "Ph9",
+     "titel": "Teilchenmodell",
+     "inhalte": [
+      "mittlere kinetische Energie",
+      "innere Energie",
+      "Aggregatzustände",
+      "Gasdruck"
+     ],
+     "themen": [
+      "teilchenmodell"
+     ]
+    },
+    {
+     "lb": "Ph9",
+     "titel": "Thermischer Energietransport, Einflüsse auf unser Klima",
+     "inhalte": [
+      "Wärme",
+      "Treibhauseffekt",
+      "Strahlungsgleichgewicht",
+      "Klimaschutz"
+     ],
+     "themen": [
+      "waerme-klima"
+     ]
+    }
+   ],
+   "10": [
+    {
+     "lb": "Ph10 1",
+     "titel": "Elektromagnetismus",
+     "inhalte": [
+      "Magnetfeld",
+      "Feldlinien",
+      "Elektromotor",
+      "Induktion",
+      "Transformator"
+     ],
+     "themen": [
+      "elektromagnetismus"
+     ]
+    },
+    {
+     "lb": "Ph10 2",
+     "titel": "Impulserhaltung in der Mechanik",
+     "inhalte": [
+      "Stoßvorgänge",
+      "Impulserhaltungssatz",
+      "Wechselwirkungsgesetz"
+     ],
+     "themen": [
+      "impuls"
+     ]
+    },
+    {
+     "lb": "Ph10 3",
+     "titel": "Bewegungen und ihre Modellierung in der Physik",
+     "inhalte": [
+      "Zeit-Ort-Diagramm",
+      "Zeit-Geschwindigkeit-Diagramm",
+      "Bewegungsfunktionen",
+      "waagrechter Wurf"
+     ],
+     "themen": [
+      "bewegungsdiagramme",
+      "beschleunigung"
+     ]
+    },
+    {
+     "lb": "Ph10 4",
+     "titel": "Kernphysik",
+     "inhalte": [
+      "Zerfallsgleichungen",
+      "Halbwertszeit",
+      "Masse-Energie-Äquivalenz",
+      "Kernreaktor"
+     ],
+     "themen": [
+      "kernphysik"
+     ]
+    },
+    {
+     "lb": "Ph10 5",
+     "titel": "Profilbereich am NTG",
+     "inhalte": [
+      "Halbleiter",
+      "Physik im Sport",
+      "Physik des Fliegens",
+      "Radioaktivität in der Medizin"
+     ],
+     "themen": [],
+     "profil": "ntg"
+    }
+   ],
+   "11": [
+    {
+     "lb": "Ph11 1",
+     "titel": "Kreisbewegung",
+     "inhalte": [
+      "Winkelgeschwindigkeit",
+      "Zentripetalkraft",
+      "Gravitationsgesetz"
+     ],
+     "themen": [
+      "kreisbewegung"
+     ]
+    },
+    {
+     "lb": "Ph11 2",
+     "titel": "Schwingungen und Wellen",
+     "inhalte": [
+      "harmonische Schwingung",
+      "Fadenpendel",
+      "Wellenlänge und Frequenz",
+      "Interferenz",
+      "Doppelspalt"
+     ],
+     "themen": [
+      "schwingungen-wellen"
+     ]
+    },
+    {
+     "lb": "Ph11 3.1",
+     "titel": "Astronomische Weltbilder",
+     "inhalte": [
+      "geozentrisch und heliozentrisch",
+      "Kepler’sche Gesetze",
+      "Urknall",
+      "Expansion des Universums"
+     ],
+     "themen": [
+      "astronomie"
+     ]
+    },
+    {
+     "lb": "Ph11 3.2",
+     "titel": "Einblick in die spezielle Relativitätstheorie",
+     "inhalte": [
+      "Einstein’sche Postulate",
+      "Zeitdilatation",
+      "Längenkontraktion"
+     ],
+     "themen": [
+      "relativitaet"
+     ]
+    },
+    {
+     "lb": "Ph11 3.3",
+     "titel": "Energieversorgung",
+     "inhalte": [
+      "Wirkungsgrad",
+      "Energiequellen",
+      "Energiespeicherung",
+      "Energieeffizienz"
+     ],
+     "themen": [
+      "energieversorgung"
+     ]
+    },
+    {
+     "lb": "Ph11 4",
+     "titel": "Profilbereich am NTG",
+     "inhalte": [
+      "Methode der kleinen Schritte",
+      "Photovoltaik",
+      "Akustik",
+      "Computermodellierung"
+     ],
+     "themen": [],
+     "profil": "ntg"
+    }
+   ],
+   "12": [
+    {
+     "lb": "Ph12 1",
+     "titel": "Statische elektrische und magnetische Felder",
+     "inhalte": [
+      "Feldlinien und Feldstärke",
+      "Kondensator, Kapazität, RC-Glied",
+      "Potential und Spannung",
+      "Lorentzkraft",
+      "Massenspektrometer, Hall-Effekt, Teilchenbeschleuniger"
+     ],
+     "themen": [
+      "elektrische-felder"
+     ],
+     "niveau": "beide"
+    },
+    {
+     "lb": "Ph12 2",
+     "titel": "Elektromagnetische Induktion und Schwingungen",
+     "inhalte": [
+      "magnetischer Fluss",
+      "Induktionsgesetz",
+      "Selbstinduktion",
+      "Schwingkreis",
+      "Thomson-Gleichung"
+     ],
+     "themen": [
+      "induktion-schwingungen"
+     ],
+     "niveau": "beide"
+    },
+    {
+     "lb": "Ph12 3",
+     "titel": "Elektromagnetische Wellen",
+     "inhalte": [
+      "Dipol",
+      "Polarisation",
+      "Interferenz am Doppelspalt und Gitter",
+      "Röntgenbremsstrahlung",
+      "elektromagnetisches Spektrum"
+     ],
+     "themen": [
+      "em-wellen"
+     ],
+     "niveau": "beide"
+    },
+    {
+     "lb": "Ph12 4",
+     "titel": "Experimentelles Arbeiten",
+     "inhalte": [
+      "Kondensatorentladung",
+      "Fadenstrahlrohr",
+      "Resonanzkurve",
+      "Wellenlänge von LEDs"
+     ],
+     "themen": [],
+     "niveau": "eA"
+    }
+   ],
+   "13": [
+    {
+     "lb": "Ph13 1",
+     "titel": "Grundideen der Quantenphysik",
+     "inhalte": [
+      "Elektronenbeugung",
+      "de-Broglie-Beziehung",
+      "Doppelspalt",
+      "Wellenfunktion",
+      "Komplementarität"
+     ],
+     "themen": [
+      "quantenphysik"
+     ],
+     "niveau": "beide"
+    },
+    {
+     "lb": "Ph13 2",
+     "titel": "Ein Atommodell der Quantenphysik",
+     "inhalte": [
+      "Potentialtopf",
+      "Orbitale",
+      "Wasserstoffatom",
+      "Franck-Hertz-Versuch",
+      "Röntgenspektrum"
+     ],
+     "themen": [
+      "atome",
+      "quantenphysik"
+     ],
+     "niveau": "beide"
+    },
+    {
+     "lb": "Ph13 3",
+     "titel": "Strukturuntersuchungen zum Aufbau der Materie",
+     "inhalte": [
+      "Standardmodell",
+      "Quarks und Hadronen",
+      "Teilchenfamilien",
+      "Austauschteilchen"
+     ],
+     "themen": [
+      "teilchenphysik"
+     ],
+     "niveau": "beide"
+    },
+    {
+     "lb": "Ph13 4",
+     "titel": "Kernphysik",
+     "inhalte": [
+      "Massendefekt, Bindungsenergie",
+      "α-, β-, γ-Strahlung",
+      "Zerfallsgesetz, Halbwertszeit",
+      "C14-Methode",
+      "Strahlenschutz, Kernreaktor"
+     ],
+     "themen": [
+      "kernphysik"
+     ],
+     "niveau": "beide"
+    },
+    {
+     "lb": "Ph13 5",
+     "titel": "Experimentelles Arbeiten",
+     "inhalte": [
+      "Polarisation",
+      "Planck’sches Wirkungsquantum",
+      "Spektrometer",
+      "Radioaktivität im Alltag"
+     ],
+     "themen": [],
+     "niveau": "eA"
+    }
+   ]
+  },
+  "rs1": {
+   "7": [
+    {
+     "lb": "Ph7 1",
+     "titel": "Mechanik",
+     "inhalte": [
+      "Länge und Zeit",
+      "gleichförmige Bewegung, Geschwindigkeit",
+      "Kraft, Gewichtskraft, Hooke",
+      "Masse, Ortsfaktor",
+      "Reibung",
+      "Dichte"
+     ],
+     "themen": [
+      "geschwindigkeit",
+      "kraefte",
+      "dichte"
+     ]
+    },
+    {
+     "lb": "Ph7 2",
+     "titel": "Optik",
+     "inhalte": [
+      "Lichtausbreitung, Schatten",
+      "Reflexion, Brechung, Totalreflexion",
+      "Spektrum",
+      "Linsen, Sehfehler",
+      "optische Geräte"
+     ],
+     "themen": [
+      "licht-schatten",
+      "optik"
+     ]
+    },
+    {
+     "lb": "Ph7 3",
+     "titel": "Magnetismus und Elektrizitätslehre",
+     "inhalte": [
+      "Magnete, Magnetfeld, Erdmagnetfeld",
+      "Stromkreise, Schaltsymbole",
+      "Leiter und Isolatoren",
+      "Wirkungen und Gefahren des Stroms"
+     ],
+     "themen": [
+      "magnetismus",
+      "stromkreise"
+     ]
+    }
+   ],
+   "8": [
+    {
+     "lb": "Ph8 1",
+     "titel": "Mechanik und Energie",
+     "inhalte": [
+      "Kraftwandler",
+      "Arbeit, Leistung",
+      "Energieformen, Energieerhaltung",
+      "Wirkungsgrad"
+     ],
+     "themen": [
+      "mechanische-energie"
+     ]
+    },
+    {
+     "lb": "Ph8 2",
+     "titel": "Wärmelehre",
+     "inhalte": [
+      "innere Energie, Wärme, Temperatur",
+      "Aggregatzustände",
+      "Wasseranomalie",
+      "Wärmeleitung, Wärmestrahlung, Konvektion"
+     ],
+     "themen": [
+      "waerme-klima",
+      "teilchenmodell"
+     ]
+    },
+    {
+     "lb": "Ph8 3",
+     "titel": "Elektrizitätslehre",
+     "inhalte": [
+      "Elektrostatik",
+      "Ladung, Elementarladung",
+      "elektrisches Feld, Influenz",
+      "Stromstärke",
+      "Gefahren und Schutz"
+     ],
+     "themen": [
+      "stromkreise",
+      "elektrischer-strom"
+     ]
+    },
+    {
+     "lb": "Ph8 4",
+     "titel": "Wahlbereich: Astronomie oder Akustik",
+     "inhalte": [
+      "Weltbilder, Sonnensystem",
+      "Schall, Frequenz, Amplitude",
+      "Ultraschall"
+     ],
+     "themen": [
+      "astronomie",
+      "schall"
+     ]
+    }
+   ],
+   "9": [
+    {
+     "lb": "Ph9 1",
+     "titel": "Mechanik von Flüssigkeiten und Gasen",
+     "inhalte": [
+      "Druck",
+      "hydraulische Kraftübertragung",
+      "Schweredruck, Luftdruck",
+      "Auftrieb, Archimedes"
+     ],
+     "themen": [
+      "druck-auftrieb"
+     ]
+    },
+    {
+     "lb": "Ph9 2",
+     "titel": "Wärmelehre",
+     "inhalte": [
+      "Gasgesetze",
+      "spezifische Wärmekapazität",
+      "Schmelzen, Verdampfen",
+      "Wärmekraftmaschinen"
+     ],
+     "themen": [
+      "waerme-klima"
+     ]
+    },
+    {
+     "lb": "Ph9 3",
+     "titel": "Elektrizitätslehre",
+     "inhalte": [
+      "Elektromagnet, Elektromotor",
+      "Spannung, Arbeit, Leistung",
+      "Kennlinien, Widerstand, Ohm’sches Gesetz",
+      "Halbleiter, Diode, LED, Solarzelle"
+     ],
+     "themen": [
+      "elektrischer-strom",
+      "elektrische-energie",
+      "elektromagnetismus"
+     ]
+    }
+   ],
+   "10": [
+    {
+     "lb": "Ph10 1",
+     "titel": "Mechanik",
+     "inhalte": [
+      "Zeit-Weg-Diagramme",
+      "freier Fall",
+      "Grundgleichung der Mechanik",
+      "kinetische Energie",
+      "Impuls, Stöße"
+     ],
+     "themen": [
+      "bewegungsdiagramme",
+      "beschleunigung",
+      "impuls"
+     ]
+    },
+    {
+     "lb": "Ph10 2",
+     "titel": "Elektrizitätslehre",
+     "inhalte": [
+      "Stromkreise, Vor- und Innenwiderstand",
+      "Induktion, Lenz’sche Regel",
+      "Generatoren",
+      "Transformatoren"
+     ],
+     "themen": [
+      "elektrischer-strom",
+      "elektromagnetismus"
+     ]
+    },
+    {
+     "lb": "Ph10 3",
+     "titel": "Atom- und Kernphysik",
+     "inhalte": [
+      "Radioaktivität",
+      "Kernmodell, Isotope",
+      "Strahlungsarten",
+      "Halbwertszeit",
+      "Kernspaltung, Strahlenschutz"
+     ],
+     "themen": [
+      "kernphysik"
+     ]
+    },
+    {
+     "lb": "Ph10 4",
+     "titel": "Energieversorgung",
+     "inhalte": [
+      "fossile und regenerative Energieträger",
+      "Kraftwerke",
+      "Speichertechniken"
+     ],
+     "themen": [
+      "energieversorgung"
+     ]
+    }
+   ]
+  },
+  "rs23": {
+   "8": [
+    {
+     "lb": "Ph8 1",
+     "titel": "Mechanik",
+     "inhalte": [
+      "Längen- und Zeitmessung",
+      "gleichförmige Bewegung",
+      "Kraft, Hooke",
+      "Masse und Gewichtskraft",
+      "Reibung",
+      "Dichte"
+     ],
+     "themen": [
+      "geschwindigkeit",
+      "kraefte",
+      "dichte"
+     ]
+    },
+    {
+     "lb": "Ph8 2",
+     "titel": "Optik",
+     "inhalte": [
+      "Lichtausbreitung",
+      "Reflexion, Brechung, Totalreflexion",
+      "Linsen, Sehfehler",
+      "optische Geräte"
+     ],
+     "themen": [
+      "licht-schatten",
+      "optik"
+     ]
+    },
+    {
+     "lb": "Ph8 3",
+     "titel": "Magnetismus und Elektrizitätslehre",
+     "inhalte": [
+      "Magnetfelder, Erdmagnetfeld",
+      "Elektrostatik",
+      "elektrischer Strom, Stromkreise",
+      "Leiter und Isolatoren"
+     ],
+     "themen": [
+      "magnetismus",
+      "stromkreise"
+     ]
+    }
+   ],
+   "9": [
+    {
+     "lb": "Ph9 1",
+     "titel": "Mechanik und Energie",
+     "inhalte": [
+      "Kraftwandler, Arbeit, Leistung",
+      "Energieformen, Energieerhaltung, Wirkungsgrad",
+      "Druck, Schweredruck, Luftdruck"
+     ],
+     "themen": [
+      "mechanische-energie",
+      "druck-auftrieb"
+     ]
+    },
+    {
+     "lb": "Ph9 2",
+     "titel": "Wärmelehre",
+     "inhalte": [
+      "innere Energie, Wärme",
+      "Temperatur, absoluter Nullpunkt",
+      "Wärmeleitung, Strahlung, Konvektion",
+      "spezifische Wärmekapazität"
+     ],
+     "themen": [
+      "waerme-klima"
+     ]
+    },
+    {
+     "lb": "Ph9 3",
+     "titel": "Elektrizitätslehre",
+     "inhalte": [
+      "Elektromagnet, Elektromotor",
+      "Spannung, elektrische Energie und Leistung",
+      "Widerstand, Ohm’sches Gesetz",
+      "Widerstandsgesetz"
+     ],
+     "themen": [
+      "elektrischer-strom",
+      "elektrische-energie",
+      "elektromagnetismus"
+     ]
+    }
+   ],
+   "10": [
+    {
+     "lb": "Ph10 1",
+     "titel": "Mechanik",
+     "inhalte": [
+      "Zeit-Weg-Diagramme",
+      "Durchschnitts- und Momentangeschwindigkeit",
+      "gleichmäßig beschleunigte Bewegung, freier Fall",
+      "kinetische Energie"
+     ],
+     "themen": [
+      "bewegungsdiagramme",
+      "beschleunigung",
+      "mechanische-energie"
+     ]
+    },
+    {
+     "lb": "Ph10 2",
+     "titel": "Elektrizitätslehre",
+     "inhalte": [
+      "unverzweigter und verzweigter Stromkreis",
+      "Induktion, Lenz’sche Regel",
+      "Generatoren",
+      "Transformatoren"
+     ],
+     "themen": [
+      "elektrischer-strom",
+      "elektromagnetismus"
+     ]
+    },
+    {
+     "lb": "Ph10 3",
+     "titel": "Atom- und Kernphysik",
+     "inhalte": [
+      "Radioaktivität",
+      "Kernmodell",
+      "Halbwertszeit",
+      "Nutzen und Gefahren der Strahlung"
+     ],
+     "themen": [
+      "kernphysik"
+     ]
+    },
+    {
+     "lb": "Ph10 4",
+     "titel": "Energieversorgung",
+     "inhalte": [
+      "Wärmekraftmaschinen",
+      "Kraftwerke fossil und regenerativ",
+      "Speichertechniken"
+     ],
+     "themen": [
+      "energieversorgung"
+     ]
+    }
+   ]
+  },
+  "ms": {
+   "6": [
+    {
+     "lb": "NT6 4",
+     "titel": "Materie, Stoffe und Technik (Physik-Teil)",
+     "inhalte": [
+      "Kräfte",
+      "Werkzeuge als Kraftwandler",
+      "Arbeit und Energie",
+      "Bewegung, Geschwindigkeit, Anhalteweg, Trägheit"
+     ],
+     "themen": [
+      "kraefte",
+      "mechanische-energie",
+      "geschwindigkeit"
+     ]
+    }
+   ],
+   "7": [
+    {
+     "lb": "NT7 2",
+     "titel": "Lebensgrundlage Luft (Physik-Teil)",
+     "inhalte": [
+      "Luftdruck",
+      "Windkraft"
+     ],
+     "themen": [
+      "druck-auftrieb"
+     ]
+    },
+    {
+     "lb": "NT7 4",
+     "titel": "Materie, Stoffe und Technik (Physik-Teil)",
+     "inhalte": [
+      "Spannung und Stromstärke",
+      "Schaltungen",
+      "elektrischer Widerstand, Ohm’sches Gesetz",
+      "Elektrosicherheit"
+     ],
+     "themen": [
+      "stromkreise",
+      "elektrischer-strom"
+     ]
+    }
+   ],
+   "8": [
+    {
+     "lb": "NT8 2",
+     "titel": "Lebensgrundlage Energie (Physik-Teil)",
+     "inhalte": [
+      "Magnetismus",
+      "Induktion",
+      "elektrische Leistung",
+      "Kraftwerke"
+     ],
+     "themen": [
+      "magnetismus",
+      "elektromagnetismus",
+      "elektrische-energie"
+     ]
+    },
+    {
+     "lb": "NT8 3",
+     "titel": "Mensch und Gesundheit (Physik-Teil)",
+     "inhalte": [
+      "Schall und Gehör"
+     ],
+     "themen": [
+      "schall"
+     ]
+    }
+   ],
+   "9": [
+    {
+     "lb": "NT9 4",
+     "titel": "Materie, Stoffe und Technik (Physik-Teil)",
+     "inhalte": [
+      "Radioaktivität",
+      "Kernenergie",
+      "Energieversorgung",
+      "Kommunikations- und Informationstechnik"
+     ],
+     "themen": [
+      "kernphysik",
+      "energieversorgung"
+     ]
+    }
+   ],
+   "10": [
+    {
+     "lb": "NT10 2",
+     "titel": "Lebensgrundlage digitale Technik (M10)",
+     "inhalte": [
+      "analoge und digitale Signale",
+      "Binärsystem",
+      "Transistor",
+      "Datenübertragung und -speicherung"
+     ],
+     "themen": [
+      "digitale-technik"
+     ]
+    },
+    {
+     "lb": "NT10 4",
+     "titel": "Materie, Stoffe und Technik (M10, Physik-Teil)",
+     "inhalte": [
+      "lineare und beschleunigte Bewegungen"
+     ],
+     "themen": [
+      "geschwindigkeit",
+      "beschleunigung"
+     ]
+    }
+   ]
   }
+ }
 }

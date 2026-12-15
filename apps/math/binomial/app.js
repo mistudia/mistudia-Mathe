@@ -144,14 +144,31 @@
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein, ohne Anzeige) – für die Aufgaben-Engine (15.12.2026)
+  function erzeugeA(){
     var typ = wahl(["gleich", "gleich", "hoechstens", "mind1", "mu", "sigma", "wieoft"]), A = { typ: typ };
     if(typ === "gleich" || typ === "hoechstens"){ A.n = zuf(4, 12); A.p = wahl([0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75, 0.8]); A.k = Math.max(0, Math.min(A.n, Math.round(A.n * A.p) + zuf(-2, 1))); var P = verteilung(A.n, A.p); A.l = 0; for(var i = (typ === "gleich" ? A.k : 0); i <= A.k; i++) A.l += P[i]; }
     else if(typ === "mind1"){ A.n = zuf(3, 10); A.p = wahl([0.05, 0.1, 0.2, 0.25, 1 / 6]); A.l = 1 - Math.pow(1 - A.p, A.n); }
     else if(typ === "mu"){ A.n = wahl([20, 40, 50, 100, 120, 200]); A.p = wahl([0.1, 0.2, 0.25, 0.3, 0.5, 0.6]); A.l = A.n * A.p; }
     else if(typ === "sigma"){ A.n = wahl([16, 25, 36, 50, 100]); A.p = wahl([0.2, 0.5, 0.1]); A.l = Math.sqrt(A.n * A.p * (1 - A.p)); }
     else { A.p = wahl([0.1, 0.2, 0.25, 1 / 6, 0.05]); A.q = wahl([0.9, 0.95, 0.99]); A.l = Math.ceil(Math.log(1 - A.q) / Math.log(1 - A.p) - 1e-12); }
-    auf = A; zeige();
+    return A;
   }
+  // ---------- Aufgaben-Engine (15.12.2026): gleicher Startwert = gleiche Aufgabe; Runde/Wiederholen über ?aufgabe=math.binomial:1:<startwert> ----------
+  function checkA(A, e){
+    var tol = A.typ === "mu" || A.typ === "wieoft" ? 1e-9 : A.typ === "sigma" ? 0.011 : 0.0011;
+    var v = lies(e == null ? "" : String(e)); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(v - A.l) <= tol };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.binomial", topics: ["binomialverteilung"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ return typeof A.l === "boolean" ? A.l : String(Math.round(A.l * 10000) / 10000); },
+    hints: function(A){ return ({ gleich: ["P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ"], hoechstens: ["P(X ≤ k) = P(X = 0) + … + P(X = k)"], mind1: ["P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)ⁿ"], mu: ["μ = n · p"], sigma: ["σ = √(n · p · (1 − p))"], wieoft: ["1 − (1 − p)ⁿ ≥ q", "n ≥ ln(1 − q) : ln(1 − p)"] }[A.typ] || []).map(function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; }); }
+  }) : null;
   function pTxt(p){ return Math.abs(p - 1 / 6) < 1e-9 ? "1/6" : zahl(p, 2); }
   function zeige(){
     var A = auf, Z = $("antwortzeile");
@@ -182,7 +199,7 @@
     else if(A.typ === "mu") L.push(bdi("μ = n · p = " + A.n + " · " + zahl(A.p, 2) + " = " + zahl(A.l, 2)));
     else if(A.typ === "sigma") L.push(bdi("σ = √(" + A.n + " · " + zahl(A.p, 2) + " · " + zahl(1 - A.p, 2) + ") = √" + zahl(A.n * A.p * (1 - A.p), 2) + " ≈ " + zahl(A.l, 2)));
     else { L.push(bdi("1 − " + zahl(1 - A.p, 4) + "<sup>n</sup> ≥ " + zahl(A.q, 2) + " ⇔ " + zahl(1 - A.p, 4) + "<sup>n</sup> ≤ " + zahl(1 - A.q, 2))); L.push(bdi("n ≥ ln(" + zahl(1 - A.q, 2) + ") : ln(" + zahl(1 - A.p, 4) + ") ≈ " + zahl(Math.log(1 - A.q) / Math.log(1 - A.p), 2) + " → n = " + A.l)); }
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     $("uLauf").innerHTML = L.map(function(s){ return "<li>" + s + "</li>"; }).join(""); sicht($("uLauf"), true);
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
@@ -217,4 +234,6 @@
   window.MS_LANG = { apply: function(l){ if(BN[l]){ lang = l; alles(); if(window.MS_BIN_ERKL) MS_BIN_ERKL.sprache(l); } } };
   $("bsp").innerHTML = '<option value="muenze"></option>'; $("bsp").value = "muenze"; $("n").value = 10; $("p").value = 0.5; pFest = 0.5;
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen öffnet direkt „Üben“
+    if((v && v.type === "math.binomial") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

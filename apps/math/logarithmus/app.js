@@ -147,6 +147,11 @@
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein, ohne Anzeige) – für die Aufgaben-Engine (15.12.2026)
+  function erzeugeA(){
     var typ = wahl(["kopf", "kopf", "kopfNeg", "gesetz", "gleich", "gleich", "db", "zeit"]), A = { typ: typ };
     if(typ === "kopf"){ var B = wahl([2, 3, 5, 10]), k = B === 2 ? zuf(1, 8) : B === 10 ? zuf(1, 6) : zuf(1, 4); A.b = B; A.x = Math.pow(B, k); A.l = k; }
     else if(typ === "kopfNeg"){ var B2 = wahl([2, 3, 10]), k2 = -zuf(1, 3); A.b = B2; A.xs = "1/" + Math.pow(B2, -k2); A.l = k2; if(Math.random() < 0.3){ A.xs = "1"; A.l = 0; } }
@@ -154,8 +159,20 @@
     else if(typ === "gleich"){ A.a = wahl([1, 2, 3, 5, 100]); A.b = wahl([2, 3, 1.5, 1.1, 0.5]); A.c = A.a * wahl([4, 8, 10, 20, 0.25]); A.l = Math.log(A.c / A.a) / Math.log(A.b); }
     else if(typ === "db"){ A.c = zuf(-4, 4); A.l = A.c; }
     else { A.p = wahl([2, 3, 4, 5, 8]); A.l = Math.log(2) / Math.log(1 + A.p / 100); }
-    auf = A; zeige();
+    return A;
   }
+  // ---------- Aufgaben-Engine (15.12.2026): gleicher Startwert = gleiche Aufgabe; Runde/Wiederholen über ?aufgabe=math.logarithmus:1:<startwert> ----------
+  function checkA(A, e){
+    var tol = Math.max(0.011, Math.abs(A.l) * 0.002);
+    var v = lies(e == null ? "" : String(e)); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(v - A.l) <= tol };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.logarithmus", topics: ["logarithmus"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ return typeof A.l === "boolean" ? A.l : String(Math.round(A.l * 10000) / 10000); },
+    hints: function(A){ return ({ kopf: ["log_b(x) = k ⇔ bᵏ = x"], kopfNeg: ["log_b(x) = k ⇔ bᵏ = x", "b⁻ᵏ = 1 : bᵏ"], gesetz: ["log(u) + log(v) = log(u · v)", "log(u) − log(v) = log(u : v)"], gleich: ["a · bˣ = c", "x = ln(c : a) : ln(b)"], db: ["log₂(…) : … > 0"], zeit: ["(1 + p : 100)ⁿ = 2", "n = ln(2) : ln(1 + p : 100)"] }[A.typ] || []).map(function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; }); }
+  }) : null;
   function zeige(){
     var A = auf, Z = $("antwortzeile");
     if(A.typ === "kopf") $("auftrag").innerHTML = t("u_kopf", { l: bdi(logName(A.b) + "(" + A.x + ")") });
@@ -183,7 +200,7 @@
     else if(A.typ === "gleich"){ var q = A.c / A.a; if(A.a !== 1) L.push(bdi(zahl(A.b) + "<sup>x</sup> = " + zahl(q))); L.push(bdi("x = ln(" + zahl(q) + ") : ln(" + zahl(A.b) + ") " + gl(A.l, 2) + " " + zahl(A.l, 4))); }
     else if(A.typ === "db") L.push(t("dbWeg", { c: bdi(zahl(A.c)) }));
     else L.push(bdi(zahl(1 + A.p / 100, 2) + "<sup>n</sup> = 2 → n = ln(2) : ln(" + zahl(1 + A.p / 100, 2) + ") ≈ " + zahl(A.l)));
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     $("uLauf").innerHTML = L.map(function(s){ return "<li>" + s + "</li>"; }).join(""); sicht($("uLauf"), true);
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
@@ -222,4 +239,6 @@
   } };
   window.MS_LANG = { apply: function(l){ if(LG[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen öffnet direkt „Üben“
+    if((v && v.type === "math.logarithmus") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

@@ -119,6 +119,11 @@
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein, ohne Anzeige) – für die Aufgaben-Engine (15.12.2026)
+  function erzeugeA(){
     var bsp = wahl(["koerper", "iq", "abfuell", "pruefung", "lampe"]), B = BSP[bsp], mu = B[0], s = B[1];
     var typ = wahl(["kleiner", "groesser", "zwischen", "sigma", "z", "quantil"]), A = { typ: typ, bsp: bsp, mu: mu, s: s };
     var off = function(){ return Math.round(wahl([-2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 2.5]) * s * 10) / 10; };
@@ -128,8 +133,20 @@
     else if(typ === "sigma"){ A.k = wahl([1, 2, 3]); A.l = [0, 0.6827, 0.9545, 0.9973][A.k]; }
     else if(typ === "z"){ A.x = mu + off(); A.l = (A.x - mu) / s; }
     else { A.q = wahl([0.9, 0.95, 0.1, 0.05, 0.75]); A.l = mu + quantil(A.q) * s; }
-    auf = A; zeige();
+    return A;
   }
+  // ---------- Aufgaben-Engine (15.12.2026): gleicher Startwert = gleiche Aufgabe; Runde/Wiederholen über ?aufgabe=math.normalverteilung:1:<startwert> ----------
+  function checkA(A, e){
+    var tol = A.typ === "z" ? 0.011 : A.typ === "quantil" ? Math.max(0.15, A.s * 0.02) : A.typ === "sigma" ? 0.005 : 0.0015;
+    var v = lies(e == null ? "" : String(e)); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(v - A.l) <= tol };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.normalverteilung", topics: ["normalverteilung"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ return typeof A.l === "boolean" ? A.l : String(Math.round(A.l * 10000) / 10000); },
+    hints: function(A){ return ({ kleiner: ["z = (x − μ) : σ", "P = Φ(z)"], groesser: ["z = (x − μ) : σ", "P = 1 − Φ(z)"], zwischen: ["P = Φ(z_b) − Φ(z_a)"], sigma: ["μ ± σ, μ ± 2σ, μ ± 3σ"], z: ["z = (x − μ) : σ"], quantil: ["Φ(z) = q", "x = μ + z · σ"] }[A.typ] || []).map(function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; }); }
+  }) : null;
   function zeige(){
     var A = auf, Z = $("antwortzeile"), E = BSP[A.bsp][2] ? " " + t("e_" + BSP[A.bsp][2]) : "";
     var v = { kontext: t("ux_" + A.bsp, { mu: bdi(zahl(A.mu, 2) + E), s: bdi(zahl(A.s, 2) + E) }), x: bdi(zahl(A.x || 0, 2) + E), a: bdi(zahl(A.a || 0, 2) + E), b: bdi(zahl(A.b || 0, 2) + E), k: A.k, q: bdi(proz(A.q || 0)) };
@@ -154,7 +171,7 @@
     else if(A.typ === "sigma") L.push(t("sigmaRegel"));
     else if(A.typ === "z") L.push(bdi("z = (x − μ) : σ = (" + zahl(A.x, 2) + " − " + zahl(A.mu, 2) + ") : " + zahl(A.s, 2) + " = " + zahl(A.l, 2)));
     else L.push(bdi("Φ(z) = " + zahl(A.q, 2) + " → z ≈ " + zahl(quantil(A.q), 3) + " → x = μ + z · σ ≈ " + zahl(A.l, 1)));
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     $("uLauf").innerHTML = L.map(function(s){ return "<li>" + s + "</li>"; }).join(""); sicht($("uLauf"), true);
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
@@ -189,4 +206,6 @@
   window.MS_LANG = { apply: function(l){ if(NV[l]){ lang = l; alles(); if(window.MS_NV_ERKL) MS_NV_ERKL.sprache(l); } } };
   $("bsp").innerHTML = '<option value="koerper"></option>';
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen öffnet direkt „Üben“
+    if((v && v.type === "math.normalverteilung") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

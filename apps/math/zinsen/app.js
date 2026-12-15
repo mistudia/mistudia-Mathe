@@ -166,6 +166,11 @@
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein, ohne Anzeige) – für die Aufgaben-Engine (15.12.2026)
+  function erzeugeA(){
     var typ = wahl(["W", "W", "G", "P", "E", "S", "zJ", "zM", "zT", "zz"]), A = { typ: typ };
     if(typ === "W"){ A.p = wahl([5, 10, 15, 20, 25, 30, 40, 60, 75]); A.G = zuf(4, 30) * 20; A.l = A.G * A.p / 100; A.geld = false; }
     else if(typ === "G"){ A.p = wahl([10, 20, 25, 40, 50, 75]); A.G = zuf(4, 30) * 20; A.W = A.G * A.p / 100; A.l = A.G; }
@@ -174,8 +179,20 @@
     else if(typ === "zJ" || typ === "zM" || typ === "zT"){ A.K = zuf(4, 60) * 100 * gf(); A.p = wahl([1, 1.5, 2, 2.5, 3, 3.5, 4, 5]); A.n = typ === "zJ" ? 1 : typ === "zM" ? zuf(2, 11) : wahl([30, 45, 60, 72, 90, 120, 180, 240]); A.l = A.K * A.p / 100 * zeitFaktor(A.n, typ === "zM" ? "m" : typ === "zT" ? "d" : "j"); A.geld = true; }
     else { A.K = zuf(5, 50) * 100 * gf(); A.p = wahl([2, 2.5, 3, 4, 5]); A.n = zuf(2, 8); A.l = A.K * Math.pow(1 + A.p / 100, A.n); A.geld = true; }
     if(A.geld) A.l = Math.round(A.l * (gf() === 1 ? 100 : 1)) / (gf() === 1 ? 100 : 1);
-    auf = A; zeige();
+    return A;
   }
+  // ---------- Aufgaben-Engine (15.12.2026): gleicher Startwert = gleiche Aufgabe; Runde/Wiederholen über ?aufgabe=math.zinsen:1:<startwert> ----------
+  function checkA(A, e){
+    var tol = A.geld ? (gf() === 1 ? 0.011 : 1.01) : Math.max(0.011, Math.abs(A.l) * 0.001);
+    var v = lies(e == null ? "" : String(e)); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(v - A.l) <= tol };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.zinsen", topics: ["zinsrechnung"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ return typeof A.l === "boolean" ? A.l : String(Math.round(A.l * 10000) / 10000); },
+    hints: function(A){ return ({ W: ["W = G · p : 100"], G: ["G = W · 100 : p"], P: ["p = W : G · 100"], E: ["q = 1 + p : 100", "G · q"], S: ["q = 1 − p : 100", "G · q"], zJ: ["Z = K · p : 100"], zM: ["Z = K · p : 100 · m : 12"], zT: ["Z = K · p : 100 · t : 360"], zz: ["Kₙ = K₀ · qⁿ", "q = 1 + p : 100"] }[A.typ] || []).map(function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; }); }
+  }) : null;
   function zeige(){
     var A = auf, Z = $("antwortzeile"), g = function(v){ return A.typ === "W" || A.typ === "G" || A.typ === "P" ? zahl(v, 2) : geld(v); };
     var v = { G: bdi(g(A.G)), p: bdi(zahl(A.p, 2)), W: bdi(g(A.W)), K: bdi(geld(A.K || 0)), n: A.n };
@@ -194,7 +211,7 @@
     var v = lies(e); if(!isFinite(v)) return;
     var A = auf, tol = A.geld ? (gf() === 1 ? 0.011 : 1.01) : Math.max(0.011, Math.abs(A.l) * 0.001);
     var ok = Math.abs(v - A.l) <= tol;
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var g = function(x){ return A.geld ? geld(x) : zahl(x, 2); }, lt = A.typ === "P" ? zahl(A.l, 2) + " %" : g(A.l), L = [];
     if(A.typ === "W") L.push(bdi("W = G · p : 100 = " + zahl(A.G) + " · " + zahl(A.p) + " : 100 = " + zahl(A.G * A.p) + " : 100 = " + zahl(A.l)));
     else if(A.typ === "G") L.push(bdi("G = W · 100 : p = " + zahl(A.W) + " · 100 : " + zahl(A.p) + " = " + zahl(A.W * 100) + " : " + zahl(A.p) + " = " + zahl(A.l)));
@@ -244,4 +261,6 @@
   }
   window.MS_LANG = { apply: function(l){ if(ZR[l]){ var alt = gf(); lang = l; if(gf() !== alt && auf && !beantwortet){ auf = null; } alles(); if(tab === "ueben" && !auf) neueAufgabe(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen öffnet direkt „Üben“
+    if((v && v.type === "math.zinsen") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

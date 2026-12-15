@@ -35,7 +35,10 @@
     "math.terme": ["/terme/", [1]], "math.funktion.linear": ["/linear/", [1]], "math.funktion.quadratisch": ["/quadratisch/", [1]],
     "math.funktion.polynom": ["/polynom/", [1]], "math.funktion.rational": ["/rational/", [1]],
     "math.prozent": ["/prozent/", [1, 2, 3]], "math.brueche": ["/brueche/", [1, 2, 3, 4]],
-    "physics.bewegung": ["/physik/bewegung/", [1, 2]], "physics.beschleunigung": ["/physik/bewegung/", [3]]
+    "math.dreisatz": ["/dreisatz/", [1, 2]], "math.integral": ["/integral/", [1]], "math.pythagoras": ["/pythagoras/", [1]], "math.vektoren": ["/vektoren/", [1]],
+    "math.zinsen": ["/zinsen/", [1]], "math.exponential": ["/exponential/", [1]], "math.logarithmus": ["/logarithmus/", [1]], "math.binomial": ["/binomial/", [1]], "math.normalverteilung": ["/normalverteilung/", [1]],
+    "physics.bewegung": ["/physik/bewegung/", [1, 2]], "physics.beschleunigung": ["/physik/bewegung/", [3]],
+    "physics.strom": ["/physik/strom/", [1, 2, 3]], "physics.leistung": ["/physik/strom/", [4]]
   };
   var TX = {
     de: { hinweis: "Hinweis", hinweisN: "Hinweis {i} von {n}", runde: "Aufgabe {i} von {n}", weiter: "Nächste Aufgabe der Runde", fertig: "Runde fertig – Ergebnis ansehen" },

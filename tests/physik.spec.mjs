@@ -27,10 +27,13 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
-  test("Startseite Physik: Lehrplan Gymnasium 7–11, Kachel verlinkt, 10 Sprachen", async ({ page }) => {
+  test("Startseite Physik: Lehrplan je Schulart (Gymnasium 7–13, Realschule I und II/III, Mittelschule), Kacheln verlinkt, 10 Sprachen", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/");
-    await expect(page.locator("details.jg")).toHaveCount(5);
+    await expect(page.locator("details.jg")).toHaveCount(7);
+    for (const [sa, n] of [["rs1", 4], ["rs23", 3], ["ms", 5], ["gy", 7]]) { await page.click(`#saWahl [data-sa="${sa}"]`); await expect(page.locator("details.jg")).toHaveCount(n); }
+    await expect(page.locator('#lehrplan .niv').first()).toBeAttached();
+    await expect(page.locator('a.chip[href="strom/"]').first()).toBeAttached();
     await expect(page.locator('a.chip[href="bewegung/"]').first()).toBeVisible();
     for (const l of SPRACHEN) {
       await page.evaluate((l) => window.MS_LANG.apply(l), l);
@@ -66,6 +69,27 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Elektrischer Strom: mA statt A gilt, falsche Einheit gibt Hinweis, Stufe 4 meldet Thema elektrische-energie", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/strom/?tab=ueben&aufgabe=physics.strom:1:3");
+    await ereignisse(page);
+    const A = await page.evaluate(() => { const A = MS_TASK.erzeuge("physics.strom", { seed: 3, level: 1, anzeige: false }); return { si: A.si, z: A.ges[0] }; });
+    const alt = { U: [A.si * 1000, "mV"], I: [A.si * 1000, "mA"], R: [A.si / 1000, "kΩ"] }[A.z];
+    await page.fill("#eingabe", "5 s"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit passt nicht");
+    await page.fill("#eingabe", (Math.round(alt[0] * 10000) / 10000 + " " + alt[1]).replace(".", ","));
+    await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.strom", level: 1, seed: 3, ok: true, topic: "elektrischer-strom", subject: "physics" });
+    await page.click("#stufen button[data-s='4']"); await page.click("#loesBtn");
+    expect((await page.evaluate(() => window.__ev))[1]).toMatchObject({ type: "physics.leistung", topic: "elektrische-energie", shown: true });
+    // Erklärung: Parallelschaltung rechnet den Gesamtwiderstand
+    await page.click('[data-tab="erkl"]'); await page.click('#artWahl [data-a="parallel"]');
+    await page.fill("#eR1", "10"); await page.fill("#eR2", "10"); await page.dispatchEvent("#eR2", "input");
+    await expect(page.locator("#eRech")).toContainText("= 5 Ω");
+    expect(f).toEqual([]);
+  });
+
   test("Abgleich je Fach: Physik geht mit p_subject physics, Mathe getrennt", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/bewegung/?tab=ueben");
@@ -97,8 +121,10 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      await p.goto("/physik/bewegung/?tab=ueben"); await p.waitForTimeout(400);
-      expect(await kontrastFehler(p, 50), nacht ? "Nacht" : "Tag").toEqual([]);
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/"]) {
+        await p.goto(u); await p.waitForTimeout(400);
+        expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
+      }
       expect(await p.evaluate(() => document.documentElement.classList.contains("ms-nacht"))).toBe(nacht);
       expect(fe).toEqual([]); await p.close();
     }

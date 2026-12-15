@@ -152,6 +152,11 @@
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  // Aufgabe erzeugen (rein, ohne Anzeige) – für die Aufgaben-Engine (15.12.2026)
+  function erzeugeA(){
     var typ = wahl(["wert", "faktor", "zweiP", "halb", "verdopp", "mono", "ablesen"]), A = { typ: typ };
     if(typ === "wert"){ A.a = wahl([1, 2, 3, 5, 0.5]); A.b = wahl([2, 3, 0.5, 1.5, 4]); A.x = wahl([-2, -1, 2, 3, 4]); A.l = A.a * Math.pow(A.b, A.x); }
     else if(typ === "faktor"){ A.p = wahl([2, 3, 5, 8, 12, 20, 25, 40]) * wahl([1, -1]); A.l = 1 + A.p / 100; }
@@ -160,8 +165,20 @@
     else if(typ === "verdopp"){ A.T = wahl([2, 3, 4, 20, 30]); A.n = zuf(2, 5); A.N0 = zuf(2, 12) * 10; A.t = A.T * A.n; A.l = A.N0 * Math.pow(2, A.n); }
     else if(typ === "mono"){ A.a = wahl([2, 3, 0.5, -1, -2]); A.b = wahl([1.5, 2, 3, 0.2, 0.5, 0.8]); A.l = (A.a > 0) === (A.b > 1); }
     else { A.a = zuf(1, 4); A.b = wahl([2, 3, 0.5]); A.l = A.b; }
-    auf = A; zeige();
+    return A;
   }
+  // ---------- Aufgaben-Engine (15.12.2026): gleicher Startwert = gleiche Aufgabe; Runde/Wiederholen über ?aufgabe=math.exponential:1:<startwert> ----------
+  function checkA(A, e){
+    if(A.typ === "mono"){ if(e !== true && e !== false) return { ok: false, ungueltig: "leer" }; return { ok: e === A.l }; } var tol = Math.max(0.011, Math.abs(A.l) * 0.003);
+    var v = lies(e == null ? "" : String(e)); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(v - A.l) <= tol };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.exponential", topics: ["exponentialfunktion"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ return typeof A.l === "boolean" ? A.l : String(Math.round(A.l * 10000) / 10000); },
+    hints: function(A){ return ({ wert: ["f(x) = a · bˣ"], faktor: ["q = 1 ± p : 100"], zweiP: ["a = f(0)", "a · bˣ = y"], halb: ["n = t : T", "N = N₀ · 0,5ⁿ"], verdopp: ["n = t : T", "N = N₀ · 2ⁿ"], mono: ["b > 1 ↗, 0 < b < 1 ↘", "a < 0 ↕"], ablesen: ["f(0) = a", "f(1) = a · b"] }[A.typ] || []).map(function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; }); }
+  }) : null;
   function fTxt(a, b){ return (a === 1 ? "" : zahl(a) + " · ") + zahl(b) + "<sup>x</sup>"; }
   function zeige(){
     var A = auf, Z = $("antwortzeile"), sv = $("uSvg");
@@ -197,7 +214,7 @@
       else if(A.typ === "verdopp") L.push(bdi(A.t + " : " + A.T + " = " + A.n) + " " + t("verdN", { n: A.n }) + " " + bdi(A.N0 + " · 2<sup>" + A.n + "</sup> = " + A.N0 + " · " + Math.pow(2, A.n) + " = " + zahl(A.l)));
       else L.push(t("ablesenWeg", { a: bdi(zahl(A.a)), y: bdi(zahl(A.a * A.b)), b: bdi(zahl(A.b)) }));
     }
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     if(A.typ === "mono") $("antwortzeile").querySelectorAll("button").forEach(function(b){ b.disabled = true; });
     $("uLauf").innerHTML = L.map(function(s){ return "<li>" + s + "</li>"; }).join(""); sicht($("uLauf"), true);
@@ -230,4 +247,6 @@
   }
   window.MS_LANG = { apply: function(l){ if(EX[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen öffnet direkt „Üben“
+    if((v && v.type === "math.exponential") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

@@ -79,7 +79,9 @@
     "pt": "Corrente, tensão, resistência",
     "it": "Corrente, tensione, resistenza"
    },
-   "kacheln": []
+   "kacheln": [
+    "strom"
+   ]
   },
   {
    "id": "optik",
@@ -179,7 +181,9 @@
     "pt": "Energia elétrica",
     "it": "Energia elettrica"
    },
-   "kacheln": []
+   "kacheln": [
+    "strom"
+   ]
   },
   {
    "id": "atome",
@@ -372,6 +376,134 @@
     "ja": "エネルギー供給",
     "pt": "Fornecimento de energia",
     "it": "Approvvigionamento energetico"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "druck-auftrieb",
+   "name": {
+    "de": "Druck und Auftrieb",
+    "en": "Pressure and buoyancy",
+    "es": "Presión y empuje",
+    "zh": "压强与浮力",
+    "fr": "Pression et poussée d’Archimède",
+    "ru": "Давление и выталкивающая сила",
+    "ar": "الضغط وقوة الطفو",
+    "ja": "圧力と浮力",
+    "pt": "Pressão e empuxo",
+    "it": "Pressione e spinta"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "schall",
+   "name": {
+    "de": "Schall",
+    "en": "Sound",
+    "es": "Sonido",
+    "zh": "声音",
+    "fr": "Son",
+    "ru": "Звук",
+    "ar": "الصوت",
+    "ja": "音",
+    "pt": "Som",
+    "it": "Suono"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "elektrische-felder",
+   "name": {
+    "de": "Elektrische und magnetische Felder",
+    "en": "Electric and magnetic fields",
+    "es": "Campos eléctricos y magnéticos",
+    "zh": "电场与磁场",
+    "fr": "Champs électriques et magnétiques",
+    "ru": "Электрические и магнитные поля",
+    "ar": "المجالات الكهربائية والمغناطيسية",
+    "ja": "電場と磁場",
+    "pt": "Campos elétricos e magnéticos",
+    "it": "Campi elettrici e magnetici"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "induktion-schwingungen",
+   "name": {
+    "de": "Induktion und Schwingkreis",
+    "en": "Induction and LC circuits",
+    "es": "Inducción y circuito oscilante",
+    "zh": "电磁感应与振荡电路",
+    "fr": "Induction et circuit oscillant",
+    "ru": "Индукция и колебательный контур",
+    "ar": "الحث والدائرة المهتزة",
+    "ja": "電磁誘導と振動回路",
+    "pt": "Indução e circuito oscilante",
+    "it": "Induzione e circuito oscillante"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "em-wellen",
+   "name": {
+    "de": "Elektromagnetische Wellen",
+    "en": "Electromagnetic waves",
+    "es": "Ondas electromagnéticas",
+    "zh": "电磁波",
+    "fr": "Ondes électromagnétiques",
+    "ru": "Электромагнитные волны",
+    "ar": "الموجات الكهرومغناطيسية",
+    "ja": "電磁波",
+    "pt": "Ondas eletromagnéticas",
+    "it": "Onde elettromagnetiche"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "quantenphysik",
+   "name": {
+    "de": "Quantenphysik",
+    "en": "Quantum physics",
+    "es": "Física cuántica",
+    "zh": "量子物理",
+    "fr": "Physique quantique",
+    "ru": "Квантовая физика",
+    "ar": "فيزياء الكم",
+    "ja": "量子物理",
+    "pt": "Física quântica",
+    "it": "Fisica quantistica"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "teilchenphysik",
+   "name": {
+    "de": "Teilchenphysik",
+    "en": "Particle physics",
+    "es": "Física de partículas",
+    "zh": "粒子物理",
+    "fr": "Physique des particules",
+    "ru": "Физика элементарных частиц",
+    "ar": "فيزياء الجسيمات",
+    "ja": "素粒子物理",
+    "pt": "Física de partículas",
+    "it": "Fisica delle particelle"
+   },
+   "kacheln": []
+  },
+  {
+   "id": "digitale-technik",
+   "name": {
+    "de": "Digitale Technik",
+    "en": "Digital technology",
+    "es": "Tecnología digital",
+    "zh": "数字技术",
+    "fr": "Technologie numérique",
+    "ru": "Цифровая техника",
+    "ar": "التقنية الرقمية",
+    "ja": "デジタル技術",
+    "pt": "Tecnologia digital",
+    "it": "Tecnologia digitale"
    },
    "kacheln": []
   }
