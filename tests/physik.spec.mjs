@@ -298,7 +298,7 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
@@ -390,7 +390,7 @@ test.describe("Physik-Vorschau und Größen", () => {
 
   test("Flaggen auf den Physik-Kacheln: Sprache wechseln, Adresse behält tab/aufgabe, Wahl gilt seitenübergreifend", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/wiederholen/"]) {
       await page.goto(u); await expect(page.locator(".langs.klein button"), u).toHaveCount(10);
       await expect(page.locator('.langs.klein [data-l="de"]'), u).toHaveAttribute("aria-pressed", "true");
     }
@@ -521,6 +521,85 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Stromkreise: Steckbrett rechnet (Reihe, parallel, Schalter, Kurzschluss, Batterie umdrehen), Wasserkreislauf, Übungen mit Ω/mA, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/stromkreis/");
+    const batt = async () => Number(await page.locator("#svgBrett").getAttribute("data-batt"));
+    // Reihe: 4,5 V : (10 Ω + 10 Ω + 0,2 Ω) = 0,223 A
+    expect(Math.abs(await batt() - 4.5 / 20.2)).toBeLessThan(0.002);
+    await expect(page.locator("#bWerte .lampe")).toHaveCount(2);
+    await page.click('#vorlagen [data-v="par"]');
+    expect(Math.abs(await batt() - 4.5 / 5.2)).toBeLessThan(0.005);
+    await page.click('#vorlagen [data-v="kurz"]');
+    await expect(page.locator("#svgBrett")).toHaveAttribute("data-kurz", "1");
+    await expect(page.locator("#bInfo")).toContainText("Kurzschluss");
+    await page.click('#vorlagen [data-v="schalter"]');
+    await expect(page.locator("#bInfo")).toContainText("nicht geschlossen");
+    await page.click('#werkzeug [data-w="schalter"]'); await page.locator('#svgBrett .treffer[data-k="h-2-2"]').click();
+    await expect(page.locator("#bInfo")).toContainText("geschlossen. Strom");
+    await page.click('#werkzeug [data-w="leer"]'); await page.locator('#svgBrett .treffer[data-k="h-2-0"]').click();
+    await expect(page.locator("#bInfo")).toContainText("nicht geschlossen");
+    await page.click('#werkzeug [data-w="wid"]'); await page.locator('#svgBrett .treffer[data-k="h-2-0"]').click();
+    expect(Math.abs(await batt() - 4.5 / 20.2)).toBeLessThan(0.002);
+    await page.click("#mWasser");
+    await expect(page.locator("#svgBrett")).toHaveClass(/wasser/);
+    await expect(page.locator("#bWerte")).toContainText("Pumpe");
+    await expect(page.locator("#waTab tr")).toHaveCount(9);
+    await page.goto("/physik/stromkreis/?tab=ueben&aufgabe=physics.stromkreis:4:2");
+    await ereignisse(page);
+    const ant = await page.evaluate(() => MS_TASK.typ("physics.stromkreis").answer(MS_TASK.erzeuge("physics.stromkreis", { seed: 2, level: 4, anzeige: false })));
+    await page.fill("#eingabe", ant); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.stromkreis", level: 4, seed: 2, ok: true, topic: "stromkreise", subject: "physics" });
+    const alle = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.stromkreis", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.stromkreis").answer(a)).ok); } return o.every(Boolean); });
+    expect(alle).toBe(true);
+    await page.click('[data-tab="erkl"]');
+    for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
+      await page.click(`.langs.klein [data-l="${l}"]`); await page.waitForLoadState("load"); await page.waitForTimeout(150);
+      expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
+    }
+    expect(f).toEqual([]);
+  });
+
+  test("Induktion: Faustregel ⊙/⊗, Drei-Finger-Regel (rechte/linke Hand), Spannung nur bei Bewegung, Schwingkreis f, Übungen, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/induktion/");
+    await expect(page.locator("#svgFa")).toHaveAttribute("data-dir", "ccw");
+    await page.click("#faRein");
+    await expect(page.locator("#svgFa")).toHaveAttribute("data-dir", "cw");
+    // + Ladung nach rechts, B in die Ebene → Kraft nach oben; Elektron → nach unten; B heraus → wieder oben
+    await expect(page.locator("#svgDf")).toHaveAttribute("data-f", "o");
+    await page.click("#dfNeg");
+    await expect(page.locator("#svgDf")).toHaveAttribute("data-f", "u");
+    await page.click("#dfRaus");
+    await expect(page.locator("#svgDf")).toHaveAttribute("data-f", "o");
+    await page.click('#dfV [data-v="o"]');
+    await expect(page.locator("#dfF")).toHaveText("links");   // Elektron, v nach oben, B heraus: v × B nach rechts, für − nach links
+    // Magnet ruht → U ≈ 0; schnell bewegen → Spannung
+    await page.waitForTimeout(400);
+    expect(Math.abs(Number(await page.locator("#svgIn").getAttribute("data-u")))).toBeLessThan(0.01);
+    await page.click("#inAuto"); await page.waitForTimeout(900);
+    const u = await page.evaluate(() => { let m = 0; return new Promise((res) => { let n = 0; const iv = setInterval(() => { m = Math.max(m, Math.abs(Number(document.getElementById("svgIn").dataset.u))); if (++n > 20) { clearInterval(iv); res(m); } }, 50); }); });
+    expect(u).toBeGreaterThan(0.1);
+    await page.click("#inAuto");
+    // 50 mH, 10 µF → f = 225 Hz
+    await expect(page.locator("#skF")).toContainText("225");
+    await page.goto("/physik/induktion/?tab=ueben&aufgabe=physics.induktion:2:5");
+    await ereignisse(page);
+    const ant = await page.evaluate(() => MS_TASK.typ("physics.induktion").answer(MS_TASK.erzeuge("physics.induktion", { seed: 5, level: 2, anzeige: false })));
+    await page.fill("#eingabe", ant); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.induktion", level: 2, seed: 5, ok: true, topic: "elektrische-felder", subject: "physics" });
+    const alle = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.induktion", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.induktion").answer(a)).ok && a.thema === (lv <= 2 ? "elektrische-felder" : "induktion-schwingungen")); } return o.every(Boolean) && MS_GR.vergleiche("20 mH", { si: 0.02, dim: MS_GR.einheit("H").dim }, { lang: "de" }).ok; });
+    expect(alle).toBe(true);
+    await page.click('[data-tab="erkl"]');
+    for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
+      await page.click(`.langs.klein [data-l="${l}"]`); await page.waitForLoadState("load"); await page.waitForTimeout(150);
+      expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
+    }
+    expect(f).toEqual([]);
+  });
+
   test("Physik-Startseite: Kacheln nach Klasse sortiert und gefiltert, je Schulart", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/");
@@ -542,7 +621,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug))).toEqual(["atom"]);
     // Gymnasium 12 und 13: seit 15.12.2026 mit „Wellen und Licht“ (vorher leer)
     await page.click('#kSa button[data-sa="gy"]'); await page.click('#kKl button[data-kl="12"]');
-    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["felder", "wellen"]);
+    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["felder", "induktion", "wellen"]);
     await expect(page.locator("#kLeer")).toBeHidden();
     await page.click('#kKl button[data-kl="13"]');
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["atom", "wellen"]);
@@ -713,6 +792,7 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Bewegung: 10 Sprachen ohne Fehler, Nachtmodus nicht kontrastärmer als der Tag", async ({ page, browser }) => {
+    test.setTimeout(180000);   // inzwischen über 40 Physik-Seiten, je Tag und Nacht
     const f = await vorbereiten(page);
     await page.goto("/physik/bewegung/?tab=ueben");
     for (const l of SPRACHEN) {
@@ -725,7 +805,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/haushalt/", "/physik/haushalt/?tab=ueben", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/wellen/?tab=ueben", "/physik/impuls/", "/physik/impuls/?tab=ueben", "/physik/felder/", "/physik/felder/?tab=ueben", "/physik/atom/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/haushalt/", "/physik/haushalt/?tab=ueben", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/wellen/?tab=ueben", "/physik/impuls/", "/physik/impuls/?tab=ueben", "/physik/felder/", "/physik/felder/?tab=ueben", "/physik/stromkreis/", "/physik/stromkreis/?modell=wasser", "/physik/stromkreis/?tab=ueben", "/physik/induktion/", "/physik/induktion/?tab=ueben", "/physik/atom/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }

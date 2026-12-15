@@ -53,6 +53,8 @@
   var Q_ = mal(I, T), EF = mal(N_, hoch(Q_, -1)), FA = mal(Q_, hoch(VOLT, -1));
   def("mC", 1e-3, Q_); def("µC μC uC", 1e-6, Q_); def("nC", 1e-9, Q_); def("pC", 1e-12, Q_);
   def("N/C V/m", 1, EF); def("kN/C kV/m", 1e3, EF); def("MN/C MV/m", 1e6, EF); def("V/cm", 100, EF); ["N/C", "V/m", "kN/C", "kV/m", "MN/C", "MV/m"].forEach(function(k){ E[k].sym = k; });   // Anzeige in der Schreibweise, nach der gefragt wird
+  var HE = mal(VOLT, mal(T, hoch(I, -1))); def("H Henry", 1, HE); def("mH", 1e-3, HE); def("µH μH uH", 1e-6, HE);   // Induktivität (Kachel Induktion)
+  def("Wb", 1, mal(VOLT, T)); def("mWb", 1e-3, mal(VOLT, T));
   def("F Farad", 1, FA); def("mF", 1e-3, FA); def("µF μF uF", 1e-6, FA); def("nF", 1e-9, FA); def("pF", 1e-12, FA);
   // Magnetische Flussdichte (15.12.2026, Kachel Magnetismus): 1 T = 1 kg/(A·s²); „t“ klein bleibt die Tonne
   var TESLA = mal(M, mal(hoch(T, -2), hoch(I, -1))); def("T Tesla", 1, TESLA); def("mT", 1e-3, TESLA); def("µT μT uT", 1e-6, TESLA);
@@ -125,6 +127,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215m" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215n" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -67,7 +67,9 @@
     "pt": "Circuitos elétricos",
     "it": "Circuiti elettrici"
    },
-   "kacheln": []
+   "kacheln": [
+    "stromkreis"
+   ]
   },
   {
    "id": "elektrischer-strom",
@@ -476,7 +478,8 @@
     "it": "Campi elettrici e magnetici"
    },
    "kacheln": [
-    "felder"
+    "felder",
+    "induktion"
    ]
   },
   {
@@ -493,7 +496,9 @@
     "pt": "Indução e circuito oscilante",
     "it": "Induzione e circuito oscillante"
    },
-   "kacheln": []
+   "kacheln": [
+    "induktion"
+   ]
   },
   {
    "id": "em-wellen",

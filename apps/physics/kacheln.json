@@ -238,5 +238,37 @@
   },
   "c": "#b91c1c",
   "b": "+ −"
+ },
+ "stromkreis": {
+  "n": {
+   "de": "Stromkreise",
+   "en": "Electric circuits",
+   "es": "Circuitos eléctricos",
+   "zh": "电路",
+   "fr": "Circuits électriques",
+   "ru": "Электрические цепи",
+   "ar": "الدارات الكهربائية",
+   "ja": "電気回路",
+   "pt": "Circuitos elétricos",
+   "it": "Circuiti elettrici"
+  },
+  "c": "#ca8a04",
+  "b": "⊗"
+ },
+ "induktion": {
+  "n": {
+   "de": "Induktion und Lorentzkraft",
+   "en": "Induction and Lorentz force",
+   "es": "Inducción y fuerza de Lorentz",
+   "zh": "电磁感应与洛伦兹力",
+   "fr": "Induction et force de Lorentz",
+   "ru": "Индукция и сила Лоренца",
+   "ar": "الحث وقوة لورنتز",
+   "ja": "電磁誘導とローレンツ力",
+   "pt": "Indução e força de Lorentz",
+   "it": "Induzione e forza di Lorentz"
+  },
+  "c": "#4338ca",
+  "b": "B"
  }
 }
