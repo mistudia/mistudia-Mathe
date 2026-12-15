@@ -1,0 +1,130 @@
+{
+ "bewegung": {
+  "n": {
+   "de": "Bewegung",
+   "en": "Motion",
+   "es": "Movimiento",
+   "zh": "运动",
+   "fr": "Mouvement",
+   "ru": "Движение",
+   "ar": "الحركة",
+   "ja": "運動",
+   "pt": "Movimento",
+   "it": "Moto"
+  },
+  "c": "#6d28d9",
+  "b": "v·t"
+ },
+ "strom": {
+  "n": {
+   "de": "Elektrischer Strom",
+   "en": "Electric current",
+   "es": "Corriente eléctrica",
+   "zh": "电流",
+   "fr": "Courant électrique",
+   "ru": "Электрический ток",
+   "ar": "التيار الكهربائي",
+   "ja": "電流",
+   "pt": "Corrente elétrica",
+   "it": "Corrente elettrica"
+  },
+  "c": "#b45309",
+  "b": "U·I"
+ },
+ "dichte": {
+  "n": {
+   "de": "Dichte und Kräfte",
+   "en": "Density and forces",
+   "es": "Densidad y fuerzas",
+   "zh": "密度与力",
+   "fr": "Masse volumique et forces",
+   "ru": "Плотность и силы",
+   "ar": "الكثافة والقوى",
+   "ja": "密度と力",
+   "pt": "Densidade e forças",
+   "it": "Densità e forze"
+  },
+  "c": "#0f766e",
+  "b": "ρ·F"
+ },
+ "druck": {
+  "n": {
+   "de": "Druck und Auftrieb",
+   "en": "Pressure and buoyancy",
+   "es": "Presión y empuje",
+   "zh": "压强与浮力",
+   "fr": "Pression et poussée d’Archimède",
+   "ru": "Давление и выталкивающая сила",
+   "ar": "الضغط وقوة الطفو",
+   "ja": "圧力と浮力",
+   "pt": "Pressão e empuxo",
+   "it": "Pressione e spinta di Archimede"
+  },
+  "c": "#1d4ed8",
+  "b": "p·A"
+ },
+ "optik": {
+  "n": {
+   "de": "Optik: Spiegel und Linsen",
+   "en": "Optics: mirrors and lenses",
+   "es": "Óptica: espejos y lentes",
+   "zh": "光学：平面镜与透镜",
+   "fr": "Optique : miroirs et lentilles",
+   "ru": "Оптика: зеркала и линзы",
+   "ar": "البصريات: المرايا والعدسات",
+   "ja": "光学：鏡とレンズ",
+   "pt": "Óptica: espelhos e lentes",
+   "it": "Ottica: specchi e lenti"
+  },
+  "c": "#ca8a04",
+  "b": "α=α′"
+ },
+ "energie": {
+  "n": {
+   "de": "Energie und Arbeit",
+   "en": "Energy and work",
+   "es": "Energía y trabajo",
+   "zh": "能量与功",
+   "fr": "Énergie et travail",
+   "ru": "Энергия и работа",
+   "ar": "الطاقة والشغل",
+   "ja": "エネルギーと仕事",
+   "pt": "Energia e trabalho",
+   "it": "Energia e lavoro"
+  },
+  "c": "#16a34a",
+  "b": "E·J"
+ },
+ "waerme": {
+  "n": {
+   "de": "Wärme",
+   "en": "Heat",
+   "es": "Calor",
+   "zh": "热",
+   "fr": "Chaleur",
+   "ru": "Теплота",
+   "ar": "الحرارة",
+   "ja": "熱",
+   "pt": "Calor",
+   "it": "Calore"
+  },
+  "c": "#dc2626",
+  "b": "°C"
+ },
+ "magnet": {
+  "n": {
+   "de": "Magnetismus und Elektromagnet",
+   "en": "Magnetism and electromagnets",
+   "es": "Magnetismo y electroimán",
+   "zh": "磁学与电磁铁",
+   "fr": "Magnétisme et électroaimant",
+   "ru": "Магнетизм и электромагнит",
+   "ar": "المغناطيسية والمغناطيس الكهربائي",
+   "ja": "磁気と電磁石",
+   "pt": "Magnetismo e eletroíman",
+   "it": "Magnetismo ed elettromagnete"
+  },
+  "c": "#be123c",
+  "b": "N S"
+ }
+}

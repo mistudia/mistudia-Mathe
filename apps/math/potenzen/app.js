@@ -412,7 +412,14 @@
       if(A.typ === "format"){ if(typeof ans !== "string" || A.opts.indexOf(ans) < 0) return { ok: false, ungueltig: "leer" }; return { ok: ans === A.ok }; }
       var z = leseZahl(ans == null ? "" : String(ans)); if(!z) return { ok: false, ungueltig: "leer" }; return { ok: gleich(z, A.e) };
     },
-    answer: function(A){ return A.typ === "format" ? A.ok : (A.e.d === 1 ? String(A.e.n) : A.e.n + "/" + A.e.d); }
+    answer: function(A){ return A.typ === "format" ? A.ok : (A.e.d === 1 ? String(A.e.n) : A.e.n + "/" + A.e.d); },
+    // Hinweise aus den Erklär-Texten der Seite (15.12.2026, Handy-Rundgang: hier fehlte der Hinweis-Knopf)
+    hints: function(A){
+      var H = A.typ === "wert" ? ["p_wasT", A.stufe0 === 3 ? "p_negE" : A.stufe0 === 2 ? "p_vzT" : null] : A.typ === "gesetz" ? ["g1", "g2", "g3", A.stufe0 === 3 ? "g4" : null]
+        : A.typ === "wurzel" ? ["w_wasT", A.stufe0 >= 2 ? "w_nT" : null] : A.typ === "teil" ? ["w_teil", "w_g1"] : ["p_zehnT", "z_merk"];
+      H = H.filter(Boolean); if(A.typ === "gesetz") H = [H.slice(0, 2).map(t).join(" · ")].concat(H.slice(2).map(t)); else H = H.map(t);
+      return H.map(esc);
+    }
   }) : null;
   function engineAufgabe(){
     if(!TASK) return erzeuge();

@@ -1435,7 +1435,7 @@
   function checkD(A, e){ var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(/[;|]/), v = w.map(function(x){ return Number(String(x).trim().replace(",", ".")); });
     if(v.length !== 3 || v.some(function(x){ return !isFinite(x) || !String(w[0]).trim(); })) return { ok: false, ungueltig: "leer" };
     v.sort(function(x, y){ return x - y; }); var s = seitenSort(A.m); return { ok: v.every(function(x, i){ return Math.abs(x - s[i] / 10) <= 0.15; }) }; }
-  var D_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.dreieck", topics: ["dreiecke"], levels: [1, 2, 3, 4], hinweisAnker: "#aufgabe",
+  var D_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.dreieck", topics: ["dreiecke"], levels: [1, 2, 3, 4], hinweisAnker: "#neuA",
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeD(level); }); },
     check: checkD, answer: function(A){ return seitenSort(A.m).map(function(x){ return Math.round(x) / 10; }).join(";"); },
     hints: function(A){ return [t("typ" + A.typ)]; }

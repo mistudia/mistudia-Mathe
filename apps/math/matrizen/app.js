@@ -375,7 +375,9 @@
       if(A.typ === "format"){ if(typeof ans !== "string" || A.opts.indexOf(ans) < 0) return { ok: false, ungueltig: "leer" }; return { ok: ans === A.ok }; }
       var z = leseZahl(ans == null ? "" : String(ans)); if(!z) return { ok: false, ungueltig: "leer" }; return { ok: gleich(z, A.e) };
     },
-    answer: function(A){ return A.typ === "format" ? A.ok : (A.e.d === 1 ? String(A.e.n) : A.e.n + "/" + A.e.d); }
+    answer: function(A){ return A.typ === "format" ? A.ok : (A.e.d === 1 ? String(A.e.n) : A.e.n + "/" + A.e.d); },
+    // Hinweise aus den Erklär-Texten der Seite (15.12.2026, Handy-Rundgang: hier fehlte der Hinweis-Knopf)
+    hints: function(A){ var H = { format: ["m_bed"], eintrag: ["m_T"], add: ["g_rechT"], det2: ["d_T2"], det3: ["d_T3"], inv: ["i_T", "i_2"] }[A.typ] || []; return H.map(function(k){ return esc(t(k)); }); }
   }) : null;
   function engineAufgabe(){
     if(!TASK) return erzeuge();

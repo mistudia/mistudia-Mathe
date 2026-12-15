@@ -124,7 +124,7 @@
   function zahlLesen(s){ s = String(s == null ? "" : s).trim(); return s === "" ? NaN : Number(s.replace(",", ".")); }
   var HINW = { laenge: "1 km = 1000 m · 1 m = 10 dm = 100 cm = 1000 mm", flaeche: "1 km² = 100 ha · 1 ha = 10 000 m² · 1 m² = 100 dm² = 10 000 cm²", volumen: "1 l = 1000 ml",
     masse: "1 t = 1000 kg · 1 kg = 1000 g · 1 g = 1000 mg", zeit: "1 h = 60 min · 1 min = 60 s" };
-  var G_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.groessen", topics: ["groessen"], levels: [1, 2, 3], hinweisAnker: "#ergebnis",
+  var G_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.groessen", topics: ["groessen"], levels: [1, 2, 3], hinweisAnker: "#neu",
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeBlatt(KATS[seed % KATS.length], level); }); },
     check: function(A, e){ var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(";"); if(w.length !== A.aufgaben.length) return { ok: false, ungueltig: "leer" };
       return { ok: A.aufgaben.every(function(a, i){ var tl = String(w[i]).split("&"); return tl.length === a.teile.length && a.teile.every(function(teil, j){ return Math.abs(zahlLesen(tl[j]) - teil.loesung) < 1e-8; }); }) }; },

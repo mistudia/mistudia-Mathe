@@ -15,7 +15,9 @@
     "pt": "Magnetismo",
     "it": "Magnetismo"
    },
-   "kacheln": []
+   "kacheln": [
+    "magnet"
+   ]
   },
   {
    "id": "dichte",
@@ -259,7 +261,9 @@
     "pt": "Eletromagnetismo",
     "it": "Elettromagnetismo"
    },
-   "kacheln": []
+   "kacheln": [
+    "magnet"
+   ]
   },
   {
    "id": "impuls",

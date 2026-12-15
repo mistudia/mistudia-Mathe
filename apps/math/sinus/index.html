@@ -201,7 +201,7 @@
 <script src="/funktionen/alltag-bilder.js"></script>
 <script src="/funktionen/alltag.js"></script>
 <script src="/graph-ablesen.js"></script>
-<script src="/learning/task.js?v=20261215b"></script>
+<script src="/learning/task.js?v=20261215d"></script>
 <script>
 var L = {
   de: { title:"Parameter bei Sinusfunktionen", vergleich:"im Vergleich zu", effA:"streckt/staucht entlang y-Achse", effB:"streckt/staucht entlang x-Achse", effC:"verschiebt entlang x-Achse", effD:"verschiebt entlang y-Achse",
@@ -560,7 +560,8 @@ function erzeugeS(lv){
   return { typ: "nach", ziel: { a: a, b: wahl([0.5, 1, 1.5, 2, 3]), c: wahl([-3, -2, -1, 1, 2, 3]) * Math.PI / 4, d: d } };
 }
 function kurveGleich(p, q){ var max = 0; for(var k = 0; k <= 400; k++){ var x = X0 + (X1 - X0) * k / 400; max = Math.max(max, Math.abs(p.a * Math.sin(p.b * x + p.c) + p.d - (q.a * Math.sin(q.b * x + q.c) + q.d))); } return max < 0.12; }
-var SIN_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.sinus", topics: ["sinusfunktion"], levels: [1, 2], hinweisAnker: "#uebBox",
+var SIN_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.sinus", topics: ["sinusfunktion"], levels: [1, 2], hinweisKnopf: false,   // eigene „Tipp“-Knöpfe je Schritt (Handy-Rundgang 15.12.2026)
+ 
   generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeS(level); }); },
   check: function(A, e){ var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(";"), v;
     try { v = w.map(zahlPi); } catch(x){ return { ok: false, ungueltig: "leer" }; }

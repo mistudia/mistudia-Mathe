@@ -131,7 +131,7 @@
     <footer class="footer"><a href="https://mistudia.com" target="_blank" rel="noopener noreferrer"><img class="footer-logo" src="/img/mistudia-logo-learnbygame.png" alt="miStudia"></a><div>© <span id="jahr"></span> miStudia · <a href="https://mistudia.com" target="_blank" rel="noopener noreferrer">mistudia.com</a></div></footer>
   </main>
   <img id="jubelElefant" class="jubel-elefant" src="/img/elefant.png" alt="Jubel-Elefant">
-  <script src="/learning/task.js?v=20261215b"></script>
+  <script src="/learning/task.js?v=20261215d"></script>
   <script>
     let art = 'plus', stufe = 'leicht', aktivSprache = 'de', aufgaben = [];
     let pruefenAktiv = false, loesungAktiv = false;
@@ -493,7 +493,7 @@
     const S_ARTEN = ['plus', 'minus', 'mal', 'geteilt'], S_STUFEN = ['leicht', 'mittel', 'schwer', 'dezimal'];
     let blatt = null;
     function erstelleBlatt() { const erzwingeIndex = (stufe === 'mittel' && art === 'minus') ? zufall(0, 3) : -1; return Array.from({length:4}, (_, i) => erstelleAufgabe(i === erzwingeIndex)); }
-    var S_TASK = window.MS_TASK ? MS_TASK.register({ id: 'math.schriftlich', topics: ['schriftlich-rechnen'], levels: [1, 2, 3, 4], hinweisAnker: '#ergebnis',
+    var S_TASK = window.MS_TASK ? MS_TASK.register({ id: 'math.schriftlich', topics: ['schriftlich-rechnen'], levels: [1, 2, 3, 4], hinweisAnker: '+#pruefen',
       generate: function (seed, level) { return MS_TASK.mitSeed(seed, function () { const a0 = art, s0 = stufe; art = S_ARTEN[seed % 4]; stufe = S_STUFEN[level - 1];
         try { return { art: art, stufe: stufe, aufgaben: erstelleBlatt() }; } finally { art = a0; stufe = s0; } }); },
       check: function (A, e) { const w = Array.isArray(e) ? e : String(e == null ? '' : e).split(';'); if (w.length !== A.aufgaben.length || w.some(x => !String(x).trim())) return { ok: false, ungueltig: 'leer' };

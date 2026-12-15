@@ -1,5 +1,6 @@
 // ============================================================
-// wiederholen/app.js – Seite „Wiederholen“ (14.12.2026)
+// packages/learning/wiederholen.js → /learning/wiederholen.js – Seite „Wiederholen“ (14.12.2026; seit 15.12.2026 für Mathe und Physik)
+// Fach aus window.MS_FACH („physics“ → nur physics.*, Kachel-Namen aus ../kacheln.json der Physik-App; sonst Mathe wie bisher).
 // Punkte und Level (MS_LERN aus /learning/sync.js: Server-Stand + noch nicht gesendete Ergebnisse),
 // fällige falsche Aufgaben (MS_TASK.faellig(): nach 1, 3 und 7 Tagen, gleicher Startwert = gleiche Zahlen),
 // Mischrunde über alle angeschlossenen Kacheln, Erfolge (/curriculum/erfolge.json), Ergebnis einer Runde (?fertig=1).
@@ -7,26 +8,26 @@
 // ============================================================
 (function(){
   "use strict";
-  var T = window.WH_T, lang = "de", APPS = {}, ERF = null;
+  var T = window.WH_T, lang = "de", APPS = {}, ERF = null, FACH = window.MS_FACH === "physics" ? "physics" : "math", PHYS = FACH === "physics";
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function t(k, v){ var s = (T[lang] && T[lang][k]) || T.de[k] || k; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function zahl(n){ try { return Number(n).toLocaleString(lang === "ar" ? "ar-u-nu-latn" : lang); } catch(e){ return String(n); } }
   function datum(d){ try { return new Date(d + "T12:00:00").toLocaleDateString(lang === "ar" ? "ar-u-nu-latn" : lang, { day: "numeric", month: "long" }); } catch(e){ return d; } }
-  function mathe(typ){ return /^math\./.test(typ); }   // Physik (Vorschau) hat später eine eigene Seite
-  function slug(typ){ var s = MS_TASK.seite(typ); return s ? s[0].replace(/\//g, "") : ""; }
+  function mathe(typ){ return typ.indexOf(FACH + ".") === 0; }   // nur Aufgaben des eigenen Fachs
+  function slug(typ){ var s = MS_TASK.seite(typ); return s ? s[0].split("/").filter(Boolean).pop() || "" : ""; }
   function kachel(typ){ var a = APPS[slug(typ)]; return a ? { n: a.n[lang] || a.n.de, c: a.c || "#1565c0", b: a.b || "" } : { n: slug(typ), c: "#1565c0", b: "" }; }
   function params(){ try { return new URLSearchParams(location.search); } catch(e){ return { get: function(){ return null; } }; } }
 
   function standBox(){
-    var S = window.MS_LERN ? MS_LERN.stand() : { xp: 0, level: 1, abLevel: 0, naechstes: 100, heuteXp: 0, serie: 0 };
+    var S = window.MS_LERN ? MS_LERN.stand(FACH) : { xp: 0, level: 1, abLevel: 0, naechstes: 100, heuteXp: 0, serie: 0 };
     var span = Math.max(S.naechstes - S.abLevel, 1), p = Math.max(0, Math.min(100, Math.round((S.xp - S.abLevel) / span * 100)));
     var h = '<div class="whLevel"><span class="whPill">' + esc(t("level", { l: zahl(S.level) })) + '</span><b class="whXp">' + zahl(S.xp) + ' XP</b></div>'
       + '<div class="whBalken" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '"><span style="width:' + p + '%"></span></div>'
       + '<p class="whKlein">' + esc(t("bis", { n: zahl(S.naechstes - S.xp), l: zahl(S.level + 1) })) + "</p>"
       + '<p class="whZeile">' + esc(t("heute", { x: zahl(S.heuteXp) })) + (S.serie ? " · " + esc(S.serie === 1 ? t("serie1") : t("serie", { n: zahl(S.serie) })) : "") + "</p>";
     if(S.verbunden && !S.sqlFehlt) h += '<p class="whKlein whOk">' + esc(t("verb")) + (S.offen ? " " + esc(t("offen", { n: zahl(S.offen) })) : "") + "</p>";
-    else h += '<p class="whKlein">' + esc(t("lokal")) + ' <a href="/fortschritt/">' + esc(t("zumFs")) + "</a></p>";
+    else h += '<p class="whKlein">' + esc(t("lokal")) + ' <a href="' + (PHYS ? "https://math.mistudia.com/fortschritt/" : "/fortschritt/") + '">' + esc(t("zumFs")) + "</a></p>";
     $("standBox").innerHTML = h;
   }
   function whBox(){
@@ -59,8 +60,9 @@
     MS_TASK.runde(L, "misch");
   }
   function erfBox(){
+    $("erfBox").parentNode.hidden = !ERF;
     if(!ERF){ $("erfBox").innerHTML = ""; return; }
-    var S = window.MS_LERN ? MS_LERN.stand() : { achievements: [] }, hat = {};
+    var S = window.MS_LERN ? MS_LERN.stand(FACH) : { achievements: [] }, hat = {};
     (S.achievements || []).forEach(function(a){ hat[String(a.id || a).replace(/^math\./, "")] = 1; });
     $("erfBox").innerHTML = '<ul class="whErf">' + ERF.erfolge.map(function(e){
       var an = !!hat[e.id];
@@ -81,7 +83,7 @@
   }
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = "miStudia – " + t("titel");
+    document.title = (PHYS ? "miStudia Physik – " : "miStudia – ") + t("titel");
     $("titel").textContent = t("titel"); $("intro").textContent = t("intro");
     $("standH").textContent = t("stand_h"); $("whH").textContent = t("wh_h"); $("mixH").textContent = t("mix_h"); $("mixT").textContent = t("mix_t");
     $("mixB").textContent = t("mix_b"); $("erfH").textContent = t("erf_h"); $("dsLink").textContent = t("datenschutz");
@@ -93,9 +95,9 @@
   lang = window.MS_MATH_LANG && T[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de";
   alles();
   Promise.all([
-    fetch("/learning/apps.json").then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
-    fetch("/curriculum/erfolge.json").then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    fetch(PHYS ? "../kacheln.json" : "/learning/apps.json").then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }),
+    PHYS ? Promise.resolve(null) : fetch("/curriculum/erfolge.json").then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
   ]).then(function(x){ APPS = x[0] || {}; ERF = x[1]; alles(); });
   // Stand frisch vom Server (wenn verbunden)
-  setTimeout(function(){ if(window.MS_LERN) MS_LERN.laden(); }, 1500);
+  setTimeout(function(){ if(window.MS_LERN) MS_LERN.laden(FACH); }, 1500);
 })();

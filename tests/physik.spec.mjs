@@ -214,6 +214,64 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Magnetismus: Auswahl-Aufgaben mit Thema je Stufe, Spule in mT/T, Transformator, Magnet ziehen und umdrehen, Elektromagnet, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3");
+    await ereignisse(page);
+    const ok1 = await page.evaluate(() => MS_TASK.erzeuge("physics.magnet", { seed: 3, level: 1, anzeige: false }).ok);
+    await expect(page.locator("#auswahl button")).not.toHaveCount(0);
+    await expect(page.locator("#eingabe")).toBeHidden();
+    await page.click(`#auswahl button[data-k="${ok1}"]`);
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    await expect(page.locator("#auswahl button.richtig")).toHaveCount(1);
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.magnet", level: 1, seed: 3, ok: true, topic: "magnetismus", subject: "physics" });
+    // Stufe 2: falsche Wahl → Thema Elektromagnetismus, Fehler wird gemerkt
+    await page.click('#stufen [data-s="2"]');
+    await page.locator("#auswahl button").first().click();
+    const e2 = (await page.evaluate(() => window.__ev))[1];
+    expect(e2).toMatchObject({ type: "physics.magnet", level: 2, topic: "elektromagnetismus" });
+    // Stufe 3: Spule
+    const S = await page.evaluate(() => { const A = MS_TASK.erzeuge("physics.magnet", { seed: 11, level: 3, anzeige: false }); return { si: A.si, e: A.ges[1], art: A.art }; });
+    const r3 = await page.evaluate((S) => { const A = MS_TASK.erzeuge("physics.magnet", { seed: 11, level: 3, anzeige: false });
+      return [MS_TASK.pruefe(A, S.e === "mT" ? (S.si * 1000).toFixed(3).replace(".", ",") + " mT" : S.si + " A").ok, MS_TASK.pruefe(A, S.e === "mT" ? S.si.toPrecision(4) + " T" : S.si * 1000 + " mA").ok, MS_TASK.pruefe(A, "5 V").ok]; }, S);
+    expect(r3).toEqual([true, true, false]);
+    // Stufe 4: Transformator rechnet U₂ : U₁ = N₂ : N₁ und I₂ : I₁ = N₁ : N₂
+    const t4 = await page.evaluate(() => { const o = []; for (let s = 1; s <= 40; s++){ const A = MS_TASK.erzeuge("physics.magnet", { seed: s, level: 4, anzeige: false }), w = A.w;
+      o.push(Math.abs(w.U2 / w.U1 - w.N2 / w.N1) < 1e-9 && Math.abs(w.I2 / w.I1 - w.N1 / w.N2) < 1e-9 && w.N2 >= 10 && isFinite(A.si) && A.si > 0); } return o.every(Boolean); });
+    expect(t4).toBe(true);
+    await page.click('#stufen [data-s="4"]');
+    await expect(page.locator("#eingabe")).toBeVisible(); await expect(page.locator("#ggBox")).toBeVisible();
+    // Erklärung: Magnet ziehen dreht die Nadeln, Umdrehen dreht sie um 180°
+    await page.click('[data-tab="erkl"]');
+    const nadel = () => page.locator("#svgM .nadel").first().getAttribute("transform");
+    const n0 = await nadel();
+    await page.locator("#mag").scrollIntoViewIfNeeded();
+    const mb = await page.locator("#mag").boundingBox();
+    await page.mouse.move(mb.x + mb.width / 2, mb.y + mb.height / 2); await page.mouse.down();
+    await page.mouse.move(mb.x + mb.width / 2 - 120, mb.y + mb.height / 2 + 60, { steps: 6 }); await page.mouse.up();
+    const n1 = await nadel(); expect(n1).not.toBe(n0);
+    const w = (s) => +/rotate\((-?[\d.]+)\)/.exec(s)[1];
+    await page.click("#kUm"); const n2 = await nadel();
+    expect(Math.abs(((w(n2) - w(n1)) % 360 + 360) % 360 - 180)).toBeLessThan(1);
+    await page.uncheck("#kFl"); await expect(page.locator("#svgM path[stroke-width='1.4']")).toHaveCount(0);
+    // Elektromagnet
+    await expect(page.locator("#eNaegel")).toContainText("Nägel");
+    await page.uncheck("#eK"); await expect(page.locator("#eNaegel")).toContainText("kein Nagel");
+    const k0 = await page.locator("#eKompass").getAttribute("data-winkel"); await page.click("#eUm");
+    expect(await page.locator("#eKompass").getAttribute("data-winkel")).not.toBe(k0);
+    await page.fill("#eI", "0"); await page.dispatchEvent("#eI", "input");
+    await expect(page.locator("#eKompass")).toHaveAttribute("data-winkel", "-90");
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      const txt = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 12; s++){ const A = MS_TASK.erzeuge("physics.magnet", { seed: s, level: lv, anzeige: false }); o.push(MS_TASK.typ("physics.magnet").answer(A)); } return o.join("|") + document.getElementById("e_intro").textContent + document.getElementById("eWerte").textContent; });
+      expect(txt, l).not.toMatch(/undefined|\{|NaN/);
+    }
+    await page.evaluate(() => window.MS_LANG.apply("de"));
+    await page.click('[data-tab="ueben"]'); await page.click('#stufen [data-s="1"]');
+    for (const l of SPRACHEN) { await page.evaluate((l) => window.MS_LANG.apply(l), l); expect(await page.locator("#ctx").textContent(), l).not.toMatch(/undefined|\{/); }
+    expect(f).toEqual([]);
+  });
+
   test("Wärme: °C und K für Temperaturunterschiede, Kurve ziehen zeigt Schmelzen/Sieden, Rechner, 10 Sprachen", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/waerme/?tab=ueben&aufgabe=physics.waerme:1:4");
@@ -274,7 +332,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/wiederholen/", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }
@@ -454,6 +512,72 @@ test.describe("Sterne je Thema (Klassen- und Themenseiten)", () => {
     const f = await vorbereiten(page);
     await page.addInitScript(() => { localStorage.setItem("msNacht", "1"); localStorage.setItem("msLernStand", JSON.stringify({ topics: { pythagoras: { c: 14, m: 3 } }, zeit: Date.now() })); });
     await page.goto("/thema/pythagoras/"); await page.waitForTimeout(300);
+    expect(await kontrastFehler(page, 50)).toEqual([]);
+    expect(f).toEqual([]);
+  });
+});
+
+test.describe("Physik: Wiederholen und Sterne (15.12.2026)", () => {
+  test.beforeEach(({}, info) => { test.skip(info.project.name !== "desktop", "einmal genügt"); });
+  const FEHLER = [
+    { k: "physics.waerme|2|77", type: "physics.waerme", level: 2, seed: 77, topic: "waerme-klima", day: "2026-01-01", due: "2026-01-02", step: 0, fixed: false },
+    { k: "math.prozent|1|5", type: "math.prozent", level: 1, seed: 5, topic: "prozent", day: "2026-01-01", due: "2026-01-02", step: 0, fixed: false }];
+
+  test("Wiederholen trennt die Fächer: Physik-Seite nur physics.*, Mathe-Seite nur math.*; Runde springt zur Physik-Kachel", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.addInitScript((F) => localStorage.setItem("msTaskFehler", JSON.stringify(F)), FEHLER);
+    await page.goto("/physik/wiederholen/");
+    await expect(page.locator("#whBox .whName")).toHaveCount(1);
+    await expect(page.locator("#whBox .whName")).toContainText("Wärme");
+    await expect(page.locator("#erfBox")).toBeHidden();
+    expect(await page.title()).toContain("Physik");
+    await page.goto("/wiederholen/");
+    await expect(page.locator("#whBox .whName")).toHaveCount(1);
+    await expect(page.locator("#whBox .whName")).not.toContainText("Wärme");
+    await page.goto("/physik/wiederholen/");
+    await page.click("#whStart");
+    await page.waitForURL(/\/physik\/waerme\/\?tab=ueben&aufgabe=physics\.waerme%3A2%3A77/);
+    expect(f).toEqual([]);
+  });
+
+  test("Auf physics.* zeigen Runden-Adressen auf den Hauptordner (/waerme/ statt /physik/waerme/)", async ({ page, baseURL }) => {
+    const u = new URL(baseURL); u.hostname = "physics.localhost";
+    await page.goto(u.origin + "/physik/wiederholen/");
+    const r = await page.evaluate(() => [MS_TASK.adresse("physics.waerme", 1, 5), MS_TASK.adresse("math.prozent", 1, 5), MS_TASK.pfad("/physik/wiederholen/?fertig=1")]);
+    expect(r[0]).toMatch(/^\/waerme\/\?tab=ueben/);
+    expect(r[1]).toMatch(/^\/prozent\//);
+    expect(r[2]).toBe("/wiederholen/?fertig=1");
+  });
+
+  test("Physik-Startseite: Sterne hinter Lehrplan-Themen und auf Kacheln, Wiederholen-Knopf mit fälligen Aufgaben, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.addInitScript((F) => {
+      localStorage.setItem("msTaskFehler", JSON.stringify(F));
+      localStorage.setItem("msLernStand.physics", JSON.stringify({ topics: { "waerme-klima": { c: 14, m: 3 } }, zeit: Date.now() }));
+      localStorage.setItem("msLernStand", JSON.stringify({ topics: { "optik": { c: 14, m: 4 } }, zeit: Date.now() }));   // Mathe-Stand zählt hier nicht
+    }, FEHLER);
+    await page.goto("/physik/");
+    await expect(page.locator('.kachel[data-slug="waerme"] .msMeister .msM.an')).toHaveCount(3);
+    await expect(page.locator('.kachel[data-slug="optik"] .msMeister')).toHaveCount(0);
+    await page.locator("details.jg").evaluateAll((d) => d.forEach((x) => x.open = true));
+    expect(await page.locator('#lehrplan [data-th="waerme-klima"] .msMeister').count()).toBeGreaterThan(0);
+    await expect(page.locator("#whAnz")).toContainText("1");
+    await expect(page.locator("#whLink")).toHaveAttribute("href", "wiederholen/");
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => MS_LANG.apply(l), l);
+      const t = await page.locator("#whLink").textContent();
+      expect(t.length, l).toBeGreaterThan(3);
+      if (l !== "de") expect(t).not.toContain("Wiederholen");
+    }
+    expect(f).toEqual([]);
+  });
+
+  test("Physik-Startseite mit Sternen und Wiederholen-Knopf im Nachtmodus lesbar", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.addInitScript((F) => { localStorage.setItem("msNacht", "1"); localStorage.setItem("msTaskFehler", JSON.stringify(F)); localStorage.setItem("msLernStand.physics", JSON.stringify({ topics: { "waerme-klima": { m: 2 } }, zeit: Date.now() })); }, FEHLER);
+    await page.goto("/physik/"); await page.waitForTimeout(300);
+    expect(await kontrastFehler(page, 50)).toEqual([]);
+    await page.goto("/physik/wiederholen/"); await page.waitForTimeout(300);
     expect(await kontrastFehler(page, 50)).toEqual([]);
     expect(f).toEqual([]);
   });

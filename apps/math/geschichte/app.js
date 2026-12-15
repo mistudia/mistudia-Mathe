@@ -507,6 +507,8 @@
     tab = k;
     document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
     TABS.forEach(function(x){ $("s_" + x).hidden = x !== k; });
+    var T = { begriffe: qz, zahlen: za, zahnrad: zg }[k];   // Hinweis-Knopf zur sichtbaren Aufgabe (15.12.2026)
+    if(T && window.MS_TASK && MS_TASK.hinweisAn) MS_TASK.hinweisAn(T);
   }
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); window.scrollTo(0, 0); }); });
   function route(){

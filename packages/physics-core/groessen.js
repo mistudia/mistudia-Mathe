@@ -39,6 +39,8 @@
   def("kg/m³ kg/m^3 kg/m3", 1, RHO); def("g/cm³ g/cm^3 g/cm3", 1000, RHO);  def("g/ml g/mL", 1000, RHO); def("kg/l kg/L kg/dm³ kg/dm3", 1000, RHO);
   def("N/kg", 1, A_); def("N/m", 1, mal(N_, hoch(L, -1))); def("N/cm", 100, mal(N_, hoch(L, -1))); def("N/mm", 1000, mal(N_, hoch(L, -1)));
   def("Hz 1/s", 1, hoch(T, -1)); def("K", 1, K); def("C As", 1, mal(I, T));
+  // Magnetische Flussdichte (15.12.2026, Kachel Magnetismus): 1 T = 1 kg/(A·s²); „t“ klein bleibt die Tonne
+  var TESLA = mal(M, mal(hoch(T, -2), hoch(I, -1))); def("T Tesla", 1, TESLA); def("mT", 1e-3, TESLA); def("µT μT uT", 1e-6, TESLA);
   // Winkel (ohne Dimension; eine Zahl ohne Einheit gilt trotzdem als „Einheit fehlt“) und Brechkraft
   def("° grad Grad deg", Math.PI / 180, [0, 0, 0, 0, 0]); def("rad", 1, [0, 0, 0, 0, 0]); def("dpt 1/m", 1, hoch(L, -1)); def("% Prozent", 0.01, [0, 0, 0, 0, 0]);
   // Wärme: °C nur für Temperaturen und Temperaturunterschiede in °C (Faktor 1 wie K, ohne Nullpunkt-Verschiebung), spezifische Wärmekapazität, spezifische Schmelz-/Verdampfungswärme

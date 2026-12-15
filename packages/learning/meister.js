@@ -27,10 +27,10 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   // Schätzung aus dem Protokoll (gleiche Regeln wie der Server, ohne Abwertung bei falscher Wiederholung)
-  function lokal(){
+  function lokal(f){
     var T = {};
     lies("msTaskLog", []).forEach(function(e){
-      if(!e.topic) return;
+      if(!e.topic || (f && (e.subject || "math") !== f)) return;
       var t = T[e.topic] || (T[e.topic] = { c: 0, w: 0, lv: {}, nlv: e.nlv || 1, m: 0, sicher: null });
       t.nlv = Math.max(t.nlv, e.nlv || 1);
       if(e.ok && !e.shown){
@@ -44,8 +44,9 @@
     return T;
   }
   function plus(d, n){ var x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); }
-  function stand(){
-    var S = (lies("msLernStand", null) || {}).topics || {}, L = lokal(), o = {};
+  // f = "math" oder "physics" (15.12.2026: Physik-Stand liegt in „msLernStand.physics“); ohne Angabe wie bisher (Mathe-Seiten)
+  function stand(f){
+    var S = (lies(f === "physics" ? "msLernStand.physics" : "msLernStand", null) || {}).topics || {}, L = lokal(f), o = {};
     Object.keys(L).forEach(function(id){ o[id] = { m: L[id].m, c: L[id].c }; });
     Object.keys(S).forEach(function(id){ var s = S[id], a = o[id]; if(!a || (s.m || 0) >= a.m) o[id] = { m: s.m || 0, c: Math.max(s.c || 0, a ? a.c : 0) }; });
     return o;
@@ -81,7 +82,7 @@
       box.innerHTML = "<b>" + esc(T[5]) + ":</b> " + sterne(st.m) + " <span>" + esc(T[st.m]) + (st.c ? " · " + esc(T[6].replace("{c}", st.c)) : "") + "</span>" + (st.m < 3 ? "<small>" + esc(T[7]) + "</small>" : "");
     }
   }
-  window.MS_MEISTER = { stand: stand, zeichnen: zeichnen };
+  window.MS_MEISTER = { stand: stand, zeichnen: zeichnen, sterne: function(m){ css(); return sterne(m); }, text: function(m){ return TX[lang()][m]; } };
   document.addEventListener("ms-lernstand", zeichnen);
   window.addEventListener("storage", function(e){ if(e.key === "msLernStand" || e.key === "msTaskLog") zeichnen(); });
   // Sprache wechselt (klasse-sprache.js setzt html lang) → neu zeichnen

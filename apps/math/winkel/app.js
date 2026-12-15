@@ -313,7 +313,7 @@
       return { ok: N4.every(function(n, i){ var v = lies(w[i]); return isFinite(v) && Math.abs(v - A.w4[n]) < 0.5; }) }; }
     var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.ans) < 0.5 };
   }
-  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.winkel", topics: ["winkel"], levels: [1, 2, 3, 4], hinweisAnker: "#pqWegBox",
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.winkel", topics: ["winkel"], levels: [1, 2, 3, 4], hinweisAnker: "#pqNeu",
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugePQ(level); }); },
     check: checkPQ, answer: function(A){ return A.lv === 4 ? N4.map(function(n){ return A.w4[n]; }).join(";") : String(A.ans); },
     hints: function(A){ return A.lv === 3 || A.lv === 4 ? [t("p_wechsel") + " · " + t("p_stufen"), t("parMerk3")] : [t("p_scheitel") + " · " + t("p_neben") + " · " + t("p_stufen")]; }

@@ -15,6 +15,7 @@
 //   MS_TASK.erzeuge(id, { seed?, level? })   → Aufgabe mit Meta-Feld __t { id, seed, level, t0, hints }
 //        – Adresse ?aufgabe=<typ>:<stufe>:<startwert> (Runde/Wiederholen) gibt Startwert und Stufe vor
 //   MS_TASK.pruefe(task, answer), MS_TASK.hinweis(task)
+//   (eine Aufgabe kann mit task.thema eines der topics des Typs wählen, sonst zählt das erste – 15.12.2026)
 //   MS_TASK.melde(task, ok, { shown, tries }) → Ereignis „task:result“ { id, subject, topic, type, level, seed, ok,
 //        hintsUsed, shown, tries, ms, day, nlv, review, xp } – zählt in /fortschritt.js, führt die Wiederholungsliste
 //        (falsch → nach 1 Tag, richtig wiederholt → nach 3, dann 7 Tagen, danach erledigt) und die laufende Runde weiter.
@@ -51,7 +52,7 @@
     "physics.bewegung": ["/physik/bewegung/", [1, 2]], "physics.beschleunigung": ["/physik/bewegung/", [3]],
     "physics.strom": ["/physik/strom/", [1, 2, 3]], "physics.leistung": ["/physik/strom/", [4]],
     "physics.dichte": ["/physik/dichte/", [1, 2]], "physics.kraft": ["/physik/dichte/", [3, 4]],
-    "physics.druck": ["/physik/druck/", [1, 2, 3, 4]], "physics.optik": ["/physik/optik/", [1, 2, 3, 4]], "physics.energie": ["/physik/energie/", [1, 2, 3, 4]], "physics.waerme": ["/physik/waerme/", [1, 2, 3, 4]]
+    "physics.druck": ["/physik/druck/", [1, 2, 3, 4]], "physics.optik": ["/physik/optik/", [1, 2, 3, 4]], "physics.energie": ["/physik/energie/", [1, 2, 3, 4]], "physics.waerme": ["/physik/waerme/", [1, 2, 3, 4]], "physics.magnet": ["/physik/magnet/", [1, 2, 3, 4]]
   };
   var TX = {
     de: { hinweis: "Hinweis", hinweisN: "Hinweis {i} von {n}", runde: "Aufgabe {i} von {n}", weiter: "Nächste Aufgabe der Runde", fertig: "Runde fertig – Ergebnis ansehen" },
@@ -114,8 +115,10 @@
   function hinweisUI(){
     var alt = document.getElementById("msHinweis"); if(alt) alt.remove();
     if(!AKT) return;
-    var d = TYPEN[AKT.__t.id], H = hinweise(AKT); if(!H.length) return;
-    var anker = document.querySelector(d.hinweisAnker || "#loesBtn"); if(!anker || !anker.parentNode) return;
+    var d = TYPEN[AKT.__t.id], H = hinweise(AKT); if(!H.length || d.hinweisKnopf === false) return;   // hinweisKnopf:false → Seite hat eigene Tipps je Schritt
+    // hinweisAnker: Knopf kommt vor dieses Element; mit „+“ davor dahinter (15.12.2026, Handy-Rundgang)
+    var sel = d.hinweisAnker || "#loesBtn", nach = sel.charAt(0) === "+"; if(nach) sel = sel.slice(1);
+    var anker = document.querySelector(sel); if(!anker || !anker.parentNode) return;
     var w = document.createElement("div"); w.id = "msHinweis"; w.className = "ms-hinweis";
     var b = document.createElement("button"); b.type = "button"; b.className = "knopf hell ms-hinweis-knopf";
     b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zm-2 18h4a2 2 0 0 1-4 0z"/></svg><span></span>';
@@ -129,7 +132,8 @@
       box.hidden = !task.__t.gezeigt.length;
     }
     b.addEventListener("click", function(){ var h = hinweis(task); if(h != null){ task.__t.gezeigt.push(h); } stand(); });
-    w.appendChild(b); w.appendChild(box); anker.parentNode.insertBefore(w, anker);
+    w.appendChild(b); w.appendChild(box); anker.parentNode.insertBefore(w, nach ? anker.nextSibling : anker);
+    beobachten();
     task.__t.ui = stand; stand();
     if(!document.getElementById("msHinweisCss")){
       var st = document.createElement("style"); st.id = "msHinweisCss";
@@ -140,6 +144,19 @@
       document.head.appendChild(st);
     }
   }
+
+  // Zeichnet eine Seite ihren Aufgabenbereich neu (innerHTML), geht der Knopf mit verloren: dann für die aktive Aufgabe wieder einsetzen.
+  var BEOB = null, BEOB_WARTET = false;
+  function beobachten(){
+    if(BEOB || typeof MutationObserver === "undefined") return;
+    BEOB = new MutationObserver(function(){
+      if(BEOB_WARTET) return; BEOB_WARTET = true;
+      setTimeout(function(){ BEOB_WARTET = false; var w = document.getElementById("msHinweis"); if(AKT && !(w && w.isConnected)) hinweisUI(); }, 0);
+    });
+    BEOB.observe(document.body, { childList: true, subtree: true });
+  }
+  // Seiten mit mehreren Aufgaben-Arten (z. B. Reiter) sagen, welche gerade sichtbar ist: der Hinweis-Knopf wandert mit.
+  function hinweisAn(task){ if(task && task.__t){ AKT = task; hinweisUI(); } }
 
   // ---------- Wiederholungsliste (gleiche Regeln wie learning_record auf dem Server) ----------
   function fehler(){ return lies(FEHLER_KEY, []); }
@@ -171,7 +188,7 @@
     if(!task || !task.__t || task.__t.gemeldet) return null;
     task.__t.gemeldet = true; extra = extra || {};
     var d = TYPEN[task.__t.id] || {};
-    var e = { id: geraet() + "-" + task.__t.t0.toString(36) + "-" + task.__t.seed.toString(36), subject: d.subject, topic: (d.topics || [])[0] || null,
+    var e = { id: geraet() + "-" + task.__t.t0.toString(36) + "-" + task.__t.seed.toString(36), subject: d.subject, topic: (task.thema && (d.topics || []).indexOf(task.thema) >= 0 ? task.thema : (d.topics || [])[0]) || null,
       type: task.__t.id, level: task.__t.level, seed: task.__t.seed, ok: !!ok, hintsUsed: task.__t.hints, shown: !!extra.shown, tries: extra.tries || 1,
       ms: Date.now() - task.__t.t0, day: tag(), nlv: (d.levels || [1]).length };
     e.review = fehlerMerken(e);
@@ -186,7 +203,10 @@
 
   // ---------- Runden (Wiederholen, Mischrunde): Aufgaben über mehrere Seiten ----------
   // Seite eines Typs: feste Liste oder Muster (berühmte Aufgaben: eine Seite, Abschnitt per #schlüssel)
-  function seite(typ){ if(SEITEN[typ]) return SEITEN[typ]; var m = /^math\.beruehmt\.([a-z0-9-]+)$/.exec(typ || ""); return m ? ["/beruehmt/", [1], "#" + m[1]] : null; }
+  // Auf physics.mistudia.com liegen die Physik-Kacheln im Hauptordner (/strom/ statt /physik/strom/), 15.12.2026
+  var PHYSIK_DOMAIN = /^physics\./.test(location.hostname || "");
+  function pfad(p){ return PHYSIK_DOMAIN && /^\/physik\//.test(p) ? p.slice(7) : p; }
+  function seite(typ){ var s = SEITEN[typ]; if(s) return /^\/physik\//.test(s[0]) && PHYSIK_DOMAIN ? [pfad(s[0]), s[1], s[2]] : s; var m = /^math\.beruehmt\.([a-z0-9-]+)$/.exec(typ || ""); return m ? ["/beruehmt/", [1], "#" + m[1]] : null; }
   function adresse(typ, level, seed){ var s = seite(typ); return s ? s[0] + "?tab=ueben&aufgabe=" + encodeURIComponent(typ + ":" + level + ":" + seed) + (s[2] || "") : null; }
   function runde(items, name){
     items = (items || []).filter(function(x){ return seite(x.type); }).map(function(x){ return { type: x.type, level: x.level, seed: x.seed, url: adresse(x.type, x.level, x.seed) }; });
@@ -201,7 +221,7 @@
     R.res.push({ ok: e.ok, xp: e.xp }); schreib(RUNDE_KEY, R, true);
     var nxt = R.items[i + 1], bar = document.createElement("div"); bar.className = "ms-runde"; bar.setAttribute("role", "status");
     bar.innerHTML = '<span class="' + (e.ok ? "ok" : "nein") + '">' + (e.ok ? "✓" : "✗") + "</span><span>" + tx("runde", { i: i + 1, n: R.items.length }) + "</span>";
-    var a = document.createElement("a"); a.href = nxt ? nxt.url : "/wiederholen/?fertig=1"; a.textContent = nxt ? tx("weiter") + " ›" : tx("fertig");
+    var a = document.createElement("a"); a.href = nxt ? nxt.url : pfad((/^physics\./.test(e.type) ? "/physik" : "") + "/wiederholen/?fertig=1"); a.textContent = nxt ? tx("weiter") + " ›" : tx("fertig");
     bar.appendChild(a);
     var alt = document.querySelector(".ms-runde"); if(alt) alt.remove();
     document.body.appendChild(bar);
@@ -209,9 +229,9 @@
   function rundeStand(){ return lies(RUNDE_KEY, null, true); }
 
   window.MS_TASK = { register: register, registerTaskType: register, typ: function(id){ return TYPEN[id] || null; }, typen: function(){ return Object.keys(TYPEN); },
-    erzeuge: erzeuge, pruefe: pruefe, hinweis: hinweis, hinweise: hinweise, melde: melde, mitSeed: mitSeed, rng: rng, neuerSeed: neuerSeed,
+    erzeuge: erzeuge, pruefe: pruefe, hinweis: hinweis, hinweise: hinweise, hinweisAn: hinweisAn, melde: melde, mitSeed: mitSeed, rng: rng, neuerSeed: neuerSeed,
     protokoll: function(){ return lies(LOG_KEY, []); }, fehler: fehler, faellig: faellig, fehlerVomServer: fehlerVomServer, xpVon: xpVon,
-    vorgabe: function(){ return VORGABE; }, adresse: adresse, seite: seite, runde: runde, rundeStand: rundeStand, SEITEN: SEITEN, tag: tag,
+    vorgabe: function(){ return VORGABE; }, adresse: adresse, pfad: pfad, seite: seite, runde: runde, rundeStand: rundeStand, SEITEN: SEITEN, tag: tag,
     ohneErgebnis: function(s){ return String(s).replace(/(=|≈)\s*[^=≈]*$/, "$1 ?"); }, version: "20261215b" };
 
   // Punkte, Level, Abgleich mit dem Konto

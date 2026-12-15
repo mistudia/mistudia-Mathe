@@ -15,7 +15,7 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
 
   test("Hinweise: alle Typen liefern Texte ohne Fehler, Knopf zeigt sie in Stufen und zählt sie", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const k of ["gleichungen", "stellenwert", "bruchterme", "wurzelfunktion", "signifikanz", "raum", "sachaufgaben", "abbildungen", "strahlensatz", "daten", "terme", "prozent", "brueche", "dreisatz", "integral", "pythagoras", "vektoren", "physik/bewegung", "physik/strom", "physik/dichte", "physik/druck", "physik/optik", "physik/energie", "physik/waerme", "wahrscheinlichkeit", "trigonometrie", "kombinatorik", "grosses-einmaleins", "teilbarkeit", "negativ", "flaechen", "koerper", "symmetrie", "winkel", "gleichungssysteme", "schnittpunkte", "dreieck", "binome", "differential", "sinus", "groessen", "einmaleins", "schriftlich", "rechengesetze", "waage", "geschichte", "berufe", "griechisch", "zinsen", "exponential", "logarithmus", "binomial", "normalverteilung"]) {
+    for (const k of ["gleichungen", "stellenwert", "bruchterme", "wurzelfunktion", "signifikanz", "raum", "sachaufgaben", "abbildungen", "strahlensatz", "daten", "terme", "prozent", "brueche", "dreisatz", "integral", "pythagoras", "vektoren", "physik/bewegung", "physik/strom", "physik/dichte", "physik/druck", "physik/optik", "physik/energie", "physik/waerme", "physik/magnet", "wahrscheinlichkeit", "trigonometrie", "kombinatorik", "grosses-einmaleins", "teilbarkeit", "negativ", "flaechen", "koerper", "symmetrie", "winkel", "gleichungssysteme", "schnittpunkte", "dreieck", "binome", "differential", "sinus", "groessen", "einmaleins", "schriftlich", "rechengesetze", "waage", "geschichte", "berufe", "griechisch", "zinsen", "exponential", "logarithmus", "binomial", "normalverteilung"]) {
       await page.goto(`/${k}/`);
       await page.waitForFunction(() => window.MS_TASK && MS_TASK.typen().length > 0);
       const r = await page.evaluate(() => {
@@ -229,5 +229,39 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
     expect(tag.k).toEqual([]);
     expect(nacht.k).toEqual([]);
     expect(nacht.fe).toEqual([]);
+  });
+});
+
+// Handy-Rundgang (15.12.2026): auf jeder Mathe-Übungsseite sitzt der Hinweis-Knopf (oder der eigene Tipp-Knopf der Seite)
+// sichtbar im Bild, wird von nichts verdeckt, überlappt keinen anderen Knopf und schiebt die Seite nicht in die Breite.
+test.describe("Hinweis-Knopf auf dem Handy", () => {
+  test.beforeEach(({}, info) => { test.skip(info.project.name !== "handy", "nur Handy"); });
+  test("alle Mathe-Seiten: Hinweis-Knopf sichtbar, frei und in der Breite", async ({ page }) => {
+    test.setTimeout(240000);
+    const f = await vorbereiten(page);
+    await page.goto("/prozent/"); await page.waitForFunction(() => window.MS_TASK && MS_TASK.SEITEN);
+    const L = await page.evaluate(() => Object.keys(MS_TASK.SEITEN).filter((t) => /^math\./.test(t)).map((t) => ({ t, url: MS_TASK.adresse(t, MS_TASK.SEITEN[t][1][0], 4242) })));
+    expect(L.length).toBeGreaterThan(50);
+    const fehler = [];
+    for (const x of L) {
+      await page.goto(x.url); await page.waitForTimeout(500);
+      const r = await page.evaluate(() => {
+        const w = document.querySelector("#msHinweis button") || document.querySelector('[data-u="tipp"], .gknoepfe [id^="tp"]') || (document.querySelector(".u-knoepfe") && [...document.querySelectorAll(".u-knoepfe button")].find((b) => b.offsetParent));
+        if (!w) return "kein Hinweis-Knopf";
+        w.scrollIntoView({ block: "center" });
+        const b = w.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+        if (!b.width || !b.height) return "unsichtbar";
+        if (b.left < 0 || b.right > vw + 1) return "ragt aus dem Bild " + Math.round(b.left) + "–" + Math.round(b.right);
+        const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        if (!(top === w || w.contains(top))) return "verdeckt von " + (top && (top.id || top.className || top.tagName));
+        const ueber = [...document.querySelectorAll("button,input,select,a")].filter((e) => e !== w && !w.contains(e) && !e.contains(w) && e.offsetParent).filter((e) => { const q = e.getBoundingClientRect(); return q.width && q.left < b.right - 2 && q.right > b.left + 2 && q.top < b.bottom - 2 && q.bottom > b.top + 2; });
+        if (ueber.length) return "überlappt " + (ueber[0].id || ueber[0].className);
+        if (document.scrollingElement.scrollWidth > vw + 1) return "Seite breiter als der Bildschirm";
+        return "";
+      });
+      if (r) fehler.push(x.t + ": " + r);
+    }
+    expect(fehler).toEqual([]);
+    expect(f).toEqual([]);
   });
 });
