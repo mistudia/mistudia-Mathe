@@ -272,6 +272,31 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Physik-Startseite: Sprache per Flagge wählen (gilt für alle Physik-Seiten), Name übersetzt, Sterne in eigener Zeile", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.addInitScript(() => { localStorage.setItem("msLernStand.physics", JSON.stringify({ topics: { "elektrischer-strom": { m: 1 } }, zeit: Date.now() })); });
+    await page.goto("/physik/");
+    await expect(page.locator(".langs button")).toHaveCount(10);
+    await page.click('.langs [data-l="es"]');
+    await expect(page.locator("#titel")).toHaveText("miStudia Física");
+    await expect(page.locator('.langs [data-l="es"]')).toHaveAttribute("aria-pressed", "true");
+    expect(await page.title()).toBe("miStudia Física");
+    expect(await page.evaluate(() => localStorage.getItem("msMathLang"))).toBe("es");
+    await page.click('.langs [data-l="de"]');
+    await expect(page.locator("#titel")).toHaveText("miStudia Physik");
+    await page.click('.langs [data-l="es"]');
+    // Sterne der Strom-Kachel stehen unter dem Titel, nicht in der Zeile des Untertitels
+    const z = await page.evaluate(() => { const a = document.querySelector('.kachel[data-slug="strom"]'), m = a.querySelector(".msMeister"), b = a.querySelector("b"), sm = a.querySelector("small"); if (!m) return null; const rm = m.getBoundingClientRect(), rb = b.getBoundingClientRect(), rs = sm.getBoundingClientRect(); return rm.top >= rb.bottom - 1 && rs.top >= rm.bottom - 1; });
+    expect(z).toBe(true);
+    // Unterseite übernimmt die gewählte Sprache (Adresse ohne ?lang) – neue Seite ohne die Deutsch-Vorgabe der Test-Hilfe
+    const p2 = await page.context().newPage();
+    await p2.route((url) => url.hostname !== "localhost", (r) => r.abort());
+    await p2.goto("/physik/schall/");
+    await expect(p2.locator("#titel")).toHaveText("Sonido");
+    await p2.close();
+    expect(f).toEqual([]);
+  });
+
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
     for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
