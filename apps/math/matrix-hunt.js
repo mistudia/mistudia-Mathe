@@ -33,7 +33,7 @@
 // ============================================================
 (function(){
   var TX = {
-    de: { name: "Matrix-Jagd", go: "Los geht's", choice: "4 Vorschläge", type: "Selbst tippen", pts: "Punkte", streak: "Serie", rec: "Rekord",
+    de: { frage: "Frage {a} von {b}", name: "Matrix-Jagd", go: "Los geht's", choice: "4 Vorschläge", type: "Selbst tippen", pts: "Punkte", streak: "Serie", rec: "Rekord",
       fields: "{a} von {b} Feldern", left: "noch {n} s", fast: "schnell = mehr Punkte", ok: "Prüfen", ph: "Antwort eintippen",
       wrong: "Leider falsch – richtig ist: {a}", timeUp: "Zeit um – richtig ist: {a}", gain: "+{p} · Zeit +{z} · Serie +{s}", mega: " · Mega +5",
       over: "Runde vorbei", newRec: "Neuer Rekord!", sum: "{c} richtig · längste Serie {s}", tabGrp: "Gruppe", tabGlobal: "Global", tabMe: "Ich",
@@ -41,7 +41,7 @@
       weak: "Schwache Felder üben ({n})", again: "Nochmal", other: "Andere Auswahl", close: "Schließen",
       rules: "3 Herzen · {s} s pro Frage · schnell antworten bringt Extrapunkte, lange Serien noch mehr.", legend: "Grün = richtig · Gold = jetzt gefragt · Rot = daneben",
       hearts: "{n} von 3 Herzen", recIs: "Dein Rekord: {n}", weakTitle: "Schwache Felder", none: "Keine Felder ausgewählt." },
-    en: { name: "Matrix Hunt", go: "Let's go", choice: "4 choices", type: "Type it", pts: "Points", streak: "Streak", rec: "Record",
+    en: { frage: "Question {a} of {b}", name: "Matrix Hunt", go: "Let's go", choice: "4 choices", type: "Type it", pts: "Points", streak: "Streak", rec: "Record",
       fields: "{a} of {b} cells", left: "{n} s left", fast: "faster = more points", ok: "Check", ph: "Type your answer",
       wrong: "Not quite – the answer is: {a}", timeUp: "Time’s up – the answer is: {a}", gain: "+{p} · time +{z} · streak +{s}", mega: " · mega +5",
       over: "Round over", newRec: "New record!", sum: "{c} correct · longest streak {s}", tabGrp: "Group", tabGlobal: "Global", tabMe: "Me",
@@ -49,7 +49,7 @@
       weak: "Practise weak cells ({n})", again: "Play again", other: "Change selection", close: "Close",
       rules: "3 hearts · {s} s per question · fast answers earn bonus points, long streaks even more.", legend: "Green = correct · gold = asked now · red = missed",
       hearts: "{n} of 3 hearts", recIs: "Your record: {n}", weakTitle: "Weak cells", none: "Nothing selected." },
-    es: { name: "Caza de la matriz", go: "¡Vamos!", choice: "4 opciones", type: "Escribir", pts: "Puntos", streak: "Racha", rec: "Récord",
+    es: { frage: "Pregunta {a} de {b}", name: "Caza de la matriz", go: "¡Vamos!", choice: "4 opciones", type: "Escribir", pts: "Puntos", streak: "Racha", rec: "Récord",
       fields: "{a} de {b} casillas", left: "quedan {n} s", fast: "más rápido = más puntos", ok: "Comprobar", ph: "Escribe la respuesta",
       wrong: "Casi – la respuesta es: {a}", timeUp: "Se acabó el tiempo – la respuesta es: {a}", gain: "+{p} · tiempo +{z} · racha +{s}", mega: " · mega +5",
       over: "Ronda terminada", newRec: "¡Nuevo récord!", sum: "{c} correctas · racha más larga {s}", tabGrp: "Grupo", tabGlobal: "Global", tabMe: "Yo",
@@ -57,7 +57,7 @@
       weak: "Practicar casillas débiles ({n})", again: "Otra vez", other: "Cambiar selección", close: "Cerrar",
       rules: "3 corazones · {s} s por pregunta · responder rápido da puntos extra, las rachas largas aún más.", legend: "Verde = correcto · dorado = pregunta actual · rojo = fallo",
       hearts: "{n} de 3 corazones", recIs: "Tu récord: {n}", weakTitle: "Casillas débiles", none: "No hay nada seleccionado." },
-    zh: { name: "矩阵追击", go: "开始！", choice: "四选一", type: "自己输入", pts: "分数", streak: "连对", rec: "纪录",
+    zh: { frage: "第 {a} 题，共 {b} 题", name: "矩阵追击", go: "开始！", choice: "四选一", type: "自己输入", pts: "分数", streak: "连对", rec: "纪录",
       fields: "{b} 格中已完成 {a} 格", left: "还剩 {n} 秒", fast: "越快分越多", ok: "检查", ph: "输入答案",
       wrong: "不对——正确答案：{a}", timeUp: "时间到——正确答案：{a}", gain: "+{p} · 时间 +{z} · 连对 +{s}", mega: " · 超级 +5",
       over: "本轮结束", newRec: "新纪录！", sum: "答对 {c} 题 · 最长连对 {s}", tabGrp: "小组", tabGlobal: "全球", tabMe: "我",
@@ -65,7 +65,7 @@
       weak: "练习薄弱格（{n}）", again: "再来一次", other: "更改选择", close: "关闭",
       rules: "3 颗心 · 每题 {s} 秒 · 答得快有额外分，连对越长分越多。", legend: "绿色 = 正确 · 金色 = 当前题 · 红色 = 答错",
       hearts: "{n}/3 颗心", recIs: "你的纪录：{n}", weakTitle: "薄弱格", none: "没有选择任何内容。" },
-    fr: { name: "Chasse à la matrice", go: "C’est parti !", choice: "4 propositions", type: "Écrire soi-même", pts: "Points", streak: "Série", rec: "Record",
+    fr: { frage: "Question {a} sur {b}", name: "Chasse à la matrice", go: "C’est parti !", choice: "4 propositions", type: "Écrire soi-même", pts: "Points", streak: "Série", rec: "Record",
       fields: "{a} cases sur {b}", left: "encore {n} s", fast: "plus vite = plus de points", ok: "Vérifier", ph: "Écris la réponse",
       wrong: "Raté – la bonne réponse : {a}", timeUp: "Temps écoulé – la bonne réponse : {a}", gain: "+{p} · temps +{z} · série +{s}", mega: " · méga +5",
       over: "Manche terminée", newRec: "Nouveau record !", sum: "{c} justes · plus longue série {s}", tabGrp: "Groupe", tabGlobal: "Mondial", tabMe: "Moi",
@@ -73,7 +73,7 @@
       weak: "Revoir les cases faibles ({n})", again: "Rejouer", other: "Changer la sélection", close: "Fermer",
       rules: "3 cœurs · {s} s par question · répondre vite rapporte des points bonus, les longues séries encore plus.", legend: "Vert = juste · doré = question actuelle · rouge = raté",
       hearts: "{n} cœurs sur 3", recIs: "Ton record : {n}", weakTitle: "Cases faibles", none: "Rien n’est sélectionné." },
-    ru: { name: "Охота по матрице", go: "Поехали!", choice: "4 варианта", type: "Ввести самому", pts: "Очки", streak: "Серия", rec: "Рекорд",
+    ru: { frage: "Вопрос {a} из {b}", name: "Охота по матрице", go: "Поехали!", choice: "4 варианта", type: "Ввести самому", pts: "Очки", streak: "Серия", rec: "Рекорд",
       fields: "{a} из {b} клеток", left: "осталось {n} с", fast: "быстрее = больше очков", ok: "Проверить", ph: "Введи ответ",
       wrong: "Неверно – правильно: {a}", timeUp: "Время вышло – правильно: {a}", gain: "+{p} · время +{z} · серия +{s}", mega: " · мега +5",
       over: "Раунд окончен", newRec: "Новый рекорд!", sum: "Верно: {c} · самая длинная серия {s}", tabGrp: "Группа", tabGlobal: "Все", tabMe: "Я",
@@ -81,7 +81,7 @@
       weak: "Повторить слабые клетки ({n})", again: "Ещё раз", other: "Изменить выбор", close: "Закрыть",
       rules: "3 сердца · {s} с на вопрос · быстрые ответы дают бонус, длинные серии – ещё больше.", legend: "Зелёный = верно · золотой = текущий вопрос · красный = ошибка",
       hearts: "{n} из 3 сердец", recIs: "Твой рекорд: {n}", weakTitle: "Слабые клетки", none: "Ничего не выбрано." },
-    ar: { name: "مطاردة المصفوفة", go: "هيا بنا!", choice: "4 خيارات", type: "اكتب بنفسك", pts: "النقاط", streak: "سلسلة", rec: "الرقم القياسي",
+    ar: { frage: "السؤال {a} من {b}", name: "مطاردة المصفوفة", go: "هيا بنا!", choice: "4 خيارات", type: "اكتب بنفسك", pts: "النقاط", streak: "سلسلة", rec: "الرقم القياسي",
       fields: "{a} من {b} خانة", left: "باقٍ {n} ث", fast: "أسرع = نقاط أكثر", ok: "تحقق", ph: "اكتب الإجابة",
       wrong: "ليست صحيحة – الصحيح: {a}", timeUp: "انتهى الوقت – الصحيح: {a}", gain: "+{p} · الوقت +{z} · السلسلة +{s}", mega: " · ميغا +5",
       over: "انتهت الجولة", newRec: "رقم قياسي جديد!", sum: "{c} صحيحة · أطول سلسلة {s}", tabGrp: "المجموعة", tabGlobal: "عالمي", tabMe: "أنا",
@@ -89,7 +89,7 @@
       weak: "تدرّب على الخانات الضعيفة ({n})", again: "مرة أخرى", other: "تغيير الاختيار", close: "إغلاق",
       rules: "3 قلوب · {s} ث لكل سؤال · الإجابة السريعة تعطي نقاطًا إضافية، والسلاسل الطويلة أكثر.", legend: "أخضر = صحيح · ذهبي = السؤال الحالي · أحمر = خطأ",
       hearts: "{n} من 3 قلوب", recIs: "رقمك القياسي: {n}", weakTitle: "الخانات الضعيفة", none: "لم يتم اختيار شيء." },
-    ja: { name: "マトリックス・ハント", go: "スタート！", choice: "4択", type: "自分で入力", pts: "ポイント", streak: "連続", rec: "記録",
+    ja: { frage: "{b} 問中 {a} 問目", name: "マトリックス・ハント", go: "スタート！", choice: "4択", type: "自分で入力", pts: "ポイント", streak: "連続", rec: "記録",
       fields: "{b} マス中 {a} マス", left: "残り {n} 秒", fast: "速いほど高得点", ok: "チェック", ph: "答えを入力",
       wrong: "ざんねん – 正解：{a}", timeUp: "時間切れ – 正解：{a}", gain: "+{p} · 時間 +{z} · 連続 +{s}", mega: " · メガ +5",
       over: "ラウンド終了", newRec: "新記録！", sum: "正解 {c} · 最長連続 {s}", tabGrp: "グループ", tabGlobal: "全体", tabMe: "自分",
@@ -97,7 +97,7 @@
       weak: "苦手なマスを練習（{n}）", again: "もう一度", other: "選び直す", close: "閉じる",
       rules: "ハート3つ · 1問 {s} 秒 · 速く答えるとボーナス、長い連続はさらにボーナス。", legend: "緑 = 正解 · 金 = 出題中 · 赤 = 不正解",
       hearts: "ハート {n}/3", recIs: "あなたの記録：{n}", weakTitle: "苦手なマス", none: "何も選ばれていません。" },
-    pt: { name: "Caça à matriz", go: "Vamos lá!", choice: "4 opções", type: "Escrever", pts: "Pontos", streak: "Sequência", rec: "Recorde",
+    pt: { frage: "Pergunta {a} de {b}", name: "Caça à matriz", go: "Vamos lá!", choice: "4 opções", type: "Escrever", pts: "Pontos", streak: "Sequência", rec: "Recorde",
       fields: "{a} de {b} casas", left: "faltam {n} s", fast: "mais rápido = mais pontos", ok: "Verificar", ph: "Escreva a resposta",
       wrong: "Quase – a resposta é: {a}", timeUp: "O tempo acabou – a resposta é: {a}", gain: "+{p} · tempo +{z} · sequência +{s}", mega: " · mega +5",
       over: "Rodada terminada", newRec: "Novo recorde!", sum: "{c} certas · maior sequência {s}", tabGrp: "Grupo", tabGlobal: "Global", tabMe: "Eu",
@@ -105,7 +105,7 @@
       weak: "Treinar casas fracas ({n})", again: "De novo", other: "Mudar seleção", close: "Fechar",
       rules: "3 corações · {s} s por pergunta · responder rápido dá pontos extra, sequências longas ainda mais.", legend: "Verde = certo · dourado = pergunta atual · vermelho = errado",
       hearts: "{n} de 3 corações", recIs: "Seu recorde: {n}", weakTitle: "Casas fracas", none: "Nada selecionado." },
-    it: { name: "Caccia alla matrice", go: "Si parte", choice: "4 proposte", type: "Scrivi tu", pts: "Punti", streak: "Serie", rec: "Record",
+    it: { frage: "Domanda {a} di {b}", name: "Caccia alla matrice", go: "Si parte", choice: "4 proposte", type: "Scrivi tu", pts: "Punti", streak: "Serie", rec: "Record",
       fields: "{a} campi su {b}", left: "ancora {n} s", fast: "veloce = più punti", ok: "Controlla", ph: "Scrivi la risposta",
       wrong: "Purtroppo sbagliato – giusto è: {a}", timeUp: "Tempo scaduto – giusto è: {a}", gain: "+{p} · tempo +{z} · serie +{s}", mega: " · Mega +5",
       over: "Turno finito", newRec: "Nuovo record!", sum: "{c} giuste · serie più lunga {s}", tabGrp: "Gruppo", tabGlobal: "Globale", tabMe: "Io",
@@ -334,7 +334,8 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   }
   function begin(weak){
     var src = cfg.newRound(!!weak);
-    G = { src: src, weak: !!weak, mode: mode(), dbl: tf() >= 2, paused: false, complete: false, pts: 0, combo: 0, best: 0, right: 0, lives: 3, playing: true, mx: null, order: [], pos: 0, cell: null, lock: false, sent: 0 };
+    // 15.12.2026: src.total = Zahl aller Felder der Runde (optional) → Anzeige „Frage x von y“
+    G = { src: src, weak: !!weak, mode: mode(), dbl: tf() >= 2, paused: false, complete: false, pts: 0, combo: 0, best: 0, right: 0, lives: 3, playing: true, mx: null, order: [], pos: 0, cell: null, lock: false, sent: 0, nr: 0, total: src && src.total > 0 ? src.total : 0 };
     if(!nextMatrix()){ G = null; startScreen(); var e = el.querySelector(".mh-note"); if(e) e.textContent = t("none"); return; }
     ask();
   }
@@ -356,7 +357,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   function ask(){
     if(G.pos >= G.order.length){ if(!nextMatrix()){ G.complete = true; end(); return; } }
     var c = G.order[G.pos];
-    G.cell = c; c.st = "cur"; G.lock = false;
+    G.cell = c; c.st = "cur"; G.lock = false; G.nr++;
     G.max = limit(c); G.t0 = now(); G.fb = "";
     var opts = [];
     if(G.mode === "choice"){
@@ -378,7 +379,7 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   }
   function matrixHtml(){
     var m = G.mx, done = m.cells.filter(function(c){ return c.st === "ok" || c.st === "bad"; }).length;
-    var h = '<div class="mh-box"><div class="mh-mx-h"><b>' + esc(m.name || "") + "</b><span>" + esc(t("fields", { a: done, b: m.cells.length })) + "</span></div>";
+    var h = '<div class="mh-box"><div class="mh-mx-h"><b>' + esc(m.name || "") + "</b><span>" + (G.total ? '<b class="mh-frage">' + esc(t("frage", { a: num(Math.min(G.nr, G.total)), b: num(G.total) })) + "</b> · " : "") + esc(t("fields", { a: done, b: m.cells.length })) + "</span></div>";
     if(cfg.compact){
       h += '<div class="mh-grid compact" style="grid-template-columns:repeat(' + m.cols.length + ',minmax(0,1fr))" role="img" aria-label="' + esc(t("legend")) + '">';
       for(var r = 0; r < m.rows.length; r++) for(var k = 0; k < m.cols.length; k++){ var c = cellAt(r, k); h += c ? cellHtml(c) : '<div class="mh-c"></div>'; }

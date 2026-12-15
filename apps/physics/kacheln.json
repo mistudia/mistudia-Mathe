@@ -190,5 +190,21 @@
   },
   "c": "#9333ea",
   "b": "αβγ"
+ },
+ "wellen": {
+  "n": {
+   "de": "Wellen und Licht",
+   "en": "Waves and light",
+   "es": "Ondas y luz",
+   "zh": "波与光",
+   "fr": "Ondes et lumière",
+   "ru": "Волны и свет",
+   "ar": "الموجات والضوء",
+   "ja": "波と光",
+   "pt": "Ondas e luz",
+   "it": "Onde e luce"
+  },
+  "c": "#c026d3",
+  "b": "λ"
  }
 }

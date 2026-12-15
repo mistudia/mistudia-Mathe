@@ -37,6 +37,7 @@
   def("m/s² m/s^2 m/s2 ms^-2", 1, A_);
   def("kg", 1, M); def("g", 1e-3, M); def("mg", 1e-6, M); def("t", 1000, M);
   def("N", 1, N_); def("kN", 1000, N_); def("mN", 1e-3, N_);
+  def("eV", 1.602176634e-19, J_); def("keV", 1.602176634e-16, J_); def("MeV", 1.602176634e-13, J_); def("pm", 1e-12, L);   // 15.12.2026 (Kachel Wellen und Licht): Photonenenergie in eV, Röntgen-Wellenlängen in pm; GHz/THz/PHz stehen bei Hz
   def("J Nm", 1, J_); def("kJ", 1000, J_); def("MJ", 1e6, J_); def("Wh", 3600, J_); def("kWh", 3.6e6, J_);
   def("€ EUR Euro euro", 1, GELD); def("ct Cent cent", 0.01, GELD);
   def("€/kWh EUR/kWh Euro/kWh", 1 / 3.6e6, mal(GELD, hoch(J_, -1))); def("ct/kWh Cent/kWh", 0.01 / 3.6e6, mal(GELD, hoch(J_, -1)));
@@ -46,7 +47,7 @@
   def("Pa N/m² N/m2", 1, PA); def("hPa", 100, PA); def("kPa", 1000, PA); def("bar", 1e5, PA); def("mbar", 100, PA); def("N/cm² N/cm2", 1e4, PA); def("N/mm² N/mm2", 1e6, PA);
   def("kg/m³ kg/m^3 kg/m3", 1, RHO); def("g/cm³ g/cm^3 g/cm3", 1000, RHO);  def("g/ml g/mL", 1000, RHO); def("kg/l kg/L kg/dm³ kg/dm3", 1000, RHO);
   def("N/kg", 1, A_); def("N/m", 1, mal(N_, hoch(L, -1))); def("N/cm", 100, mal(N_, hoch(L, -1))); def("N/mm", 1000, mal(N_, hoch(L, -1)));
-  def("Hz 1/s", 1, hoch(T, -1)); def("kHz", 1e3, hoch(T, -1)); def("MHz", 1e6, hoch(T, -1)); def("K", 1, K); def("C As", 1, mal(I, T));
+  def("Hz 1/s", 1, hoch(T, -1)); def("kHz", 1e3, hoch(T, -1)); def("MHz", 1e6, hoch(T, -1)); def("GHz", 1e9, hoch(T, -1)); def("THz", 1e12, hoch(T, -1)); def("PHz", 1e15, hoch(T, -1)); def("K", 1, K); def("C As", 1, mal(I, T));
   // Magnetische Flussdichte (15.12.2026, Kachel Magnetismus): 1 T = 1 kg/(A·s²); „t“ klein bleibt die Tonne
   var TESLA = mal(M, mal(hoch(T, -2), hoch(I, -1))); def("T Tesla", 1, TESLA); def("mT", 1e-3, TESLA); def("µT μT uT", 1e-6, TESLA);
   // Winkel (ohne Dimension; eine Zahl ohne Einheit gilt trotzdem als „Einheit fehlt“) und Brechkraft
@@ -118,6 +119,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215f" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215k" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

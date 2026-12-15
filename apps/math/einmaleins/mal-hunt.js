@@ -54,7 +54,7 @@
 
   function source(){
     var given = false;
-    return { next: function(){
+    return { total: selRows().length * 10, next: function(){   // 15.12.2026: Gesamtzahl für „Frage x von y“
       if(given) return null; given = true;
       var rows = [], cols = [], cells = [], sel = selRows();
       for(var i = 1; i <= 10; i++){ cols.push(String(i)); }

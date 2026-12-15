@@ -228,7 +228,9 @@
     "pt": "Átomos e espectros",
     "it": "Atomi e spettri"
    },
-   "kacheln": []
+   "kacheln": [
+    "wellen"
+   ]
   },
   {
    "id": "teilchenmodell",
@@ -245,7 +247,8 @@
     "it": "Modello particellare"
    },
    "kacheln": [
-    "waerme"
+    "waerme",
+    "druck"
    ]
   },
   {
@@ -500,7 +503,9 @@
     "pt": "Ondas eletromagnéticas",
     "it": "Onde elettromagnetiche"
    },
-   "kacheln": []
+   "kacheln": [
+    "wellen"
+   ]
   },
   {
    "id": "quantenphysik",
@@ -516,7 +521,9 @@
     "pt": "Física quântica",
     "it": "Fisica quantistica"
    },
-   "kacheln": []
+   "kacheln": [
+    "wellen"
+   ]
   },
   {
    "id": "teilchenphysik",
