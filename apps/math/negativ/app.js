@@ -434,9 +434,25 @@
   // ---------- Üben ----------
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false;
   var TYPEN = ["ablesen", "vergleich", "temp", "plusminus", "plusminus", "maldurch", "betrag"];
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 ablesen/vergleichen/Betrag, 2 Temperatur und Plus/Minus, 3 Mal/Durch ----------
+  var STUFEN = { ablesen: 1, vergleich: 1, betrag: 1, temp: 2, plusminus: 2, maldurch: 3 }, ST_TYPEN = [null, ["ablesen", "vergleich", "betrag"], ["temp", "plusminus", "plusminus"], ["maldurch"]];
+  function checkA(A, e){
+    if(A.typ === "vergleich"){ if(["<", ">", "="].indexOf(e) < 0) return { ok: false, ungueltig: "leer" }; return { ok: e === A.l }; }
+    var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.l) < 1e-9 };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.negativ", topics: ["ganze-zahlen"], levels: [1, 2, 3], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return A.typ === "vergleich" ? A.l : String(A.l); },
+    hints: function(A){ return A.typ === "maldurch" ? ['<bdi dir="ltr">+ · + = + &nbsp; − · − = + &nbsp; + · − = −</bdi>'] : A.typ === "plusminus" || A.typ === "temp" ? ['<bdi dir="ltr">a − (−b) = a + b &nbsp; a + (−b) = a − b</bdi>'] : ['<bdi dir="ltr">… −3 −2 −1 0 1 2 3 …</bdi>']; }
+  }) : null;
   function neueAufgabe(){
-    var typ = TYPEN[zuf(0, TYPEN.length - 1)], a, b, op;
     beantwortet = false; zweiterV = false;
+    var lv = STUFEN[TYPEN[zuf(0, TYPEN.length - 1)]];
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv);
+    zeigeAufgabe();
+  }
+  function erzeugeA(lv){
+    var L = ST_TYPEN[lv], typ = L[zuf(0, L.length - 1)], a, b, op, auf;
     if(typ === "ablesen"){ a = zuf(-15, 15) || -6; auf = { typ: typ, a: a, l: a }; }
     else if(typ === "vergleich"){ a = zuf(-20, 20); b = Math.random() < 0.1 ? a : zuf(-20, 20); auf = { typ: typ, a: a, b: b, l: a < b ? "<" : a > b ? ">" : "=" }; }
     else if(typ === "temp"){ a = zuf(-12, 8); var n = zuf(2, 15), w = Math.random() < 0.5 ? 1 : -1; auf = { typ: typ, a: a, n: n, w: w, l: a + w * n, op: w > 0 ? "+" : "-", b: n }; }
@@ -446,7 +462,7 @@
       if(op === ":"){ var q = a; a = q * b; auf = { typ: typ, a: a, b: b, op: op, l: q }; } else auf = { typ: typ, a: a, b: b, op: op, l: a * b };
     }
     else { a = zuf(-25, 25) || -9; var g = Math.random() < 0.5; auf = { typ: g ? "gegen" : "betrag", a: a, l: g ? -a : Math.abs(a) }; }
-    zeigeAufgabe();
+    return auf;
   }
   function aufgabeText(){
     var A = auf;
@@ -484,7 +500,7 @@
     var ok;
     if(auf.typ === "vergleich") ok = eingabe === auf.l;
     else { var v = lies(eingabe); if(!isFinite(v)) return; ok = Math.abs(v - auf.l) < 1e-9; }
-    if(!ok && !zweiterV && msTippbar(eingabe)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(eingabe)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung");
     var loesText = auf.typ === "vergleich" ? z(auf.a) + " " + auf.l + " " + z(auf.b) : z(auf.l);
     m.className = "meldung " + (ok ? "gut" : "schlecht");
@@ -557,4 +573,6 @@
   }
   window.addEventListener("hashchange", perLink);
   perLink();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type === "math.negativ") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

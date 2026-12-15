@@ -397,7 +397,9 @@
     "pt": "Pressão e empuxo",
     "it": "Pressione e spinta"
    },
-   "kacheln": []
+   "kacheln": [
+    "druck"
+   ]
   },
   {
    "id": "schall",

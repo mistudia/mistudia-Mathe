@@ -110,11 +110,17 @@
     $("einst").querySelectorAll("[data-f]").forEach(function(b){ b.addEventListener("click", function(){ EIN.f = b.dataset.f; speichern(); einstellungen(); neueAufgabe(); }); });
     $("einst").querySelectorAll("[data-a]").forEach(function(b){ b.addEventListener("click", function(){ EIN.a = b.dataset.a; speichern(); einstellungen(); neueAufgabe(); }); });
   }
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 mal, 2 durch (2. Faktor 1–10), 3 mal, 4 durch (2. Faktor 11–20); 1. Faktor 11–20 ----------
+  function erzeugeA(lv){ return { a: zuf(11, 20), b: lv <= 2 ? zuf(1, 10) : zuf(11, 20), durch: lv % 2 === 0 }; }
+  function checkA(A, e){ var s = String(e == null ? "" : e).replace(/\s/g, ""); if(!/^\d+$/.test(s)) return { ok: false, ungueltig: "leer" }; return { ok: Number(s) === (A.durch ? A.b : A.a * A.b) }; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.grosses-einmaleins", topics: ["einmaleins"], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return String(A.durch ? A.b : A.a * A.b); },
+    hints: function(A){ var z = A.b >= 10 ? [A.b - A.b % 10, A.b % 10] : null, H = A.durch ? ['<bdi dir="ltr">' + A.a + " · ? = " + A.a * A.b + "</bdi>"] : []; H.push('<bdi dir="ltr">' + (A.durch ? A.a + " · " + A.b : A.a + " · " + A.b) + " = " + (A.a - A.a % 10) + " · " + A.b + " + " + (A.a % 10) + " · " + A.b + "</bdi>"); return H; }
+  }) : null;
   function neueAufgabe(){
-    var a = wahl(EIN.r), lo = EIN.f === "f2" ? 11 : 1, hi = EIN.f === "f1" ? 10 : 20, b, n = 0;
-    do { b = zuf(lo, hi); n++; } while(n < 20 && auf && auf.a === a && auf.b === b);
-    var durch = EIN.a === "durch" || (EIN.a === "mix" && Math.random() < 0.5);
-    auf = { a: a, b: b, durch: durch };
+    var alt = auf, durch = EIN.a === "durch" || (EIN.a === "mix" && Math.random() < 0.5), gross = EIN.f === "f2" || (EIN.f === "f3" && Math.random() < 0.5), lv = (gross ? 3 : 1) + (durch ? 1 : 0), n = 0, v = TASK && MS_TASK.vorgabe(), frei = !(v && !v.benutzt && v.type === TASK.id);
+    do { auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv); n++; } while(frei && n < 40 && (EIN.r.indexOf(auf.a) < 0 || (alt && alt.a === auf.a && alt.b === auf.b)));
     beantwortet = false; zweiterV = false; letzte = "";
     zeige();
     var i = $("uAntwort"); if(i){ i.value = ""; i.focus(); }
@@ -132,7 +138,7 @@
     var soll = auf.durch ? auf.b : auf.a * auf.b, ok = Number(e.replace(/\s/g, "")) === soll, m = $("meldung");
     letzte = e;
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal(m); if(auf.durch){ m.textContent += " " + t("durchHilfe", { b: auf.a, p: auf.a * auf.b }); } return; }
-    beantwortet = true; anzahl++;
+    beantwortet = true; anzahl++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     if(ok){ punkte++; serie++; m.className = "meldung gut"; m.textContent = t("richtig"); $("uAntwort").classList.add("richtig"); }
     else { serie = 0; m.className = "meldung schlecht"; m.textContent = t("falsch", { l: soll }); $("uAntwort").classList.add("falsch"); }
     $("uWeg").innerHTML = wegHtml(auf.a, auf.b, auf.durch ? { d: auf.a, e: auf.b } : null); sicht($("uWeg"), true);
@@ -166,4 +172,6 @@
   window.addEventListener("message", function(e){ if(e.origin === location.origin && e.data && e.data.msEmbedH) $("diplomFrame").style.height = (e.data.msEmbedH + 8) + "px"; });
   alles();
   var hz = (location.hash || "").slice(1); if(TABS.indexOf(hz) >= 0) zeigeTab(hz);
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type === "math.grosses-einmaleins") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

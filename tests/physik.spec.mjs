@@ -121,6 +121,35 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Druck und Auftrieb: kPa statt Pa gilt, Erklärung rechnet Druck, Schweredruck und Auftrieb, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/druck/?tab=ueben&aufgabe=physics.druck:2:5");
+    await ereignisse(page);
+    const A = await page.evaluate(() => { const A = MS_TASK.erzeuge("physics.druck", { seed: 5, level: 2, anzeige: false }); return { si: A.si, z: A.ges[0] }; });
+    const alt = { p: [A.si / 1000, "kPa"], F: [A.si / 1000, "kN"], A: [A.si * 1e4, "cm²"] }[A.z];
+    await page.fill("#eingabe", "5 s"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit passt nicht");
+    await page.fill("#eingabe", (Math.round(alt[0] * 1e6) / 1e6 + " " + alt[1]).replace(".", ","));
+    await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.druck", level: 2, seed: 5, ok: true, topic: "druck-auftrieb", subject: "physics" });
+    await page.click('[data-tab="erkl"]');
+    await page.fill("#eF", "600"); await page.fill("#eA", "300"); await page.dispatchEvent("#eA", "input");
+    await expect(page.locator("#pRech")).toContainText("= 2 N/cm²");
+    await page.selectOption("#eFl", "wasser"); await page.fill("#eH", "10"); await page.dispatchEvent("#eH", "input");
+    await expect(page.locator("#sRech")).toContainText("98,1 kPa");
+    await page.selectOption("#eSt", "holz"); await expect(page.locator("#aRech")).toContainText("steigt");
+    await page.selectOption("#eSt", "eisen"); await expect(page.locator("#aRech")).toContainText("sinkt");
+    await page.click('[data-tab="ueben"]');
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      const ctx = (await page.locator("#ctx").textContent()) + (await page.locator("#aRech").textContent());
+      expect(ctx.length, l).toBeGreaterThan(20);
+      expect(ctx).not.toMatch(/undefined|\{/);
+    }
+    expect(f).toEqual([]);
+  });
+
   test("Abgleich je Fach: Physik geht mit p_subject physics, Mathe getrennt", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/bewegung/?tab=ueben");
@@ -152,13 +181,31 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }
       expect(await p.evaluate(() => document.documentElement.classList.contains("ms-nacht"))).toBe(nacht);
       expect(fe).toEqual([]); await p.close();
     }
+  });
+
+  test("Fünf weitere Mathe-Kacheln: Vorgabe → Üben, richtige Antwort meldet einmal (auch nach Sprachwechsel)", async ({ page }) => {
+    const f = await vorbereiten(page);
+    for (const [typ, pfad, feld, thema] of [["math.grosses-einmaleins", "/grosses-einmaleins/", "#uAntwort", "einmaleins"], ["math.teilbarkeit", "/teilbarkeit/", "#uAntwort", "teilbarkeit"],
+      ["math.negativ", "/negativ/", "#antwort", "ganze-zahlen"], ["math.flaechen", "/flaechen/", "#uAntwort", "flaechen"], ["math.koerper", "/koerper/", "#uAntwort", "koerper"]]) {
+      await page.goto(`${pfad}?tab=ueben&aufgabe=${typ}:2:7`);
+      await ereignisse(page);
+      await expect.poll(() => page.evaluate(() => MS_TASK.vorgabe() && MS_TASK.vorgabe().benutzt), { message: typ }).toBe(true);
+      const ans = await page.evaluate((typ) => { const A = MS_TASK.erzeuge(typ, { seed: 7, level: 2, anzeige: false }); return MS_TASK.typ(typ).answer(A); }, typ);
+      await page.fill(feld, ans); await page.click("#pruefen");
+      await expect(page.locator("#meldung"), typ).toHaveClass(/gut/);
+      await page.evaluate(() => window.MS_LANG.apply("en"));
+      const ev = await page.evaluate(() => window.__ev);
+      expect(ev.length, typ).toBe(1);
+      expect(ev[0], typ).toMatchObject({ type: typ, level: 2, seed: 7, ok: true, topic: thema, subject: "math" });
+    }
+    expect(f).toEqual([]);
   });
 
   test("Neue Mathe-Kacheln: Runde öffnet direkt Üben und meldet (Dreisatz, Integral, Pythagoras, Vektoren, berühmte Aufgaben)", async ({ page }) => {

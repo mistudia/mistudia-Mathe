@@ -162,9 +162,27 @@
 
   // ---------- Reiter Üben ----------
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzteEingabe = null;
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 teilbar ja/nein, 2 Ziffer einsetzen, 3 Primzahl ja/nein, 4 Anzahl der Teiler ----------
+  var STUFE_TYP = ["jn", "ziffer", "prim", "anzahl"];
+  function checkA(A, e){
+    if(A.typ === "jn" || A.typ === "prim"){ var b = e === true || e === "ja" || e === "true" ? true : e === false || e === "nein" || e === "false" ? false : null; if(b === null) return { ok: false, ungueltig: "leer" }; return { ok: b === A.l }; }
+    var v = String(e == null ? "" : e).trim(); if(!/^\d+$/.test(v)) return { ok: false, ungueltig: "leer" };
+    if(A.typ === "ziffer") return { ok: v.length === 1 && A.gut.indexOf(Number(v)) >= 0 };
+    return { ok: Number(v) === A.l };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.teilbarkeit", topics: ["teilbarkeit"], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return A.typ === "jn" || A.typ === "prim" ? (A.l ? "ja" : "nein") : String(A.typ === "ziffer" ? A.gut[0] : A.l); },
+    hints: function(A){ return A.typ === "jn" || A.typ === "ziffer" ? [t("r" + (A.d === 6 ? 3 : A.d))] : A.typ === "prim" ? [t("primProbe", { w: Math.floor(Math.sqrt(A.n)) })] : [t("hPaare")]; }
+  }) : null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzteEingabe = null;
-    var r = Math.random(), typ = r < 0.4 ? "jn" : r < 0.65 ? "ziffer" : r < 0.85 ? "prim" : "anzahl";
+    var r = Math.random(), lv = r < 0.4 ? 1 : r < 0.65 ? 2 : r < 0.85 ? 3 : 4;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv);
+    zeige();
+  }
+  function erzeugeA(lv){
+    var auf, typ = STUFE_TYP[lv - 1];
     if(typ === "jn"){
       var d = wahl(TEILER), ja = Math.random() < 0.5, n;
       if(ja) n = d * zuf(Math.ceil(100 / d), Math.floor(99999 / d));
@@ -188,7 +206,7 @@
       var N = wahl([12, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 50, 54, 60, 64, 72, 75, 80, 84, 90, 96, 100]);
       auf = { typ: typ, n: N, l: teilerVon(N).length };
     }
-    zeige();
+    return auf;
   }
   function luecke(){ return bdi(auf.s.slice(0, auf.pos) + "□" + auf.s.slice(auf.pos + 1)); }
   function zeige(){
@@ -217,7 +235,7 @@
       if(auf.typ === "ziffer"){ ok = v.length === 1 && auf.gut.indexOf(Number(v)) >= 0; lt = bdi(auf.gut.join(", ")); }
       else { ok = Number(v) === auf.l; lt = String(auf.l); }
     }
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzteEingabe = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzteEingabe = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     if(auf.typ === "jn"){
       var A = anwenden(auf.d, auf.s); L.push(t("r" + auf.d)); L.push(A.ziffern + " " + A.z.join("<br>"));
       L.push(t(A.ok ? "istT" : "nichtT", { a: bdi(auf.s), d: auf.d }));
@@ -278,4 +296,6 @@
     else if(["regeln", "teiler", "ueben"].indexOf(h) >= 0) zeigeTab(h);
   }
   hashTab(); window.addEventListener("hashchange", hashTab);
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type === "math.teilbarkeit") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

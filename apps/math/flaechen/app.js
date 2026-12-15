@@ -263,9 +263,21 @@
 
   // ---------- Reiter Üben ----------
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 Flächeninhalt, 2 Umfang, 3 rückwärts, 4 zusammengesetzte Figur ----------
+  var ARTEN = ["A", "u", "rueck", "L"];
+  function checkA(A, e){ var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.l) <= Math.max(0.011, Math.abs(A.l) * 0.006) }; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.flaechen", topics: ["flaechen"], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return String(Math.round(A.l * 100) / 100); },
+    hints: function(A){ var f = A.art === "A" ? A.R.fA : A.art === "u" ? A.R.fu : null; return ['<bdi dir="ltr">' + (f ? f[0] + " = " + f[1] : A.art === "rueck" ? (A.w === "R" ? "A = a · b → b = A : a" : A.w === "Q" ? "A = a · a → a = √A" : "u = 2 · π · r → r = u : (2 · π)") : (A.frage === "A" ? "A = a · b − c · d" : "u = 2 · (a + b)")) + "</bdi>"]; }
+  }) : null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
-    var art = wahl(["A", "A", "A", "u", "u", "rueck", "L"]), A = { art: art };
+    var lv = ARTEN.indexOf(wahl(["A", "A", "A", "u", "u", "rueck", "L"])) + 1;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv); zeige();
+  }
+  function erzeugeA(lv){
+    var art = ARTEN[lv - 1], A = { art: art };
     if(art === "A" || art === "u"){
       var ty = art === "A" ? wahl(["quadrat", "rechteck", "parallelogramm", "dreieck", "trapez", "raute", "drachen", "kreis"]) : wahl(["quadrat", "rechteck", "parallelogramm", "kreis"]), P = {};
       if(ty === "quadrat") P.a = zuf(2, 12);
@@ -283,7 +295,7 @@
       else if(w === "Q"){ A.a = zuf(2, 15); A.A = A.a * A.a; A.l = A.a; }
       else { A.r = zuf(2, 12); A.u = 2 * Math.PI * A.r; A.l = A.r; }
     } else { A.P = { a: zuf(6, 12), b: zuf(5, 10) }; A.P.c = zuf(2, A.P.a - 2); A.P.d = zuf(2, A.P.b - 2); A.frage = wahl(["A", "u"]); A.l = A.frage === "A" ? A.P.a * A.P.b - A.P.c * A.P.d : 2 * (A.P.a + A.P.b); }
-    auf = A; zeige();
+    return A;
   }
   function berechneFest(ty, P){ var alt = einheit; einheit = "cm"; var R = berechne(ty, P); einheit = alt; return R; }
   function zeige(){
@@ -311,7 +323,7 @@
     if(beantwortet) return;
     var v = lies(e); if(!isFinite(v)) return;
     var A = auf, tol = Math.max(0.011, Math.abs(A.l) * 0.006), ok = Math.abs(v - A.l) <= tol;
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
     var einh = (A.art === "A" || (A.art === "L" && A.frage === "A")) ? " cm²" : " cm", lt = zg(A.l) + einh, L = [];
     if(A.art === "A") L.push(bdi(A.R.fA[0] + " = " + A.R.fA[1] + (A.R.zA || []).map(function(x){ return " = " + x; }).join("") + " " + (genau(A.l) ? "=" : "≈") + " " + zahl(A.l) + einh));
     else if(A.art === "u") L.push(bdi(A.R.fu[0] + " = " + A.R.fu[1] + (A.R.zu || []).map(function(x){ return " = " + x; }).join("") + " " + (genau(A.l) ? "=" : "≈") + " " + zahl(A.l) + einh));
@@ -357,4 +369,6 @@
   } };
   window.MS_LANG = { apply: function(l){ if(FL[l]){ lang = l; alles(); if(window.MS_FL_ZUS2) MS_FL_ZUS2.sprache(l); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type === "math.flaechen") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

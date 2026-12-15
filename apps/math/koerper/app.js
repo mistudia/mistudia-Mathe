@@ -411,10 +411,23 @@
 
   // ---------- Reiter Üben ----------
   var auf = null, punkte = 0, anzahl = 0, versuche = 0, fertig = false, letzte = null, uSz = null;
-  function neueAufgabe(){
-    var k = wahl(GRUND.concat(ZUS)), K = KOERPER[k], d;
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 Volumen, 2 Oberfläche (Grundkörper), 3 Volumen, 4 Oberfläche (zusammengesetzt) ----------
+  function erzeugeA(lv){
+    var k = wahl(lv <= 2 ? GRUND : ZUS), K = KOERPER[k], d;
     do { d = {}; K.ein.forEach(function(e){ d[e[0]] = zuf(e[3], e[4]); }); } while(K.passt && !K.passt(d));
-    auf = { k: k, d: d, was: Math.random() < 0.5 ? "v" : "o" }; versuche = 0; fertig = false; letzte = null;
+    return { k: k, d: d, was: lv % 2 ? "v" : "o" };
+  }
+  function wertA(A){ return zeilen(A.was === "v" ? "V" : "O", KOERPER[A.k].rechne(A.d)[A.was], "").wert; }
+  function checkA(A, e){ var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; var l = wertA(A); return { ok: Math.abs(v - l) <= Math.max(0.02, l * 0.005) }; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.koerper", topics: ["koerper"], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return String(Math.round(wertA(A) * 100) / 100); },
+    hints: function(A){ var R = KOERPER[A.k].rechne(A.d)[A.was], z = zeilen(A.was === "v" ? "V" : "O", R, ""); return [z.Z[0].txt]; }
+  }) : null;
+  function neueAufgabe(){
+    var lv = (GRUND.length / (GRUND.length + ZUS.length) > Math.random() ? 1 : 3) + (Math.random() < 0.5 ? 0 : 1);
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv); versuche = 0; fertig = false; letzte = null;
+    var k = auf.k, K = KOERPER[k], d = auf.d;
     if(!uSz) uSz = new Szene($("uSvg"));
     var F = []; K.netz(d, F); uSz.setze(F, K.lab(d)); legSetzen("uLeg", k, K.lab(d)); zeige();
   }
@@ -442,7 +455,7 @@
     if(fertig) return; var v = lies(e); if(!isFinite(v)) return;
     var l = loesung().l, ok = Math.abs(v - l) <= Math.max(0.02, l * 0.005); letzte = e;
     if(!ok && versuche === 0){ versuche = 1; var m = $("meldung"); m.className = "meldung schlecht"; m.textContent = t("nochmal"); return; }
-    fertig = true; anzahl++; if(ok) punkte++; abschluss(ok);
+    fertig = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: versuche + 1 }); abschluss(ok);
   }
   $("weiter").addEventListener("click", neueAufgabe);
 
@@ -475,4 +488,6 @@
   };
   window.MS_LANG = { apply: function(l){ if(KO[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type === "math.koerper") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();
