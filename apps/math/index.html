@@ -63,6 +63,10 @@
   .logo { width: min(300px, 70vw); height: auto; display: block; margin: 4px auto 0; border-radius: 16px; }
   h1 { font: 700 var(--ms-fs-xl)/1.15 var(--ms-font-head); margin: 8px 0 2px; color: var(--ms-navy); letter-spacing: .2px; }
   .sub { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .fachLink { text-align: center; margin: -6px 0 16px; }
+  .fachLink a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: #ede9fe; color: #5b21b6; font-weight: 800; text-decoration: none; border: 2px solid #c4b5fd; }
+  .fachLink a:hover { background: #ddd6fe; } .fachLink a b { font: 800 13px system-ui, sans-serif; background: #6d28d9; color: #ffffff; border-radius: 7px; padding: 2px 6px; }
+  html.ms-nacht .fachLink a { background: #2e1065; color: #ede9fe; border-color: #7c3aed; }
   .langs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0 0 18px; }
   .langs button {
     width: 54px; height: 42px; border-radius: 10px; cursor: pointer; font-size: 24px; line-height: 1;
@@ -145,6 +149,7 @@
       <button type="button" data-l="pt" title="Português">🇧🇷</button>
       <button type="button" data-l="it" title="Italiano">🇮🇹</button>
     </div>
+    <p class="fachLink"><a id="zuFach" href="https://physics.mistudia.com/"><b aria-hidden="true">v·t</b><span id="zuFachT">Physik</span> ›</a></p>
   </header>
   <div class="suche" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="22" y2="22"/></svg><input type="search" id="suche" autocomplete="off" spellcheck="false"></div>
   <p class="treffer-info" id="trefferInfo" hidden></p>
@@ -423,6 +428,9 @@ function render(){
   if(window.MS_CORE && MS_CORE.nachtKnopf){ var nk = document.querySelector(".ms-nacht-btn"); if(nk) nk.remove(); MS_CORE.nachtKnopf(true); }
   if(window.MS_KONTO) MS_KONTO.box(document.getElementById("konto"));
   document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"); });
+  // Link zur Physik-Seite (15.12.2026), Sprache wird mitgegeben
+  var PH = {"de": "Physik", "en": "Physics", "es": "Física", "zh": "物理", "fr": "Physique", "ru": "Физика", "ar": "الفيزياء", "ja": "物理", "pt": "Física", "it": "Fisica"};
+  document.getElementById("zuFachT").textContent = "miStudia " + (PH[lang] || PH.de); document.getElementById("zuFach").href = "https://physics.mistudia.com/?lang=" + lang;
   var LP = { de: "Nach Lehrplan Bayern: Schulart und Klasse wählen", en: "By Bavarian curriculum: choose school type and grade", es: "Según el currículo de Baviera: elige tipo de escuela y curso", zh: "按巴伐利亚课程标准：选择学校类型和年级", fr: "Selon le programme bavarois : choisir le type d’école et la classe", ru: "По программе Баварии: выбрать тип школы и класс", ar: "حسب منهج بافاريا: اختر نوع المدرسة والصف", ja: "バイエルン州の学習指導要領から：学校の種類と学年を選ぶ", pt: "Pelo currículo da Baviera: escolha o tipo de escola e o ano", it: "Secondo il programma bavarese: scegli tipo di scuola e classe" };
   document.getElementById("lpLink").textContent = LP[lang] || LP.de;
   document.getElementById("lpLink").href = (lang === "de" ? "" : "/" + lang) + "/klasse/";

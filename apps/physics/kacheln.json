@@ -158,5 +158,21 @@
   },
   "c": "#a16207",
   "b": "F·a"
+ },
+ "haushalt": {
+  "n": {
+   "de": "Elektrische Leistung im Haushalt",
+   "en": "Electric power at home",
+   "es": "Potencia eléctrica en casa",
+   "zh": "家庭用电功率",
+   "fr": "Puissance électrique à la maison",
+   "ru": "Электрическая мощность дома",
+   "ar": "القدرة الكهربائية في المنزل",
+   "ja": "家庭の電力",
+   "pt": "Potência elétrica em casa",
+   "it": "Potenza elettrica in casa"
+  },
+  "c": "#0f766e",
+  "b": "kWh"
  }
 }

@@ -298,11 +298,85 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
     }
+  });
+
+  test("Haushalt: Kosten in €, falsche Einheit kWh erkannt, Thema elektrische-energie, Geräteliste, Strompreis, Sicherung 16 A, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/haushalt/?tab=ueben&aufgabe=physics.haushalt:3:9");
+    await ereignisse(page);
+    const si = await page.evaluate(() => MS_TASK.erzeuge("physics.haushalt", { seed: 9, level: 3, anzeige: false }).si);
+    await page.fill("#eingabe", String(si.toFixed(2)) + " kWh"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit passt nicht");
+    await page.fill("#eingabe", String(si.toFixed(2)).replace(".", ",") + " €"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.haushalt", level: 3, seed: 9, ok: true, topic: "elektrische-energie", subject: "physics" });
+    const r = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 50; s++) { const a = MS_TASK.erzeuge("physics.haushalt", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.haushalt").answer(a)).ok); }
+      return { alle: o.every(Boolean), cent: MS_GR.vergleiche("350 ct", { si: 3.5, dim: MS_GR.einheit("€").dim }, { lang: "de" }).ok }; });
+    expect(r).toEqual({ alle: true, cent: true });
+    // Geräteliste: Heizlüfter 2 h/Tag → +4 kWh pro Tag
+    await page.click('[data-tab="erkl"]');
+    const vor = +(await page.evaluate(() => document.body.dataset.kwhTag));
+    const sl = page.locator('.gz[data-g="heizl"] input'); await sl.fill("2"); await sl.dispatchEvent("input");
+    expect(+(await page.evaluate(() => document.body.dataset.kwhTag)) - vor).toBeCloseTo(4, 3);
+    await expect(page.locator('.gz[data-g="heizl"] .ge')).toHaveText("4,00 kWh");
+    const k35 = await page.locator("#gKosten").textContent();
+    await page.fill("#gPreis", "50"); await page.dispatchEvent("#gPreis", "input");
+    await expect(page.locator("#vPreis")).toHaveText("50 ct/kWh");
+    expect(await page.locator("#gKosten").textContent()).not.toBe(k35);
+    // Sicherung: Wasserkocher + Fernseher (2100 W, 9,1 A) ok, + Föhn → 3900 W, 17 A → Sicherung löst aus
+    await expect(page.locator("body")).toHaveAttribute("data-sicherung", "ok");
+    await expect(page.locator("#sWerte")).toContainText("9,1 A");
+    await page.click('#sChips [data-g="foehn"]');
+    await expect(page.locator("body")).toHaveAttribute("data-sicherung", "aus");
+    await expect(page.locator("#sUrteil")).toContainText("16 A");
+    await page.click('#sChips [data-g="kocher"]');
+    await expect(page.locator("body")).toHaveAttribute("data-sicherung", "ok");
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      const txt = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 8; s++){ const A = MS_TASK.erzeuge("physics.haushalt", { seed: s, level: lv, anzeige: false }); o.push(MS_TASK.typ("physics.haushalt").answer(A)); } return o.join("|") + document.getElementById("gListe").textContent + document.getElementById("gSumme").textContent + document.getElementById("sWerte").textContent + document.getElementById("sChips").textContent; });
+      expect(txt, l).not.toMatch(/undefined|\{|NaN/);
+    }
+    await page.evaluate(() => window.MS_LANG.apply("de")); await page.click('[data-tab="ueben"]');
+    for (const lv of [1, 2, 3, 4]) { await page.click(`#stufen [data-s="${lv}"]`); for (const l of SPRACHEN) { await page.evaluate((l) => window.MS_LANG.apply(l), l); const c = await page.locator("#ctx").textContent(); expect(c, l + lv).not.toMatch(/undefined|\{|ctx/); await page.click('#loesBtn').catch(() => {}); expect(await page.locator("#uLoes").textContent(), l + lv).not.toMatch(/undefined|NaN/); await page.click("#weiterBtn"); } await page.evaluate(() => window.MS_LANG.apply("de")); }
+    expect(f).toEqual([]);
+  });
+
+  test("Flaggen auf den Physik-Kacheln: Sprache wechseln, Adresse behält tab/aufgabe, Wahl gilt seitenübergreifend", async ({ page }) => {
+    const f = await vorbereiten(page);
+    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/wiederholen/"]) {
+      await page.goto(u); await expect(page.locator(".langs.klein button"), u).toHaveCount(10);
+      await expect(page.locator('.langs.klein [data-l="de"]'), u).toHaveAttribute("aria-pressed", "true");
+    }
+    await page.goto("/physik/schall/?tab=ueben&aufgabe=physics.schall:2:7");
+    await page.click('.langs.klein [data-l="es"]');
+    await expect(page.locator("#titel")).toHaveText("Sonido");
+    await expect(page.locator('.langs.klein [data-l="es"]')).toHaveAttribute("aria-pressed", "true");
+    expect(page.url()).toMatch(/tab=ueben/); expect(page.url()).toMatch(/aufgabe=physics\.schall/); expect(page.url()).toMatch(/lang=es/);
+    expect(await page.evaluate(() => localStorage.getItem("msMathLang"))).toBe("es");
+    await page.click('.langs.klein [data-l="ar"]');
+    expect(await page.evaluate(() => document.documentElement.dir)).toBe("rtl");
+    expect(f).toEqual([]);
+  });
+
+  test("Links zwischen Mathe und Physik auf beiden Startseiten, mit Sprache", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/");
+    await expect(page.locator("#zuFach")).toHaveAttribute("href", "https://physics.mistudia.com/?lang=de");
+    await expect(page.locator("#zuFachT")).toHaveText("miStudia Physik");
+    await page.click('.langs [data-l="es"]');
+    await expect(page.locator("#zuFach")).toHaveAttribute("href", "https://physics.mistudia.com/?lang=es");
+    await expect(page.locator("#zuFachT")).toHaveText("miStudia Física");
+    await page.goto("/physik/");
+    await expect(page.locator("#zuFach")).toHaveAttribute("href", "https://math.mistudia.com/?lang=de");
+    await page.click('.langs [data-l="fr"]');
+    await expect(page.locator("#zuFachT")).toHaveText("miStudia Maths");
+    await expect(page.locator("#zuFach")).toHaveAttribute("href", "https://math.mistudia.com/?lang=fr");
+    expect(f).toEqual([]);
   });
 
   test("Hebel: Aufgaben mit Thema kraftwandler, Wippe (Gleichgewicht, Ziehen, Regler), Flaschenzug n = 1/2/4/6, 10 Sprachen", async ({ page }) => {
@@ -459,7 +533,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/haushalt/", "/physik/haushalt/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }

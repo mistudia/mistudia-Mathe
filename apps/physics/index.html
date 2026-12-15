@@ -62,6 +62,10 @@
   .whKnopf { display: inline-block; background: #6d28d9; color: #ffffff; font-weight: 800; padding: 9px 18px; border-radius: 12px; text-decoration: none; }
   #whAnz.faellig { color: #b91c1c; font-weight: 700; }
   .kachel .msMeister { display: flex; margin: 3px 0 2px; }   /* eigene Zeile, nicht am Untertitel kleben */
+  .fachLink { text-align: center; margin: -6px 0 16px; }
+  .fachLink a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 999px; background: #ede9fe; color: #5b21b6; font-weight: 800; text-decoration: none; border: 2px solid #c4b5fd; }
+  .fachLink a:hover { background: #ddd6fe; } .fachLink a b { font: 800 13px system-ui, sans-serif; background: #6d28d9; color: #ffffff; border-radius: 7px; padding: 2px 6px; }
+  html.ms-nacht .fachLink a { background: #2e1065; color: #ede9fe; border-color: #7c3aed; }
   .langs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 16px; }
   .langs button { width: 54px; height: 42px; border-radius: 10px; cursor: pointer; font-size: 24px; line-height: 1; color: #ffffff; background: #1E6FE8; border: 0; box-shadow: 0 2px 0 #0B1E3F; padding: 0;
     font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
@@ -78,6 +82,7 @@
   <div class="langs" role="group" aria-label="Sprache / Language">
     <button type="button" data-l="de" title="Deutsch">🇩🇪</button><button type="button" data-l="en" title="English">🇺🇸</button><button type="button" data-l="es" title="Español">🇪🇸</button><button type="button" data-l="zh" title="中文">🇨🇳</button><button type="button" data-l="fr" title="Français">🇫🇷</button><button type="button" data-l="ru" title="Русский">🇷🇺</button><button type="button" data-l="ar" title="العربية">🇸🇦</button><button type="button" data-l="ja" title="日本語">🇯🇵</button><button type="button" data-l="pt" title="Português">🇧🇷</button><button type="button" data-l="it" title="Italiano">🇮🇹</button>
   </div>
+  <p class="fachLink"><a id="zuFach" href="https://math.mistudia.com/"><b aria-hidden="true">x²</b><span id="zuFachT">miStudia Mathe</span> ›</a></p>
   <h2 id="hK"></h2>
   <div class="kacheln">
     <a class="kachel" href="bewegung/" data-slug="bewegung"><span class="badge" aria-hidden="true">v·t</span><span><b id="kB"></b><small id="kBt"></small></span></a>
@@ -90,6 +95,7 @@
     <a class="kachel" href="magnet/" data-slug="magnet"><span class="badge" aria-hidden="true" style="background:#be123c">N S</span><span><b id="kM"></b><small id="kMt"></small></span></a>
     <a class="kachel" href="schall/" data-slug="schall"><span class="badge" aria-hidden="true" style="background:#0891b2">Hz</span><span><b id="kSc"></b><small id="kSct"></small></span></a>
     <a class="kachel" href="hebel/" data-slug="hebel"><span class="badge" aria-hidden="true" style="background:#a16207">F·a</span><span><b id="kHb"></b><small id="kHbt"></small></span></a>
+    <a class="kachel" href="haushalt/" data-slug="haushalt"><span class="badge" aria-hidden="true" style="background:#0f766e">kWh</span><span><b id="kHh"></b><small id="kHht"></small></span></a>
   </div>
   <p class="wh"><a class="whKnopf" href="wiederholen/" id="whLink"></a> <span id="whAnz" class="muted"></span></p>
   <h2 id="hL"></h2>
@@ -119,6 +125,7 @@
   var KP = {"de": ["Druck und Auftrieb", "Druck, Schweredruck, Auftrieb nach Archimedes"], "en": ["Pressure and buoyancy", "Pressure, hydrostatic pressure, Archimedes’ principle"], "es": ["Presión y empuje", "Presión, presión hidrostática, principio de Arquímedes"], "zh": ["压强与浮力", "压强、液体压强、阿基米德原理"], "fr": ["Pression et poussée d’Archimède", "Pression, pression hydrostatique, principe d’Archimède"], "ru": ["Давление и выталкивающая сила", "Давление, гидростатическое давление, закон Архимеда"], "ar": ["الضغط وقوة الطفو", "الضغط، الضغط الهيدروستاتيكي، مبدأ أرخميدس"], "ja": ["圧力と浮力", "圧力・水圧・アルキメデスの原理"], "pt": ["Pressão e empuxo", "Pressão, pressão hidrostática, princípio de Arquimedes"], "it": ["Pressione e spinta di Archimede", "Pressione, pressione idrostatica, principio di Archimede"]};
   var KO = {"de": ["Optik: Spiegel und Linsen", "Reflexion, Brechung, Sammellinse – Lichtstrahlen zum Ziehen"], "en": ["Optics: mirrors and lenses", "Reflection, refraction, converging lens – drag the light rays"], "es": ["Óptica: espejos y lentes", "Reflexión, refracción, lente convergente: arrastra los rayos"], "zh": ["光学：平面镜与透镜", "反射、折射、凸透镜——拖动光线"], "fr": ["Optique : miroirs et lentilles", "Réflexion, réfraction, lentille convergente – rayons à faire glisser"], "ru": ["Оптика: зеркала и линзы", "Отражение, преломление, собирающая линза – лучи можно двигать"], "ar": ["البصريات: المرايا والعدسات", "الانعكاس والانكسار والعدسة المجمِّعة – اسحب الأشعة"], "ja": ["光学：鏡とレンズ", "反射・屈折・凸レンズ――光をドラッグ"], "pt": ["Óptica: espelhos e lentes", "Reflexão, refração, lente convergente – arraste os raios"], "it": ["Ottica: specchi e lenti", "Riflessione, rifrazione, lente convergente – trascina i raggi"]};
   var KE = {"de": ["Energie und Arbeit", "Lageenergie, Bewegungsenergie, Leistung, Wirkungsgrad"], "en": ["Energy and work", "Potential and kinetic energy, power, efficiency"], "es": ["Energía y trabajo", "Energía potencial y cinética, potencia, rendimiento"], "zh": ["能量与功", "势能、动能、功率、效率"], "fr": ["Énergie et travail", "Énergie potentielle et cinétique, puissance, rendement"], "ru": ["Энергия и работа", "Потенциальная и кинетическая энергия, мощность, КПД"], "ar": ["الطاقة والشغل", "طاقة الوضع وطاقة الحركة والقدرة والمردود"], "ja": ["エネルギーと仕事", "位置エネルギー・運動エネルギー・仕事率・効率"], "pt": ["Energia e trabalho", "Energia potencial e cinética, potência, rendimento"], "it": ["Energia e lavoro", "Energia potenziale e cinetica, potenza, rendimento"]};
+  var KHH = {"de": ["Elektrische Leistung im Haushalt", "Geräte, Kilowattstunden, Stromkosten, Sicherung"], "en": ["Electric power at home", "Appliances, kilowatt-hours, electricity costs, fuse"], "es": ["Potencia eléctrica en casa", "Aparatos, kilovatios hora, coste de la luz, fusible"], "zh": ["家庭用电功率", "电器、千瓦时、电费、保险丝"], "fr": ["Puissance électrique à la maison", "Appareils, kilowattheures, coût de l’électricité, disjoncteur"], "ru": ["Электрическая мощность дома", "Приборы, киловатт-часы, стоимость, предохранитель"], "ar": ["القدرة الكهربائية في المنزل", "الأجهزة، الكيلوواط ساعة، تكلفة الكهرباء، القاطع"], "ja": ["家庭の電力", "電気製品、キロワット時、電気代、ブレーカー"], "pt": ["Potência elétrica em casa", "Aparelhos, quilowatts-hora, custo da eletricidade, disjuntor"], "it": ["Potenza elettrica in casa", "Apparecchi, kilowattora, costo della corrente, salvavita"]};
   var KHB = {"de": ["Kräfte und Hebel", "Wippe zum Ausprobieren, Werkzeuge, Flaschenzug"], "en": ["Forces and levers", "Seesaw to try out, tools, pulley system"], "es": ["Fuerzas y palancas", "Balancín para probar, herramientas, polipasto"], "zh": ["力与杠杆", "可操作的跷跷板、工具、滑轮组"], "fr": ["Forces et leviers", "Bascule à essayer, outils, palan"], "ru": ["Силы и рычаги", "Качели для опытов, инструменты, полиспаст"], "ar": ["القوى والروافع", "أرجوحة للتجربة، أدوات، بكرات"], "ja": ["力とてこ", "試せるシーソー、道具、滑車"], "pt": ["Forças e alavancas", "Gangorra para experimentar, ferramentas, talha"], "it": ["Forze e leve", "Altalena da provare, attrezzi, paranco"]};
   var KSC = {"de": ["Schall", "Frequenz, Ton zum Hören, Echo, Wellenlänge"], "en": ["Sound", "Frequency, tones to hear, echo, wavelength"], "es": ["Sonido", "Frecuencia, tonos para oír, eco, longitud de onda"], "zh": ["声音", "频率、可听的声音、回声、波长"], "fr": ["Le son", "Fréquence, sons à écouter, écho, longueur d’onde"], "ru": ["Звук", "Частота, звуки для прослушивания, эхо, длина волны"], "ar": ["الصوت", "التردد، نغمات مسموعة، الصدى، الطول الموجي"], "ja": ["音", "振動数、聞ける音、こだま、波長"], "pt": ["Som", "Frequência, sons para ouvir, eco, comprimento de onda"], "it": ["Il suono", "Frequenza, suoni da ascoltare, eco, lunghezza d’onda"]};
   var KM = {"de": ["Magnetismus und Elektromagnet", "Kompassnadeln, Feldlinien, Spule, Transformator"], "en": ["Magnetism and electromagnets", "Compass needles, field lines, coil, transformer"], "es": ["Magnetismo y electroimán", "Brújulas, líneas de campo, bobina, transformador"], "zh": ["磁学与电磁铁", "指南针、磁感线、线圈、变压器"], "fr": ["Magnétisme et électroaimant", "Boussoles, lignes de champ, bobine, transformateur"], "ru": ["Магнетизм и электромагнит", "Компасы, линии поля, катушка, трансформатор"], "ar": ["المغناطيسية والمغناطيس الكهربائي", "البوصلة، خطوط المجال، الملف، المحوّل"], "ja": ["磁気と電磁石", "方位磁針、磁力線、コイル、変圧器"], "pt": ["Magnetismo e eletroíman", "Bússolas, linhas de campo, bobina, transformador"], "it": ["Magnetismo ed elettromagnete", "Bussole, linee di campo, bobina, trasformatore"]};
@@ -146,6 +153,8 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("titel").textContent = NAME[lang] || NAME.de; document.title = NAME[lang] || NAME.de;
     document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.l === lang)); });
+    var MA = {"de": "Mathe", "en": "Math", "es": "Matemáticas", "zh": "数学", "fr": "Maths", "ru": "Математика", "ar": "الرياضيات", "ja": "数学", "pt": "Matemática", "it": "Matematica"};   // Link zur Mathe-Seite (15.12.2026), Sprache wird mitgegeben
+    $("zuFachT").textContent = "miStudia " + (MA[lang] || MA.de); $("zuFach").href = "https://math.mistudia.com/?lang=" + lang;
     $("sub").textContent = T[0]; $("hK").textContent = T[1]; $("kB").textContent = T[2]; $("kBt").textContent = T[3];
     var X = EXT[lang] || EXT.de;
     $("kS").textContent = X[0]; $("kSt").textContent = X[1];
@@ -157,6 +166,7 @@
     var MM = KM[lang] || KM.de; $("kM").textContent = MM[0]; $("kMt").textContent = MM[1];
     var SS = KSC[lang] || KSC.de; $("kSc").textContent = SS[0]; $("kSct").textContent = SS[1];
     var HB = KHB[lang] || KHB.de; $("kHb").textContent = HB[0]; $("kHbt").textContent = HB[1];
+    var HH = KHH[lang] || KHH.de; $("kHh").textContent = HH[0]; $("kHht").textContent = HH[1];
     $("hL").textContent = T[4]; $("zurMathe").textContent = T[7];
     $("saWahl").innerHTML = SA.map(function(k, i){ return '<button type="button" data-sa="' + k + '" aria-pressed="' + (k === sa) + '">' + esc(X[2 + i]) + "</button>"; }).join("");
     $("saWahl").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ sa = b.dataset.sa; try { localStorage.setItem("msPhysikSchulart", sa); } catch(e){} alles(); }); });
@@ -188,7 +198,7 @@
     .then(function(x){ BY = x[0]; x[1].themen.forEach(function(t){ TH[t.id] = t; }); alles(); }).catch(function(){});
 })();
 </script>
-<script src="/learning/task.js?v=20261215f"></script>
+<script src="/learning/task.js?v=20261215g"></script>
 <script src="/learning/meister.js?v=20261215b"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>

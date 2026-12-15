@@ -4,7 +4,7 @@
 // der Exponenten von [m, kg, s, A, K]. So lassen sich Antworten wie „60 m“, „0,06 km“ oder „6000cm“ gleich
 // bewerten, und „60 s“ statt „60 m“ wird als falsche Einheit erkannt (nicht als falsche Zahl).
 //
-//   MS_GR.lies("12,5 km/h", lang?)          → { si: 3.4722…, dim: [1,0,-1,0,0], zahl: 12.5, einheit: "km/h" }
+//   MS_GR.lies("12,5 km/h", lang?)          → { si: 3.4722…, dim: [1,0,-1,0,0,0], zahl: 12.5, einheit: "km/h" }
 //                                      oder { fehler: "leer" | "zahl" | "einheit" | "unbekannt", einheit? }
 //   MS_GR.vergleiche(antwort, soll, { tol }) → { ok, grund: "ok" | "wert" | "dimension" | "ohneEinheit" | … }
 //        soll = { si, dim } oder Text wie "60 m"; tol = relative Toleranz (Standard 1 %, für Rundungen)
@@ -15,7 +15,8 @@
 (function(root){
   "use strict";
   // Dimension: [m, kg, s, A, K]
-  var L = [1,0,0,0,0], M = [0,1,0,0,0], T = [0,0,1,0,0], I = [0,0,0,1,0], K = [0,0,0,0,1], EINS = [0,0,0,0,0];
+  // 6. Stelle = Geld (15.12.2026, Kachel Haushalt): € und ct passen so nie zu einer physikalischen Größe
+  var L = [1,0,0,0,0,0], M = [0,1,0,0,0,0], T = [0,0,1,0,0,0], I = [0,0,0,1,0,0], K = [0,0,0,0,1,0], GELD = [0,0,0,0,0,1], EINS = [0,0,0,0,0,0];
   function mal(a, b){ return a.map(function(x, i){ return x + b[i]; }); }
   function hoch(a, n){ return a.map(function(x){ return x * n; }); }
   var V = mal(L, hoch(T, -1)), A_ = mal(L, hoch(T, -2)), N_ = mal(M, A_), J_ = mal(N_, L), W_ = mal(J_, hoch(T, -1)),
@@ -32,6 +33,8 @@
   def("kg", 1, M); def("g", 1e-3, M); def("mg", 1e-6, M); def("t", 1000, M);
   def("N", 1, N_); def("kN", 1000, N_); def("mN", 1e-3, N_);
   def("J Nm", 1, J_); def("kJ", 1000, J_); def("MJ", 1e6, J_); def("Wh", 3600, J_); def("kWh", 3.6e6, J_);
+  def("€ EUR Euro euro", 1, GELD); def("ct Cent cent", 0.01, GELD);
+  def("€/kWh EUR/kWh Euro/kWh", 1 / 3.6e6, mal(GELD, hoch(J_, -1))); def("ct/kWh Cent/kWh", 0.01 / 3.6e6, mal(GELD, hoch(J_, -1)));
   def("W", 1, W_); def("kW", 1000, W_); def("MW", 1e6, W_); def("mW", 1e-3, W_);
   def("A", 1, I); def("mA", 1e-3, I); def("V", 1, VOLT); def("mV", 1e-3, VOLT); def("kV", 1000, VOLT);
   def("Ω Ohm ohm", 1, OHM); def("kΩ kOhm", 1000, OHM); def("MΩ MOhm", 1e6, OHM);
@@ -42,7 +45,7 @@
   // Magnetische Flussdichte (15.12.2026, Kachel Magnetismus): 1 T = 1 kg/(A·s²); „t“ klein bleibt die Tonne
   var TESLA = mal(M, mal(hoch(T, -2), hoch(I, -1))); def("T Tesla", 1, TESLA); def("mT", 1e-3, TESLA); def("µT μT uT", 1e-6, TESLA);
   // Winkel (ohne Dimension; eine Zahl ohne Einheit gilt trotzdem als „Einheit fehlt“) und Brechkraft
-  def("° grad Grad deg", Math.PI / 180, [0, 0, 0, 0, 0]); def("rad", 1, [0, 0, 0, 0, 0]); def("dpt 1/m", 1, hoch(L, -1)); def("% Prozent", 0.01, [0, 0, 0, 0, 0]);
+  def("° grad Grad deg", Math.PI / 180, EINS); def("rad", 1, EINS); def("dpt 1/m", 1, hoch(L, -1)); def("% Prozent", 0.01, EINS);
   // Wärme: °C nur für Temperaturen und Temperaturunterschiede in °C (Faktor 1 wie K, ohne Nullpunkt-Verschiebung), spezifische Wärmekapazität, spezifische Schmelz-/Verdampfungswärme
   def("°C grad C", 1, K); var JKG = mal(J_, hoch(M, -1)), CW = mal(JKG, hoch(K, -1));
   def("J/kg", 1, JKG); def("kJ/kg", 1000, JKG); def("MJ/kg", 1e6, JKG);
