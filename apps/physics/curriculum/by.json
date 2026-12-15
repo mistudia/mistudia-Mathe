@@ -552,7 +552,8 @@
       "Wirkungsgrad"
      ],
      "themen": [
-      "mechanische-energie"
+      "mechanische-energie",
+      "kraftwandler"
      ]
     },
     {
@@ -759,7 +760,8 @@
      ],
      "themen": [
       "mechanische-energie",
-      "druck-auftrieb"
+      "druck-auftrieb",
+      "kraftwandler"
      ]
     },
     {
@@ -862,7 +864,8 @@
      "themen": [
       "kraefte",
       "mechanische-energie",
-      "geschwindigkeit"
+      "geschwindigkeit",
+      "kraftwandler"
      ]
     }
    ],

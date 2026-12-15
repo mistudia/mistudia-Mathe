@@ -273,11 +273,61 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
     }
+  });
+
+  test("Hebel: Aufgaben mit Thema kraftwandler, Wippe (Gleichgewicht, Ziehen, Regler), Flaschenzug n = 1/2/4/6, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/hebel/?tab=ueben&aufgabe=physics.hebel:3:5");
+    await ereignisse(page);
+    const si = await page.evaluate(() => MS_TASK.erzeuge("physics.hebel", { seed: 5, level: 3, anzeige: false }).si);
+    await page.fill("#eingabe", String(si.toFixed(2)).replace(".", ",") + " N"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.hebel", level: 3, seed: 5, ok: true, topic: "kraftwandler", subject: "physics" });
+    const alle = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 50; s++) { const a = MS_TASK.erzeuge("physics.hebel", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.hebel").answer(a)).ok); } return o.every(Boolean); });
+    expect(alle).toBe(true);
+    // Hebelgesetz in den Aufgaben: F₁·a₁ = F₂·a₂
+    const hg = await page.evaluate(() => { const o = []; for (let s = 1; s <= 30; s++) { const w = MS_TASK.erzeuge("physics.hebel", { seed: s, level: 1, anzeige: false }).w; o.push(Math.abs(w.F1 * w.a1 - w.F2 * w.a2) < 1e-9); } return o.every(Boolean); });
+    expect(hg).toBe(true);
+    // Wippe: Start 300 g · 20 cm = 200 g · 30 cm → Gleichgewicht
+    await page.click('[data-tab="erkl"]');
+    await expect(page.locator("#wUrteil")).toContainText("Gleichgewicht");
+    await expect(page.locator("#svgW")).toHaveAttribute("data-winkel", "0.0");
+    // Gewicht rechts mit der Maus nach außen ziehen → kippt nach rechts
+    await page.locator("#wR").scrollIntoViewIfNeeded();
+    const b = await page.locator("#wR rect:not(.gGriff)").first().boundingBox(), sv = await page.locator("#svgW").boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down();
+    await page.mouse.move(sv.x + sv.width * (550 / 600), b.y + b.height / 2, { steps: 8 }); await page.mouse.up();
+    await expect(page.locator("#kR")).toHaveValue("5");
+    await expect(page.locator("#wUrteil")).toContainText("nach rechts");
+    expect(+(await page.locator("#svgW").getAttribute("data-winkel"))).toBeGreaterThan(0);
+    // Regler links: 500 g auf 50 cm → kippt nach links
+    await page.fill("#mL", "500"); await page.dispatchEvent("#mL", "input"); await page.fill("#kL", "5"); await page.dispatchEvent("#kL", "input");
+    await expect(page.locator("#wUrteil")).toContainText("nach links");
+    // Flaschenzug
+    for (const n of ["1", "2", "4", "6"]) { await page.click(`#fN [data-n="${n}"]`); await expect(page.locator("#svgF")).toHaveAttribute("data-n", n); expect(await page.locator("#svgF line.trag").count()).toBe(+n); }
+    await page.click('#fN [data-n="4"]');
+    await expect(page.locator("#fWerte")).toContainText("98,1 N");
+    const y0 = +(await page.locator("#fZug").getAttribute("data-y"));
+    await page.fill("#fH", "1"); await page.dispatchEvent("#fH", "input");
+    expect(+(await page.locator("#fZug").getAttribute("data-y")) - y0).toBeCloseTo(120, 0);   // 4 · 1 m · 30 px/m
+    await page.click('#fN [data-n="6"]');
+    const bb = await page.evaluate(() => { const s = document.getElementById("svgF"), b = s.getBBox(), v = s.viewBox.baseVal; return b.y + b.height <= v.y + v.height + 1 && b.x >= v.x - 1 && b.x + b.width <= v.x + v.width + 1; });
+    expect(bb).toBe(true);   // n = 6, h = 1 m: alles im Bild
+    await page.click('#fN [data-n="4"]');
+    await expect(page.locator("#fWerte")).toContainText("s = n · h = 4 · 1 m = 4 m");
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      const txt = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 8; s++){ const A = MS_TASK.erzeuge("physics.hebel", { seed: s, level: lv, anzeige: false }); o.push(MS_TASK.typ("physics.hebel").answer(A)); } return o.join("|") + document.getElementById("wWerte").textContent + document.getElementById("fWerte").textContent + document.getElementById("fN").textContent; });
+      expect(txt, l).not.toMatch(/undefined|\{|NaN/);
+    }
+    await page.evaluate(() => window.MS_LANG.apply("de")); await page.click('[data-tab="ueben"]');
+    for (const lv of [1, 2, 3, 4]) { await page.click(`#stufen [data-s="${lv}"]`); for (const l of SPRACHEN) { await page.evaluate((l) => window.MS_LANG.apply(l), l); expect(await page.locator("#ctx").textContent(), l + lv).not.toMatch(/undefined|\{|ctx/); } await page.evaluate(() => window.MS_LANG.apply("de")); }
+    expect(f).toEqual([]);
   });
 
   test("Schall: Aufgaben mit Einheiten (kHz, km, ms), Thema je Stufe, Oszilloskop, Ton an/aus, Echo-Laufzeit, 10 Sprachen", async ({ page }) => {
@@ -384,7 +434,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }
@@ -650,6 +700,22 @@ test.describe("Physik: Wiederholen und Sterne (15.12.2026)", () => {
 });
 
 test.describe("Physik auf dem Handy (Touch)", () => {
+  test("Hebel auf dem Handy: Gewicht mit dem Finger auf ein anderes Loch ziehen", async ({ page }, info) => {
+    test.skip(info.project.name !== "handy", "nur Handy");
+    const f = await vorbereiten(page);
+    await page.goto("/physik/hebel/");
+    await page.locator("#wL").scrollIntoViewIfNeeded();
+    const g = await page.locator("#wL .gGriff").boundingBox();
+    expect(g.width).toBeGreaterThanOrEqual(44);
+    const c = await page.context().newCDPSession(page), sv = await page.locator("#svgW").boundingBox();
+    const b = await page.locator("#wL rect:not(.gGriff)").first().boundingBox(), y = b.y + b.height / 2, sy = await page.evaluate(() => scrollY);
+    await c.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: b.x + b.width / 2, y }] });
+    for (let i = 1; i <= 10; i++) { await c.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: b.x + b.width / 2 - i * ((b.x + b.width / 2 - (sv.x + sv.width * 60 / 600)) / 10), y }] }); await page.waitForTimeout(20); }
+    await c.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(page.locator("#kL")).toHaveValue("5");
+    expect(await page.evaluate(() => scrollY)).toBe(sy);
+    expect(f).toEqual([]);
+  });
   test("Magnetismus auf dem Handy: Magnet mit dem Finger ziehen (echte Touch-Ereignisse), Seite scrollt dabei nicht mit", async ({ page }, info) => {
     test.skip(info.project.name !== "handy", "nur Handy");
     const f = await vorbereiten(page);

@@ -178,6 +178,24 @@
    ]
   },
   {
+   "id": "kraftwandler",
+   "name": {
+    "de": "Kraftwandler: Hebel und Rollen",
+    "en": "Force converters: levers and pulleys",
+    "es": "Transformadores de fuerza: palancas y poleas",
+    "zh": "简单机械：杠杆与滑轮",
+    "fr": "Convertisseurs de force : leviers et poulies",
+    "ru": "Простые механизмы: рычаги и блоки",
+    "ar": "محوّلات القوة: الروافع والبكرات",
+    "ja": "てこと滑車",
+    "pt": "Transformadores de força: alavancas e roldanas",
+    "it": "Macchine semplici: leve e carrucole"
+   },
+   "kacheln": [
+    "hebel"
+   ]
+  },
+  {
    "id": "elektrische-energie",
    "name": {
     "de": "Elektrische Energie",

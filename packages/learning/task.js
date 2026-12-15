@@ -52,7 +52,7 @@
     "physics.bewegung": ["/physik/bewegung/", [1, 2]], "physics.beschleunigung": ["/physik/bewegung/", [3]],
     "physics.strom": ["/physik/strom/", [1, 2, 3]], "physics.leistung": ["/physik/strom/", [4]],
     "physics.dichte": ["/physik/dichte/", [1, 2]], "physics.kraft": ["/physik/dichte/", [3, 4]],
-    "physics.druck": ["/physik/druck/", [1, 2, 3, 4]], "physics.optik": ["/physik/optik/", [1, 2, 3, 4]], "physics.energie": ["/physik/energie/", [1, 2, 3, 4]], "physics.waerme": ["/physik/waerme/", [1, 2, 3, 4]], "physics.magnet": ["/physik/magnet/", [1, 2, 3, 4]], "physics.schall": ["/physik/schall/", [1, 2, 3, 4]]
+    "physics.druck": ["/physik/druck/", [1, 2, 3, 4]], "physics.optik": ["/physik/optik/", [1, 2, 3, 4]], "physics.energie": ["/physik/energie/", [1, 2, 3, 4]], "physics.waerme": ["/physik/waerme/", [1, 2, 3, 4]], "physics.magnet": ["/physik/magnet/", [1, 2, 3, 4]], "physics.schall": ["/physik/schall/", [1, 2, 3, 4]], "physics.hebel": ["/physik/hebel/", [1, 2, 3, 4]]
   };
   var TX = {
     de: { hinweis: "Hinweis", hinweisN: "Hinweis {i} von {n}", runde: "Aufgabe {i} von {n}", weiter: "Nächste Aufgabe der Runde", fertig: "Runde fertig – Ergebnis ansehen" },

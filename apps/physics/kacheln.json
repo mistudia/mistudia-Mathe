@@ -142,5 +142,21 @@
   },
   "c": "#0891b2",
   "b": "Hz"
+ },
+ "hebel": {
+  "n": {
+   "de": "Kräfte und Hebel",
+   "en": "Forces and levers",
+   "es": "Fuerzas y palancas",
+   "zh": "力与杠杆",
+   "fr": "Forces et leviers",
+   "ru": "Силы и рычаги",
+   "ar": "القوى والروافع",
+   "ja": "力とてこ",
+   "pt": "Forças e alavancas",
+   "it": "Forze e leve"
+  },
+  "c": "#a16207",
+  "b": "F·a"
  }
 }
