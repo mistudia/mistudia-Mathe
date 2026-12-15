@@ -340,7 +340,8 @@
     "it": "Fisica nucleare"
    },
    "kacheln": [
-    "atom"
+    "atom",
+    "kernenergie"
    ]
   },
   {
@@ -550,7 +551,9 @@
     "pt": "Física de partículas",
     "it": "Fisica delle particelle"
    },
-   "kacheln": []
+   "kacheln": [
+    "teilchen"
+   ]
   },
   {
    "id": "digitale-technik",

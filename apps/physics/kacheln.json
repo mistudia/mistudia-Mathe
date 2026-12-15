@@ -270,5 +270,37 @@
   },
   "c": "#4338ca",
   "b": "B"
+ },
+ "kernenergie": {
+  "n": {
+   "de": "Kernspaltung und Kernfusion",
+   "en": "Nuclear fission and fusion",
+   "es": "Fisión y fusión nuclear",
+   "zh": "核裂变与核聚变",
+   "fr": "Fission et fusion nucléaires",
+   "ru": "Деление и синтез ядер",
+   "ar": "الانشطار والاندماج النوويان",
+   "ja": "核分裂と核融合",
+   "pt": "Fissão e fusão nuclear",
+   "it": "Fissione e fusione nucleare"
+  },
+  "c": "#b45309",
+  "b": "mc²"
+ },
+ "teilchen": {
+  "n": {
+   "de": "Teilchenphysik",
+   "en": "Particle physics",
+   "es": "Física de partículas",
+   "zh": "粒子物理",
+   "fr": "Physique des particules",
+   "ru": "Физика элементарных частиц",
+   "ar": "فيزياء الجسيمات",
+   "ja": "素粒子物理",
+   "pt": "Física de partículas",
+   "it": "Fisica delle particelle"
+  },
+  "c": "#0f766e",
+  "b": "uud"
  }
 }

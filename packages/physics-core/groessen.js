@@ -40,6 +40,12 @@
   def("N", 1, N_); def("kN", 1000, N_); def("mN", 1e-3, N_); def("µN μN uN", 1e-6, N_);
   def("eV", 1.602176634e-19, J_); def("keV", 1.602176634e-16, J_); def("MeV", 1.602176634e-13, J_); def("pm", 1e-12, L);   // 15.12.2026 (Kachel Wellen und Licht): Photonenenergie in eV, Röntgen-Wellenlängen in pm; GHz/THz/PHz stehen bei Hz
   def("J Nm", 1, J_); def("kJ", 1000, J_); def("MJ", 1e6, J_); def("Wh", 3600, J_); def("kWh", 3.6e6, J_);
+  // 15.12.2026 (Kacheln Kernspaltung/Kernfusion und Teilchenphysik): atomare Masseneinheit, große Energien, Massen in MeV/c²
+  def("u", 1.66053906660e-27, M); def("GeV", 1.602176634e-10, J_); def("TeV", 1.602176634e-7, J_);
+  def("GJ", 1e9, J_); def("TJ", 1e12, J_); def("PJ", 1e15, J_); def("MWh", 3.6e9, J_); def("GWh", 3.6e12, J_); def("TWh", 3.6e15, J_);
+  def("GW", 1e9, W_); def("TW", 1e12, W_); def("fm", 1e-15, L);
+  var C2 = 299792458 * 299792458;
+  def("MeV/c² MeV/c^2 MeV/c2", 1.602176634e-13 / C2, M); def("GeV/c² GeV/c^2 GeV/c2", 1.602176634e-10 / C2, M); def("keV/c² keV/c^2 keV/c2", 1.602176634e-16 / C2, M); def("eV/c² eV/c^2 eV/c2", 1.602176634e-19 / C2, M);
   def("€ EUR Euro euro", 1, GELD); def("ct Cent cent", 0.01, GELD);
   def("€/kWh EUR/kWh Euro/kWh", 1 / 3.6e6, mal(GELD, hoch(J_, -1))); def("ct/kWh Cent/kWh", 0.01 / 3.6e6, mal(GELD, hoch(J_, -1)));
   def("W", 1, W_); def("kW", 1000, W_); def("MW", 1e6, W_); def("mW", 1e-3, W_);
@@ -127,6 +133,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215n" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215p" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);
