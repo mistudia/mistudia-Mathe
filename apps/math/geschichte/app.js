@@ -196,11 +196,27 @@
     quizZeigen();
   }
   var qz = null, qzR = 0, qzN = 0;
+  // ---------- Aufgaben-Engine (15.12.2026): drei Übungen der Seite = drei Typen (Begriffe-Quiz, Zahlenmengen, Zahnräder) ----------
+  function qzErzeuge(sd){ var r = seeded(sd), L = W_.map(function(w){ return w[0]; }), i = Math.floor(r() * L.length), A = [i];
+    while(A.length < 4){ var j = Math.floor(r() * L.length); if(A.indexOf(j) < 0) A.push(j); }
+    for(var a = A.length - 1; a > 0; a--){ var b = Math.floor(r() * (a + 1)), x = A[a]; A[a] = A[b]; A[b] = x; }
+    return { i: i, A: A, v: 0, fertig: false, wahl: -1 }; }
+  function zaErzeuge(){ var q = ZA_POOL[Math.floor(Math.random() * ZA_POOL.length)]; return { q: q, r: zmLies(q), fertig: false }; }
+  var GS_Q = window.MS_TASK ? MS_TASK.register({ id: "math.geschichte.begriffe", topics: [], levels: [1], hinweisAnker: "#qzM",
+    generate: function(seed){ return qzErzeuge(seed); },
+    check: function(A, e){ if(e === "" || e == null) return { ok: false, ungueltig: "leer" }; return { ok: String(e) === String(A.i) }; },
+    answer: function(A){ return String(A.i); }, hints: function(A){ return [esc(tA("w_" + W_[A.i][0])[1] || tA("w_" + W_[A.i][0])[0])]; } }) : null;
+  var GS_Z = window.MS_TASK ? MS_TASK.register({ id: "math.geschichte.zahlen", topics: [], levels: [1], hinweisAnker: "#zaM",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, zaErzeuge); },
+    check: function(A, e){ if(e === "" || e == null) return { ok: false, ungueltig: "leer" }; return { ok: e === A.r.k }; },
+    answer: function(A){ return A.r.k; }, hints: function(){ return ['<bdi dir="ltr">ℕ ⊂ ℕ₀ ⊂ ℤ ⊂ ℚ ⊂ ℝ</bdi>']; } }) : null;
+  var GS_G = window.MS_TASK ? MS_TASK.register({ id: "math.geschichte.zahnrad", topics: [], levels: [1], hinweisAnker: "#zgM",
+    generate: function(seed){ return zgErzeuge(seed); },
+    check: function(A, e){ var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.w) < 1e-9 }; },
+    answer: function(A){ return String(A.w); }, hints: function(){ return ['<bdi dir="ltr">n₁ · z₁ = n₂ · z₂</bdi>']; } }) : null;
+  function mitT(neu, alt){ if(alt && alt.__t) Object.defineProperty(neu, "__t", { value: alt.__t, enumerable: false, writable: true }); return neu; }
   function quizZeigen(){
-    if(!qz){ var sd = Math.floor(Math.random() * 1e9), r = seeded(sd), L = W_.map(function(w){ return w[0]; }), i = Math.floor(r() * L.length), A = [i];
-      while(A.length < 4){ var j = Math.floor(r() * L.length); if(A.indexOf(j) < 0) A.push(j); }
-      for(var a = A.length - 1; a > 0; a--){ var b = Math.floor(r() * (a + 1)), x = A[a]; A[a] = A[b]; A[b] = x; }
-      qz = { i: i, A: A, v: 0, fertig: false, wahl: -1 }; }
+    if(!qz){ qz = GS_Q ? MS_TASK.erzeuge(GS_Q.id, { level: 1 }) : qzErzeuge(Math.floor(Math.random() * 1e9)); }
     var d = tA("w_" + W_[qz.i][0]);
     $("qzQ").textContent = t("quiz_q", { w: d[0] });
     $("qzMc").innerHTML = qz.A.map(function(j){ var dj = tA("w_" + W_[j][0]); var cls = qz.fertig ? (j === qz.i ? " richtig" : j === qz.wahl ? " falsch" : "") : (qz.falsch && qz.falsch.indexOf(j) >= 0 ? " falsch" : ""); return '<button type="button" class="mcB' + cls + '" data-j="' + j + '"' + (qz.fertig ? " disabled" : "") + ">" + esc(dj[2]) + "</button>"; }).join("");
@@ -214,7 +230,7 @@
     if(qz.fertig) return;
     var ok = j === qz.i;
     if(!ok && !qz.falsch){ qz.falsch = [j]; quizZeigen(); if(typeof msNochmal === "function") msNochmal($("qzM")); return; }
-    qz.fertig = true; qz.ok = ok; qz.wahl = j; qzN++; if(ok){ qzR++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
+    qz.fertig = true; qz.ok = ok; qz.wahl = j; qzN++; if(GS_Q && qz.__t) MS_TASK.melde(qz, ok, { tries: qz.falsch ? 2 : 1 }); if(ok){ qzR++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
     quizZeigen();
   }
 
@@ -326,7 +342,7 @@
   var ZA_POOL = ["5", "12", "0", "−4", "−17", "3/7", "−2/3", "0,25", "1,5", "12/4", "−8/2", "√16", "√5", "π", "−√9", "0/3", "√49", "2,25", "√10", "e"];
   var za = null, zaR = 0, zaN = 0;
   function zaZeigen(){
-    if(!za){ var q = ZA_POOL[Math.floor(Math.random() * ZA_POOL.length)]; za = { q: q, r: zmLies(q), fertig: false }; }
+    if(!za){ za = GS_Z ? MS_TASK.erzeuge(GS_Z.id, { level: 1 }) : zaErzeuge(); }
     var qq = komma() ? za.q : za.q.replace(",", ".");
     $("zaQ").textContent = qq;
     $("zaMc").innerHTML = ORD.map(function(k){ var cls = za.fertig ? (k === za.r.k ? " richtig" : k === za.wahl ? " falsch" : "") : (za.falsch === k ? " falsch" : ""); return '<button type="button" class="mcB zmB' + cls + '" data-k="' + k + '"' + (za.fertig ? " disabled" : "") + ">" + SYM[k] + "</button>"; }).join("");
@@ -342,7 +358,7 @@
     if(za.fertig) return;
     var ok = k === za.r.k;
     if(!ok && !za.falsch){ za.falsch = k; zaZeigen(); if(typeof msNochmal === "function") msNochmal($("zaM")); return; }
-    za.fertig = true; za.ok = ok; za.wahl = k; zaN++; if(ok){ zaR++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
+    za.fertig = true; za.ok = ok; za.wahl = k; zaN++; if(GS_Z && za.__t) MS_TASK.melde(za, ok, { tries: za.falsch ? 2 : 1 }); if(ok){ zaR++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
     zaZeigen();
   }
 
@@ -468,8 +484,8 @@
     return { sd: sd, q: ["zr_q2", { a: b, n: n2, m: n1 }], w: e, weg: [["z₁", "z₂ · " + br("n₂", "n₁"), b + " · " + br(n2, n1), br(b * n2, n1), String(e)]] };
   }
   function zgZeigen(){
-    if(!zg){ zg = zgErzeuge(Math.floor(Math.random() * 1e9)); zg.fertig = false; zg.v = 0; $("zgIn").value = ""; }
-    else { var alt = zg; zg = zgErzeuge(alt.sd); zg.fertig = alt.fertig; zg.ok = alt.ok; zg.v = alt.v; }
+    if(!zg){ zg = GS_G ? MS_TASK.erzeuge(GS_G.id, { level: 1 }) : zgErzeuge(Math.floor(Math.random() * 1e9)); zg.fertig = false; zg.v = 0; $("zgIn").value = ""; }
+    else { var alt = zg; zg = mitT(zgErzeuge(alt.sd), alt); zg.fertig = alt.fertig; zg.ok = alt.ok; zg.v = alt.v; }
     $("zgQ").textContent = t(zg.q[0], zg.q[1]);
     var m = $("zgM"), w = $("zgW");
     if(zg.fertig){ m.className = "meldung " + (zg.ok ? "gut" : "schlecht"); m.textContent = zg.ok ? t("richtig") : t("falsch", { l: zg.w }); w.innerHTML = '<p class="zeile"><b>' + esc(t("weg")) + "</b></p>" + zg.weg.map(kette).join(""); $("zgIn").readOnly = true; }
@@ -481,7 +497,7 @@
     var e = lies($("zgIn").value); if(!isFinite(e)) return;
     var ok = Math.abs(e - zg.w) < 1e-9;
     if(!ok && !zg.v && typeof msNochmal === "function"){ zg.v = 1; msNochmal($("zgM")); return; }
-    zg.fertig = true; zg.ok = ok; zgN++; if(ok){ zgR++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
+    zg.fertig = true; zg.ok = ok; zgN++; if(GS_G && zg.__t) MS_TASK.melde(zg, ok, { tries: zg.v ? 2 : 1 }); if(ok){ zgR++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
     zgZeigen();
   }
 

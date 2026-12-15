@@ -2738,6 +2738,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 <script src="quadratisch.js?v=20261209d"></script>
 <script src="extras.js?v=20261214a"></script>
 <script src="layout.js?v=20261210a"></script>
+<script src="/learning/task.js?v=20261215b"></script>
 <script src="/gleichungen/texte.js?v=20261209g"></script>
 <script src="/gleichungen/gen.js?v=20261209i"></script>
 <script src="/jubel.js"></script>
@@ -2774,11 +2775,24 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
   // Gleichung aus dem Link laden
   var L = P.get("l"), R = P.get("r");
   if(L && R){ document.getElementById("leftEquationInput").value = L; document.getElementById("rightEquationInput").value = R; loadEquation(); }
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe = Stufe der Auswahl (1–5, 6 Textaufgabe, 7, 8 quadratisch); gemeldet beim Lösen auf der Waage bzw. „Lösung“ ----------
+  function lesZahl(s){ s = String(s == null ? "" : s).replace(/\s/g, "").replace(/^x[₁₂12]?=/i, "").replace(/[−–]/g, "-").replace(",", ".");
+    var m = /^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(s); if(m) return (m[1] ? -1 : 1) * Number(m[2]) / Number(m[3]); return s === "" ? NaN : Number(s); }
+  var W_TASK = window.MS_TASK && window.MS_GL ? MS_TASK.register({ id: "math.waage", topics: ["lineare-gleichungen"], levels: [1, 2, 3, 4, 5, 6, 7, 8], hinweisAnker: "#glNeu",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return level === 6 && MS_GL.text6 ? MS_GL.text6() : MS_GL.neu(level); }); },
+    check: function(A, e){ var L = A.loes || [A.x], w = Array.isArray(e) ? e : String(e == null ? "" : e).split(";").filter(function(x){ return x.trim(); });
+      if(e === "∅") return { ok: L.length === 0 }; var v = w.map(lesZahl); if(!v.length || v.some(function(x){ return !isFinite(x); })) return { ok: false, ungueltig: "leer" };
+      return { ok: v.length === L.length && L.every(function(l){ return v.some(function(x){ return Math.abs(x - l) < 1e-6; }); }) }; },
+    answer: function(A){ var L = A.loes || [A.x]; return L.length ? L.join(";") : "∅"; },
+    hints: function(A){ var Z = A.zeilen || [], H = []; if(Z[0] && Z[0].op) H.push(MS_GL.op(Z[0].op)); if(Z[1]) H.push('<bdi dir="ltr">' + Z[1].L + " = " + Z[1].R + "</bdi>"); return H.length ? H : ['<bdi dir="ltr">x = ?</bdi>']; }
+  }) : null;
+  var aktA = null;
   document.getElementById("glNeu").addEventListener("click", function(){
     if(!window.MS_GL) return;
     var sw = +document.getElementById("glStufe").value;
     // Stufe 6 Textaufgaben / 8 quadratisch: gleiche Generatoren wie „Gleichungen lösen“
-    var A = sw === 6 && MS_GL.text6 ? MS_GL.text6() : MS_GL.neu(sw);
+    var A = W_TASK ? MS_TASK.erzeuge(W_TASK.id, { level: sw >= 1 && sw <= 8 ? sw : 1 + Math.floor(Math.random() * 5) }) : (sw === 6 && MS_GL.text6 ? MS_GL.text6() : MS_GL.neu(sw));
+    aktA = A; if(A.__t && String(A.__t.level) !== document.getElementById("glStufe").value) document.getElementById("glStufe").value = String(A.__t.level);
     zeigeText(A);
     document.getElementById("leftEquationInput").value = A.wl; document.getElementById("rightEquationInput").value = A.wr;
     loadEquation(); window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2806,13 +2820,17 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
     basisRedraw();
     var l = equation.left, r = equation.right, key = originalInputs ? originalInputs.left + "=" + originalInputs.right : "";
     var geloest = !rawDisplay && undoStack.length > 0 && !l.q && !r.q && ((l.x === 1 && l.c === 0 && r.x === 0) || (r.x === 1 && r.c === 0 && l.x === 0));
-    if(geloest){ wert = l.x === 1 ? r.c : l.c; zeigeOk(); if(gefeiert !== key){ gefeiert = key; if(window.vbJubel) window.vbJubel(); } }
+    if(geloest){ wert = l.x === 1 ? r.c : l.c; zeigeOk(); if(gefeiert !== key){ gefeiert = key; if(window.vbJubel) window.vbJubel(); if(aktA && aktA.__t) MS_TASK.melde(aktA, true); } }
     else ok.classList.remove("an");
   };
   var basis = window.MS_LANG && window.MS_LANG.apply;
   window.MS_LANG = window.MS_LANG || {};
   window.MS_LANG.apply = function(l){ if(basis) basis(l); texte(); };
   texte();
+  // „Lösung“ vor dem Lösen zählt als gezeigt
+  if(typeof window.showSolution === "function"){ var basisSol = window.showSolution; window.showSolution = function(){ if(aktA && aktA.__t && !aktA.__t.gemeldet) MS_TASK.melde(aktA, false, { shown: true }); return basisSol.apply(this, arguments); }; }
+  // Runde/Wiederholen: Vorgabe direkt laden
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe(); if(W_TASK && v && v.type === W_TASK.id){ document.getElementById("glStufe").value = String(v.level); document.getElementById("glNeu").click(); } })();
 })();
 </script>
 <script src="/home-button.js?v=20261214b"></script>

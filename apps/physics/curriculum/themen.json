@@ -223,7 +223,9 @@
     "pt": "Modelo de partículas",
     "it": "Modello particellare"
    },
-   "kacheln": []
+   "kacheln": [
+    "waerme"
+   ]
   },
   {
    "id": "waerme-klima",
@@ -239,7 +241,9 @@
     "pt": "Calor e clima",
     "it": "Calore e clima"
    },
-   "kacheln": []
+   "kacheln": [
+    "waerme"
+   ]
   },
   {
    "id": "elektromagnetismus",

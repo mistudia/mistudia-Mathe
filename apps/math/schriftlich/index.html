@@ -131,6 +131,7 @@
     <footer class="footer"><a href="https://mistudia.com" target="_blank" rel="noopener noreferrer"><img class="footer-logo" src="/img/mistudia-logo-learnbygame.png" alt="miStudia"></a><div>© <span id="jahr"></span> miStudia · <a href="https://mistudia.com" target="_blank" rel="noopener noreferrer">mistudia.com</a></div></footer>
   </main>
   <img id="jubelElefant" class="jubel-elefant" src="/img/elefant.png" alt="Jubel-Elefant">
+  <script src="/learning/task.js?v=20261215b"></script>
   <script>
     let art = 'plus', stufe = 'leicht', aktivSprache = 'de', aufgaben = [];
     let pruefenAktiv = false, loesungAktiv = false;
@@ -489,6 +490,17 @@
       }
       return { fehler: t.eigenDivision };
     }
+    const S_ARTEN = ['plus', 'minus', 'mal', 'geteilt'], S_STUFEN = ['leicht', 'mittel', 'schwer', 'dezimal'];
+    let blatt = null;
+    function erstelleBlatt() { const erzwingeIndex = (stufe === 'mittel' && art === 'minus') ? zufall(0, 3) : -1; return Array.from({length:4}, (_, i) => erstelleAufgabe(i === erzwingeIndex)); }
+    var S_TASK = window.MS_TASK ? MS_TASK.register({ id: 'math.schriftlich', topics: ['schriftlich-rechnen'], levels: [1, 2, 3, 4], hinweisAnker: '#ergebnis',
+      generate: function (seed, level) { return MS_TASK.mitSeed(seed, function () { const a0 = art, s0 = stufe; art = S_ARTEN[seed % 4]; stufe = S_STUFEN[level - 1];
+        try { return { art: art, stufe: stufe, aufgaben: erstelleBlatt() }; } finally { art = a0; stufe = s0; } }); },
+      check: function (A, e) { const w = Array.isArray(e) ? e : String(e == null ? '' : e).split(';'); if (w.length !== A.aufgaben.length || w.some(x => !String(x).trim())) return { ok: false, ungueltig: 'leer' };
+        return { ok: A.aufgaben.every((a, i) => Number(String(w[i]).replace(/[−–]/g, '-').replace(',', '.')) === a.loesung) }; },
+      answer: function (A) { return A.aufgaben.map(a => String(a.loesung)).join(';'); },
+      hints: function (A) { return [{ plus: 'E + E → Z (Übertrag)', minus: 'E − E (Übertrag)', mal: '· E, · Z, · H → +', geteilt: ': → · → − → ↓' }[A.art].replace(/E/g, '1').replace(/Z/g, '10').replace(/H/g, '100').replace(/^/, '<bdi dir="ltr">') + '</bdi>']; }
+    }) : null;
     function neueAufgaben() {
       const eigen = stufe === 'eigene';
       document.getElementById('eigenBox').hidden = !eigen;
@@ -502,8 +514,14 @@
         pruefenAktiv = false; loesungAktiv = false;
         return;
       }
-      const erzwingeIndex = (stufe === 'mittel' && art === 'minus') ? zufall(0, 3) : -1;
-      aufgaben = Array.from({length:4}, (_, i) => erstelleAufgabe(i === erzwingeIndex));
+      // Aufgaben-Engine (15.12.2026): ein Blatt = eine Aufgabe; Stufe 1–4 = leicht/mittel/schwer/dezimal, die Rechenart steckt im Startwert
+      if (S_TASK) {
+        const v = MS_TASK.vorgabe(), frei = v && !v.benutzt && v.type === S_TASK.id;
+        blatt = MS_TASK.erzeuge(S_TASK.id, { level: S_STUFEN.indexOf(stufe) + 1, seed: frei ? null : Math.floor(Math.random() * 1e8) * 4 + S_ARTEN.indexOf(art) });
+        art = blatt.art; stufe = blatt.stufe; aufgaben = blatt.aufgaben;
+        document.querySelectorAll('.art').forEach(b => b.classList.toggle('aktiv', b.dataset.art === art));
+        document.querySelectorAll('.stufe').forEach(b => b.classList.toggle('aktiv', b.dataset.stufe === stufe));
+      } else aufgaben = erstelleBlatt();
       aufgabenElement.classList.toggle('einspaltig', art === 'geteilt');
       aufgabenElement.innerHTML = aufgaben.map(aufgabeHtml).join('');
       ergebnis.textContent = '';
@@ -555,6 +573,7 @@
         if (aufgabeOk) richtig++;
       });
       ergebnis.textContent = texte[aktivSprache].richtig(richtig, aufgaben.length);
+      if (blatt && blatt.__t && stufe !== 'eigene' && [...document.querySelectorAll('.aufgabe input[data-ergebnis]')].filter(sichtbar).every(i => i.value.trim())) MS_TASK.melde(blatt, richtig === aufgaben.length);
       if (richtig === aufgaben.length) jubel();
       pruefenAktiv = true;
     }
@@ -579,6 +598,7 @@
       });
       ergebnis.textContent = texte[aktivSprache].loesungenText;
       loesungAktiv = true;
+      if (blatt && blatt.__t && stufe !== 'eigene') MS_TASK.melde(blatt, false, { shown: true });
     }
     function punkteAktualisieren(aufgabeEl) {
       aufgabeEl.querySelectorAll('.punkt-stapel').forEach(ps => { ps.innerHTML = ''; });

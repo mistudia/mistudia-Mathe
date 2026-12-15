@@ -73,7 +73,18 @@
   var akt = finde((location.hash || "").slice(1) || EIN.f || "vers");
   var auf = null, punkte = 0, anzahl = 0;
   function erzeuge(k, sd){ var a = GEN[k](seeded(sd)); a.k = k; a.sd = sd; return a; }
-  function neueAufgabe(){ auf = erzeuge(akt.k, Math.floor(Math.random() * 1e9)); auf.fertig = false; auf.v = 0; $("antw").value = ""; zeigeAufgabe(); }
+  // ---------- Aufgaben-Engine (15.12.2026): ein Berufsfeld = eine Stufe (1–7, Reihenfolge wie F) ----------
+  function checkA(A, e){ var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.w) <= A.tol + 1e-9 }; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.berufe", topics: [], levels: [1, 2, 3, 4, 5, 6, 7], hinweisAnker: "#neuAuf",
+    generate: function(seed, level){ return erzeuge(F[level - 1].k, seed); },
+    check: checkA, answer: function(A){ return String(A.w); },
+    hints: function(A){ return [t("t_" + A.k)]; }
+  }) : null;
+  function mitT(neu, alt){ if(alt && alt.__t) Object.defineProperty(neu, "__t", { value: alt.__t, enumerable: false, writable: true }); return neu; }
+  function neueAufgabe(){
+    if(TASK){ auf = MS_TASK.erzeuge(TASK.id, { level: F.indexOf(akt) + 1 }); var f = F[auf.__t.level - 1]; if(f !== akt){ akt = f; chips(); bereich(); } }
+    else auf = erzeuge(akt.k, Math.floor(Math.random() * 1e9));
+    auf.fertig = false; auf.v = 0; $("antw").value = ""; zeigeAufgabe(); }
   function zeigeAufgabe(){
     $("frage").textContent = t(auf.q[0], auf.q[1]);
     var m = $("meldung");
@@ -87,7 +98,7 @@
     var e = lies($("antw").value); if(!isFinite(e)) return;
     var ok = Math.abs(e - auf.w) <= auf.tol + 1e-9;
     if(!ok && !auf.v && typeof msNochmal === "function"){ auf.v = 1; msNochmal($("meldung")); return; }
-    auf.fertig = true; auf.ok = ok; anzahl++; if(ok){ punkte++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
+    auf.fertig = true; auf.ok = ok; anzahl++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: auf.v ? 2 : 1 }); if(ok){ punkte++; if(typeof msRichtig === "function") try { msRichtig(); } catch(x){} }
     zeigeAufgabe();
   }
   $("pruefen").addEventListener("click", pruefen);
@@ -117,7 +128,7 @@
     $("wegH").textContent = t("weg_h"); $("wegT").textContent = t("weg_t");
     $("pruefen").textContent = t("pruefen"); $("neuAuf").textContent = t("neu");
     chips(); bereich();
-    if(auf){ var alt = auf; auf = erzeuge(alt.k, alt.sd); auf.fertig = alt.fertig; auf.ok = alt.ok; auf.v = alt.v; zeigeAufgabe(); } else neueAufgabe();
+    if(auf){ var alt = auf; auf = mitT(erzeuge(alt.k, alt.sd), alt); auf.fertig = alt.fertig; auf.ok = alt.ok; auf.v = alt.v; zeigeAufgabe(); } else neueAufgabe();
   }
   window.MS_LANG = { apply: function(l){ if(BF[l]){ lang = l; alles(); } } };
   alles();

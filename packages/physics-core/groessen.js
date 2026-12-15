@@ -41,6 +41,10 @@
   def("Hz 1/s", 1, hoch(T, -1)); def("K", 1, K); def("C As", 1, mal(I, T));
   // Winkel (ohne Dimension; eine Zahl ohne Einheit gilt trotzdem als „Einheit fehlt“) und Brechkraft
   def("° grad Grad deg", Math.PI / 180, [0, 0, 0, 0, 0]); def("rad", 1, [0, 0, 0, 0, 0]); def("dpt 1/m", 1, hoch(L, -1)); def("% Prozent", 0.01, [0, 0, 0, 0, 0]);
+  // Wärme: °C nur für Temperaturen und Temperaturunterschiede in °C (Faktor 1 wie K, ohne Nullpunkt-Verschiebung), spezifische Wärmekapazität, spezifische Schmelz-/Verdampfungswärme
+  def("°C grad C", 1, K); var JKG = mal(J_, hoch(M, -1)), CW = mal(JKG, hoch(K, -1));
+  def("J/kg", 1, JKG); def("kJ/kg", 1000, JKG); def("MJ/kg", 1e6, JKG);
+  def("J/(kg·K) J/(kgK) J/kgK J/(kg*K) J/(kg K)", 1, CW); def("kJ/(kg·K) kJ/(kgK) kJ/kgK kJ/(kg*K) kJ/(kg K)", 1000, CW);
 
   function einheit(s){ return E[normEinheit(s)] || null; }
   function normEinheit(s){
@@ -104,6 +108,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215e" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215f" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

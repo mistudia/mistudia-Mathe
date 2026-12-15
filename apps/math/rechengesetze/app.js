@@ -397,16 +397,34 @@
     function(){ var x = zuf(3, 19); return { term: "8 · " + x + " · 125", weg: ["8 · " + x + " · 125 = 8 · 125 · " + x, "= 1000 · " + x + " = " + (1000 * x)] }; },
     function(){ var a = zuf(21, 79), b = zuf(2, 8), c = 10 - b; return { term: a + " · " + b + " + " + c + " · " + a, weg: [a + " · " + b + " + " + c + " · " + a + " = " + a + " · (" + b + " + " + c + ")  (" + t("v_aus") + ")", "= " + a + " · 10 = " + (a * 10)] }; }
   ];
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1–3 Ausrechnen (Stufe 1–3), 4–6 „Was zuerst?“ (Stufe 1–3), 7 Gesetz erkennen, 8 vorteilhaft rechnen ----------
+  function stufeVon(typ, st){ return typ === "aus" ? st : typ === "zuerst" ? 3 + st : typ === "gesetz" ? 7 : 8; }
+  function checkA(A, e){
+    if(A.typ === "gesetz") return ["komm", "ass", "dist", "nein"].indexOf(e) < 0 ? { ok: false, ungueltig: "leer" } : { ok: e === A.g };
+    if(A.typ === "zuerst"){ var id = Number(e); return isFinite(id) && String(e).trim() ? { ok: A.ok.indexOf(id) >= 0 } : { ok: false, ungueltig: "leer" }; }
+    var z = Number(String(e == null ? "" : e).replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".")); if(!String(e == null ? "" : e).trim() || !isFinite(z)) return { ok: false, ungueltig: "leer" };
+    return { ok: Math.abs(z - A.e.n / A.e.d) < 1e-9 };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.rechengesetze", topics: ["rechengesetze"], levels: [1, 2, 3, 4, 5, 6, 7, 8], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level <= 3 ? "aus" : level <= 6 ? "zuerst" : level === 7 ? "gesetz" : "vorteil", level <= 3 ? level : level <= 6 ? level - 3 : 1); }); },
+    check: checkA, answer: function(A){ return A.typ === "gesetz" ? A.g : A.typ === "zuerst" ? String(A.ok[0]) : String(A.e.n / A.e.d); },
+    hints: function(A){ return ['<bdi dir="ltr">' + (A.typ === "gesetz" ? "a + b = b + a · (a + b) + c = a + (b + c) · a · (b + c) = a · b + a · c" : A.typ === "vorteil" ? "25 · 4 = 100 · 8 · 125 = 1000 · a · b + a · c = a · (b + c)" : "( ) → x² → · : → + −") + "</bdi>"]; }
+  }) : null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false;
     var typ = U.typ === "mix" ? wahl(["aus", "aus", "zuerst", "gesetz", "vorteil"]) : U.typ;
-    if(typ === "aus"){ var term = erzeuge(U.stufe); naechsteId = 1; auf = { typ: typ, term: term, e: loese(parse(term)).e }; }
-    else if(typ === "zuerst"){ var tz; do { tz = erzeuge(U.stufe); naechsteId = 1; var bz = parse(tz); } while(kandidatenAlle(bz).length < 2);
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: stufeVon(typ, U.stufe) }) : erzeugeA(typ, U.stufe);
+    zeige();
+    var i = $("uAntwort"); if(i && !$("uZeile").hidden){ i.value = ""; i.focus(); }
+  }
+  function erzeugeA(typ, stufe){
+    var auf;
+    if(typ === "aus"){ var term = erzeuge(stufe); naechsteId = 1; auf = { typ: typ, term: term, e: loese(parse(term)).e }; }
+    else if(typ === "zuerst"){ var tz; do { tz = erzeuge(stufe); naechsteId = 1; var bz = parse(tz); } while(kandidatenAlle(bz).length < 2);
       auf = { typ: typ, term: tz, baum: bz, ok: ersteMoeglich(bz) }; }
     else if(typ === "gesetz"){ var g = wahl(GESETZ)(); auf = { typ: typ, term: g[0], g: g[1] }; }
     else { var v = wahl(VORTEIL)(); naechsteId = 1; auf = { typ: typ, term: v.term, weg: v.weg, e: loese(parse(v.term)).e }; }
-    zeige();
-    var i = $("uAntwort"); if(i && !$("uZeile").hidden){ i.value = ""; i.focus(); }
+    return auf;
   }
   // Term mit antippbaren Rechenzeichen (für „Was zuerst?“)
   function termKnopfHtml(x, ctx){
@@ -444,7 +462,7 @@
       var e = inp.value.trim(); if(!e) return;
       var z = Number(e.replace(/\s/g, "").replace(/[−–]/g, "-").replace(",", ".")), ok = isFinite(z) && Math.abs(z - A.e.n / A.e.d) < 1e-9;
       if(!ok && !zweiterV && typeof window.msTippbar === "function" && window.msTippbar(e)){ zweiterV = true; window.msNochmal(m); return; }
-      beantwortet = true; anzahl++;
+      beantwortet = true; anzahl++; if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
       if(ok){ richtigGemacht(); m.className = "meldung gut"; m.textContent = t("richtig"); inp.classList.add("richtig"); }
       else { serie = 0; m.className = "meldung schlecht"; m.textContent = t("falsch", { l: zahlTxt(A.e) }); inp.classList.add("falsch"); }
       $("uWeg").innerHTML = A.typ === "vorteil" ? '<p class="zeile"><b>' + esc(t("loesung")) + '</b></p><ol class="lauf">' + A.weg.map(function(s){ return '<li><bdi dir="ltr">' + esc(s) + "</bdi></li>"; }).join("") + "</ol>" : wegAus();
@@ -454,7 +472,7 @@
   function zuerstGetippt(id){
     if(!auf || beantwortet || auf.typ !== "zuerst") return;
     var ok = auf.ok.indexOf(id) >= 0, m = $("meldung");
-    beantwortet = true; anzahl++; auf.getippt = id;
+    beantwortet = true; anzahl++; auf.getippt = id; if(TASK && auf.__t) MS_TASK.melde(auf, ok);
     var erst = auf.ok.map(function(i){ return opText(auf.baum, i); }).join(" | ");
     if(ok){ richtigGemacht(); m.className = "meldung gut"; m.textContent = t("richtig"); }
     else { serie = 0; m.className = "meldung schlecht"; m.innerHTML = esc(t("falschZ", { l: "" })) + '<bdi dir="ltr">' + erst + "</bdi>"; }
@@ -463,7 +481,7 @@
   function gesetzGewaehlt(g){
     if(!auf || beantwortet || auf.typ !== "gesetz") return;
     var ok = g === auf.g, m = $("meldung");
-    beantwortet = true; anzahl++; auf.gewaehlt = g;
+    beantwortet = true; anzahl++; auf.gewaehlt = g; if(TASK && auf.__t) MS_TASK.melde(auf, ok);
     if(ok){ richtigGemacht(); m.className = "meldung gut"; m.textContent = t("richtig"); }
     else { serie = 0; m.className = "meldung schlecht"; m.textContent = t("falsch", { l: t("o_" + auf.g) }); }
     var seiten = auf.term.split(" = "), h = "";
@@ -507,4 +525,6 @@
   alles();
   var hz = (location.hash || "").slice(1); if(TABS.indexOf(hz) >= 0) zeigeTab(hz);
   window.MS_RG_TEST = { schritte: schritteHtml, erzeuge: erzeuge, parse: parse, ersteMoeglich: ersteMoeglich };
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt zur Übung
+    if((v && v.type.indexOf("math.rechengesetze") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

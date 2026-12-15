@@ -214,6 +214,35 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Wärme: °C und K für Temperaturunterschiede, Kurve ziehen zeigt Schmelzen/Sieden, Rechner, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/waerme/?tab=ueben&aufgabe=physics.waerme:1:4");
+    await ereignisse(page);
+    const A = await page.evaluate(() => { const A = MS_TASK.erzeuge("physics.waerme", { seed: 4, level: 1, anzeige: false }); return { si: A.si }; });
+    await page.fill("#eingabe", "5 kg"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit passt nicht");
+    await page.fill("#eingabe", String(Math.round(A.si) + " J")); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.waerme", level: 1, seed: 4, ok: true, topic: "waerme-klima", subject: "physics" });
+    const dt = await page.evaluate(() => { const A = MS_TASK.erzeuge("physics.waerme", { seed: 7, level: 2, anzeige: false }); return [A.ges[1], A.si]; });
+    expect(["kg", "K", "°C"]).toContain(dt[0]);
+    await page.click('[data-tab="erkl"]');
+    const bb = await page.locator("#svgK").boundingBox();
+    await page.mouse.click(bb.x + bb.width * (54 + 0.06 * 536) / 600, bb.y + 100);
+    await expect(page.locator("#kWerte")).toContainText("schmilzt");
+    await page.mouse.click(bb.x + bb.width * (54 + 0.6 * 536) / 600, bb.y + 100);
+    await expect(page.locator("#kWerte")).toContainText("siedet");
+    await page.selectOption("#wSt", "wasser"); await page.fill("#wM", "1"); await page.fill("#wT", "80"); await page.fill("#wP", "2000"); await page.dispatchEvent("#wP", "input");
+    await expect(page.locator("#wRech")).toContainText("335,2 kJ"); await expect(page.locator("#wRech")).toContainText("168 s");
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      const ctx = (await page.locator("#k_intro").textContent()) + (await page.locator("#kWerte").textContent());
+      expect(ctx.length, l).toBeGreaterThan(20);
+      expect(ctx).not.toMatch(/undefined|\{/);
+    }
+    expect(f).toEqual([]);
+  });
+
   test("Abgleich je Fach: Physik geht mit p_subject physics, Mathe getrennt", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/bewegung/?tab=ueben");
@@ -245,13 +274,52 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }
       expect(await p.evaluate(() => document.documentElement.classList.contains("ms-nacht"))).toBe(nacht);
       expect(fe).toEqual([]); await p.close();
     }
+  });
+
+  test("Einmaleins, Schriftlich, Rechengesetze, Waage, Geschichte, Berufe, Griechisch: Vorgabe öffnet die Übung und meldet einmal", async ({ page }) => {
+    const f = await vorbereiten(page);
+    const erz = (typ, lv, seed) => page.evaluate(([typ, lv, seed]) => { const A = MS_TASK.erzeuge(typ, { seed, level: lv, anzeige: false }); return { ans: MS_TASK.typ(typ).answer(A), A: JSON.parse(JSON.stringify(A)) }; }, [typ, lv, seed]);
+    const ev1 = async (typ, lv, seed, extra) => { const ev = await page.evaluate(() => window.__ev); expect(ev.length, typ).toBe(1); expect(ev[0], typ).toMatchObject(Object.assign({ type: typ, level: lv, seed, subject: "math" }, extra)); };
+    // Einmaleins: Karte „Wiederholen“ mit genau 7 × 8
+    await page.goto("/einmaleins/?aufgabe=math.einmaleins:1:7008"); await ereignisse(page);
+    await expect(page.locator("#eeWdh")).toContainText("7 × 8"); await page.fill("#eeWdhIn", "56"); await page.click("#eeWdhPr");
+    await ev1("math.einmaleins", 1, 7008, { ok: true, topic: "einmaleins" });
+    // Schriftlich: Blatt (Startwert 20 → plus, leicht), „Lösungen“ zählt als gezeigt
+    await page.goto("/schriftlich/?aufgabe=math.schriftlich:1:20"); await ereignisse(page);
+    await expect(page.locator(".art.aktiv")).toHaveAttribute("data-art", "plus"); await page.click("#loesung");
+    await ev1("math.schriftlich", 1, 20, { ok: false, shown: true, topic: "schriftlich-rechnen" });
+    // Rechengesetze: Gesetz erkennen
+    await page.goto("/rechengesetze/?aufgabe=math.rechengesetze:7:11"); await ereignisse(page);
+    const r = await erz("math.rechengesetze", 7, 11); await page.click(`.gw[data-g="${r.ans}"]`);
+    await ev1("math.rechengesetze", 7, 11, { ok: true, topic: "rechengesetze" });
+    // Waage: Vorgabe lädt die Gleichung, „Lösung“ vorher zählt als gezeigt
+    await page.goto("/waage/?aufgabe=math.waage:1:11"); await ereignisse(page);
+    const w = await erz("math.waage", 1, 11);
+    await expect(page.locator("#leftEquationInput")).toHaveValue(w.A.wl);
+    await page.evaluate(() => showSolution());
+    await ev1("math.waage", 1, 11, { ok: false, shown: true, topic: "lineare-gleichungen" });
+    // Geschichte: Zahnräder
+    await page.goto("/geschichte/?aufgabe=math.geschichte.zahnrad:1:11#zahnrad"); await ereignisse(page);
+    await expect(page.locator("#s_zahnrad")).toBeVisible();
+    const g = await erz("math.geschichte.zahnrad", 1, 11); await page.fill("#zgIn", g.ans); await page.click("#zgPr");
+    await ev1("math.geschichte.zahnrad", 1, 11, { ok: true, topic: null });
+    // Berufe: IT (Stufe 3)
+    await page.goto("/berufe/?aufgabe=math.berufe:3:11"); await ereignisse(page);
+    const b = await erz("math.berufe", 3, 11); await page.fill("#antw", b.ans); await page.click("#pruefen");
+    await ev1("math.berufe", 3, 11, { ok: true });
+    // Griechisch: Name zum Buchstaben
+    await page.goto("/griechisch/?aufgabe=math.griechisch:1:11"); await ereignisse(page);
+    const q = await erz("math.griechisch", 1, 11); const n = q.A.opts.findIndex((o) => o.k === q.A.richtig);
+    await page.click(`#optionen .opt[data-n="${n}"]`);
+    await ev1("math.griechisch", 1, 11, { ok: true });
+    expect(f).toEqual([]);
   });
 
   test("Dreieck, Binome, Differential, Sinus, Größen: Vorgabe öffnet die Übung, richtige Antwort meldet einmal", async ({ page }) => {

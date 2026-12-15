@@ -46,14 +46,26 @@
     $("arten").innerHTML = "<b>" + esc(t("arten")) + "</b> " + ARTEN.map(function(a){ return '<button type="button" class="chip" data-a="' + a + '" aria-pressed="' + (AN.indexOf(a) >= 0) + '">' + esc(t("a_" + a)) + "</button>"; }).join("");
     $("arten").querySelectorAll("[data-a]").forEach(function(b){ b.addEventListener("click", function(){ var a = b.dataset.a, i = AN.indexOf(a); if(i >= 0){ if(AN.length > 1) AN.splice(i, 1); } else AN.push(a); try { localStorage.setItem("msGR", JSON.stringify(AN)); } catch(e){} artenHtml(); neueAufgabe(); }); });
   }
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 Name, 2 Zeichen, 3 Großbuchstabe, 4 Bedeutung ----------
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.griechisch", topics: [], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: function(A, e){ if(e == null || e === "") return { ok: false, ungueltig: "leer" }; return { ok: String(e) === String(A.richtig) }; },
+    answer: function(A){ return String(A.richtig); },
+    hints: function(A){ var b = GR_BUCH[A.i]; return ['<span lang="el">' + (A.art === "bed" ? A.z : b[0] + " " + b[1]) + "</span>"]; }
+  }) : null;
   function neueAufgabe(){
-    var art = wahl(AN), i, opts, richtig;
+    var alt = auf, lv = ARTEN.indexOf(wahl(AN)) + 1, n = 0;
+    do { auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv); n++; } while(TASK && alt && auf.i === alt.i && n < 4 && !(MS_TASK.vorgabe() && MS_TASK.vorgabe().seed === auf.__t.seed));
+    fertig = false; zeige();
+  }
+  function erzeugeA(lv){
+    var art = ARTEN[lv - 1], i, opts, auf;
     if(art === "bed"){
       var z = wahl(BED_Z); i = GR_BUCH.findIndex(function(b){ return b[0] === z || b[1] === z; });
       var andere = misch(BED_Z.filter(function(x){ return x !== z && bed(x) !== bed(z); })).slice(0, 3);
       auf = { art: art, i: i, z: z, opts: misch([z].concat(andere)).map(function(x){ return { k: x, t: bed(x) }; }), richtig: z };
     } else {
-      do { i = Math.floor(Math.random() * 24); } while(auf && auf.i === i);
+      i = Math.floor(Math.random() * 24);
       var rest = misch(GR_BUCH.map(function(_, n){ return n; }).filter(function(n){ return n !== i; })).slice(0, 3), alle = misch([i].concat(rest));
       var klein = Math.random() < 0.6;
       if(art === "name") opts = alle.map(function(n){ return { k: n, t: name(n) }; });
@@ -61,7 +73,7 @@
       else opts = alle.map(function(n){ return { k: n, t: GR_BUCH[n][0], gr: 1 }; });
       auf = { art: art, i: i, klein: klein, opts: opts, richtig: i };
     }
-    fertig = false; zeige();
+    return auf;
   }
   function frage(){
     var A = auf, b = GR_BUCH[A.i];
@@ -91,7 +103,7 @@
   }
   function antwort(n){
     if(fertig) return; fertig = true; anzahl++; auf.n = n;
-    var ok = markieren();
+    var ok = markieren(); if(TASK && auf.__t) MS_TASK.melde(auf, ok);
     if(ok){ punkte++; serie++; } else serie = 0;
     if(typeof msRichtig === "function" && ok) try { msRichtig(); } catch(e){}
     $("punkte").textContent = t("punkte", { r: punkte, n: anzahl }) + (serie > 1 ? " · " + t("serie", { s: serie }) : "");
@@ -122,4 +134,6 @@
   }
   window.MS_LANG = { apply: function(l){ if(GR[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt zur Übung
+    if((v && v.type.indexOf("math.griechisch") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();
