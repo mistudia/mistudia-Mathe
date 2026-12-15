@@ -1429,8 +1429,24 @@
   // ---------- Aufgaben ----------
   function zuf(a, b, s){ var n = Math.round((b - a) / s); return a + Math.floor(Math.random() * (n + 1)) * s; }
   function loesung(A, B, C){ return masse(A, B, C); }
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 SSS, 2 SWS, 3 WSW, 4 SsW – geprüft wird das gezeichnete Dreieck ----------
+  var TYPEN_D = ["SSS", "SWS", "WSW", "SsW"];
+  function seitenSort(m){ return [m.a, m.b, m.c].sort(function(x, y){ return x - y; }); }
+  function checkD(A, e){ var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(/[;|]/), v = w.map(function(x){ return Number(String(x).trim().replace(",", ".")); });
+    if(v.length !== 3 || v.some(function(x){ return !isFinite(x) || !String(w[0]).trim(); })) return { ok: false, ungueltig: "leer" };
+    v.sort(function(x, y){ return x - y; }); var s = seitenSort(A.m); return { ok: v.every(function(x, i){ return Math.abs(x - s[i] / 10) <= 0.15; }) }; }
+  var D_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.dreieck", topics: ["dreiecke"], levels: [1, 2, 3, 4], hinweisAnker: "#aufgabe",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeD(level); }); },
+    check: checkD, answer: function(A){ return seitenSort(A.m).map(function(x){ return Math.round(x) / 10; }).join(";"); },
+    hints: function(A){ return [t("typ" + A.typ)]; }
+  }) : null;
   function neueAufgabe(typ){
-    var typen = ["SSS", "SWS", "WSW", "SsW"]; typ = typ || typen[Math.floor(Math.random() * 4)];
+    var lv = typ ? TYPEN_D.indexOf(typ) + 1 : 1 + Math.floor(Math.random() * 4);
+    aufg = D_TASK ? MS_TASK.erzeuge(D_TASK.id, { level: lv }) : erzeugeD(lv);
+    meldung = null; aufgabeAnzeigen();
+  }
+  function erzeugeD(lv){
+    var typ = TYPEN_D[lv - 1], aufg = null;
     var A = { x: 0, y: 0 }, B, C, g = {};
     for(var v = 0; v < 200; v++){
       if(typ === "SSS"){ var a = zuf(3, 8, 0.5), b = zuf(3, 8, 0.5), c = zuf(4, 8, 0.5); if(a + b < c + 1 || a + c < b + 1 || b + c < a + 1) continue; B = { x: c * 10, y: 0 };
@@ -1446,7 +1462,7 @@
       if(Math.max(m.a, m.b, m.c) > 95 || Math.abs(C.y) > 90 || Math.min(m.al, m.be, m.ga) < 15 * Math.PI / 180) continue;
       aufg = { typ: typ, g: g, m: m }; break;
     }
-    meldung = null; aufgabeAnzeigen();
+    return aufg;
   }
   function wertText(g){
     var s = [];
@@ -1484,6 +1500,7 @@
       var sl = "a = " + cm(aufg.m.a) + " cm, b = " + cm(aufg.m.b) + " cm, c = " + cm(aufg.m.c) + " cm, α = " + grad(aufg.m.al) + "°, β = " + grad(aufg.m.be) + "°, γ = " + grad(aufg.m.ga) + "°";
       var iso = function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; };
       meldung = be <= 1.5 ? ["gut", t("richtig", { w: iso(sl) })] : ["schlecht", t("fast", { ist: iso(ist), soll: iso(sl) })];
+      if(D_TASK && aufg.__t) MS_TASK.melde(aufg, be <= 1.5);
     }
     aufgabeAnzeigen();
   }
@@ -1531,5 +1548,7 @@
   waehle("lineal");
   setzeModus("frei");
   texte();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Aufgaben“
+    if((v && v.type === "math.dreieck") || /[?&]tab=ueben/.test(location.search)) setzeModus("aufg"); })();
   setTimeout(function(){ if(hatBlatt) einpassen(); else zeichne(); }, 50);
 })();

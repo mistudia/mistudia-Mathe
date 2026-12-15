@@ -201,6 +201,7 @@
 <script src="/funktionen/alltag-bilder.js"></script>
 <script src="/funktionen/alltag.js"></script>
 <script src="/graph-ablesen.js"></script>
+<script src="/learning/task.js?v=20261215b"></script>
 <script>
 var L = {
   de: { title:"Parameter bei Sinusfunktionen", vergleich:"im Vergleich zu", effA:"streckt/staucht entlang y-Achse", effB:"streckt/staucht entlang x-Achse", effC:"verschiebt entlang x-Achse", effD:"verschiebt entlang y-Achse",
@@ -552,16 +553,35 @@ function gleich(a, b){ return Math.abs(a - b) <= 0.02 * Math.max(1, Math.abs(b))
 function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function pTxt(v){ var pb = piBruch(v); return pb != null ? pb : zahl(v); }
 var UE = { typ: "abl", ziel: null, richtig: 0, gesamt: 0 };
+// ---------- Aufgaben-Engine (15.12.2026): Stufe 1 Parameter ablesen, 2 Graph mit Reglern nachbauen ----------
+function erzeugeS(lv){
+  var a = wahl([0.5, 1, 1.5, 2]) * wahl([1, -1]), d = wahl([-1, -0.5, 0, 0.5, 1]);
+  if(lv === 1) return { typ: "abl", ziel: { a: a, b: wahl([1, 1.5, 2, 3, 4]), c: 0, d: d } };
+  return { typ: "nach", ziel: { a: a, b: wahl([0.5, 1, 1.5, 2, 3]), c: wahl([-3, -2, -1, 1, 2, 3]) * Math.PI / 4, d: d } };
+}
+function kurveGleich(p, q){ var max = 0; for(var k = 0; k <= 400; k++){ var x = X0 + (X1 - X0) * k / 400; max = Math.max(max, Math.abs(p.a * Math.sin(p.b * x + p.c) + p.d - (q.a * Math.sin(q.b * x + q.c) + q.d))); } return max < 0.12; }
+var SIN_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.sinus", topics: ["sinusfunktion"], levels: [1, 2], hinweisAnker: "#uebBox",
+  generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeS(level); }); },
+  check: function(A, e){ var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(";"), v;
+    try { v = w.map(zahlPi); } catch(x){ return { ok: false, ungueltig: "leer" }; }
+    var q = A.ziel;
+    if(A.typ === "abl") return v.length === 3 ? { ok: gleich(v[0], q.a) && gleich(v[1], q.d) && gleich(v[2], q.b) } : { ok: false, ungueltig: "leer" };
+    return v.length === 4 ? { ok: kurveGleich({ a: v[0], b: v[1], c: v[2], d: v[3] }, q) } : { ok: false, ungueltig: "leer" }; },
+  answer: function(A){ var q = A.ziel; return A.typ === "abl" ? [q.a, q.d, q.b].join(";") : [q.a, q.b, q.c, q.d].join(";"); },
+  hints: function(A){ return [t(A.typ === "abl" ? "hA" : "hP"), t(A.typ === "abl" ? "hP" : "hD")]; }
+}) : null;
 UE.neu = function(typ){
   UE.typ = typ || UE.typ;
-  var a = wahl([0.5, 1, 1.5, 2]) * wahl([1, -1]), d = wahl([-1, -0.5, 0, 0.5, 1]);
+  var Q = SIN_TASK ? MS_TASK.erzeuge(SIN_TASK.id, { level: UE.typ === "nach" ? 2 : 1 }) : erzeugeS(UE.typ === "nach" ? 2 : 1);
+  UE.auf = Q; UE.typ = Q.typ;
+  var a = Q.ziel.a, d = Q.ziel.d;
   if(UE.typ === "abl"){
-    var b = wahl([1, 1.5, 2, 3, 4]);
+    var b = Q.ziel.b;
     UE.ziel = { a: a, b: b, c: 0, d: d };
     UE.schritte = [ { q: "qA", h: "hA", soll: a, txt: zahl(a) }, { q: "qD", h: "hD", soll: d, txt: zahl(d) },
                     { q: "qP", h: "hP", soll: 2 * Math.PI / b, txt: pTxt(2 * Math.PI / b) }, { q: "qB", h: "hB", soll: b, txt: zahl(b) } ];
   } else {
-    UE.ziel = { a: a, b: wahl([0.5, 1, 1.5, 2, 3]), c: wahl([-3, -2, -1, 1, 2, 3]) * Math.PI / 4, d: d };
+    UE.ziel = { a: Q.ziel.a, b: Q.ziel.b, c: Q.ziel.c, d: Q.ziel.d };
     UE.schritte = [ { nach: true } ];
     P.a = 1; P.b = 1; P.c = 0; P.d = 0;
   }
@@ -572,6 +592,8 @@ UE.neu = function(typ){
 UE.aktuell = function(){ for(var i = 0; i < UE.zust.length; i++) if(!UE.zust[i].fertig) return i; return UE.zust.length; };
 UE.render = function(){
   var box = document.getElementById("uebBox"), h = "", ak = UE.aktuell();
+  if(SIN_TASK && UE.auf && UE.auf.__t && ak >= UE.zust.length)   // Aufgabe fertig → einmal melden (Engine verhindert doppeltes Melden)
+    MS_TASK.melde(UE.auf, UE.zust.every(function(z){ return z.ok && !z.gezeigt; }), { shown: UE.zust.some(function(z){ return z.gezeigt; }), tries: Math.max.apply(null, UE.zust.map(function(z){ return z.versuche || 1; })) });
   h += '<div class="u-kopf"><div class="u-typ"><button type="button" data-typ="abl" aria-pressed="' + (UE.typ === "abl") + '">' + t("uAbl") + '</button><button type="button" data-typ="nach" aria-pressed="' + (UE.typ === "nach") + '">' + t("uNach") + "</button></div>" +
        "<span>" + t("uPunkte") + ": <b>" + UE.richtig + " / " + UE.gesamt + "</b></span></div>";
   h += '<p class="u-auftrag">' + t(UE.typ === "abl" ? "uAufgAbl" : "uAufgNach") + "</p>";
@@ -655,6 +677,8 @@ var rzT; window.addEventListener("resize", function(){ clearTimeout(rzT); rzT = 
 window.MS_LANG = { apply: function(l){ if(L[l]){ lang = l; texte(); } } };
 (function(){ var v = null; try { v = localStorage.getItem("msSinusPi"); } catch(e){} if(v === "0") setzeSkala(false); else setzeSkala(true); })();
 texte();
+(function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+  if((v && v.type === "math.sinus") || /[?&]tab=ueben/.test(location.search)){ UE.typ = v && v.type === "math.sinus" && v.level === 2 ? "nach" : "abl"; zeigeModus("ueben"); } })();
 </script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>

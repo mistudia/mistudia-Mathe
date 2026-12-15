@@ -43,10 +43,12 @@
     "math.flaechen": ["/flaechen/", [1, 2, 3, 4]], "math.koerper": ["/koerper/", [1, 2, 3, 4]],
     "math.symmetrie": ["/symmetrie/", [1, 2, 3, 4]], "math.winkel": ["/winkel/", [1, 2, 3, 4]], "math.gleichungssysteme": ["/gleichungssysteme/", [1, 2, 3, 4]],
     "math.schnittpunkte": ["/schnittpunkte/", [1, 2, 3]], "math.graphen": ["/graphen/", [1, 2, 3]],
+    "math.dreieck": ["/dreieck/", [1, 2, 3, 4]], "math.binome": ["/binome/", [1, 2, 3]], "math.differential": ["/differential/", [1, 2, 3, 4]],
+    "math.sinus": ["/sinus/", [1, 2]], "math.groessen": ["/groessen/", [1, 2, 3]],
     "physics.bewegung": ["/physik/bewegung/", [1, 2]], "physics.beschleunigung": ["/physik/bewegung/", [3]],
     "physics.strom": ["/physik/strom/", [1, 2, 3]], "physics.leistung": ["/physik/strom/", [4]],
     "physics.dichte": ["/physik/dichte/", [1, 2]], "physics.kraft": ["/physik/dichte/", [3, 4]],
-    "physics.druck": ["/physik/druck/", [1, 2, 3, 4]], "physics.optik": ["/physik/optik/", [1, 2, 3, 4]]
+    "physics.druck": ["/physik/druck/", [1, 2, 3, 4]], "physics.optik": ["/physik/optik/", [1, 2, 3, 4]], "physics.energie": ["/physik/energie/", [1, 2, 3, 4]]
   };
   var TX = {
     de: { hinweis: "Hinweis", hinweisN: "Hinweis {i} von {n}", runde: "Aufgabe {i} von {n}", weiter: "Nächste Aufgabe der Runde", fertig: "Runde fertig – Ergebnis ansehen" },

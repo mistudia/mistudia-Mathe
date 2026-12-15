@@ -40,7 +40,7 @@
   def("N/kg", 1, A_); def("N/m", 1, mal(N_, hoch(L, -1))); def("N/cm", 100, mal(N_, hoch(L, -1))); def("N/mm", 1000, mal(N_, hoch(L, -1)));
   def("Hz 1/s", 1, hoch(T, -1)); def("K", 1, K); def("C As", 1, mal(I, T));
   // Winkel (ohne Dimension; eine Zahl ohne Einheit gilt trotzdem als „Einheit fehlt“) und Brechkraft
-  def("° grad Grad deg", Math.PI / 180, [0, 0, 0, 0, 0]); def("rad", 1, [0, 0, 0, 0, 0]); def("dpt 1/m", 1, hoch(L, -1));
+  def("° grad Grad deg", Math.PI / 180, [0, 0, 0, 0, 0]); def("rad", 1, [0, 0, 0, 0, 0]); def("dpt 1/m", 1, hoch(L, -1)); def("% Prozent", 0.01, [0, 0, 0, 0, 0]);
 
   function einheit(s){ return E[normEinheit(s)] || null; }
   function normEinheit(s){
@@ -104,6 +104,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215d" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215e" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

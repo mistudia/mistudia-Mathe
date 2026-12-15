@@ -406,7 +406,18 @@
   };
   function lies(s){ s = String(s).trim().replace(/\s/g, "").replace(",", ".").replace(/[−–]/g, "-"); if(!s) return NaN; var m = s.match(/^(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/); return m ? Number(m[1]) / Number(m[2]) : Number(s); }
   function erzeuge(typ, seed){ rng = mulberry(seed); var a = GENU[typ](); a.typ = typ; a.seed = seed; rng = Math.random; return a; }
-  function neueAufgabe(){ var k = Object.keys(GENU), alt = auf && auf.typ, typ; do { typ = k[Math.floor(Math.random() * k.length)]; } while(typ === alt); auf = erzeuge(typ, Math.floor(Math.random() * 1e9)); nr++; status = null; $("uAntwort").value = ""; zeigeAufgabe(); }
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 Ableiten, 2 Produkt/Quotient/Kette, 3 Optimieren, 4 Differentialgleichungen; der Typ steckt im Startwert ----------
+  var STUFE_D = [null, ["dq", "abl"], ["prod", "quot", "kette"], ["zaun", "gewinn"], ["dgl_ord", "dgl_trenn", "dgl_char", "dgl_fall"]];
+  function checkA(A, e){ var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.soll) <= 0.0051 + 1e-9 * Math.abs(A.soll) }; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.differential", topics: ["differentialrechnung"], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+    generate: function(seed, level){ var L = STUFE_D[level]; return erzeuge(L[seed % L.length], seed); },
+    check: checkA, answer: function(A){ return String(Math.round(A.soll * 10000) / 10000); },
+    hints: function(A){ var H = { dq: "m = (f(b) − f(a)) : (b − a)", abl: "(xⁿ)′ = n · xⁿ⁻¹", prod: "(u · v)′ = u′ · v + u · v′", quot: "(u : v)′ = (u′ · v − u · v′) : v²", kette: "(u(v(x)))′ = u′(v(x)) · v′(x)",
+      zaun: "A′(x) = 0 und A″(x) < 0 → Maximum", gewinn: "G′(x) = 0 und G″(x) < 0 → Maximum", dgl_ord: "y′, y″, y‴ …", dgl_trenn: "y′ = k · y → y = C · eᵏᵗ", dgl_char: "y = eᵃᵗ einsetzen", dgl_fall: "s = ½ · g · t²" }; return ['<bdi dir="ltr">' + H[A.typ] + "</bdi>"]; }
+  }) : null;
+  function neueAufgabe(){ var alt = auf && auf.typ, n = 0, lv;
+    do { lv = 1 + Math.floor(Math.random() * 4); auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeuge(STUFE_D[lv][0], Math.floor(Math.random() * 1e9)); n++; } while(TASK && alt && auf.typ === alt && n < 5);
+    nr++; status = null; $("uAntwort").value = ""; zeigeAufgabe(); }
   function zeigeAufgabe(){
     if(!auf) return;
     // Text neu erzeugen wäre zufällig – nur die Beschriftungen ändern sich mit der Sprache
@@ -425,7 +436,7 @@
     var v = lies($("uAntwort").value);
     if(!isFinite(v)){ status = { leer: true }; zeigeAufgabe(); return; }
     var gut = Math.abs(v - auf.soll) <= 0.0051 + 1e-9 * Math.abs(auf.soll);
-    if(!gut && !(status && status.nochmal)){ status = { nochmal: true }; msNochmal($("meldung")); return; } status = { gut: gut }; gemacht++; if(gut) punkte++; zeigeAufgabe();
+    if(!gut && !(status && status.nochmal)){ status = { nochmal: true }; msNochmal($("meldung")); return; } status = { gut: gut }; gemacht++; if(gut) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, gut, { tries: 2 - (status.nochmal ? 1 : 0) }); zeigeAufgabe();
   }
   $("pruefen").addEventListener("click", pruefe);
   $("uAntwort").addEventListener("keydown", function(e){ if(e.key === "Enter"){ if(status && !status.leer && !status.nochmal) neueAufgabe(); else pruefe(); } });
@@ -469,10 +480,12 @@
     sel("fOrt", Object.keys(ORTE), function(k){ return t("f_" + k) + " (g = " + zahl(ORTE[k]) + " m/s²)"; }, fOrt);
     $("tipH").textContent = window.MS_TIPP ? MS_TIPP.hinweis(lang) : "";
     $("dEulerL").lastChild.textContent = " " + t("eulerL");
-    if(auf) auf = erzeuge(auf.typ, auf.seed);
+    if(auf){ var tt = auf.__t; auf = erzeuge(auf.typ, auf.seed); if(tt) Object.defineProperty(auf, "__t", { value: tt, enumerable: false, writable: true }); }
     rechnen(); zeigeAufgabe();
   }
   window.MS_LANG = { apply: function(l){ if(DT[l]){ lang = l; alles(); } } };
   dglWahl(false);
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt zur Übung
+    if((v && v.type.indexOf("math.differential") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

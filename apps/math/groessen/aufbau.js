@@ -108,16 +108,61 @@
     var kats = aktuell === "gemischt" ? Object.keys(TAB) : [aktuell];
     return Array.from({ length: 7 }, function(){ var k = w(kats); return aufgabeAus(TAB[k], k); });
   }
-  var basisNeu = window.neueAufgaben;
-  window.neueAufgaben = function(){
-    basisNeu();
-    if(stufe === 2 || aktuell === "mehrfach") return;
-    aufgaben = gen(stufe === 1 ? LEICHT : SCHWER);
+  // ---------- Aufgaben-Engine (15.12.2026): ein Blatt mit 7 Aufgaben = eine Aufgabe; Stufe = leicht/normal/schwer, die Kategorie steckt im Startwert ----------
+  var KATS = ["laenge", "flaeche", "volumen", "masse", "zeit", "gemischt", "mehrfach"];
+  function basisBlatt(kat){
+    switch(kat){
+      case "laenge": return genEinfach(LAENGE_PAARE, FACTORS.laenge); case "flaeche": return genEinfach(FLAECHE_PAARE, FACTORS.flaeche);
+      case "volumen": return genEinfach(VOLUMEN_PAARE, FACTORS.volumen); case "masse": return genEinfach(GEWICHT_PAARE, FACTORS.masse);
+      case "zeit": return genZeit(); case "gemischt": return genGemischt(); default: return genMehrfach();
+    }
+  }
+  function erzeugeBlatt(kat, st){
+    if(st === 2 || kat === "mehrfach") return { kat: kat, aufgaben: basisBlatt(kat) };
+    var alt = aktuell; aktuell = kat; try { return { kat: kat, aufgaben: gen(st === 1 ? LEICHT : SCHWER) }; } finally { aktuell = alt; }
+  }
+  function zahlLesen(s){ s = String(s == null ? "" : s).trim(); return s === "" ? NaN : Number(s.replace(",", ".")); }
+  var HINW = { laenge: "1 km = 1000 m · 1 m = 10 dm = 100 cm = 1000 mm", flaeche: "1 km² = 100 ha · 1 ha = 10 000 m² · 1 m² = 100 dm² = 10 000 cm²", volumen: "1 l = 1000 ml",
+    masse: "1 t = 1000 kg · 1 kg = 1000 g · 1 g = 1000 mg", zeit: "1 h = 60 min · 1 min = 60 s" };
+  var G_TASK = window.MS_TASK ? MS_TASK.register({ id: "math.groessen", topics: ["groessen"], levels: [1, 2, 3], hinweisAnker: "#ergebnis",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeBlatt(KATS[seed % KATS.length], level); }); },
+    check: function(A, e){ var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(";"); if(w.length !== A.aufgaben.length) return { ok: false, ungueltig: "leer" };
+      return { ok: A.aufgaben.every(function(a, i){ var tl = String(w[i]).split("&"); return tl.length === a.teile.length && a.teile.every(function(teil, j){ return Math.abs(zahlLesen(tl[j]) - teil.loesung) < 1e-8; }); }) }; },
+    answer: function(A){ return A.aufgaben.map(function(a){ return a.teile.map(function(teil){ return teil.loesung; }).join("&"); }).join(";"); },
+    hints: function(A){ return ['<bdi dir="ltr">' + (HINW[A.kat] || [HINW.laenge, HINW.masse, HINW.zeit].join(" · ")) + "</bdi>"]; }
+  }) : null;
+  var blatt = null, nurSprache = false, neuGewollt = false;
+  // Neue Blätter nur auf Wunsch (Kategorie, Stufe, „Neue Aufgaben“); ein Sprachwechsel beschriftet dasselbe Blatt neu
+  $("kategorieBox").addEventListener("click", function(){ neuGewollt = true; }, true);
+  $("neu").addEventListener("click", function(){ neuGewollt = true; window.neueAufgaben(); });   // der Knopf ruft sonst nur die Grundfassung (ohne Stufe)
+  function zeigeBlatt(){
     var t = T();
     $("aufgaben").innerHTML = aufgaben.map(function(a, i){
-      return '<div class="aufgabe"><div class="nummer">' + (i + 1) + '.</div><div class="vorgegeben">' + a.given + '</div><div class="gleich">=</div><div class="eingabe-gruppe"><input class="antwort" type="text" inputmode="decimal" aria-label="' + t.antwortAriaLabel(i + 1) + '" placeholder="? ' + a.teile[0].ziel + '"></div></div>';
+      return '<div class="aufgabe"><div class="nummer">' + (i + 1) + '.</div><div class="vorgegeben">' + a.given + '</div><div class="gleich">=</div><div class="eingabe-gruppe">' + a.teile.map(function(teil){
+        return '<input class="antwort" type="text" inputmode="decimal" aria-label="' + (a.teile.length > 1 ? t.antwortAriaLabelTeil(i + 1, teil.ziel) : t.antwortAriaLabel(i + 1)) + '" placeholder="? ' + teil.ziel + '">'; }).join("") + "</div></div>";
     }).join("");
+    $("ergebnis").textContent = "";
+    document.querySelectorAll(".kategorie").forEach(function(b){ b.classList.toggle("aktiv", b.dataset.kategorie === aktuell); });
+  }
+  window.neueAufgaben = function(){
+    if(!G_TASK) return;
+    var gleichesBlatt = blatt && blatt.__t && (nurSprache || !neuGewollt); neuGewollt = false;
+    if(gleichesBlatt){   // Sprachwechsel: dasselbe Blatt neu beschriften (Zahlenformat)
+      var tt = blatt.__t; blatt = MS_TASK.mitSeed(tt.seed, function(){ return erzeugeBlatt(KATS[tt.seed % KATS.length], tt.level); }); Object.defineProperty(blatt, "__t", { value: tt, enumerable: false, writable: true });
+    } else {
+      var kat = KATS.indexOf(aktuell), sd = Math.floor(Math.random() * 1e8) * KATS.length + kat;
+      blatt = MS_TASK.erzeuge(G_TASK.id, { level: stufe, seed: (MS_TASK.vorgabe() && !MS_TASK.vorgabe().benutzt && MS_TASK.vorgabe().type === G_TASK.id) ? null : sd });
+      if(blatt.__t.level !== stufe){ stufe = blatt.__t.level; texte(); }
+    }
+    aktuell = blatt.kat; aufgaben = blatt.aufgaben; zeigeBlatt();
   };
+  // Melden: „Prüfen“ zählt, wenn alles ausgefüllt ist; „Lösungen“ zählt als gezeigt
+  $("pruefen").addEventListener("click", function(){
+    if(!blatt || !blatt.__t) return; var inp = [].slice.call(document.querySelectorAll("#aufgaben .antwort"));
+    if(inp.some(function(i){ return !i.value.trim(); })) return;
+    MS_TASK.melde(blatt, document.querySelectorAll("#aufgaben .antwort.falsch").length === 0);
+  });
+  $("loesung").addEventListener("click", function(){ if(blatt && blatt.__t) MS_TASK.melde(blatt, false, { shown: true }); });
 
   // ---------- Aufbau: Reiter + Stufenwahl + Vorsilben ----------
   var css = document.createElement("style");
@@ -138,7 +183,7 @@
   var vs = document.createElement("section"); vs.className = "vs-karte"; vs.id = "vsKarte";
   var st = document.createElement("div"); st.className = "gr-stufe"; st.innerHTML = '<span></span><button type="button" data-s="1"></button><button type="button" data-s="2"></button><button type="button" data-s="3"></button>';
   var kb = $("kategorieBox"); kb.parentNode.insertBefore(st, kb.nextSibling);
-  st.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; stufe = +b.dataset.s; try { localStorage.setItem("msGroessenStufe", String(stufe)); } catch(x){} texte(); neueAufgaben(); });
+  st.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; stufe = +b.dataset.s; try { localStorage.setItem("msGroessenStufe", String(stufe)); } catch(x){} texte(); neuGewollt = true; neueAufgaben(); });
   // Teile den Reitern zuordnen (später eingefügte Teile wie der Alltag-Knopf landen bei ihren Nachbarn)
   var UEBEN = ["infoText", "kategorieBox", "rechnerBox"], tab = "ueben";
   try { tab = localStorage.getItem("msGroessenTab") || (location.hash === "#erkl" ? "erkl" : "ueben"); } catch(e){}
@@ -161,11 +206,12 @@
       '</tbody></table><p class="vs-merk">' + T2.merk + " " + (VS_AUS[sprache()] || VS_AUS.de) + "</p><p>" + T2.extra + "</p>";
   }
   // Sprachwechsel der Seite mitnehmen
-  var altSet = window.setLang; window.setLang = function(l){ altSet(l); texte(); zeigeTab(tab); };
+  var altSet = window.setLang; window.setLang = function(l){ nurSprache = true; try { altSet(l); } finally { nurSprache = false; } texte(); zeigeTab(tab); };
   function start(){
     // Reihenfolge in „Erklärung“: Vorsilben → So funktioniert das Umrechnen → Selbst umrechnen
     var eig = $("eigenKarte"), erk = $("erkKarte"), anker = eig || erk || $("rechnerBox").nextSibling;
     if(anker && anker.parentNode){ anker.parentNode.insertBefore(vs, anker); if(erk && eig) eig.parentNode.insertBefore(erk, eig); }
+    var v = window.MS_TASK && MS_TASK.vorgabe(); if((v && v.type === "math.groessen") || /[?&]tab=ueben/.test(location.search)) tab = "ueben";   // Runde/Wiederholen
     texte(); zeigeTab(tab); neueAufgaben();
     // „Ausprobieren“ in den Alltagsbeispielen lädt „Selbst umrechnen“ → dafür zur Erklärung wechseln
     var g = window.MS_GROESSE; if(g && g.laden && !g.laden.__tab){ var alt = g.laden; g.laden = function(x){ zeigeTab("erkl"); return alt.apply(this, arguments); }; g.laden.__tab = true; }

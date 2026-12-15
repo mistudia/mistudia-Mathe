@@ -171,7 +171,9 @@
     "pt": "Energia mecânica, trabalho, potência",
     "it": "Energia meccanica, lavoro, potenza"
    },
-   "kacheln": []
+   "kacheln": [
+    "energie"
+   ]
   },
   {
    "id": "elektrische-energie",
