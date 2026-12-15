@@ -52,6 +52,7 @@ test.describe("Klassenseiten", () => {
     await expect(page.locator("#klSprache")).toBeVisible();
     await page.selectOption("#klSprache", "ar");
     await expect(page).toHaveURL(/\/ar\/klasse\/grundschule-3-4\/$/);
+    await page.waitForLoadState("load"); await page.waitForFunction(() => document.body && document.getElementById("klSprache"));   // Seite nach der Sprachwahl fertig geladen (CI war schneller als das Laden)
     expect(await page.evaluate(() => document.documentElement.dir)).toBe("rtl");
     expect(await page.locator(".msf-br").count()).toBe(0);
     expect(await kontrastFehler(page)).toEqual([]);
