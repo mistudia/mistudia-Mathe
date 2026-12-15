@@ -222,5 +222,21 @@
   },
   "c": "#0369a1",
   "b": "p"
+ },
+ "felder": {
+  "n": {
+   "de": "Elektrische Felder",
+   "en": "Electric fields",
+   "es": "Campos eléctricos",
+   "zh": "电场",
+   "fr": "Champs électriques",
+   "ru": "Электрические поля",
+   "ar": "المجالات الكهربائية",
+   "ja": "電場",
+   "pt": "Campos elétricos",
+   "it": "Campi elettrici"
+  },
+  "c": "#b91c1c",
+  "b": "+ −"
  }
 }

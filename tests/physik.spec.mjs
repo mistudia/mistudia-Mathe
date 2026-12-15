@@ -298,7 +298,7 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
@@ -390,7 +390,7 @@ test.describe("Physik-Vorschau und Größen", () => {
 
   test("Flaggen auf den Physik-Kacheln: Sprache wechseln, Adresse behält tab/aufgabe, Wahl gilt seitenübergreifend", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/wiederholen/"]) {
       await page.goto(u); await expect(page.locator(".langs.klein button"), u).toHaveCount(10);
       await expect(page.locator('.langs.klein [data-l="de"]'), u).toHaveAttribute("aria-pressed", "true");
     }
@@ -483,6 +483,44 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Elektrische Felder: kV/m = kN/C, nC, pF, µN; Plattenkondensator (E = U : d, Kraftrichtung), Feldlinien zweier Ladungen, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/felder/?tab=ueben&aufgabe=physics.felder:2:7");
+    await ereignisse(page);
+    const ant = await page.evaluate(() => MS_TASK.typ("physics.felder").answer(MS_TASK.erzeuge("physics.felder", { seed: 7, level: 2, anzeige: false })));
+    await page.fill("#eingabe", ant.replace(/[^0-9,.].*$/s, "")); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit fehlt");
+    await page.fill("#eingabe", ant); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.felder", level: 2, seed: 7, ok: true, topic: "elektrische-felder", subject: "physics" });
+    const r = await page.evaluate(() => {
+      const o = [];
+      for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.felder", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.felder").answer(a)).ok); }
+      return { alle: o.every(Boolean), kv: MS_GR.vergleiche("5 kN/C", { si: 5000, dim: MS_GR.einheit("V/m").dim }, { lang: "de" }).ok, pf: MS_GR.vergleiche("44,3 pF", { si: 4.43e-11, dim: MS_GR.einheit("F").dim }, { lang: "de" }).ok };
+    });
+    expect(r).toEqual({ alle: true, kv: true, pf: true });
+    await page.click('[data-tab="erkl"]');
+    // 200 V über 4 cm → 5 kV/m; 2 nC → 10 µN
+    await expect(page.locator("#pkE")).toContainText("5 kV/m");
+    await expect(page.locator("#pkF")).toContainText("10 µN");
+    await page.click("#pkNeg");
+    await expect(page.locator("#pkWerte")).toContainText("Plus-Platte");
+    await page.fill("#sU", "800");
+    await expect(page.locator("#pkE")).toContainText("20 kV/m");
+    // +2 nC und −2 nC: Feldlinien, Anziehung; zwei gleiche → Abstoßung; eine 0 → keine Kraft
+    expect(Number(await page.locator("#svgPl").getAttribute("data-linien"))).toBe(12);
+    await expect(page.locator("#plArt")).toContainText("ziehen sich an");
+    await page.fill("#sQ2", "2");
+    await expect(page.locator("#plArt")).toContainText("stoßen sich ab");
+    await page.fill("#sQ1", "0");
+    await expect(page.locator("#plArt")).toContainText("Keine Kraft");
+    for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
+      await page.click(`.langs.klein [data-l="${l}"]`); await page.waitForLoadState("load"); await page.waitForTimeout(150);
+      expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
+    }
+    expect(f).toEqual([]);
+  });
+
   test("Physik-Startseite: Kacheln nach Klasse sortiert und gefiltert, je Schulart", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/");
@@ -504,7 +542,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug))).toEqual(["atom"]);
     // Gymnasium 12 und 13: seit 15.12.2026 mit „Wellen und Licht“ (vorher leer)
     await page.click('#kSa button[data-sa="gy"]'); await page.click('#kKl button[data-kl="12"]');
-    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug))).toEqual(["wellen"]);
+    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["felder", "wellen"]);
     await expect(page.locator("#kLeer")).toBeHidden();
     await page.click('#kKl button[data-kl="13"]');
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["atom", "wellen"]);
@@ -687,7 +725,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/haushalt/", "/physik/haushalt/?tab=ueben", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/wellen/?tab=ueben", "/physik/impuls/", "/physik/impuls/?tab=ueben", "/physik/atom/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/druck/", "/physik/druck/?tab=ueben", "/physik/optik/", "/physik/optik/?tab=ueben", "/physik/energie/", "/physik/energie/?tab=ueben", "/physik/waerme/", "/physik/waerme/?tab=ueben", "/physik/magnet/", "/physik/magnet/?tab=ueben", "/physik/magnet/?tab=ueben&aufgabe=physics.magnet:1:3", "/physik/schall/", "/physik/schall/?tab=ueben", "/physik/hebel/", "/physik/hebel/?tab=ueben", "/physik/haushalt/", "/physik/haushalt/?tab=ueben", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/wellen/?tab=ueben", "/physik/impuls/", "/physik/impuls/?tab=ueben", "/physik/felder/", "/physik/felder/?tab=ueben", "/physik/atom/?tab=ueben", "/physik/wiederholen/", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }

@@ -37,7 +37,7 @@
   def("m/s² m/s^2 m/s2 ms^-2", 1, A_);
   def("kgm/s Ns kgms^-1", 1, mal(M, V)); ["kgm/s", "Ns", "kgms^-1"].forEach(function(k){ E[k].sym = "kg·m/s"; }); def("rad/s", 1, hoch(T, -1)); def("U/min", 1 / 60, hoch(T, -1));   // 15.12.2026 (Kachel Impuls und Kreisbewegung): Impuls in kg·m/s = N·s, Winkelgeschwindigkeit, Drehzahl
   def("kg", 1, M); def("g", 1e-3, M); def("mg", 1e-6, M); def("t", 1000, M);
-  def("N", 1, N_); def("kN", 1000, N_); def("mN", 1e-3, N_);
+  def("N", 1, N_); def("kN", 1000, N_); def("mN", 1e-3, N_); def("µN μN uN", 1e-6, N_);
   def("eV", 1.602176634e-19, J_); def("keV", 1.602176634e-16, J_); def("MeV", 1.602176634e-13, J_); def("pm", 1e-12, L);   // 15.12.2026 (Kachel Wellen und Licht): Photonenenergie in eV, Röntgen-Wellenlängen in pm; GHz/THz/PHz stehen bei Hz
   def("J Nm", 1, J_); def("kJ", 1000, J_); def("MJ", 1e6, J_); def("Wh", 3600, J_); def("kWh", 3.6e6, J_);
   def("€ EUR Euro euro", 1, GELD); def("ct Cent cent", 0.01, GELD);
@@ -49,6 +49,11 @@
   def("kg/m³ kg/m^3 kg/m3", 1, RHO); def("g/cm³ g/cm^3 g/cm3", 1000, RHO);  def("g/ml g/mL", 1000, RHO); def("kg/l kg/L kg/dm³ kg/dm3", 1000, RHO);
   def("N/kg", 1, A_); def("N/m", 1, mal(N_, hoch(L, -1))); def("N/cm", 100, mal(N_, hoch(L, -1))); def("N/mm", 1000, mal(N_, hoch(L, -1)));
   def("Hz 1/s", 1, hoch(T, -1)); def("kHz", 1e3, hoch(T, -1)); def("MHz", 1e6, hoch(T, -1)); def("GHz", 1e9, hoch(T, -1)); def("THz", 1e12, hoch(T, -1)); def("PHz", 1e15, hoch(T, -1)); def("K", 1, K); def("C As", 1, mal(I, T));
+  // 15.12.2026 (Kachel Elektrische Felder): Ladung mC/µC/nC/pC, Feldstärke N/C = V/m, Kapazität F = C/V
+  var Q_ = mal(I, T), EF = mal(N_, hoch(Q_, -1)), FA = mal(Q_, hoch(VOLT, -1));
+  def("mC", 1e-3, Q_); def("µC μC uC", 1e-6, Q_); def("nC", 1e-9, Q_); def("pC", 1e-12, Q_);
+  def("N/C V/m", 1, EF); def("kN/C kV/m", 1e3, EF); def("MN/C MV/m", 1e6, EF); def("V/cm", 100, EF); ["N/C", "V/m", "kN/C", "kV/m", "MN/C", "MV/m"].forEach(function(k){ E[k].sym = k; });   // Anzeige in der Schreibweise, nach der gefragt wird
+  def("F Farad", 1, FA); def("mF", 1e-3, FA); def("µF μF uF", 1e-6, FA); def("nF", 1e-9, FA); def("pF", 1e-12, FA);
   // Magnetische Flussdichte (15.12.2026, Kachel Magnetismus): 1 T = 1 kg/(A·s²); „t“ klein bleibt die Tonne
   var TESLA = mal(M, mal(hoch(T, -2), hoch(I, -1))); def("T Tesla", 1, TESLA); def("mT", 1e-3, TESLA); def("µT μT uT", 1e-6, TESLA);
   // Winkel (ohne Dimension; eine Zahl ohne Einheit gilt trotzdem als „Einheit fehlt“) und Brechkraft
@@ -120,6 +125,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215l" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215m" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);
