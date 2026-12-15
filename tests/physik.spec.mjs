@@ -600,6 +600,20 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Energie: Pause-Knopf hält die Kugel in der Halfpipe an und lässt sie weiterlaufen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/energie/");
+    await expect(page.locator("#ePause")).toBeHidden();
+    await page.click("#eLos"); await page.waitForTimeout(300);
+    await page.click("#ePause");
+    await expect(page.locator("#ePause")).toContainText("Weiter");
+    const a = await page.locator("#eBahn").innerHTML(); await page.waitForTimeout(400);
+    expect(await page.locator("#eBahn").innerHTML()).toBe(a);
+    await page.click("#ePause"); await page.waitForTimeout(400);
+    expect(await page.locator("#eBahn").innerHTML()).not.toBe(a);
+    expect(f).toEqual([]);
+  });
+
   test("Physik-Startseite: Kacheln nach Klasse sortiert und gefiltert, je Schulart", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/");

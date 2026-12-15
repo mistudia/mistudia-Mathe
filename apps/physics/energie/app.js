@@ -91,7 +91,7 @@
 
   // ---------- Erklärung 1: Halfpipe ----------
   var K = 0.25, XM = 3.9, SX = 66, SY = 52, OX = 300, OY = 250;             // Bahn h = K · x² (Meter), Bildmaßstab
-  var B = { x: -3.4, x0: -3.4, hmax: K * 3.4 * 3.4, h0: K * 3.4 * 3.4, dir: 1, lauf: false, m: 2, reib: false, letzt: 0 };
+  var B = { x: -3.4, x0: -3.4, hmax: K * 3.4 * 3.4, h0: K * 3.4 * 3.4, dir: 1, lauf: false, pause: false, m: 2, reib: false, letzt: 0 };   // pause: 15.12.2026 (Wunsch Markus)
   function hx(x){ return K * x * x; }
   function px(x){ return OX + x * SX; } function py(h){ return OY - h * SY; }
   function bahnSvg(){
@@ -114,6 +114,7 @@
     var h = B.lauf ? hx(B.x) : B.h0, v = Math.sqrt(Math.max(0, 2 * GG * (B.hmax - h)));
     $("eWerte").innerHTML = '<p><bdi dir="ltr">' + esc(t("hoehe") + ": h = " + G(h, "m", 2) + " · " + t("tempo") + ": v = " + G(v, "m/s", 1)) + "</bdi></p>";
     $("eLos").textContent = B.lauf ? t("halt") : t("los");
+    $("ePause").hidden = !B.lauf; $("ePause").textContent = t(B.pause ? "weiterB" : "pauseB"); $("ePause").setAttribute("aria-pressed", String(B.pause));
     var svg = $("svgE");
     svg.addEventListener("pointerdown", function(e){ if(B.lauf) return; e.preventDefault(); ZIEH = true; try { svg.setPointerCapture(e.pointerId); } catch(x){} setzeAus(e); });
   }
@@ -123,7 +124,7 @@
   document.addEventListener("pointermove", function(e){ if(ZIEH) setzeAus(e); });
   document.addEventListener("pointerup", function(){ ZIEH = false; }); document.addEventListener("pointercancel", function(){ ZIEH = false; });
   function schritt(ts){
-    if(!B.lauf) return;
+    if(!B.lauf || B.pause) return;
     var dt = Math.min(0.05, (ts - (B.letzt || ts)) / 1000); B.letzt = ts;
     for(var i = 0; i < 10; i++){
       var d = dt / 10, h = hx(B.x), v = Math.sqrt(Math.max(0, 2 * GG * (B.hmax - h))), ds = Math.max(v, 0.25) * d, dx = ds / Math.sqrt(1 + Math.pow(2 * K * B.x, 2));
@@ -136,6 +137,7 @@
     bahnZeigen(); if(B.lauf) requestAnimationFrame(schritt);
   }
   function losHalt(){
+    B.pause = false;
     if(B.lauf){ B.lauf = false; B.x = B.x0; B.h0 = B.hmax = hx(B.x0); B.dir = B.x0 < 0 ? 1 : -1; bahnZeigen(); return; }
     B.x = B.x0; B.h0 = B.hmax = hx(B.x0); B.dir = B.x0 < 0 ? 1 : -1; B.lauf = true; B.letzt = 0; bahnZeigen(); requestAnimationFrame(schritt);
   }
@@ -209,6 +211,7 @@
   }
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("eLos").addEventListener("click", losHalt);
+  $("ePause").addEventListener("click", function(){ if(!B.lauf) return; B.pause = !B.pause; B.letzt = 0; bahnZeigen(); if(!B.pause) requestAnimationFrame(schritt); });
   $("eReib").addEventListener("change", function(){ B.reib = $("eReib").checked; });
   $("bM").addEventListener("input", function(){ B.m = +$("bM").value; $("vBM").textContent = G(B.m, "kg", 1); bahnZeigen(); });
   ["kM", "kH", "kT", "kEta"].forEach(function(id){ $(id).addEventListener("input", kran); });
