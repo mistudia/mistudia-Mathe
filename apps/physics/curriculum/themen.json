@@ -332,7 +332,9 @@
     "pt": "Física nuclear",
     "it": "Fisica nucleare"
    },
-   "kacheln": []
+   "kacheln": [
+    "atom"
+   ]
   },
   {
    "id": "kreisbewegung",

@@ -72,6 +72,12 @@
   .langs button[aria-pressed="true"] { outline: 4px solid #F5A623; outline-offset: 2px; background: #0B1E3F; }
   .langs button:focus-visible { outline: 3px solid #6d28d9; outline-offset: 2px; }
   html.ms-nacht .whKnopf { background: #7c3aed; color: #ffffff; } html.ms-nacht #whAnz.faellig { color: #fca5a5; }
+  .kfilt { margin: 0 0 12px; } .kfilt .sa { margin-bottom: 8px; }
+  .kl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .kl b { margin-inline-end: 4px; }
+  .kl button { min-width: 42px; padding: 6px 10px; border-radius: 10px; border: 2px solid #b0b0b8; background: #ffffff; color: #1a2233; font: 700 15px system-ui, sans-serif; cursor: pointer; }
+  .kl button[aria-pressed="true"] { background: #6d28d9; border-color: #6d28d9; color: #ffffff; }
+  .kInfo { margin: 6px 0 0; font-size: 13px; } .kachel.ausgeblendet { display: none; }
+  html.ms-nacht .kl button { background: #0e1a30; color: #e6edf7; border-color: #64748b; } html.ms-nacht .kl button[aria-pressed="true"] { background: #7c3aed; border-color: #a78bfa; color: #ffffff; }
 </style>
 </head>
 <body>
@@ -84,7 +90,8 @@
   </div>
   <p class="fachLink"><a id="zuFach" href="https://math.mistudia.com/"><b aria-hidden="true">x²</b><span id="zuFachT">miStudia Mathe</span> ›</a></p>
   <h2 id="hK"></h2>
-  <div class="kacheln">
+  <div class="kfilt"><div class="sa" id="kSa" role="group"></div><div class="kl" id="kKl" role="group"></div><p class="muted kInfo" id="kInfo"></p></div>
+  <div class="kacheln" id="kacheln">
     <a class="kachel" href="bewegung/" data-slug="bewegung"><span class="badge" aria-hidden="true">v·t</span><span><b id="kB"></b><small id="kBt"></small></span></a>
     <a class="kachel" href="strom/" data-slug="strom"><span class="badge" aria-hidden="true" style="background:#b45309">U·I</span><span><b id="kS"></b><small id="kSt"></small></span></a>
     <a class="kachel" href="dichte/" data-slug="dichte"><span class="badge" aria-hidden="true" style="background:#0f766e">ρ·F</span><span><b id="kD"></b><small id="kDt"></small></span></a>
@@ -96,7 +103,9 @@
     <a class="kachel" href="schall/" data-slug="schall"><span class="badge" aria-hidden="true" style="background:#0891b2">Hz</span><span><b id="kSc"></b><small id="kSct"></small></span></a>
     <a class="kachel" href="hebel/" data-slug="hebel"><span class="badge" aria-hidden="true" style="background:#a16207">F·a</span><span><b id="kHb"></b><small id="kHbt"></small></span></a>
     <a class="kachel" href="haushalt/" data-slug="haushalt"><span class="badge" aria-hidden="true" style="background:#0f766e">kWh</span><span><b id="kHh"></b><small id="kHht"></small></span></a>
+    <a class="kachel" href="atom/" data-slug="atom"><span class="badge" aria-hidden="true" style="background:#9333ea">αβγ</span><span><b id="kAt"></b><small id="kAtt"></small></span></a>
   </div>
+  <p class="muted kLeer" id="kLeer" hidden></p>
   <p class="wh"><a class="whKnopf" href="wiederholen/" id="whLink"></a> <span id="whAnz" class="muted"></span></p>
   <h2 id="hL"></h2>
   <div class="sa" id="saWahl" role="group"></div>
@@ -125,6 +134,7 @@
   var KP = {"de": ["Druck und Auftrieb", "Druck, Schweredruck, Auftrieb nach Archimedes"], "en": ["Pressure and buoyancy", "Pressure, hydrostatic pressure, Archimedes’ principle"], "es": ["Presión y empuje", "Presión, presión hidrostática, principio de Arquímedes"], "zh": ["压强与浮力", "压强、液体压强、阿基米德原理"], "fr": ["Pression et poussée d’Archimède", "Pression, pression hydrostatique, principe d’Archimède"], "ru": ["Давление и выталкивающая сила", "Давление, гидростатическое давление, закон Архимеда"], "ar": ["الضغط وقوة الطفو", "الضغط، الضغط الهيدروستاتيكي، مبدأ أرخميدس"], "ja": ["圧力と浮力", "圧力・水圧・アルキメデスの原理"], "pt": ["Pressão e empuxo", "Pressão, pressão hidrostática, princípio de Arquimedes"], "it": ["Pressione e spinta di Archimede", "Pressione, pressione idrostatica, principio di Archimede"]};
   var KO = {"de": ["Optik: Spiegel und Linsen", "Reflexion, Brechung, Sammellinse – Lichtstrahlen zum Ziehen"], "en": ["Optics: mirrors and lenses", "Reflection, refraction, converging lens – drag the light rays"], "es": ["Óptica: espejos y lentes", "Reflexión, refracción, lente convergente: arrastra los rayos"], "zh": ["光学：平面镜与透镜", "反射、折射、凸透镜——拖动光线"], "fr": ["Optique : miroirs et lentilles", "Réflexion, réfraction, lentille convergente – rayons à faire glisser"], "ru": ["Оптика: зеркала и линзы", "Отражение, преломление, собирающая линза – лучи можно двигать"], "ar": ["البصريات: المرايا والعدسات", "الانعكاس والانكسار والعدسة المجمِّعة – اسحب الأشعة"], "ja": ["光学：鏡とレンズ", "反射・屈折・凸レンズ――光をドラッグ"], "pt": ["Óptica: espelhos e lentes", "Reflexão, refração, lente convergente – arraste os raios"], "it": ["Ottica: specchi e lenti", "Riflessione, rifrazione, lente convergente – trascina i raggi"]};
   var KE = {"de": ["Energie und Arbeit", "Lageenergie, Bewegungsenergie, Leistung, Wirkungsgrad"], "en": ["Energy and work", "Potential and kinetic energy, power, efficiency"], "es": ["Energía y trabajo", "Energía potencial y cinética, potencia, rendimiento"], "zh": ["能量与功", "势能、动能、功率、效率"], "fr": ["Énergie et travail", "Énergie potentielle et cinétique, puissance, rendement"], "ru": ["Энергия и работа", "Потенциальная и кинетическая энергия, мощность, КПД"], "ar": ["الطاقة والشغل", "طاقة الوضع وطاقة الحركة والقدرة والمردود"], "ja": ["エネルギーと仕事", "位置エネルギー・運動エネルギー・仕事率・効率"], "pt": ["Energia e trabalho", "Energia potencial e cinética, potência, rendimento"], "it": ["Energia e lavoro", "Energia potenziale e cinetica, potenza, rendimento"]};
+  var KAT = {"de": ["Atome und Radioaktivität", "Atom-Baukasten, Zerfall, Halbwertszeit, Strahlenschutz"], "en": ["Atoms and radioactivity", "Atom builder, decay, half-life, radiation protection"], "es": ["Átomos y radiactividad", "Construye átomos, desintegración, semidesintegración, protección"], "zh": ["原子与放射性", "原子积木、衰变、半衰期、辐射防护"], "fr": ["Atomes et radioactivité", "Construire un atome, désintégration, demi-vie, radioprotection"], "ru": ["Атомы и радиоактивность", "Конструктор атома, распад, период полураспада, защита"], "ar": ["الذرات والنشاط الإشعاعي", "ابنِ ذرة، التحلل، عمر النصف، الوقاية من الإشعاع"], "ja": ["原子と放射線", "原子をつくる、崩壊、半減期、放射線防護"], "pt": ["Átomos e radioatividade", "Construir átomos, decaimento, meia-vida, proteção"], "it": ["Atomi e radioattività", "Costruisci atomi, decadimento, dimezzamento, protezione"]};
   var KHH = {"de": ["Elektrische Leistung im Haushalt", "Geräte, Kilowattstunden, Stromkosten, Sicherung"], "en": ["Electric power at home", "Appliances, kilowatt-hours, electricity costs, fuse"], "es": ["Potencia eléctrica en casa", "Aparatos, kilovatios hora, coste de la luz, fusible"], "zh": ["家庭用电功率", "电器、千瓦时、电费、保险丝"], "fr": ["Puissance électrique à la maison", "Appareils, kilowattheures, coût de l’électricité, disjoncteur"], "ru": ["Электрическая мощность дома", "Приборы, киловатт-часы, стоимость, предохранитель"], "ar": ["القدرة الكهربائية في المنزل", "الأجهزة، الكيلوواط ساعة، تكلفة الكهرباء، القاطع"], "ja": ["家庭の電力", "電気製品、キロワット時、電気代、ブレーカー"], "pt": ["Potência elétrica em casa", "Aparelhos, quilowatts-hora, custo da eletricidade, disjuntor"], "it": ["Potenza elettrica in casa", "Apparecchi, kilowattora, costo della corrente, salvavita"]};
   var KHB = {"de": ["Kräfte und Hebel", "Wippe zum Ausprobieren, Werkzeuge, Flaschenzug"], "en": ["Forces and levers", "Seesaw to try out, tools, pulley system"], "es": ["Fuerzas y palancas", "Balancín para probar, herramientas, polipasto"], "zh": ["力与杠杆", "可操作的跷跷板、工具、滑轮组"], "fr": ["Forces et leviers", "Bascule à essayer, outils, palan"], "ru": ["Силы и рычаги", "Качели для опытов, инструменты, полиспаст"], "ar": ["القوى والروافع", "أرجوحة للتجربة، أدوات، بكرات"], "ja": ["力とてこ", "試せるシーソー、道具、滑車"], "pt": ["Forças e alavancas", "Gangorra para experimentar, ferramentas, talha"], "it": ["Forze e leve", "Altalena da provare, attrezzi, paranco"]};
   var KSC = {"de": ["Schall", "Frequenz, Ton zum Hören, Echo, Wellenlänge"], "en": ["Sound", "Frequency, tones to hear, echo, wavelength"], "es": ["Sonido", "Frecuencia, tonos para oír, eco, longitud de onda"], "zh": ["声音", "频率、可听的声音、回声、波长"], "fr": ["Le son", "Fréquence, sons à écouter, écho, longueur d’onde"], "ru": ["Звук", "Частота, звуки для прослушивания, эхо, длина волны"], "ar": ["الصوت", "التردد، نغمات مسموعة، الصدى، الطول الموجي"], "ja": ["音", "振動数、聞ける音、こだま、波長"], "pt": ["Som", "Frequência, sons para ouvir, eco, comprimento de onda"], "it": ["Il suono", "Frequenza, suoni da ascoltare, eco, lunghezza d’onda"]};
@@ -167,11 +177,13 @@
     var SS = KSC[lang] || KSC.de; $("kSc").textContent = SS[0]; $("kSct").textContent = SS[1];
     var HB = KHB[lang] || KHB.de; $("kHb").textContent = HB[0]; $("kHbt").textContent = HB[1];
     var HH = KHH[lang] || KHH.de; $("kHh").textContent = HH[0]; $("kHht").textContent = HH[1];
+    var AT = KAT[lang] || KAT.de; $("kAt").textContent = AT[0]; $("kAtt").textContent = AT[1];
     $("hL").textContent = T[4]; $("zurMathe").textContent = T[7];
     $("saWahl").innerHTML = SA.map(function(k, i){ return '<button type="button" data-sa="' + k + '" aria-pressed="' + (k === sa) + '">' + esc(X[2 + i]) + "</button>"; }).join("");
     $("saWahl").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ sa = b.dataset.sa; try { localStorage.setItem("msPhysikSchulart", sa); } catch(e){} alles(); }); });
     $("lInfo").textContent = X[8 + SA.indexOf(sa)] + " " + X[12];
     sterneSetzen();
+    kachelnOrdnen();
     if(!BY) return;
     var gy = BY.schularten[sa] || {}, offen = sa === "ms" ? "7" : "8";
     $("lehrplan").innerHTML = Object.keys(gy).sort(function(a, b){ return a - b; }).map(function(jg, i){
@@ -182,6 +194,30 @@
       }).join("") + "</details>";
     }).join("");
     sterneSetzen();
+  }
+  // Kacheln nach Klasse ordnen und filtern (15.12.2026): Schulart wie beim Lehrplan (sa), Klasse gemerkt unter msPhysikKlasse.
+  // Klasse einer Kachel = Jahrgangsstufen, in deren Lernbereichen eines ihrer Themen vorkommt (by.json + themen.json).
+  var KL = {"de": ["Klasse", "Alle", "Für diese Klasse gibt es hier noch keine Übung – es kommen laufend welche dazu.", "Sortiert nach der Klasse, in der das Thema im Lehrplan zuerst vorkommt.", "{n} Übungen"], "en": ["Grade", "All", "No practice for this grade yet – new topics are added all the time.", "Sorted by the grade in which the topic first appears in the curriculum.", "{n} topics"], "es": ["Curso", "Todos", "Todavía no hay ejercicios para este curso – se añaden continuamente.", "Ordenado por el curso en el que el tema aparece primero en el currículo.", "{n} temas"], "zh": ["年级", "全部", "这个年级还没有练习——会不断增加。", "按主题在教学大纲中首次出现的年级排序。", "{n} 个练习"], "fr": ["Classe", "Toutes", "Pas encore d’exercice pour cette classe – il en arrive sans cesse.", "Trié selon la classe où le thème apparaît d’abord au programme.", "{n} thèmes"], "ru": ["Класс", "Все", "Для этого класса пока нет упражнений – они постоянно добавляются.", "Отсортировано по классу, в котором тема впервые встречается в учебном плане.", "Тем: {n}"], "ar": ["الصف", "الكل", "لا يوجد تمرين لهذا الصف بعد – تُضاف تمارين باستمرار.", "مرتبة حسب الصف الذي يظهر فيه الموضوع أولًا في المنهج.", "{n} مواضيع"], "ja": ["学年", "すべて", "この学年の練習はまだありません。順次追加しています。", "学習指導要領で最初に出てくる学年の順に並べています。", "{n} テーマ"], "pt": ["Ano", "Todos", "Ainda não há exercícios para este ano – estão sempre a chegar novos.", "Ordenado pelo ano em que o tema aparece primeiro no currículo.", "{n} temas"], "it": ["Classe", "Tutte", "Per questa classe non ci sono ancora esercizi – se ne aggiungono continuamente.", "Ordinati per la classe in cui l’argomento compare per la prima volta nel programma.", "{n} argomenti"]};
+  var kl = ""; try { kl = localStorage.getItem("msPhysikKlasse") || ""; } catch(e){}
+  function kachelKlassen(){
+    var m = {}, gy = BY && BY.schularten[sa] || {};
+    Object.keys(gy).forEach(function(jg){ gy[jg].forEach(function(lb){ lb.themen.forEach(function(id){ (TH[id] && TH[id].kacheln || []).forEach(function(k){ (m[k] = m[k] || []).push(+jg); }); }); }); });
+    return { m: m, stufen: Object.keys(gy).map(Number).sort(function(a, b){ return a - b; }) };
+  }
+  function kachelnOrdnen(){
+    var X = EXT[lang] || EXT.de, L = KL[lang] || KL.de, box = $("kacheln");
+    $("kSa").innerHTML = SA.map(function(k, i){ return '<button type="button" data-sa="' + k + '" aria-pressed="' + (k === sa) + '">' + esc(X[2 + i]) + "</button>"; }).join("");
+    $("kSa").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ sa = b.dataset.sa; try { localStorage.setItem("msPhysikSchulart", sa); } catch(e){} alles(); }); });
+    var K = kachelKlassen(); if(kl && K.stufen.length && K.stufen.indexOf(+kl) < 0) kl = "";
+    $("kKl").innerHTML = "<b>" + esc(L[0]) + ":</b>" + [""].concat(K.stufen.map(String)).map(function(g){ return '<button type="button" data-kl="' + g + '" aria-pressed="' + (g === kl) + '">' + esc(g || L[1]) + "</button>"; }).join("");
+    $("kKl").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ kl = b.dataset.kl; try { localStorage.setItem("msPhysikKlasse", kl); } catch(e){} kachelnOrdnen(); }); });
+    var tiles = [].slice.call(box.querySelectorAll(".kachel")), first = function(a){ var g = K.m[a.dataset.slug]; return g && g.length ? Math.min.apply(null, g) : 99; };
+    tiles.forEach(function(a, i){ a.dataset.pos = a.dataset.pos || i; });
+    tiles.sort(function(a, b){ return first(a) - first(b) || a.dataset.pos - b.dataset.pos; }).forEach(function(a){ box.appendChild(a); });
+    var sichtbar = 0;
+    tiles.forEach(function(a){ var g = K.m[a.dataset.slug] || [], an = !kl || g.indexOf(+kl) >= 0; a.classList.toggle("ausgeblendet", !an); if(an) sichtbar++; a.dataset.klassen = g.filter(function(x, i){ return g.indexOf(x) === i; }).join(","); });
+    $("kInfo").textContent = L[3] + " · " + L[4].replace("{n}", sichtbar);
+    $("kLeer").hidden = sichtbar > 0; $("kLeer").textContent = L[2];
   }
   window.MS_LANG = { apply: function(l){ if(TX[l]){ lang = l; alles(); } } };
   document.querySelectorAll(".langs button").forEach(function(b){
@@ -198,7 +234,7 @@
     .then(function(x){ BY = x[0]; x[1].themen.forEach(function(t){ TH[t.id] = t; }); alles(); }).catch(function(){});
 })();
 </script>
-<script src="/learning/task.js?v=20261215g"></script>
+<script src="/learning/task.js?v=20261215h"></script>
 <script src="/learning/meister.js?v=20261215b"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>

@@ -174,5 +174,21 @@
   },
   "c": "#0f766e",
   "b": "kWh"
+ },
+ "atom": {
+  "n": {
+   "de": "Atome und Radioaktivität",
+   "en": "Atoms and radioactivity",
+   "es": "Átomos y radiactividad",
+   "zh": "原子与放射性",
+   "fr": "Atomes et radioactivité",
+   "ru": "Атомы и радиоактивность",
+   "ar": "الذرات والنشاط الإشعاعي",
+   "ja": "原子と放射線",
+   "pt": "Átomos e radioatividade",
+   "it": "Atomi e radioattività"
+  },
+  "c": "#9333ea",
+  "b": "αβγ"
  }
 }

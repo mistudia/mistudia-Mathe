@@ -28,6 +28,11 @@
   def("m² m^2 m2", 1, hoch(L, 2)); def("cm² cm^2 cm2", 1e-4, hoch(L, 2)); def("km² km^2 km2", 1e6, hoch(L, 2));
   def("m³ m^3 m3", 1, hoch(L, 3)); def("cm³ cm^3 cm3 ml mL", 1e-6, hoch(L, 3)); def("dm³ dm^3 dm3 l L", 1e-3, hoch(L, 3));
   def("s sek", 1, T); def("ms", 1e-3, T); def("min", 60, T); def("h std", 3600, T); def("d", 86400, T);
+  // 15.12.2026 (Kachel Atome und Radioaktivität): Jahr (365,25 d), Aktivität (1 Bq = 1 Zerfall pro s), Dosis in Sievert (J/kg) und Dosisleistung
+  def("a Jahr Jahre", 365.25 * 86400, T);
+  def("Bq", 1, hoch(T, -1)); def("kBq", 1e3, hoch(T, -1)); def("MBq", 1e6, hoch(T, -1)); def("GBq", 1e9, hoch(T, -1));
+  var SV = mal(J_, hoch(M, -1)); def("Sv", 1, SV); def("mSv", 1e-3, SV); def("µSv μSv uSv", 1e-6, SV);
+  def("Sv/h", 1 / 3600, mal(SV, hoch(T, -1))); def("mSv/h", 1e-3 / 3600, mal(SV, hoch(T, -1))); def("µSv/h μSv/h uSv/h", 1e-6 / 3600, mal(SV, hoch(T, -1)));
   def("m/s ms^-1", 1, V); def("km/h kmh km/std", 1 / 3.6, V); def("cm/s", 0.01, V); def("km/s", 1000, V);
   def("m/s² m/s^2 m/s2 ms^-2", 1, A_);
   def("kg", 1, M); def("g", 1e-3, M); def("mg", 1e-6, M); def("t", 1000, M);
