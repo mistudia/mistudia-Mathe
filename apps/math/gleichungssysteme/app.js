@@ -319,12 +319,11 @@
   }
   $("uAuftrag").addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("[data-vq]"); if(!b || !auf || !auf.verf || auf.gew) return;
-    auf.gew = b.dataset.vq; anzahl++; if(window.MS_VQ.zaehlt(auf.verf.art, auf.gew)) punkte++; fertig = true; zeige();
+    auf.gew = b.dataset.vq; anzahl++; var okV = !!window.MS_VQ.zaehlt(auf.verf.art, auf.gew); if(okV) punkte++; fertig = true; if(TASK && auf.__t) MS_TASK.melde(auf, okV); zeige();
   });
-  function neueAufgabe(){
-    if(uArt === "verf" && neueVerf()) return;
-    if(uArt === "txt" && neueText()) return;
-    var k = Math.random() < 0.55 ? 2 : 3, A, Wn;
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 System 2×2, 2 System 3×3, 3 Textaufgabe, 4 passendes Verfahren wählen ----------
+  function erzeugeGl(k){
+    var A, Wn;
     for(var tries = 0; tries < 500; tries++){
       Wn = []; for(var i = 0; i < k; i++) Wn.push(zuf(-5, 5));
       A = []; for(var r = 0; r < k; r++){ var row = []; for(var c = 0; c < k; c++) row.push(Math.random() < (k === 3 ? 0.15 : 0.05) ? 0 : zuf(-4, 4)); A.push(row); }
@@ -332,7 +331,32 @@
       if(d !== 0 && A.every(function(row){ return row.some(function(x){ return x; }); })) break;
     }
     var G = A.map(function(row, i){ return { k: row.map(function(x){ return B(x); }), r: B(row.reduce(function(s, x, j){ return s + x * Wn[j]; }, 0)), n: NAME[i] }; });
-    auf = { k: k, G: G, W: Wn }; versuche = 0; fertig = false; eing = null; zeige();
+    return { k: k, G: G, W: Wn };
+  }
+  function erzeugeText(){
+    var M = window.MS_TA, k = Math.random() < 0.6 ? 2 : 3, GEN = k === 2 ? M.GEN : M.GEN3, ids = Object.keys(GEN), id = ids[zuf(0, ids.length - 1)], g = GEN[id]();
+    if(!g.G) g.G = [g.I, g.II];
+    var roh = g.G.map(function(e){ var v = parseLin(e); return (k === 2 ? [v.x, v.y] : [v.x, v.y, v.z]).concat([v.c]).map(String); });
+    return { k: k, G: system(roh, k), W: k === 2 ? [g.x, g.y] : [g.x, g.y, g.z], text: { id: id, g: g } };
+  }
+  function erzeugeVerf(){ var q = window.MS_VQ.neu(true), roh = q.G.map(function(e){ var v = parseLin(e); return [v.x, v.y, v.c].map(String); }); return { k: 2, G: system(roh, 2), W: null, verf: q, gew: null }; }
+  function erzeugeA(lv){ return lv === 3 && window.MS_TA ? erzeugeText() : lv === 4 && window.MS_VQ ? erzeugeVerf() : erzeugeGl(lv === 2 ? 3 : 2); }
+  function checkA(A, e){
+    if(A.verf){ if(["add", "ein", "gl"].indexOf(e) < 0) return { ok: false, ungueltig: "leer" }; return { ok: !!window.MS_VQ.zaehlt(A.verf.art, e) }; }
+    var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(/[;|]/);
+    if(w.length !== A.k || w.some(function(x){ return !String(x).trim(); })) return { ok: false, ungueltig: "leer" };
+    return { ok: w.every(function(v, i){ try { return Bz.num(zahlLesen(String(v))) === A.W[i]; } catch(x){ return false; } }) };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.gleichungssysteme", topics: ["gleichungssysteme"], levels: [1, 2, 3, 4], hinweisAnker: "#uWeiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return A.verf ? A.verf.art : A.W.join(";"); },
+    hints: function(A){ var Q = window.MS_VQ, T = Q && (Q.T[lang] || Q.T.de); return T ? [T.add + " · " + T.ein + " · " + T.gl] : ['<bdi dir="ltr">I · a ± II · b</bdi>']; }
+  }) : null;
+  function neueAufgabe(){
+    var lv = uArt === "verf" && window.MS_VQ ? 4 : uArt === "txt" && window.MS_TA ? 3 : (Math.random() < 0.55 ? 1 : 2);
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv);
+    uArt = auf.verf ? "verf" : auf.text ? "txt" : "gl";   // eine Vorgabe (Runde/Wiederholen) kann die Art wechseln
+    versuche = 0; fertig = false; eing = null; zeige();
   }
   function zeige(){
     artKnoepfe();
@@ -365,7 +389,7 @@
     eing = E;
     var ok = E.every(function(v, i){ try { var z = zahlLesen(v); return Bz.num(z) === auf.W[i]; } catch(e){ return false; } });
     if(!ok && versuche === 0){ versuche = 1; m.className = "meldung schlecht"; m.textContent = t("nochmal"); return; }
-    fertig = true; anzahl++; if(ok) punkte++;
+    fertig = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: versuche + 1 });
     m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch");
     zeige();
   }
@@ -389,4 +413,6 @@
   // Alltagsbeispiel „Ausprobieren“
   window.LG_LADEN = function(w){ n = w.n; ROH[n] = w.roh.map(function(r){ return r.map(String); }); if(w.verf) verf = w.verf; zeigeTab("rechnen"); knoepfe(); felder(); rechne(); window.scrollTo(0, 0); };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt zur Übung
+    if((v && v.type.indexOf("math.gleichungssysteme") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

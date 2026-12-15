@@ -275,9 +275,32 @@
   // ---------- Reiter Üben ----------
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   var UFIG = ["quadrat", "rechteck", "raute", "parallelogramm", "drachen", "trapez", "dreieckGS", "dreieckGSch", "dreieck", "fuenfeck", "sechseck", "bH", "bA", "bE", "bN", "bZ", "bX", "bT"];
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 Figuren (Achsen zählen, punktsymmetrisch?), 2 Punkt spiegeln, 3 Muster ergänzen, 4 Graph symmetrisch? ----------
+  function zielZellen(A){ var Z = [];
+    for(var r = 0; r < A.R; r++) for(var c = 0; c < A.C; c++){ var ziel = A.ax === "senk" ? c >= A.C / 2 && !!A.links[r + "," + (A.C - 1 - c)] : r >= A.R / 2 && !!A.links[(A.R - 1 - r) + "," + c]; if(ziel) Z.push(r + "," + c); }
+    return Z; }
+  function checkA(A, e){
+    if(e == null || e === "") return { ok: false, ungueltig: "leer" };
+    if(A.typ === "punkt"){ var b = e === true || e === "ja" ? true : e === false || e === "nein" ? false : null; if(b === null) return { ok: false, ungueltig: "leer" }; return { ok: b === A.l }; }
+    if(A.typ === "funktion") return ["y", "o", "keine"].indexOf(e) < 0 ? { ok: false, ungueltig: "leer" } : { ok: e === A.l };
+    if(A.typ === "ergaenze"){ var soll = zielZellen(A).sort().join(";"), ist = String(e).split(";").map(function(x){ return x.trim(); }).filter(Boolean).sort().join(";"); return { ok: soll === ist }; }
+    var w = Array.isArray(e) ? e : String(e).split("|");
+    if(A.typ === "achsen"){ var v = lies(w[0]); return isFinite(v) ? { ok: v === A.l } : { ok: false, ungueltig: "leer" }; }
+    var a = lies(w[0]), c2 = lies(w[1]); if(!isFinite(a) || !isFinite(c2)) return { ok: false, ungueltig: "leer" }; return { ok: a === A.l[0] && c2 === A.l[1] };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.symmetrie", topics: ["symmetrie"], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return A.typ === "achsen" ? String(A.l) : A.typ === "punkt" ? (A.l ? "ja" : "nein") : A.typ === "spiegelP" ? A.l[0] + "|" + A.l[1] : A.typ === "ergaenze" ? zielZellen(A).join(";") : A.l; },
+    hints: function(A){ return [A.typ === "achsen" ? t("figErkl") : A.typ === "punkt" ? t("punktErkl") : A.typ === "spiegelP" ? t("regel_" + A.a) : A.typ === "ergaenze" ? t("ergErkl") : t("gErkl")]; }
+  }) : null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
-    var r = Math.random(), typ = r < 0.2 ? "achsen" : r < 0.36 ? "punkt" : r < 0.6 ? "spiegelP" : r < 0.82 ? "ergaenze" : "funktion";
+    var r = Math.random(), lv = r < 0.36 ? 1 : r < 0.6 ? 2 : r < 0.82 ? 3 : 4;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv);
+    zeige();
+  }
+  function erzeugeA(lv){
+    var auf, typ = lv === 1 ? (Math.random() < 0.55 ? "achsen" : "punkt") : ["", "", "spiegelP", "ergaenze", "funktion"][lv];
     if(typ === "achsen" || typ === "punkt"){ var k = wahl(UFIG); auf = { typ: typ, k: k, l: typ === "achsen" ? sym(k).achsen.length : sym(k).dreh.indexOf(180) >= 0 }; }
     else if(typ === "spiegelP"){ var P; do { P = [zuf(-6, 6), zuf(-6, 6)]; } while(!P[0] || !P[1] || P[0] === P[1]); var a = wahl(KOARTEN); auf = { typ: typ, P: P, a: a, l: koBild(P, a) }; }
     else if(typ === "ergaenze"){
@@ -293,7 +316,7 @@
       var txt = st.map(function(o, i){ var a = Math.abs(o.c), s = (a === 1 && o.e ? "" : a) + (o.e ? "x" + (o.e > 1 ? "⁰¹²³⁴⁵⁶"[o.e] : "") : ""); return (i === 0 ? (o.c < 0 ? "−" : "") : o.c < 0 ? " − " : " + ") + s; }).join("");
       auf = { typ: typ, txt: txt, l: art };
     }
-    zeige();
+    return auf;
   }
   function uRaster(zeigeLoes){
     var sv = $("uRaster"), Z = 40, A = auf; leer(sv);
@@ -365,7 +388,7 @@
       ok = true; for(var r = 0; r < auf.R; r++) for(var c = 0; c < auf.C; c++) if(istZiel(r, c) !== !!auf.wahl[r + "," + c]) ok = false;
       lt = t("siehe");
     } else { ok = e === auf.l; lt = t(auf.l === "y" ? "gAchseK" : auf.l === "o" ? "gPunktK" : "gKeineK"); }
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     if(auf.typ === "achsen" || auf.typ === "punkt"){ figurZeichnen($("uSvg"), auf.k, { achsen: true, dreh: auf.typ === "punkt" ? 180 : null }); L.push(figInfo(auf.k)); if(auf.typ === "punkt") L.push(t("punktErkl")); }
     else if(auf.typ === "spiegelP") L.push(t("regel_" + auf.a) + ": " + pt(auf.P) + " → " + pt(auf.l));
     else if(auf.typ === "ergaenze"){ uRaster(true); L.push(t("ergErkl")); }
@@ -415,4 +438,6 @@
   } };
   window.MS_LANG = { apply: function(l){ if(SY[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt zur Übung
+    if((v && v.type.indexOf("math.symmetrie") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

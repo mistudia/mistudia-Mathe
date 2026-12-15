@@ -81,11 +81,29 @@
     }
   }
   var NAMEN = ["f", "g", "h", "k"], FARBE = ["#2563eb", "#ea580c", "#16a34a", "#9333ea"];
+  // ---------- Aufgaben-Engine (15.12.2026): jeder abzulesende Graph ist eine Aufgabe – Stufe 1 Gerade, 2 Parabel, 3 Polynom (Grad 3–5) ----------
+  // Eine Vorgabe aus Runde/Wiederholen zeigt genau diesen einen Graphen.
+  function erzeugeA(lv){ var g = lv === 1 ? gerade() : lv === 2 ? parabel() : polynom(); return { typ: g.typ, p: g.p, pkt: g.pkt, dreieck: g.dreieck, scheitel: g.scheitel, nst: g.nst, mu: g.mu, hp: g.hp }; }
+  function checkA(A, e){ var roh = String(e == null ? "" : e).trim().replace(/^\s*([fghk]\s*\(\s*x\s*\)|y)\s*=\s*/i, "").replace(/·/g, "*"); if(!roh) return { ok: false, ungueltig: "leer" };
+    try { return { ok: gleich(FK.parse(roh), A.p) }; } catch(x){ return { ok: false, ungueltig: "leer" }; } }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.graphen", topics: ["funktionsbegriff"], levels: [1, 2, 3],
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
+    check: checkA, answer: function(A){ return FK.ptxt(A.p).replace(/−/g, "-"); },
+    hints: function(A){ return [t(A.typ === "lin" ? "hLin" : A.typ === "par" ? "hPar" : "hPol")]; }
+  }) : null;
+  // erzeugt den Graphen über die Engine (gleicher Startwert = gleicher Graph) und hängt den Lösungsweg wieder an
+  function ueberEngine(lv){
+    if(!TASK) return lv === 1 ? gerade() : lv === 2 ? parabel() : polynom(lv === 3 ? undefined : lv);
+    var A = MS_TASK.erzeuge(TASK.id, { level: lv, anzeige: false }), g = MS_TASK.mitSeed(A.__t.seed, function(){ return A.__t.level === 1 ? gerade() : A.__t.level === 2 ? parabel() : polynom(); });
+    Object.defineProperty(g, "__t", { value: A.__t, enumerable: false, writable: true }); return g;
+  }
   var art = "mix", G = [], punkte = 0, anzahl = 0;
   function neu(){
     var L, n = 0;
     do {
-      L = art === "lin" ? [gerade(), gerade(), gerade()] : art === "par" ? [parabel(), parabel(), parabel()] : art === "pol" ? [polynom(3), polynom(zuf(4, 5))] : mischen([gerade(), parabel(), polynom()]);
+      var v = TASK && MS_TASK.vorgabe();
+      if(v && !v.benutzt && v.type === TASK.id){ L = [ueberEngine(v.level)]; break; }
+      L = art === "lin" ? [ueberEngine(1), ueberEngine(1), ueberEngine(1)] : art === "par" ? [ueberEngine(2), ueberEngine(2), ueberEngine(2)] : art === "pol" ? [ueberEngine(3), ueberEngine(3)] : mischen([ueberEngine(1), ueberEngine(2), ueberEngine(3)]);
       n++;
     } while(n < 50 && L.some(function(a, i){ return L.some(function(b, j){ return j > i && gleich(a.p, b.p); }); }));
     G = L.map(function(x, i){ x.name = NAMEN[i]; x.farbe = FARBE[i]; x.vers = 0; x.fertig = false; x.ok = false; x.tipp = false; x.eingabe = ""; x.meld = ""; return x; });
@@ -166,7 +184,7 @@
     var q; try { q = FK.parse(roh); } catch(e){ g.meld = "parse"; zeigeKarte(i); return; }
     var ok = gleich(q, g.p);
     if(!ok && g.vers === 0){ g.vers = 1; g.meld = "nochmal"; zeigeKarte(i); return; }
-    g.fertig = true; g.ok = ok; g.meld = ok ? "ok" : "falsch"; anzahl++; if(ok) punkte++;
+    g.fertig = true; g.ok = ok; g.meld = ok ? "ok" : "falsch"; anzahl++; if(ok) punkte++; if(TASK && g.__t) MS_TASK.melde(g, ok, { tries: g.vers + 1 });
     zeigeKarte(i); zeichne(); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
   }
 

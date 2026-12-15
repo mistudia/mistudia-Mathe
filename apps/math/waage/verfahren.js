@@ -26,9 +26,9 @@
   };
   var NAMEN = {"de": {"add": "Additionsverfahren", "ein": "Einsetzungsverfahren", "gl": "Gleichsetzungsverfahren"}, "en": {"add": "Elimination", "ein": "Substitution", "gl": "Equating"}, "es": {"add": "Reducción", "ein": "Sustitución", "gl": "Igualación"}, "zh": {"add": "加减消元法", "ein": "代入消元法", "gl": "等值法"}, "fr": {"add": "Combinaison", "ein": "Substitution", "gl": "Comparaison"}, "ru": {"add": "Способ сложения", "ein": "Способ подстановки", "gl": "Способ сравнения"}, "ar": {"add": "طريقة الحذف", "ein": "طريقة التعويض", "gl": "طريقة المساواة"}, "ja": {"add": "加減法", "ein": "代入法", "gl": "等置法"}, "pt": {"add": "Adição ordenada", "ein": "Substituição", "gl": "Comparação"}, "it": {"add": "Riduzione", "ein": "Sostituzione", "gl": "Confronto"}};
   Object.keys(NAMEN).forEach(function(l){ if(VQ_T[l]) for(var k in NAMEN[l]) VQ_T[l][k] = NAMEN[l][k]; });
-  function neu(){
-    var x = ohne0(-3, 4), y = ohne0(-3, 5), arten = ["add", "ein", "gl"].filter(function(a){ return a !== vqLetzt; }), art = arten[zuf(0, arten.length - 1)], G, info = {}, n = 0;
-    vqLetzt = art;
+  function neu(frei){   // frei (Aufgaben-Engine, 15.12.2026): ohne „nicht zweimal dieselbe Art“ → gleicher Startwert = gleiche Aufgabe
+    var x = ohne0(-3, 4), y = ohne0(-3, 5), arten = ["add", "ein", "gl"].filter(function(a){ return frei || a !== vqLetzt; }), art = arten[zuf(0, arten.length - 1)], G, info = {}, n = 0;
+    if(!frei) vqLetzt = art;
     var gly = function(m, tt){ return "y = " + schoen(term(m, 0) + (tt > 0 ? "+" + tt : tt < 0 ? String(tt) : "")); };
     do {
       if(art === "add"){

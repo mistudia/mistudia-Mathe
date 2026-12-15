@@ -280,30 +280,49 @@
     var sch = { "α": "γ", "γ": "α", "β": "δ", "δ": "β" };
     return sch[von] === zu ? "scheitel" : "neben";
   }
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe = PQ-Stufe 1–4 (1 an einer Kreuzung, 2 drei Parallelen, 3 Dreieck zwischen Parallelen, 4 sechs Winkel) ----------
+  var PQ_FELDER = ["a", "b", "c", "w4", "typ", "ans", "phi", "gn", "gs", "ziel", "st"];
+  function erzeugePQ(lv){
+    var Q = { lv: lv };
+    if(Q.lv === 4){
+      do { Q.a = zuf(40, 72); Q.b = zuf(45, 75); } while(Q.a + Q.b < 95 || Q.a + Q.b > 138 || Math.abs(Q.a - Q.b) < 4);
+      Q.c = 180 - Q.a - Q.b;
+      Q.w4 = { "α": Q.b, "β": Q.a + Q.b, "γ": Q.b, "δ": Q.c, "ε": Q.a, "ζ": 180 - Q.b };
+      
+    } else if(Q.lv === 3){
+      do { Q.a = zuf(38, 80); Q.b = zuf(38, 80); } while(Q.a + Q.b > 150 || Q.a + Q.b < 85);
+      Q.c = 180 - Q.a - Q.b;
+      Q.typ = wahl(["c", "c", "b", "aS"]);   // gesucht: γ, β (aus α und γ) oder α′ an der Spitze
+      Q.ans = Q.typ === "c" ? Q.c : Q.typ === "b" ? Q.b : Q.a;
+    } else {
+      do { Q.phi = zuf(Q.lv === 2 ? 35 : 25, Q.lv === 2 ? 145 : 155); } while(Math.abs(Q.phi - 90) < 8);
+      if(Q.lv === 1){
+        var L = []; NAMEN.forEach(function(n){ [1, 2].forEach(function(s){ if(!(n === "α" && s === 1)) L.push([n, s]); }); });
+        var z = wahl(L); Q.gn = "α"; Q.gs = 1; Q.ziel = z[0]; Q.st = z[1];
+      } else {
+        Q.gn = wahl(NAMEN); Q.gs = wahl([1, 3]); Q.st = Q.gs === 1 ? 3 : 1;
+        if(Math.random() < 0.35) Q.st = 2;
+        Q.ziel = wahl(NAMEN.filter(function(n){ return n !== Q.gn; }));
+      }
+      Q.ans = wertVon(Q.ziel, Q.phi);
+    }
+    return Q;
+  }
+  function checkPQ(A, e){
+    if(A.lv === 4){ var w = Array.isArray(e) ? e : String(e == null ? "" : e).split(/[;|]/); if(w.length !== 6 || w.some(function(x){ return !String(x).trim(); })) return { ok: false, ungueltig: "leer" };
+      return { ok: N4.every(function(n, i){ var v = lies(w[i]); return isFinite(v) && Math.abs(v - A.w4[n]) < 0.5; }) }; }
+    var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.ans) < 0.5 };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.winkel", topics: ["winkel"], levels: [1, 2, 3, 4], hinweisAnker: "#pqWegBox",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugePQ(level); }); },
+    check: checkPQ, answer: function(A){ return A.lv === 4 ? N4.map(function(n){ return A.w4[n]; }).join(";") : String(A.ans); },
+    hints: function(A){ return A.lv === 3 || A.lv === 4 ? [t("p_wechsel") + " · " + t("p_stufen"), t("parMerk3")] : [t("p_scheitel") + " · " + t("p_neben") + " · " + t("p_stufen")]; }
+  }) : null;
   function pqNeu(){
     PQ.zw = false; PQ.fertig = false;
-    if(PQ.lv === 4){
-      do { PQ.a = zuf(40, 72); PQ.b = zuf(45, 75); } while(PQ.a + PQ.b < 95 || PQ.a + PQ.b > 138 || Math.abs(PQ.a - PQ.b) < 4);
-      PQ.c = 180 - PQ.a - PQ.b;
-      PQ.w4 = { "α": PQ.b, "β": PQ.a + PQ.b, "γ": PQ.b, "δ": PQ.c, "ε": PQ.a, "ζ": 180 - PQ.b };
-      PQ.e4 = {}; PQ.ok4 = {};
-    } else if(PQ.lv === 3){
-      do { PQ.a = zuf(38, 80); PQ.b = zuf(38, 80); } while(PQ.a + PQ.b > 150 || PQ.a + PQ.b < 85);
-      PQ.c = 180 - PQ.a - PQ.b;
-      PQ.typ = wahl(["c", "c", "b", "aS"]);   // gesucht: γ, β (aus α und γ) oder α′ an der Spitze
-      PQ.ans = PQ.typ === "c" ? PQ.c : PQ.typ === "b" ? PQ.b : PQ.a;
-    } else {
-      do { PQ.phi = zuf(PQ.lv === 2 ? 35 : 25, PQ.lv === 2 ? 145 : 155); } while(Math.abs(PQ.phi - 90) < 8);
-      if(PQ.lv === 1){
-        var L = []; NAMEN.forEach(function(n){ [1, 2].forEach(function(s){ if(!(n === "α" && s === 1)) L.push([n, s]); }); });
-        var z = wahl(L); PQ.gn = "α"; PQ.gs = 1; PQ.ziel = z[0]; PQ.st = z[1];
-      } else {
-        PQ.gn = wahl(NAMEN); PQ.gs = wahl([1, 3]); PQ.st = PQ.gs === 1 ? 3 : 1;
-        if(Math.random() < 0.35) PQ.st = 2;
-        PQ.ziel = wahl(NAMEN.filter(function(n){ return n !== PQ.gn; }));
-      }
-      PQ.ans = wertVon(PQ.ziel, PQ.phi);
-    }
+    var Q = TASK ? MS_TASK.erzeuge(TASK.id, { level: PQ.lv }) : erzeugePQ(PQ.lv);
+    PQ_FELDER.forEach(function(k){ delete PQ[k]; }); PQ_FELDER.forEach(function(k){ if(Q[k] !== undefined) PQ[k] = Q[k]; });
+    PQ.lv = Q.lv; PQ.auf = Q; if(PQ.lv === 4){ PQ.e4 = {}; PQ.ok4 = {}; }
     $("pqEin").value = ""; $("pqMeld").textContent = ""; $("pqMeld").className = "meldung"; $("pqWegBox").open = false; pqZeigen();
   }
   function zielName(){ return nm(PQ.ziel, PQ.st); }
@@ -403,7 +422,7 @@
     var anz = 0;
     N4.forEach(function(n){ var e = lies(PQ.e4[n] || ""); PQ.ok4[n] = isFinite(e) && Math.abs(e - PQ.w4[n]) < 0.5; if(PQ.ok4[n]) anz++; });
     if(anz < 6 && !PQ.zw){ PQ.zw = true; $("pqMeld").textContent = t("teilOk", { n: anz }) + " " + t("nochmal6"); $("pqMeld").className = "meldung schlecht"; pqZeigen(); var r = pq4Box().querySelector("input:not([readonly])"); if(r) r.focus(); return; }
-    PQ.fertig = true; PQ.n += 6; PQ.ok += anz;
+    PQ.fertig = true; PQ.n += 6; PQ.ok += anz; if(TASK && PQ.auf && PQ.auf.__t) MS_TASK.melde(PQ.auf, anz === 6, { tries: PQ.zw ? 2 : 1 });
     $("pqMeld").textContent = anz === 6 ? t("alleOk") : t("teilOk", { n: anz }); $("pqMeld").className = "meldung " + (anz === 6 ? "gut" : "schlecht");
     $("pqWegBox").open = true; pqZeigen();
   }
@@ -464,7 +483,7 @@
     if(PQ.fertig) return; var e = lies($("pqEin").value); if(!isFinite(e)) return;
     var w = PQ.ans, ok = Math.abs(e - w) < 0.5;
     if(!ok && !PQ.zw){ PQ.zw = true; msNochmal($("pqMeld")); return; }
-    PQ.fertig = true; PQ.n++; if(ok) PQ.ok++;
+    PQ.fertig = true; PQ.n++; if(ok) PQ.ok++; if(TASK && PQ.auf && PQ.auf.__t) MS_TASK.melde(PQ.auf, ok, { tries: PQ.zw ? 2 : 1 });
     $("pqMeld").textContent = ok ? t("parOk") : t("parFalsch", { w: w }); $("pqMeld").className = "meldung " + (ok ? "gut" : "schlecht");
     $("pqWegBox").open = true; pqZeigen();
   }
@@ -498,4 +517,6 @@
   }
   window.MS_LANG = { apply: function(l){ if(WK[l]){ lang = l; alles(); } } };
   schNeu(); messNeu(); quizNeu(); pqNeu(); alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt zur Übung
+    if((v && v.type.indexOf("math.winkel") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("par"); })();
 })();

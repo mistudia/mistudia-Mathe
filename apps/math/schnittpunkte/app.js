@@ -99,9 +99,9 @@
 
   // ---------- Üben ----------
   function quad(a, x1, x2){ return FK.pmul(P([a]), FK.pmul(P([-x1, 1]), P([-x2, 1]))); }
-  function aufgabe(){
+  function aufgabe(lv){   // lv (Aufgaben-Engine, 15.12.2026): 1 Gerade–Gerade, 2 Parabel–Gerade, 3 Parabel–Parabel
     for(var n = 0; n < 500; n++){
-      var typ = wahl(["gg", "pg", "pg", "pp", "pp"]), pf, pg, fall = Math.random();
+      var typ = lv ? ["", "gg", "pg", "pp"][lv] : wahl(["gg", "pg", "pg", "pp", "pp"]), pf, pg, fall = Math.random();
       if(typ === "gg"){
         var x0 = zuf(-4, 4), y0 = zuf(-4, 4), m1 = zuf(-3, 3), m2 = zuf(-3, 3); if(m1 === m2) m2 = m1 + wahl([-1, 1]);
         pf = P([y0 - m1 * x0, m1]); pg = P([y0 - m2 * x0, m2]);
@@ -120,11 +120,24 @@
       if(FK.grad(pf) < 1 && FK.grad(pg) < 1) continue;
       var L = loesung(pf, pg);
       if(!isFinite(L.n) || L.pts.some(function(q){ return Math.abs(q[1]) > 30 || !Number.isInteger(q[0]) || !Number.isInteger(Math.round(q[1] * 1e9) / 1e9); })) continue;
-      return { pf: pf, pg: pg, L: L };
+      return { typ: typ, pf: pf, pg: pg, L: L };
     }
   }
   var auf = null, punkte = 0, anzahl = 0, versuche = 0, fertig = false, wahlN = null, letzte = null;
-  function neueAufgabe(){ auf = aufgabe(); versuche = 0; fertig = false; wahlN = null; letzte = null; zeige(); }
+  function punkteLesen(e){ var s = String(e == null ? "" : e).trim(); if(s === "0" || s === "-" || s === "—") return []; var P = [], re = /\(?\s*([^|;()]+?)\s*\|\s*([^|;()]+?)\s*\)?(?:;|$)/g, m;
+    while((m = re.exec(s)) && m[0]){ P.push([zahlLesen(m[1]), zahlLesen(m[2])]); } return P.length ? P : null; }
+  function checkA(A, e){
+    var P = Array.isArray(e) ? e.map(function(q){ return [zahlLesen(q[0]), zahlLesen(q[1])]; }) : punkteLesen(e);
+    if(!P || P.some(function(q){ return !isFinite(q[0]) || !isFinite(q[1]); })) return { ok: false, ungueltig: "leer" };
+    var rest = A.L.pts.map(function(q){ return [q[0], q[1]]; }); if(P.length !== rest.length) return { ok: false };
+    return { ok: P.every(function(q){ var j = rest.findIndex(function(r){ return Math.abs(r[0] - q[0]) < 0.011 && Math.abs(r[1] - q[1]) < 0.011; }); if(j < 0) return false; rest.splice(j, 1); return true; }) };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.schnittpunkte", topics: ["lineare-funktionen"], levels: [1, 2, 3], hinweisAnker: "#uWeiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return aufgabe(level); }); },
+    check: checkA, answer: function(A){ return A.L.pts.length ? A.L.pts.map(function(q){ return "(" + q[0] + "|" + Math.round(q[1]) + ")"; }).join(";") : "0"; },
+    hints: function(A){ return ['<bdi dir="ltr">f(x) = g(x)</bdi>', '<bdi dir="ltr">f(x) − g(x) = 0</bdi>']; }
+  }) : null;
+  function neueAufgabe(){ auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: [1, 2, 2, 3, 3][Math.floor(Math.random() * 5)] }) : aufgabe(); versuche = 0; fertig = false; wahlN = null; letzte = null; zeige(); }
   function zeige(){
     $("uAuftrag").innerHTML = t("u_auftrag") + '<div class="fg">' + f("f(x) = " + FK.ptxt(auf.pf)) + "<br>" + f("g(x) = " + FK.ptxt(auf.pg)) + "</div>";
     $("uWie").textContent = t("u_wie");
@@ -155,7 +168,7 @@
     var soll = auf.L.pts.map(function(q){ return [q[0], q[1]]; }), ok = wahlN === soll.length;
     if(ok){ var rest = soll.slice(); ein.forEach(function(e){ var x = zahlLesen(e[0]), y = zahlLesen(e[1]), j = rest.findIndex(function(q){ return Math.abs(q[0] - x) < 0.011 && Math.abs(q[1] - y) < 0.011; }); if(j < 0) ok = false; else rest.splice(j, 1); }); }
     if(!ok && versuche === 0){ versuche = 1; m.className = "meldung schlecht"; m.textContent = t("nochmal"); return; }
-    fertig = true; anzahl++; if(ok) punkte++;
+    fertig = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: versuche + 1 });
     m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch");
     zeige();
   }
@@ -180,4 +193,6 @@
   window.SN_LADEN = function(w){ art = w.art; $("fIn").value = w.f; $("gIn").value = w.g; zeigeTab("rechnen"); artKnoepfe(); rechne(); window.scrollTo(0, 0); };
   $("fIn").value = BSP[art][0]; $("gIn").value = BSP[art][1];
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt zur Übung
+    if((v && v.type.indexOf("math.schnittpunkte") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

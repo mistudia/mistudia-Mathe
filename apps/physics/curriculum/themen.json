@@ -99,7 +99,9 @@
     "pt": "Óptica: espelhos e lentes",
     "it": "Ottica: specchi e lenti"
    },
-   "kacheln": []
+   "kacheln": [
+    "optik"
+   ]
   },
   {
    "id": "geschwindigkeit",
