@@ -6,6 +6,8 @@
 // Erklärung 3: Abschirmung – Wand keine/Papier/Aluminium/Blei; α, β, γ laufen von der Quelle bis zur Wand oder durch.
 // Üben über die Aufgaben-Engine (Fach physics), Typ physics.atom, Thema „kernphysik“:
 //   Stufe 1 Atombau (Anzahl) · 2 Zerfall α/β⁻ (Anzahl) · 3 Halbwertszeit (Masse, Zeit) · 4 Aktivität und Abstandsgesetz
+//   · 5 (15.12.2026, Klasse 13) Zerfallsgesetz als e-Funktion, Zerfallskonstante λ, C14-Methode
+// Erklärung 4 (15.12.2026): C14-Methode – Regler „noch vorhandenes C-14“ → Alter, Kurve N/N₀ = e^(−λt) bis 6 T.
 // Anzahlen (Neutronen, Massenzahl …) werden ohne Einheit als ganze Zahl geprüft, alles andere wie gewohnt als Größe.
 // ============================================================
 (function(){
@@ -17,6 +19,9 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function komma(s){ return ["en", "zh", "ja"].indexOf(lang) < 0 ? String(s).replace(".", ",") : String(s); }
   function G(si, e, st){ return e ? MS_GR.zeige(si, e, { lang: lang, stellen: st == null ? 3 : st }) : zahl(si); }
+  // signifikante Stellen (für λ und e-Funktion)
+  function GS(si, e, sig){ var u = MS_GR.einheit(e), x = si / u.f; return komma(String(+x.toPrecision(sig || 3))).replace("-", "−") + " " + u.sym; }
+  var LN2 = Math.LN2, T14 = 5730;
   function zahl(x, st){ var f = Math.pow(10, st == null ? 3 : st); return komma(Math.round(x * f) / f); }
   function wahl(L){ return L[Math.floor(Math.random() * L.length)]; }
   function elName(z){ var e = EL[z]; return e ? e[LI[lang] || 1] : "?"; }
@@ -47,13 +52,29 @@
       w.h = wahl([1, 2, 3, 4, 5]); A.art = wahl(["hm", "hm", "ht"]);
       if(A.art === "hm"){ w.m0 = wahl([16, 20, 32, 40, 64, 80, 100]) / 1000; w.t = w.h * w.T; w.m = w.m0 / Math.pow(2, w.h); A.geg = [["m₀", w.m0, "g"], ["T", w.T, w.e], ["t", w.t, w.e]]; A.ges = ["m", w.m < 1e-3 ? "mg" : "g"]; A.si = w.m; }
       else { w.h = Math.max(2, w.h); w.t = w.h * w.T; w.b = "1/" + Math.pow(2, w.h); A.geg = [["T", w.T, w.e]]; A.ges = ["t", w.e]; A.si = w.t; }
-    } else {
+    } else if(lv === 4){
       A.art = wahl(["ak", "ak", "ab"]);
       if(A.art === "ak"){ x = wahl(NUK.filter(function(y){ return y[3] < 1e5; })); w.z = x[0]; w.a = x[1]; w.T = sek(x[3], x[4]); w.e = x[4]; w.k = nuklid(w.z, w.a);
         w.h = wahl([1, 2, 3, 4]); w.A0 = wahl([800, 1600, 2000, 4000, 6400, 12000]); w.t = w.h * w.T; w.A = w.A0 / Math.pow(2, w.h);
         A.geg = [["A₀", w.A0, w.A0 >= 1000 ? "kBq" : "Bq"], ["T", w.T, w.e], ["t", w.t, w.e]]; A.ges = ["A", "Bq"]; A.si = w.A; }
       else { w.H1 = wahl([2, 4, 8, 12, 20, 36]) * 1e-6 / 3600; w.r1 = wahl([1, 2]); w.r2 = w.r1 * wahl([2, 3, 4, 0.5]); w.H2 = w.H1 * Math.pow(w.r1 / w.r2, 2);
         A.geg = [["H₁", w.H1, "µSv/h"], ["r₁", w.r1, "m"], ["r₂", w.r2, "m"]]; A.ges = ["H₂", "µSv/h"]; A.si = w.H2; }
+    } else {
+      // Stufe 5: Zerfallsgesetz als e-Funktion und C14-Methode
+      A.art = wahl(["ez", "lam", "c14p", "c14p", "c14a", "tt"]); A.e5 = true;
+      if(A.art === "ez" || A.art === "lam" || A.art === "tt"){
+        x = wahl(NUK.filter(function(y){ return y[3] < 1e5 && y[4] !== "a" || (y[4] === "a" && y[3] <= 6000); })); w.z = x[0]; w.a = x[1]; w.T = sek(x[3], x[4]); w.e = x[4]; w.k = nuklid(w.z, w.a); w.lam = LN2 / w.T;
+        if(A.art === "lam"){ A.geg = [["T", w.T, w.e]]; A.ges = ["λ", "1/" + w.e]; A.si = w.lam; }
+        else if(A.art === "ez"){ w.A0 = wahl([500, 1000, 2000, 5000, 8000]); w.f = wahl([0.3, 0.7, 1.5, 2.4, 3.2]); w.t = w.f * w.T; w.A = w.A0 * Math.exp(-w.lam * w.t);
+          A.geg = [["A₀", w.A0, "Bq"], ["T", w.T, w.e], ["t", w.t, w.e]]; A.ges = ["A", "Bq"]; A.si = w.A; }
+        else { w.A0 = wahl([800, 1200, 2000, 5000]); w.q = wahl([0.6, 0.4, 0.3, 0.15, 0.1]); w.A = w.A0 * w.q; w.t = Math.log(w.A0 / w.A) / w.lam;
+          A.geg = [["T", w.T, w.e], ["A₀", w.A0, "Bq"], ["A", w.A, "Bq"]]; A.ges = ["t", w.e]; A.si = w.t; }
+      } else {
+        w.T = T14 * JAHR; w.lam = LN2 / w.T; w.k = nuklid(6, 14);
+        if(A.art === "c14p"){ w.p = wahl([90, 80, 70, 60, 45, 30, 20, 12, 5]); A.geg = [["N : N₀", w.p / 100, "%"], ["T", w.T, "a"]]; A.si = Math.log(100 / w.p) / w.lam; }
+        else { w.A0 = 0.25; w.A = wahl([0.22, 0.2, 0.15, 0.12, 0.1, 0.08, 0.05]); A.geg = [["A₀", w.A0, "Bq"], ["A", w.A, "Bq"], ["T", w.T, "a"]]; A.si = Math.log(w.A0 / w.A) / w.lam; }
+        A.ges = ["t", "a"];
+      }
     }
     if(!A.zaehl) A.dim = MS_GR.einheit(A.ges[1]).dim.slice();
     A.ctx = A.art;
@@ -69,6 +90,11 @@
       case "hm": return ["m = m₀ · (1/2)^(t : T)", "t : T = " + w.h + " → m = " + G(w.m0, "g", 3) + " · (1/2)^" + w.h + " = " + G(w.m, A.ges[1], 3)];
       case "ht": return ["(1/2)^(t : T) = " + w.b, "t : T = " + w.h + " → t = " + w.h + " · " + G(w.T, w.e, 2) + " = " + G(w.t, w.e, 2)];
       case "ak": return ["A = A₀ · (1/2)^(t : T)", "t : T = " + w.h + " → A = " + G(w.A0, "Bq", 0) + " · (1/2)^" + w.h + " = " + G(w.A, "Bq", 1)];
+      case "lam": return ["λ = ln 2 : T", "λ = " + zahl(LN2, 4) + " : " + G(w.T, w.e, 2) + " = " + GS(A.si, A.ges[1], 3)];
+      case "ez": return ["A = A₀ · e^(−λ · t),  λ = ln 2 : T", "λ · t = ln 2 · (t : T) = " + zahl(LN2, 4) + " · " + zahl(w.f, 2) + " = " + zahl(LN2 * w.f, 3) + " → A = " + G(w.A0, "Bq", 0) + " · e^(−" + zahl(LN2 * w.f, 3) + ") = " + GS(A.si, "Bq", 3)];
+      case "tt": return ["t = ln(A₀ : A) : λ = T · ln(A₀ : A) : ln 2", "t = " + G(w.T, w.e, 2) + " · ln(" + zahl(w.A0 / w.A, 3) + ") : " + zahl(LN2, 4) + " = " + GS(A.si, w.e, 3)];
+      case "c14p": return ["t = T · ln(N₀ : N) : ln 2", "t = 5730 a · ln(100 : " + w.p + ") : " + zahl(LN2, 4) + " = " + GS(A.si, "a", 3)];
+      case "c14a": return ["t = T · ln(A₀ : A) : ln 2", "t = 5730 a · ln(" + zahl(w.A0, 2) + " : " + zahl(w.A, 2) + ") : " + zahl(LN2, 4) + " = " + GS(A.si, "a", 3)];
       default: return ["H₂ = H₁ · (r₁ : r₂)²", "H₂ = " + G(w.H1, "µSv/h", 2) + " · (" + G(w.r1, "m", 2) + " : " + G(w.r2, "m", 2) + ")² = " + G(w.H2, "µSv/h", 3)];
     }
   }
@@ -82,9 +108,9 @@
     if(r.grund === "leer" || r.grund === "ohneEinheit" || r.grund === "zahl" || r.grund === "unbekannt") return { ok: false, ungueltig: r.grund };
     return { ok: r.ok, grund: r.grund };
   }
-  function antwort(A){ return A.zaehl ? String(A.si) : G(A.si, A.ges[1], A.ges[1] === "µSv/h" ? 3 : 2); }
-  function hinweise(A){ return [esc(t(A.lv === 1 ? "f1" : A.lv === 2 ? "f2" : A.art === "ab" ? "f5" : "f3")), '<bdi dir="ltr">' + esc(wegZeilen(A)[0]) + "</bdi>"]; }
-  var TASK = window.MS_TASK ? MS_TASK.register({ id: "physics.atom", topics: ["kernphysik"], levels: [1, 2, 3, 4],
+  function antwort(A){ return A.zaehl ? String(A.si) : A.e5 ? GS(A.si, A.ges[1], 4) : G(A.si, A.ges[1], A.ges[1] === "µSv/h" ? 3 : 2); }
+  function hinweise(A){ return [esc(t(A.lv === 1 ? "f1" : A.lv === 2 ? "f2" : A.lv === 5 ? (A.art === "c14p" || A.art === "c14a" ? "f7" : "f6") : A.art === "ab" ? "f5" : "f3")), '<bdi dir="ltr">' + esc(wegZeilen(A)[0]) + "</bdi>"]; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "physics.atom", topics: ["kernphysik"], levels: [1, 2, 3, 4, 5],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); }, check: checkA, answer: antwort, hints: hinweise }) : null;
 
   // ---------- Erklärung 1: Atom-Baukasten ----------
@@ -147,6 +173,26 @@
     document.querySelectorAll("#sWand button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.w === WAND)); b.textContent = t(b.dataset.w); });
   }
 
+  // ---------- Erklärung 4: Zerfallsgesetz und C14-Methode ----------
+  var C14P = 50;
+  function c14(){
+    var q = C14P / 100, lam = LN2 / T14, alter = Math.log(1 / q) / lam;
+    var X0 = 50, X1 = 590, Y0 = 200, Y1 = 14, tmax = 6 * T14, ax = function(tt){ return X0 + (X1 - X0) * tt / tmax; }, ay = function(v){ return Y0 - (Y0 - Y1) * v; }, p = "", h = "";
+    for(var i = 0; i <= 120; i++){ var tt = tmax * i / 120; p += (i ? " L" : "M") + ax(tt).toFixed(1) + " " + ay(Math.exp(-lam * tt)).toFixed(1); }
+    h += '<line x1="' + X0 + '" y1="' + Y0 + '" x2="' + X1 + '" y2="' + Y0 + '" stroke="currentColor" opacity=".5"/><line x1="' + X0 + '" y1="' + Y0 + '" x2="' + X0 + '" y2="' + Y1 + '" stroke="currentColor" opacity=".5"/>';
+    [0, 10000, 20000, 30000].forEach(function(tt){ h += '<text x="' + ax(tt) + '" y="' + (Y0 + 16) + '" class="kt" text-anchor="middle">' + esc(zahl(tt, 0)) + "</text>"; });
+    [100, 50, 25].forEach(function(v){ h += '<text x="' + (X0 - 6) + '" y="' + (ay(v / 100) + 4) + '" class="kt" text-anchor="end">' + v + " %</text>"; });
+    for(i = 1; i <= 5; i++) h += '<line x1="' + ax(i * T14) + '" y1="' + ay(Math.pow(0.5, i)) + '" x2="' + ax(i * T14) + '" y2="' + Y0 + '" stroke="currentColor" opacity=".18" stroke-dasharray="3 4"/>';
+    h += '<text x="' + X1 + '" y="' + (Y0 + 32) + '" class="kt" text-anchor="end">t in a</text>';
+    var xa = Math.min(ax(alter), X1);
+    h += '<path d="' + p + '" fill="none" stroke="#6d28d9" stroke-width="2.5"/><line x1="' + xa.toFixed(1) + '" y1="' + ay(q).toFixed(1) + '" x2="' + xa.toFixed(1) + '" y2="' + Y0 + '" stroke="#dc2626" stroke-dasharray="5 4"/><circle cx="' + xa.toFixed(1) + '" cy="' + ay(q).toFixed(1) + '" r="7" fill="#dc2626"/>';
+    $("cBild").innerHTML = '<svg viewBox="0 0 600 240" class="kreis" id="svgC" data-alter="' + Math.round(alter) + '" role="img" aria-label="' + esc(t("c_h")) + '">' + h + "</svg>";
+    $("vC").textContent = C14P + " %";
+    $("cWerte").innerHTML = '<p><bdi dir="ltr">' + esc("λ = ln 2 : T = " + zahl(LN2, 4) + " : 5730 a = " + GS(lam / JAHR, "1/a", 3)) + "</bdi></p>" +
+      '<p><bdi dir="ltr">' + esc("N = N₀ · e^(−λ · t)  →  t = ln(N₀ : N) : λ = ln(100 : " + C14P + ") : " + GS(lam / JAHR, "1/a", 3)) + "</bdi></p>" +
+      '<p class="gross"><b id="cAlter">' + esc(t("alter") + ": " + (C14P >= 100 ? "0 a" : t("etwa", { n: zahl(Math.round(alter / 10) * 10, 0) }))) + "</b></p>";
+  }
+
   // ---------- Üben ----------
   function zeigeAufgabe(){
     versuch = 0; fertig = false; var w = A.w;
@@ -192,13 +238,13 @@
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia Physik – " + t("titel");
-    ["titel", "vorschau", "a_h", "a_intro", "z_h", "z_intro", "s_h", "s_intro", "f1", "f2", "f3", "f4", "f5", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
+    ["titel", "vorschau", "a_h", "a_intro", "z_h", "z_intro", "s_h", "s_intro", "c_h", "c_intro", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
     $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zurueck");
     document.querySelector('[data-tab="erkl"]').textContent = t("t_erkl"); document.querySelector('[data-tab="ueben"]').textContent = t("t_ueben");
-    $("tp").textContent = t("protonen"); $("tn").textContent = t("neutronen"); $("te").textContent = t("elektronen"); $("tStoff").textContent = t("stoff"); $("tZeit").textContent = t("zeit"); $("tWand").textContent = t("wand");
+    $("tp").textContent = t("protonen"); $("tn").textContent = t("neutronen"); $("te").textContent = t("elektronen"); $("tStoff").textContent = t("stoff"); $("tZeit").textContent = t("zeit"); $("tWand").textContent = t("wand"); $("tC").textContent = t("cRest");
     $("tStufe").textContent = t("stufe"); $("tGeg").textContent = t("gegeben") + ":"; $("tGes").textContent = t("gesucht") + ":";
     $("pruefBtn").textContent = t("pruefen"); $("loesBtn").textContent = t("loesung"); $("weiterBtn").textContent = t("weiter") + " ›";
-    stufenKnoepfe(); atom(); stoffeListe(); zerfall(); abschirmung();
+    stufenKnoepfe(); atom(); stoffeListe(); zerfall(); abschirmung(); c14();
     if(A){ var war = fertig; zeigeAufgabe(); if(war){ fertig = true; $("uLoes").innerHTML = loesungHtml(); $("weiterBtn").hidden = false; ["eingabe", "pruefBtn", "loesBtn"].forEach(function(i){ $(i).disabled = true; }); } }
     else { $("eingabe").placeholder = t("eingabe"); }
     stand();
@@ -207,6 +253,7 @@
   document.querySelectorAll("[data-plus]").forEach(function(b){ b.addEventListener("click", function(){ var k = b.dataset.plus, d = +b.dataset.d; AT[k] = Math.max(0, Math.min(MAX[k], AT[k] + d)); atom(); }); });
   $("zStoff").addEventListener("change", function(){ ZF.i = +$("zStoff").value; zerfall(); });
   $("zT").addEventListener("input", function(){ ZF.x = +$("zT").value; zerfall(); });
+  $("cP").addEventListener("input", function(){ C14P = +$("cP").value; c14(); });
   document.querySelectorAll("#sWand button").forEach(function(b){ b.addEventListener("click", function(){ WAND = b.dataset.w; abschirmung(); }); });
   document.querySelectorAll("#stufen button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; stufenKnoepfe(); neueAufgabe(); }); });
   $("pruefBtn").addEventListener("click", pruefe);

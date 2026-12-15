@@ -44,6 +44,7 @@
   def("u", 1.66053906660e-27, M); def("GeV", 1.602176634e-10, J_); def("TeV", 1.602176634e-7, J_);
   def("GJ", 1e9, J_); def("TJ", 1e12, J_); def("PJ", 1e15, J_); def("MWh", 3.6e9, J_); def("GWh", 3.6e12, J_); def("TWh", 3.6e15, J_);
   def("GW", 1e9, W_); def("TW", 1e12, W_); def("fm", 1e-15, L);
+  def("1/a a^-1", 1 / (365.25 * 86400), hoch(T, -1)); def("1/d d^-1", 1 / 86400, hoch(T, -1)); def("1/h h^-1", 1 / 3600, hoch(T, -1)); def("1/min min^-1", 1 / 60, hoch(T, -1));   // Zerfallskonstante (Kachel Atome, Stufe 5)
   var C2 = 299792458 * 299792458;
   def("MeV/c² MeV/c^2 MeV/c2", 1.602176634e-13 / C2, M); def("GeV/c² GeV/c^2 GeV/c2", 1.602176634e-10 / C2, M); def("keV/c² keV/c^2 keV/c2", 1.602176634e-16 / C2, M); def("eV/c² eV/c^2 eV/c2", 1.602176634e-19 / C2, M);
   def("€ EUR Euro euro", 1, GELD); def("ct Cent cent", 0.01, GELD);
@@ -133,6 +134,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215p" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215r" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

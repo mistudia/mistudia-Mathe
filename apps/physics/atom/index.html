@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>miStudia Physik – Atome und Radioaktivität</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Atome und Radioaktivität verstehen und üben: Atom-Baukasten mit Protonen, Neutronen und Elektronen, Isotope, Alpha- und Betazerfall, Halbwertszeit mit Abklingkurve, Abschirmung und Strahlenschutz – Physik Klasse 9–10, kostenlos mit miStudia, in 10 Sprachen.">
+<meta name="description" content="Atome und Radioaktivität verstehen und üben: Atom-Baukasten mit Protonen, Neutronen und Elektronen, Isotope, Alpha- und Betazerfall, Halbwertszeit mit Abklingkurve, Zerfallsgesetz als e-Funktion, C14-Methode, Abschirmung und Strahlenschutz – Physik Klasse 9–10 und Oberstufe, kostenlos mit miStudia, in 10 Sprachen.">
 <link rel="canonical" href="https://physics.mistudia.com/atom/">
 <link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
 <script>window.MS_FACH = "physics";</script>
@@ -150,9 +150,16 @@
       <div id="sBild" class="bild breit"></div>
       <div id="sWerte" class="rech"></div>
     </div>
+    <div class="karte">
+      <h2 id="c_h"></h2>
+      <p id="c_intro"></p>
+      <div class="regler"><label><span id="tC"></span> <input type="range" id="cP" min="1" max="100" step="1" value="50"> <b id="vC"></b></label></div>
+      <div id="cBild" class="bild breit"></div>
+      <div id="cWerte" class="rech"></div>
+    </div>
     <div class="merke">
       <h2 id="merkeH"></h2>
-      <p id="f1" dir="auto"></p><p id="f2" dir="auto"></p><p id="f3" dir="auto"></p><p id="f4" dir="auto"></p><p id="f5" dir="auto"></p>
+      <p id="f1" dir="auto"></p><p id="f2" dir="auto"></p><p id="f3" dir="auto"></p><p id="f4" dir="auto"></p><p id="f5" dir="auto"></p><p id="f6" dir="auto"></p><p id="f7" dir="auto"></p>
       <p class="muted" id="zeichen"></p>
     </div>
     <p class="muted" id="lehrplan"></p>
@@ -161,7 +168,7 @@
     <div class="karte">
       <span class="stand" id="stand"></span>
       <div class="reihe"><span id="tStufe"></span>
-        <div class="wahl" id="stufen"><button type="button" data-s="1" aria-pressed="true"></button><button type="button" data-s="2" aria-pressed="false"></button><button type="button" data-s="3" aria-pressed="false"></button><button type="button" data-s="4" aria-pressed="false"></button></div>
+        <div class="wahl" id="stufen"><button type="button" data-s="1" aria-pressed="true"></button><button type="button" data-s="2" aria-pressed="false"></button><button type="button" data-s="3" aria-pressed="false"></button><button type="button" data-s="4" aria-pressed="false"></button><button type="button" data-s="5" aria-pressed="false"></button></div>
       </div>
       <p id="ctx"></p>
       <div class="gg" id="ggBox"><b id="tGeg"></b><ul id="geg"></ul><b id="tGes"></b><span id="ges"></span></div>
@@ -177,10 +184,10 @@
   </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
 </div>
-<script src="/learning/task.js?v=20261215q"></script>
-<script src="/physics-core/groessen.js?v=20261215p"></script>
-<script src="texte.js?v=20261215a"></script>
-<script src="app.js?v=20261215a"></script>
+<script src="/learning/task.js?v=20261215r"></script>
+<script src="/physics-core/groessen.js?v=20261215r"></script>
+<script src="texte.js?v=20261215b"></script>
+<script src="app.js?v=20261215b"></script>
 <script src="/physics-core/sprachwahl.js?v=20261215a"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>

@@ -317,7 +317,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.atom", level: 2, seed: 4, ok: true, topic: "kernphysik", subject: "physics" });
     const r = await page.evaluate(() => {
       const o = []; let zerf = true;
-      for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.atom", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && (a.zaehl ? a.si >= 0 : a.si > 0) && MS_TASK.pruefe(a, MS_TASK.typ("physics.atom").answer(a)).ok);   // Wasserstoff-1: 0 Neutronen
+      for (let lv = 1; lv <= 5; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.atom", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && (a.zaehl ? a.si >= 0 : a.si > 0) && MS_TASK.pruefe(a, MS_TASK.typ("physics.atom").answer(a)).ok);   // Wasserstoff-1: 0 Neutronen
         if (lv === 2) { const w = a.w; zerf = zerf && (w.typ === "a" ? w.a2 === w.a - 4 && w.z2 === w.z - 2 : w.a2 === w.a && w.z2 === w.z + 1); } }
       return { alle: o.every(Boolean), zerf, jahr: MS_GR.vergleiche("5730 a", { si: 5730 * 365.25 * 86400, dim: MS_GR.einheit("s").dim }, { lang: "de" }).ok }; });
     expect(r).toEqual({ alle: true, zerf: true, jahr: true });
@@ -337,13 +337,18 @@ test.describe("Physik-Vorschau und Größen", () => {
     // Abschirmung
     await page.click('#sWand [data-w="papier"]'); await expect(page.locator("#sWerte")).toContainText("α: wird gestoppt");
     await page.click('#sWand [data-w="blei"]'); await expect(page.locator("#sWerte")).toContainText("γ: stark abgeschwächt");
+    // C14-Methode (Stufe 5, 15.12.2026): 50 % → 1 Halbwertszeit, 25 % → 2, 100 % → 0
+    for (const [x, a] of [["50", "5730"], ["25", "11460"], ["100", "0"]]) { await page.fill("#cP", x); await page.dispatchEvent("#cP", "input"); await expect(page.locator("#svgC")).toHaveAttribute("data-alter", a); }
+    await page.fill("#cP", "53"); await page.dispatchEvent("#cP", "input"); await expect(page.locator("#cAlter")).toContainText("5250");
+    const c5 = await page.evaluate(() => { let ok = true; for (let s = 1; s <= 80; s++) { const a = MS_TASK.erzeuge("physics.atom", { seed: s, level: 5, anzeige: false }); if (a.art === "c14p") ok = ok && Math.abs(a.si / (365.25 * 86400) - 5730 * Math.log(100 / a.w.p) / Math.LN2) < 1; if (a.art === "ez") ok = ok && Math.abs(a.si - a.w.A0 * Math.pow(0.5, a.w.f)) < 1e-6 * a.w.A0; } return ok; });
+    expect(c5).toBe(true);
     for (const l of SPRACHEN) {
       await page.evaluate((l) => window.MS_LANG.apply(l), l);
-      const txt = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 8; s++){ const A = MS_TASK.erzeuge("physics.atom", { seed: s, level: lv, anzeige: false }); o.push(MS_TASK.typ("physics.atom").answer(A)); } return o.join("|") + document.getElementById("aWerte").textContent + document.getElementById("zWerte").textContent + document.getElementById("sWerte").textContent + document.getElementById("zStoff").textContent; });
+      const txt = await page.evaluate(() => { const o = []; for (let lv = 1; lv <= 5; lv++) for (let s = 1; s <= 8; s++){ const A = MS_TASK.erzeuge("physics.atom", { seed: s, level: lv, anzeige: false }); o.push(MS_TASK.typ("physics.atom").answer(A)); } return o.join("|") + document.getElementById("aWerte").textContent + document.getElementById("zWerte").textContent + document.getElementById("cWerte").textContent + document.getElementById("sWerte").textContent + document.getElementById("zStoff").textContent; });
       expect(txt, l).not.toMatch(/undefined|\{|NaN|\?/);
     }
     await page.evaluate(() => window.MS_LANG.apply("de")); await page.click('[data-tab="ueben"]');
-    for (const lv of [1, 2, 3, 4]) { await page.click(`#stufen [data-s="${lv}"]`); for (const l of SPRACHEN) { await page.evaluate((l) => window.MS_LANG.apply(l), l); const c = await page.locator("#ctx").textContent(); expect(c, l + lv).not.toMatch(/undefined|\{|ctx/); await page.click("#loesBtn").catch(() => {}); expect(await page.locator("#uLoes").textContent(), l + lv).not.toMatch(/undefined|NaN/); await page.click("#weiterBtn"); } await page.evaluate(() => window.MS_LANG.apply("de")); }
+    for (const lv of [1, 2, 3, 4, 5]) { await page.click(`#stufen [data-s="${lv}"]`); for (const l of SPRACHEN) { await page.evaluate((l) => window.MS_LANG.apply(l), l); const c = await page.locator("#ctx").textContent(); expect(c, l + lv).not.toMatch(/undefined|\{|ctx/); await page.click("#loesBtn").catch(() => {}); expect(await page.locator("#uLoes").textContent(), l + lv).not.toMatch(/undefined|NaN/); await page.click("#weiterBtn"); } await page.evaluate(() => window.MS_LANG.apply("de")); }
     expect(f).toEqual([]);
   });
 
