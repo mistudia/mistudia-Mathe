@@ -301,7 +301,7 @@
     auf = { typ: "lap", ex: ex, ev: ev, k: k, n: O.length, l: F(k, O.length) }; zeige();
   }
   function pruefeLap(v){
-    var ok = Math.abs(v - num(auf.l)) <= 0.005; if(!ok && !zweiterV && true){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++;
+    var ok = Math.abs(v - num(auf.l)) <= 0.005; if(!ok && !zweiterV && true){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var lt = fmt(auf.l, "bruch") + " = " + fmt(auf.l, "prozent");
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     $("uLauf").innerHTML = "<li>" + t("lapWeg", { k: auf.k, n: auf.n }) + " " + bdi("P = " + auf.k + "/" + auf.n + " = " + fmt(auf.l, "bruch")) + "</li>"; sicht($("uLauf"), true);
@@ -505,7 +505,27 @@
   function vierAuftrag(){
     return t("uKtx_" + auf.pr, { n: auf.n }) + " " + (auf.art === "luecke" ? t("aufVierLuecke") : t("aufVierBed", { q: bdi(frageSym(auf.q) + " = " + frageName(auf.q, auf.pr)) }));
   }
+  // ---------- Aufgaben-Engine (15.12.2026) ----------
+  // erzeugeA: die vorhandene Erzeugung läuft „still“ (ohne Anzeige) und ohne Bezug auf die vorige Aufgabe → gleicher Startwert = gleiche Aufgabe
+  var STILL = false;
+  function erzeugeA(){ var alt = auf; STILL = true; auf = null; try { neueAufgabeRoh(); return auf; } finally { STILL = false; auf = alt; } }
   function neueAufgabe(){
+    beantwortet = false; zweiterV = false;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  function checkA(A, e){
+    var v = liesWert(e == null ? "" : String(e)); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    if(A.typ === "vier" && A.art === "luecke") return { ok: Math.abs(v - A.l) < 1e-9 };
+    return { ok: Math.abs(v - num(A.l)) <= 0.005 };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.wahrscheinlichkeit", topics: ["wahrscheinlichkeit"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ return A.typ === "vier" && A.art === "luecke" ? String(A.l) : String(Math.round(num(A.l) * 10000) / 10000); },
+    hints: function(A){ var H = A.typ === "lap" ? ["P(E) = |E| : |Ω|"] : A.typ === "vier" ? (A.art === "luecke" ? ["Summe der Zeile = Summe der Spalte = Gesamt"] : ["P(B | A) = P(A ∩ B) : P(A)"]) : A.typ === "pfad" ? ["P = p₁ · p₂ · …"] : ["P = p₁ · p₂ · …", "P(E) = P₁ + P₂ + …"]; return H.map(function(h){ return '<bdi dir="ltr">' + h + "</bdi>"; }); }
+  }) : null;
+  function neueAufgabeRoh(){
     beantwortet = false; zweiterV = false;
     var zz = Math.random(); if(zz < 0.3) return neueVier(); if(zz < 0.5) return neueLaplace();
     var art = wahl(["muenze", "wuerfel", "urneMit", "urneOhne", "urneOhne", "rad"]), st = art === "rad" ? 2 : wahl([2, 2, 3]);
@@ -522,6 +542,7 @@
   }
   function zahlW(v){ return String(v); }
   function zeige(){
+    if(STILL) return;   // beim reinen Erzeugen (Aufgaben-Engine) nichts anzeigen
     var vt = auf.typ === "vier", lp = auf.typ === "lap";
     $("auftrag").innerHTML = lp ? t("gt_" + auf.ex) + " " + t("aufLap", { e: t("ge_" + auf.ex + "_" + auf.ev) }) : vt ? vierAuftrag() : expText(auf.X) + " " + auf.txt;
     $("meldung").textContent = ""; $("meldung").className = "meldung"; sicht($("uLauf"), false);
@@ -538,7 +559,7 @@
   }
   function pruefeVier(v){
     var lu = auf.art === "luecke", ok = lu ? Math.abs(v - auf.l) < 1e-9 : Math.abs(v - num(auf.l)) <= 0.005;
-    if(!ok && !zweiterV && true){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && true){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var lt = lu ? String(auf.l) : fmt(auf.l, "bruch") + " ≈ " + zahl(num(auf.l) * 100, 2) + " %";
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     var M = auf.M, L = [];
@@ -563,7 +584,7 @@
     if(auf.typ === "vier") return pruefeVier(v);
     if(auf.typ === "lap") return pruefeLap(v);
     var ok = Math.abs(v - num(auf.l)) <= 0.005;
-    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var lt = fmt(auf.l, "bruch") + " ≈ " + zahl(num(auf.l) * 100, 2) + " %";
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });
     var sv = $("uBaum"); sicht(sv, true); zeichneBaum(sv, auf.B, { stufen: auf.X.stufen, auswahl: auf.aus });
@@ -624,4 +645,6 @@
   alles();
   // 🆕 24.11.2026: Sprung von außen (z. B. aus Kombinatorik) direkt auf einen Reiter: /wahrscheinlichkeit/#baum
   (function(){ var h = (location.hash || "").slice(1); if(/^(grund|begr|baum|vergl|vier|sim|sach|ueben)$/.test(h)) zeigeTab(h); })();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type.indexOf("math.wahrscheinlichkeit") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

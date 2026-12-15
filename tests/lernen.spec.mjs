@@ -15,7 +15,7 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
 
   test("Hinweise: alle Typen liefern Texte ohne Fehler, Knopf zeigt sie in Stufen und zählt sie", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const k of ["gleichungen", "stellenwert", "bruchterme", "wurzelfunktion", "signifikanz", "raum", "sachaufgaben", "abbildungen", "strahlensatz", "daten", "terme", "prozent", "brueche", "dreisatz", "integral", "pythagoras", "vektoren", "physik/bewegung", "physik/strom", "zinsen", "exponential", "logarithmus", "binomial", "normalverteilung"]) {
+    for (const k of ["gleichungen", "stellenwert", "bruchterme", "wurzelfunktion", "signifikanz", "raum", "sachaufgaben", "abbildungen", "strahlensatz", "daten", "terme", "prozent", "brueche", "dreisatz", "integral", "pythagoras", "vektoren", "physik/bewegung", "physik/strom", "physik/dichte", "wahrscheinlichkeit", "trigonometrie", "kombinatorik", "zinsen", "exponential", "logarithmus", "binomial", "normalverteilung"]) {
       await page.goto(`/${k}/`);
       await page.waitForFunction(() => window.MS_TASK && MS_TASK.typen().length > 0);
       const r = await page.evaluate(() => {
@@ -162,12 +162,12 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
       [["prozent", "p"], ["bruch", "b"], ["dezimal", "d"]].forEach(([id, k], j) => { if (a.vorgabe !== j) document.getElementById(id + "-" + i).value = A[i][k]; }); }); });
     await page.click(".buttons .pruefen");
     expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "math.prozent", level: 3, seed: 77, ok: true, topic: "dezimal-prozent", xp: 30 });
-    await page.goto("/brueche/?aufgabe=math.brueche:12:5");
+    await page.goto("/brueche/?aufgabe=math.brueche:6:5");
     await ereignisse(page);
     await expect(page.locator("#btnMittel")).toHaveClass(/active/);
     await expect(page.locator("#btnDrei")).toHaveClass(/active/);
     await page.click("#loesung");
-    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "math.brueche", level: 12, seed: 5, ok: false, shown: true, topic: "brueche" });
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "math.brueche", level: 6, seed: 5, ok: false, shown: true, topic: "brueche" });
     expect(f).toEqual([]);
   });
 

@@ -778,7 +778,7 @@ mistudia.com
 
 </div>
 
-<script src="/learning/task.js?v=20261215a"></script>
+<script src="/learning/task.js?v=20261215b"></script>
 <script>
 document.getElementById("jahr").textContent=new Date().getFullYear();
 let stufe="leicht";
@@ -1332,7 +1332,7 @@ function uebernimmEigene(){
 
 // ---------- Aufgaben-Engine (14.12.2026) ----------
 // Eine Aufgabe = zwei (drei) Brüche mit allen vier Ergebnissen. Stufe 1 leicht · 2 mittel · 3 kürzen · 4 gemischt,
-// +10 = mit drittem Bruch. „Eigene“ Brüche laufen nicht über die Engine.
+// +4 = mit drittem Bruch (Stufen 5–8; der Server kennt nur Stufen bis 10). „Eigene“ Brüche laufen nicht über die Engine.
 const BR_NAME = { 1: "leicht", 2: "mittel", 3: "kuerzen", 4: "gemischt" }, BR_NR = { leicht: 1, mittel: 2, kuerzen: 3, gemischt: 4 };
 let aktuelleAufgabe = null;
 function paarErzeugen(stufeName, drei) {
@@ -1348,8 +1348,8 @@ function ergebnisseVon(A) {
     return {plus:p, minus:m, mal:ml, geteilt:d};
 }
 function bruchText(b){ return b.n===1 ? String(b.z) : b.z+"/"+b.n; }
-const TASKB = window.MS_TASK ? MS_TASK.register({ id: "math.brueche", topics: ["brueche"], levels: [1, 2, 3, 4, 11, 12, 13, 14], hinweisAnker: "#loesung",
-    generate: (seed, level) => MS_TASK.mitSeed(seed, () => paarErzeugen(BR_NAME[level % 10], level > 10)),
+const TASKB = window.MS_TASK ? MS_TASK.register({ id: "math.brueche", topics: ["brueche"], levels: [1, 2, 3, 4, 5, 6, 7, 8], hinweisAnker: "#loesung",
+    generate: (seed, level) => MS_TASK.mitSeed(seed, () => paarErzeugen(BR_NAME[(level - 1) % 4 + 1], level > 4)),
     check: (A, ans) => {
         if (!ans || ["plus","minus","mal","geteilt"].every(k => !String(ans[k] || "").trim())) return { ok: false, ungueltig: "leer" };
         const E = ergebnisseVon(A);
@@ -1376,8 +1376,8 @@ function neueBrueche() {
     }
 
     if (TASKB) {
-        aktuelleAufgabe = MS_TASK.erzeuge(TASKB.id, { level: BR_NR[stufe] + (dreiBrueche ? 10 : 0) });
-        const L = aktuelleAufgabe.__t.level, nm = BR_NAME[L % 10], dr = L > 10;
+        aktuelleAufgabe = MS_TASK.erzeuge(TASKB.id, { level: BR_NR[stufe] + (dreiBrueche ? 4 : 0) });
+        const L = aktuelleAufgabe.__t.level, nm = BR_NAME[(L - 1) % 4 + 1], dr = L > 4;
         if (nm !== stufe || dr !== dreiBrueche) {   // Vorgabe aus Runde/Wiederholen
             stufe = nm; dreiBrueche = dr; stufeAktiv(nm);
             const bd = document.getElementById("btnDrei"); if (bd) bd.classList.toggle("active", dr);

@@ -34,6 +34,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const [sa, n] of [["rs1", 4], ["rs23", 3], ["ms", 5], ["gy", 7]]) { await page.click(`#saWahl [data-sa="${sa}"]`); await expect(page.locator("details.jg")).toHaveCount(n); }
     await expect(page.locator('#lehrplan .niv').first()).toBeAttached();
     await expect(page.locator('a.chip[href="strom/"]').first()).toBeAttached();
+    await expect(page.locator('a.chip[href="dichte/"]').first()).toBeAttached();
     await expect(page.locator('a.chip[href="bewegung/"]').first()).toBeVisible();
     for (const l of SPRACHEN) {
       await page.evaluate((l) => window.MS_LANG.apply(l), l);
@@ -90,6 +91,36 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Dichte und Kräfte: g/ml statt g/cm³ gilt, Erklärung rechnet und zeigt schwimmt/sinkt, Stufe 3 meldet Thema kraefte, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/dichte/?tab=ueben&aufgabe=physics.dichte:1:4");
+    await ereignisse(page);
+    const A = await page.evaluate(() => { const A = MS_TASK.erzeuge("physics.dichte", { seed: 4, level: 1, anzeige: false }); return { si: A.si, z: A.ges[0] }; });
+    const alt = { "ρ": [A.si / 1000, "g/ml"], m: [A.si * 1000, "g"], V: [A.si * 1000, "l"] }[A.z];
+    await page.fill("#eingabe", "5 s"); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit passt nicht");
+    await page.fill("#eingabe", (Math.round(alt[0] * 1e6) / 1e6 + " " + alt[1]).replace(".", ","));
+    await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.dichte", level: 1, seed: 4, ok: true, topic: "dichte", subject: "physics" });
+    await page.click("#stufen button[data-s='3']"); await page.click("#loesBtn");
+    expect((await page.evaluate(() => window.__ev))[1]).toMatchObject({ type: "physics.kraft", topic: "kraefte", shown: true });
+    await page.click('[data-tab="erkl"]');
+    await page.selectOption("#eStoff", "eisen"); await page.fill("#eV", "100"); await page.dispatchEvent("#eV", "input");
+    await expect(page.locator("#dRech")).toContainText("790 g"); await expect(page.locator("#dRech")).toContainText("sinkt");
+    await page.selectOption("#eStoff", "holz"); await expect(page.locator("#dRech")).toContainText("schwimmt");
+    await page.selectOption("#eOrt", "mond"); await page.fill("#eM", "1"); await page.dispatchEvent("#eM", "input");
+    await expect(page.locator("#kRech")).toContainText("1,62 N");
+    await page.click('[data-tab="ueben"]');
+    for (const l of SPRACHEN) {
+      await page.evaluate((l) => window.MS_LANG.apply(l), l);
+      const ctx = (await page.locator("#ctx").textContent()) + (await page.locator("#dRech").textContent());
+      expect(ctx.length, l).toBeGreaterThan(20);
+      expect(ctx).not.toMatch(/undefined|\{/);
+    }
+    expect(f).toEqual([]);
+  });
+
   test("Abgleich je Fach: Physik geht mit p_subject physics, Mathe getrennt", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/bewegung/?tab=ueben");
@@ -121,7 +152,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const nacht of [false, true]) {
       const p = await browser.newPage(); const fe = await vorbereiten(p);
       await p.addInitScript((n) => localStorage.setItem("msNacht", n ? "1" : "0"), nacht);
-      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/"]) {
+      for (const u of ["/physik/bewegung/?tab=ueben", "/physik/strom/", "/physik/strom/?tab=ueben", "/physik/dichte/", "/physik/dichte/?tab=ueben", "/physik/"]) {
         await p.goto(u); await p.waitForTimeout(400);
         expect(await kontrastFehler(p, 50), (nacht ? "Nacht " : "Tag ") + u).toEqual([]);
       }

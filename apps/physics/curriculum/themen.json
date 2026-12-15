@@ -31,7 +31,9 @@
     "pt": "Densidade",
     "it": "Densità"
    },
-   "kacheln": []
+   "kacheln": [
+    "dichte"
+   ]
   },
   {
    "id": "licht-schatten",
@@ -149,7 +151,9 @@
     "pt": "Forças",
     "it": "Forze"
    },
-   "kacheln": []
+   "kacheln": [
+    "dichte"
+   ]
   },
   {
    "id": "mechanische-energie",

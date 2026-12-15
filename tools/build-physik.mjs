@@ -35,6 +35,24 @@ for (const o of ORDNER) if (fs.existsSync(path.join(DIST, o))) kopiere(path.join
 if (fs.existsSync(path.join(DIST, ".well-known"))) { /* assetlinks gehören zur Mathe-App – bewusst nicht kopiert */ }
 kopiere(path.join(DIST, "physik"), OUT);                    // Physik-App in den Hauptordner
 fs.writeFileSync(path.join(OUT, "CNAME"), "physics.mistudia.com\n");
-fs.writeFileSync(path.join(OUT, "robots.txt"), "User-agent: *\nAllow: /\n");   // Seiten tragen noch noindex (Vorschau)
+// Auf physics.mistudia.com sollen Suchmaschinen die Seiten finden (15.12.2026): „noindex“ der Vorschau entfernen,
+// Sitemap aller Physik-Seiten schreiben. Die Vorschau math.mistudia.com/physik/ behält noindex (kein doppelter Inhalt;
+// canonical zeigt dort schon auf physics.mistudia.com).
+const seiten = [];
+(function lauf(dir, rel) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory()) { if (!["core", "ui", "learning", "physics-core", "img", "icons", "fonts", "assets", "curriculum"].includes(e.name) || rel) lauf(path.join(dir, e.name), rel + e.name + "/"); continue; }
+    if (e.name !== "index.html") continue;
+    const f = path.join(dir, e.name); let h = fs.readFileSync(f, "utf8");
+    if (!/name="robots" content="noindex"/.test(h)) continue;   // nur Physik-Seiten (die tragen in der Quelle noindex)
+    h = h.replace(/\s*<meta name="robots" content="noindex">/, "");
+    fs.writeFileSync(f, h); seiten.push(rel);
+  }
+})(OUT, "");
+const heute = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  seiten.sort().map((r) => `  <url><loc>https://physics.mistudia.com/${r}</loc><lastmod>${heute}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+fs.writeFileSync(path.join(OUT, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://physics.mistudia.com/sitemap.xml\n");
+console.log("Physik-Seiten indexierbar: " + seiten.map((r) => "/" + r).join(", "));
 fs.writeFileSync(path.join(OUT, "404.html"), '<!DOCTYPE html><meta charset="utf-8"><title>miStudia Physik</title><meta http-equiv="refresh" content="0; url=/"><a href="/">miStudia Physik</a>\n');
 console.log(`dist-physik/: ${dateien} Dateien`);

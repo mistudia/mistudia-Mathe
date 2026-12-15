@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     physik/dichte/index.html – Dichte und Kräfte (miStudia Physik), 15.12.2026
+     Erklärung: Würfel im Wasserbecken (schwimmt/sinkt) + Federkraftmesser auf Erde, Mond, Mars, Jupiter; Üben: 4 Stufen über die Aufgaben-Engine
+     (physics.dichte Stufe 1–2, physics.kraft Stufe 3–4), Antworten als Größen mit Einheit (/physics-core/groessen.js). Logik: app.js, Texte: texte.js (10 Sprachen).
+     Lehrplan: apps/physics/curriculum/by.json (Gym NT7 1.1, Ph8 3.2; RS Ph7 1, Ph8 1; MS NT6 4). noindex nur in der Vorschau, build-physik.mjs nimmt es heraus.
+     ============================================================ -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>miStudia Physik – Dichte und Kräfte</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Dichte, Gewichtskraft und Federkraft üben: ρ = m : V, F = m · g, F = D · s – Physik Klasse 6–8, kostenlos mit miStudia, in 10 Sprachen.">
+<link rel="canonical" href="https://physics.mistudia.com/dichte/">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
+<script>window.MS_FACH = "physics";</script>
+<script src="/core/ms-core.js?v=20261215a"></script>
+<link rel="stylesheet" href="/home-button.css?v=20261214f">
+<style>
+  :root { --violett: #6d28d9; --text: #1a2233; --muted: #4f5b6e; --line: #b0b0b8; --gut: #15803d; --schlecht: #b91c1c; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #f3efff; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .app { max-width: 1000px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.10); }
+  #logoOben { display: block; margin: 0 auto 10px; max-width: 280px; width: 100%; height: auto; }
+  h1 { text-align: center; color: var(--violett); margin: 0 0 4px; font-size: 28px; }
+  .vorschau { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  .vorschau a { color: var(--violett); font-weight: 700; }
+  .tabs { display: flex; gap: 4px; justify-content: center; margin: 0 auto 14px; background: #ede9fe; border-radius: 999px; padding: 4px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+  .tabs button { font: 700 15px system-ui, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--violett); cursor: pointer; }
+  .app .tabs button[aria-selected="true"] { background: var(--violett); color: #ffffff; }
+  .karte { border: 2px solid #ddd6fe; border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #ffffff; }
+  .merke { background: #fff8e1; border-inline-start: 4px solid #f59e0b; padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .merke h2 { font-size: 18px; margin: 0 0 6px; color: #7c2d12; }
+  .merke p { margin: 4px 0; }
+  .muted { color: var(--muted); font-size: 14px; margin: 4px 0; }
+  .wahl { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #ede9fe; border-radius: 12px; padding: 4px; }
+  .wahl button { font: 700 15px system-ui, sans-serif; padding: 7px 14px; border-radius: 9px; border: 0; background: transparent; color: var(--violett); cursor: pointer; }
+  .wahl button[aria-pressed="true"] { background: var(--violett); color: #fff; }
+  .reihe { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+  .knopf { font: 700 16px system-ui, sans-serif; padding: 9px 18px; border-radius: 12px; border: 0; background: var(--violett); color: #fff; cursor: pointer; }
+  .knopf.hell { background: #ede9fe; color: var(--violett); }
+  .knopf:disabled { opacity: .5; cursor: default; }
+  #ctx { font-size: 18px; margin: 8px 0; }
+  .gg { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; font-size: 18px; margin: 6px 0 12px; }
+  .gg b { color: var(--violett); }
+  #geg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  #ges small { color: var(--muted); font-size: 14px; }
+  .antwortzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #eingabe { font: 20px system-ui, sans-serif; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; width: 13em; max-width: 100%; color: var(--text); background: #fff; }
+  .meldung { min-height: 1.4em; font-weight: 700; margin: 10px 0 4px; }
+  .meldung.gut { color: var(--gut); } .meldung.schlecht { color: var(--schlecht); }
+  #uLoes { line-height: 1.7; font-variant-numeric: tabular-nums; }
+  .stand { float: inline-end; color: var(--muted); font-weight: 700; }
+  .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .footer a { color: var(--violett); }
+  /* Nachtmodus (html.ms-nacht aus /core/ms-core.js): Farben ausdrücklich */
+  html.ms-nacht body { background: #0e1a30; }
+  html.ms-nacht .app { background: #13233f; color: #e6edf7; }
+  html.ms-nacht h1, html.ms-nacht .gg b { color: #c4b5fd; }
+  html.ms-nacht .vorschau, html.ms-nacht .muted, html.ms-nacht #ges small, html.ms-nacht .stand, html.ms-nacht .footer { color: #c7d2e4; }
+  html.ms-nacht .vorschau a, html.ms-nacht .footer a { color: #c4b5fd; }
+  html.ms-nacht .karte { background: #13233f; border-color: #4b3f78; }
+  html.ms-nacht .tabs, html.ms-nacht .wahl { background: #241a45; }
+  html.ms-nacht .tabs button, html.ms-nacht .wahl button { color: #ddd6fe; }
+  html.ms-nacht .app .tabs button[aria-selected="true"], html.ms-nacht .wahl button[aria-pressed="true"] { background: #7c3aed; color: #ffffff; }
+  html.ms-nacht .knopf { background: #7c3aed; color: #ffffff; }
+  html.ms-nacht .knopf.hell { background: #241a45; color: #ddd6fe; }
+  html.ms-nacht .merke { background: #2a2412; color: #f8e7b9; }
+  html.ms-nacht .merke h2 { color: #fde68a; }
+  html.ms-nacht #eingabe { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  html.ms-nacht .meldung.gut { color: #86efac; } html.ms-nacht .meldung.schlecht { color: #fca5a5; }
+  html.ms-nacht .msb { background: #13233f !important; color: #e6edf7 !important; }
+  .karte h2 { color: var(--violett); font-size: 20px; margin: 0 0 6px; }
+  .regler { display: grid; gap: 8px; margin: 10px 0; }
+  .regler label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+  .regler label span { min-width: 7em; } .regler input { flex: 1 1 160px; accent-color: #6d28d9; } .regler b { min-width: 5em; font-variant-numeric: tabular-nums; }
+  .bild { color: #1a2233; --wid: #fde68a; --bg: #ffffff; --wasser: #bfdbfe; --wuerfel: #fde68a; max-width: 420px; margin: 6px auto; }
+  svg.kreis { width: 100%; height: auto; display: block; } svg.kreis .kt { font: 600 13px system-ui, sans-serif; fill: currentColor; } svg.kreis .b { font-weight: 800; }
+  .rech p { margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .warn { background: #fee2e2; color: #7f1d1d; border-radius: 8px; padding: 6px 10px; font-weight: 700; }
+  html.ms-nacht .bild { color: #e6edf7; --wid: #6b5a2a; --bg: #13233f; --wasser: #1e3a8a; --wuerfel: #6b5a2a; }
+  .regler select { font: 16px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); flex: 1 1 200px; }
+  html.ms-nacht .regler select { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  html.ms-nacht .karte h2 { color: #c4b5fd; }
+  html.ms-nacht .warn { background: #451a1a; color: #fecaca; }
+  @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; border-radius: 14px; } .tabs button { padding: 8px 12px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<div class="app" data-nofz data-nobr>
+  <a href="../"><img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game" width="900" height="467"></a>
+  <h1 id="titel">Dichte und Kräfte</h1>
+  <p class="vorschau"><span id="vorschau"></span> <a href="../" id="zurueck"></a></p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="erkl" aria-selected="true"></button>
+    <button type="button" role="tab" data-tab="ueben" aria-selected="false"></button>
+  </div>
+  <section id="s_erkl">
+    <div class="karte">
+      <h2 id="d_h"></h2>
+      <p id="d_intro"></p>
+      <div class="regler">
+        <label><span id="tStoff"></span> <select id="eStoff"></select></label>
+        <label><span id="tV"></span> <input type="range" id="eV" min="1" max="1000" step="1" value="125"> <b id="vV"></b></label>
+      </div>
+      <div id="dBild" class="bild"></div>
+      <div id="dRech" class="rech"></div>
+    </div>
+    <div class="karte">
+      <h2 id="k_h"></h2>
+      <p id="k_intro"></p>
+      <div class="regler">
+        <label><span id="tOrt"></span> <select id="eOrt"></select></label>
+        <label><span id="tM"></span> <input type="range" id="eM" min="0.05" max="1" step="0.05" value="0.5"> <b id="vM"></b></label>
+        <label><span id="tD"></span> <input type="range" id="eD" min="20" max="200" step="10" value="100"> <b id="vD"></b></label>
+      </div>
+      <div id="kBild" class="bild"></div>
+      <div id="kRech" class="rech"></div>
+    </div>
+    <div class="merke">
+      <h2 id="merkeH"></h2>
+      <p id="f1" dir="auto"></p><p id="f2" dir="auto"></p><p id="f3" dir="auto"></p><p id="f4" dir="auto"></p>
+      <p class="muted" id="zeichen"></p>
+    </div>
+    <p class="muted" id="lehrplan"></p>
+  </section>
+  <section id="s_ueben" hidden>
+    <div class="karte">
+      <span class="stand" id="stand"></span>
+      <div class="reihe"><span id="tStufe"></span>
+        <div class="wahl" id="stufen"><button type="button" data-s="1" aria-pressed="true"></button><button type="button" data-s="2" aria-pressed="false"></button><button type="button" data-s="3" aria-pressed="false"></button><button type="button" data-s="4" aria-pressed="false"></button></div>
+      </div>
+      <p id="ctx"></p>
+            <div class="gg"><b id="tGeg"></b><ul id="geg"></ul><b id="tGes"></b><span id="ges"></span></div>
+      <div class="antwortzeile">
+        <input id="eingabe" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="knopf" id="pruefBtn"></button>
+        <button type="button" class="knopf hell" id="loesBtn"></button>
+      </div>
+      <p class="meldung" id="meldung" aria-live="polite"></p>
+      <p id="uLoes"></p>
+      <p><button type="button" class="knopf hell" id="weiterBtn" hidden></button></p>
+    </div>
+  </section>
+  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
+</div>
+<script src="/learning/task.js?v=20261215b"></script>
+<script src="/physics-core/groessen.js?v=20261215b"></script>
+<script src="texte.js?v=20261215a"></script>
+<script src="app.js?v=20261215a"></script>
+<script src="/home-button.js?v=20261214b"></script>
+</body>
+</html>

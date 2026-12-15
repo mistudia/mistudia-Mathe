@@ -37,8 +37,11 @@
     "math.prozent": ["/prozent/", [1, 2, 3]], "math.brueche": ["/brueche/", [1, 2, 3, 4]],
     "math.dreisatz": ["/dreisatz/", [1, 2]], "math.integral": ["/integral/", [1]], "math.pythagoras": ["/pythagoras/", [1]], "math.vektoren": ["/vektoren/", [1]],
     "math.zinsen": ["/zinsen/", [1]], "math.exponential": ["/exponential/", [1]], "math.logarithmus": ["/logarithmus/", [1]], "math.binomial": ["/binomial/", [1]], "math.normalverteilung": ["/normalverteilung/", [1]],
+    "math.potenzen": ["/potenzen/", [1, 2, 3]], "math.wahrscheinlichkeit": ["/wahrscheinlichkeit/", [1]], "math.trigonometrie": ["/trigonometrie/", [1]],
+    "math.kombinatorik": ["/kombinatorik/", [1, 2]], "math.matrizen": ["/matrizen/", [1, 2, 3]],
     "physics.bewegung": ["/physik/bewegung/", [1, 2]], "physics.beschleunigung": ["/physik/bewegung/", [3]],
-    "physics.strom": ["/physik/strom/", [1, 2, 3]], "physics.leistung": ["/physik/strom/", [4]]
+    "physics.strom": ["/physik/strom/", [1, 2, 3]], "physics.leistung": ["/physik/strom/", [4]],
+    "physics.dichte": ["/physik/dichte/", [1, 2]], "physics.kraft": ["/physik/dichte/", [3, 4]]
   };
   var TX = {
     de: { hinweis: "Hinweis", hinweisN: "Hinweis {i} von {n}", runde: "Aufgabe {i} von {n}", weiter: "Nächste Aufgabe der Runde", fertig: "Runde fertig – Ergebnis ansehen" },
@@ -199,7 +202,7 @@
     erzeuge: erzeuge, pruefe: pruefe, hinweis: hinweis, hinweise: hinweise, melde: melde, mitSeed: mitSeed, rng: rng, neuerSeed: neuerSeed,
     protokoll: function(){ return lies(LOG_KEY, []); }, fehler: fehler, faellig: faellig, fehlerVomServer: fehlerVomServer, xpVon: xpVon,
     vorgabe: function(){ return VORGABE; }, adresse: adresse, seite: seite, runde: runde, rundeStand: rundeStand, SEITEN: SEITEN, tag: tag,
-    ohneErgebnis: function(s){ return String(s).replace(/(=|≈)\s*[^=≈]*$/, "$1 ?"); }, version: "20261215a" };
+    ohneErgebnis: function(s){ return String(s).replace(/(=|≈)\s*[^=≈]*$/, "$1 ?"); }, version: "20261215b" };
 
   // Punkte, Level, Abgleich mit dem Konto
   if(!document.querySelector('script[src^="/learning/sync.js"]')){ var s = document.createElement("script"); s.src = "/learning/sync.js?v=20261215a"; s.defer = true; document.head.appendChild(s); }

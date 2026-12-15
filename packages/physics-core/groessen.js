@@ -36,7 +36,8 @@
   def("A", 1, I); def("mA", 1e-3, I); def("V", 1, VOLT); def("mV", 1e-3, VOLT); def("kV", 1000, VOLT);
   def("Ω Ohm ohm", 1, OHM); def("kΩ kOhm", 1000, OHM); def("MΩ MOhm", 1e6, OHM);
   def("Pa", 1, PA); def("hPa", 100, PA); def("kPa", 1000, PA); def("bar", 1e5, PA);
-  def("kg/m³ kg/m^3 kg/m3", 1, RHO); def("g/cm³ g/cm^3 g/cm3", 1000, RHO);
+  def("kg/m³ kg/m^3 kg/m3", 1, RHO); def("g/cm³ g/cm^3 g/cm3", 1000, RHO);  def("g/ml g/mL", 1000, RHO); def("kg/l kg/L kg/dm³ kg/dm3", 1000, RHO);
+  def("N/kg", 1, A_); def("N/m", 1, mal(N_, hoch(L, -1))); def("N/cm", 100, mal(N_, hoch(L, -1))); def("N/mm", 1000, mal(N_, hoch(L, -1)));
   def("Hz 1/s", 1, hoch(T, -1)); def("K", 1, K); def("C As", 1, mal(I, T));
 
   function einheit(s){ return E[normEinheit(s)] || null; }
@@ -101,6 +102,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + " " + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215a" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215b" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

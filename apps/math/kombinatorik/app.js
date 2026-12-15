@@ -30,7 +30,7 @@
   function binko(n, k){ if(k < 0 || k > n) return 0; var r = 1; for(var i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
   function anzahl(fall, n, k){
     if(fall === "pin") return Math.pow(n, k);
-    if(fall === "podest") return k > n ? 0 : fak(n) / fak(n - k);
+    if(fall === "podest") return k > n ? 0 : Math.round(fak(n) / fak(n - k));   // fak() rechnet in Gleitkomma: 23!/21! = 506.00000000000006
     if(fall === "lotto") return binko(n, k);
     if(fall === "eis") return binko(n + k - 1, k);
     return fak(n); // perm
@@ -473,12 +473,34 @@
   var uArt = "mix"; try { uArt = localStorage.getItem("msKombArt") || "mix"; } catch(e){}
 
   var auf = null, nr = 0, punkte = 0, gemacht = 0, status = null; // status: {gut, eingabe}
+  // ---------- Aufgaben-Engine (15.12.2026) ----------
+  // erzeugeA: die vorhandene Erzeugung läuft „still“ (ohne Anzeige) und ohne Bezug auf die vorige Aufgabe → gleicher Startwert = gleiche Aufgabe
+  var STILL = false;
+  function erzeugeA(){ var alt = auf, nrA = nr, stA = status, w = $("uAntwort").value; STILL = true; auf = null; try { neueAufgabeRoh(); return auf; } finally { STILL = false; auf = alt; nr = nrA; status = stA; $("uAntwort").value = w; } }
   function neueAufgabe(){
+    if(TASK){ var lv = uArt === "wk" ? 2 : uArt === "anz" ? 1 : (Math.random() < 0.5 ? 2 : 1); auf = MS_TASK.erzeuge(TASK.id, { level: lv }); }
+    else auf = erzeugeA();
+    nr++; status = null; $("uAntwort").value = ""; zeigeAufgabe();
+    $("uAntwort").focus({ preventScroll: true });
+  }
+  function checkA(A, e){
+    e = e == null ? "" : String(e);
+    if(A.wk){ var x = liesP(e); if(!x) return { ok: false, ungueltig: "leer" }; return { ok: wkRichtig(x, wkBau(A).P) }; }
+    var s = e.replace(/[\s.,'’  ]/g, ""); if(!/^\d+$/.test(s)) return { ok: false, ungueltig: "leer" };
+    return { ok: Number(s) === anzahl(A.fall, A.n, A.k) };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.kombinatorik", topics: ["kombinatorik"], levels: [1, 2], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ var u = uArt; uArt = level === 2 ? "wk" : "anz"; try { return erzeugeA(); } finally { uArt = u; } }); },
+    check: checkA,
+    answer: function(A){ if(A.wk){ var P = wkBau(A).P; return P[0] + "/" + P[1]; } return String(anzahl(A.fall, A.n, A.k)); },
+    hints: function(A){ return (A.wk ? ["P(E) = |E| : |Ω|", "P = p₁ · p₂ · …"] : ["n! · (n − k)! · (n über k) · nᵏ ?"]).map(function(h){ return '<bdi dir="ltr">' + h + "</bdi>"; }); }
+  }) : null;
+  function neueAufgabeRoh(){
     var faelle = Object.keys(VORL), fall, i, n, k;
     if(uArt === "wk" || (uArt === "mix" && Math.random() < 0.5)){
       var id; do { id = wahl(WK_IDS); } while(auf && auf.id === id && WK_IDS.length > 1);
       auf = { wk: true, id: id, seed: Math.floor(Math.random() * 4e9) + 1 }; nr++; status = null; $("uAntwort").value = ""; zeigeAufgabe();
-      $("uAntwort").focus({ preventScroll: true }); return;
+      if(!STILL) $("uAntwort").focus({ preventScroll: true }); return;
     }
     do { fall = wahl(faelle); i = zuf(0, VORL[fall].length - 1); n = bereich(VORL[fall][i].n); k = fall === "perm" ? n : bereich(VORL[fall][i].k); }
     while(auf && auf.fall === fall && auf.i === i && auf.n === n && auf.k === k);
@@ -486,6 +508,7 @@
     $("uAntwort").focus({ preventScroll: true });
   }
   function zeigeAufgabe(){
+    if(STILL) return;   // beim reinen Erzeugen (Aufgaben-Engine) nichts anzeigen
     if(!auf) return;
     $("uNr").textContent = t("aufgabe", { i: nr });
     $("antwortL").textContent = t(auf.wk ? "antwortP" : "antwortL"); $("tipp").textContent = t(auf.wk ? "tippP" : "tipp");
@@ -521,12 +544,12 @@
       var e = liesP($("uAntwort").value); if(!e){ status = { leer: true }; zeigeAufgabe(); return; }
       var ok = wkRichtig(e, auf.P);
       if(!ok && !(status && status.nochmal)){ status = { nochmal: true }; msNochmal($("meldung")); return; }
-      status = { gut: ok }; gemacht++; if(ok) punkte++; zeigeAufgabe(); return;
+      status = { gut: ok }; gemacht++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: 2 }); zeigeAufgabe(); return;
     }
     var s = $("uAntwort").value.replace(/[\s.,'’  ]/g, "");
     if(!/^\d+$/.test(s)){ status = { leer: true }; zeigeAufgabe(); return; }
     var gut = Number(s) === anzahl(auf.fall, auf.n, auf.k);
-    if(!gut && !(status && status.nochmal)){ status = { nochmal: true }; msNochmal($("meldung")); return; } status = { gut: gut }; gemacht++; if(gut) punkte++;
+    if(!gut && !(status && status.nochmal)){ status = { nochmal: true }; msNochmal($("meldung")); return; } status = { gut: gut }; gemacht++; if(gut) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, gut);
     zeigeAufgabe();
   }
   $("pruefen").addEventListener("click", pruefe);
@@ -590,4 +613,6 @@
   }
   window.MS_LANG = { apply: function(l){ if(KT[l]){ lang = l; alles(); } } };
   alles();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type.indexOf("math.kombinatorik") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

@@ -403,7 +403,24 @@
     A.seed = sd; A.typ0 = typ; A.stufe0 = stufe; typ = altT; stufe = altS;
     return A;
   }
-  function neueAufgabe(){ auf = erzeuge(); beantwortet = false; zweiterV = false; zeige(); var i = $("uAntwort"); if(i && document.activeElement !== i && tab === "ueben") try { i.focus({ preventScroll: true }); } catch(e){} }
+  // ---------- Aufgaben-Engine (15.12.2026): Stufe = Schwierigkeit (1–3), der Aufgabentyp steckt im Startwert (Startwert mod Typenzahl) ----------
+  function typAusSeed(seed){ return TYPEN[(seed >>> 0) % TYPEN.length]; }
+  function seedFuer(ty){ var s = MS_TASK.neuerSeed(), n = TYPEN.length; s = s - (s % n) + TYPEN.indexOf(ty); return s > 0 ? s : TYPEN.indexOf(ty) + n; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.potenzen", topics: ["potenzen"], levels: [1, 2, 3], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return erzeuge(seed, typAusSeed(seed), level); },
+    check: function(A, ans){
+      if(A.typ === "format"){ if(typeof ans !== "string" || A.opts.indexOf(ans) < 0) return { ok: false, ungueltig: "leer" }; return { ok: ans === A.ok }; }
+      var z = leseZahl(ans == null ? "" : String(ans)); if(!z) return { ok: false, ungueltig: "leer" }; return { ok: gleich(z, A.e) };
+    },
+    answer: function(A){ return A.typ === "format" ? A.ok : (A.e.d === 1 ? String(A.e.n) : A.e.n + "/" + A.e.d); }
+  }) : null;
+  function engineAufgabe(){
+    if(!TASK) return erzeuge();
+    var v = MS_TASK.vorgabe();
+    if(v && !v.benutzt && v.type === TASK.id) return MS_TASK.erzeuge(TASK.id);          // Runde/Wiederholen: Startwert und Stufe vorgegeben
+    return MS_TASK.erzeuge(TASK.id, { seed: seedFuer(typ), level: stufe });
+  }
+  function neueAufgabe(){ auf = engineAufgabe(); beantwortet = false; zweiterV = false; zeige(); var i = $("uAntwort"); if(i && document.activeElement !== i && tab === "ueben") try { i.focus({ preventScroll: true }); } catch(e){} }
   function zeige(){
     if(!auf) return;
     $("punkte").textContent = t("punkte", { r: punkte, n: anzahl }) + (serie > 1 ? " · " + t("serie", { s: serie }) : "");
@@ -427,7 +444,7 @@
     var z = leseZahl(e), ok = !!z && gleich(z, auf.e);
     if(!ok && !zweiterV && typeof window.msTippbar === "function" && window.msTippbar(e)){ zweiterV = true; window.msNochmal(m); return; }
     beantwortet = true; anzahl++;
-    auf.ok = ok;
+    auf.ok = ok; if(auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     if(ok){ richtigGemacht(); inp.classList.add("richtig"); } else { serie = 0; inp.classList.add("falsch"); }
     ergebnisZeigen(); zeige();
   }
@@ -465,7 +482,7 @@
     document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = t("tab_" + b.dataset.tab); });
     document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.dataset.t); });
     potenzKarte(); vorzeichenKarte(); zehnKarte(); gesetzKarte(); gesetzUebersicht(); wurzelKarte(); kubusKarte(); wurzelRest(); einstellungen();
-    if(auf){ var ok = auf.ok; auf = erzeuge(auf.seed, auf.typ0, auf.stufe0); auf.ok = ok; zeige(); if(beantwortet) ergebnisZeigen(); }
+    if(auf){ var ok = auf.ok; var tt = auf.__t; auf = erzeuge(auf.seed, auf.typ0, auf.stufe0); auf.ok = ok; if(tt) Object.defineProperty(auf, "__t", { value: tt, enumerable: false, writable: true }); zeige(); if(beantwortet) ergebnisZeigen(); }
   }
   window.MS_LANG = { apply: function(l){ if(PW[l]){ lang = l; alles(); } } };
   function setz(id, v){ if(v !== undefined && v !== null) $(id).value = v; }
@@ -474,4 +491,6 @@
   alles();
   var hz = (location.hash || "").slice(1); if(TABS.indexOf(hz) >= 0) zeigeTab(hz);
   window.MS_PW_TEST = { erzeuge: erzeuge, leseZahl: leseZahl, wissen: wissen, pot: pot, setTyp: function(a, s){ typ = a; stufe = s; } };
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type.indexOf("math.potenzen") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

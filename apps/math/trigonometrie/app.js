@@ -275,7 +275,28 @@
 
   // ---------- Üben ----------
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false;
+  // ---------- Aufgaben-Engine (15.12.2026) ----------
+  // erzeugeA: die vorhandene Erzeugung läuft „still“ (ohne Anzeige) und ohne Bezug auf die vorige Aufgabe → gleicher Startwert = gleiche Aufgabe
+  var STILL = false;
+  function erzeugeA(){ var alt = auf; STILL = true; auf = null; try { neueAufgabeRoh(); return auf; } finally { STILL = false; auf = alt; } }
   function neueAufgabe(){
+    beantwortet = false; zweiterV = false;
+    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    zeige();
+  }
+  function checkA(A, e){
+    if(A.typ === "begriff"){ if(["a", "b", "c"].indexOf(e) < 0) return { ok: false, ungueltig: "leer" }; return { ok: e === A.l }; }
+    var v = lies(e == null ? "" : String(e)); if(!isFinite(v)) return { ok: false, ungueltig: "leer" };
+    var tol = A.typ === "seite" ? Math.max(0.06, 0.006 * A.l) : A.typ === "winkel" ? 0.6 : 0.011;
+    return { ok: Math.abs(v - A.l) <= tol };
+  }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.trigonometrie", topics: ["trigonometrie"], levels: [1], hinweisAnker: "#weiter",
+    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+    check: checkA,
+    answer: function(A){ return A.typ === "begriff" ? A.l : String(Math.round(A.l * 1000) / 1000); },
+    hints: function(A){ var H = A.typ === "kreis" ? ["sin α = y, cos α = x (Einheitskreis)", "tan α = sin α : cos α"] : ["sin α = GK : H", "cos α = AK : H", "tan α = GK : AK"]; if(A.typ === "winkel") H = ["α = sin⁻¹(…), cos⁻¹(…) oder tan⁻¹(…)"].concat(H.slice(0, 1)); return H.map(function(h){ return '<bdi dir="ltr">' + h + "</bdi>"; }); }
+  }) : null;
+  function neueAufgabeRoh(){
     beantwortet = false; zweiterV = false;
     var typ = wahl(["begriff", "seite", "seite", "winkel", "kreis"]);
     if(typ === "begriff"){
@@ -321,6 +342,7 @@
     if(auf.typ === "kreis" && geloest) kreisZeichnen(K, auf.deg, { sin: auf.fn === "sin", cos: auf.fn === "cos", tan: auf.fn === "tan" });
   }
   function zeige(){
+    if(STILL) return;   // beim reinen Erzeugen (Aufgaben-Engine) nichts anzeigen
     $("auftrag").innerHTML = auftrag();
     $("meldung").textContent = ""; $("meldung").className = "meldung"; $("uLauf").hidden = true;
     zeigeBild(false);
@@ -349,7 +371,7 @@
       else if(auf.typ === "winkel"){ ok = Math.abs(v - auf.l) <= 0.6; ltxt = "≈ " + z(auf.l, 1) + "°"; lauf = auf.L.schritte.slice(1, 2); }
       else { ok = Math.abs(v - auf.l) <= 0.011; var e = exakt(auf.fn, auf.deg); ltxt = zf(auf.l, 2) + (e && e !== zf(auf.l, 2) && e !== "1" && e !== "0" && e !== "−1" ? " (" + t("genau", { e: e }) + ")" : ""); }
     }
-    if(!ok && !zweiterV && msTippbar(eingabe)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++;
+    if(!ok && !zweiterV && msTippbar(eingabe)){ zweiterV = true; msNochmal($("meldung")); return; } beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
     m.innerHTML = ok ? t("richtig") + " " + bdi(ltxt) : t("falsch", { l: bdi(ltxt) });
     if(auf.typ === "begriff") m.innerHTML += '<br><span class="muted" style="font-weight:400">' + t(auf.was + "E") + "</span>";
@@ -405,4 +427,6 @@
     if(h === "erdumfang") setTimeout(function(){ if(window.MS_TRIG_FIG && MS_TRIG_FIG.waehle) MS_TRIG_FIG.waehle("erat"); }, 0);
   }
   hashTab(); window.addEventListener("hashchange", hashTab);
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
+    if((v && v.type.indexOf("math.trigonometrie") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();
