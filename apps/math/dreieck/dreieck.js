@@ -493,9 +493,9 @@
   var FARBEN = ["#1a2233", "#dc2626", "#16a34a", "#1565c0", "#ea580c", "#7c3aed"];
   var massLabels = [], massEdit = null;
   function gleichP(a, b){ return Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01; }
-  function massTreffer(p){
+  function massTreffer(p, auchFest){
     var tol = 24 / ppm(), best = null;
-    massLabels.forEach(function(m){ if(m.fest) return; var d = Math.hypot(p.x - m.x, p.y - m.y); if(d < tol){ tol = d; best = m; } });   // fest = abgeleitetes Maß (Lot, gespiegelter Winkel): nur anzeigen
+    massLabels.forEach(function(m){ if(m.fest && !(auchFest && m.di != null)) return; var d = Math.hypot(p.x - m.x, p.y - m.y); if(d < tol){ tol = d; best = m; } });   // fest = abgeleitetes Maß (Lot, gespiegelter Winkel): nur anzeigen
     return best;
   }
   function bewegePunkt(alt, neu){
@@ -508,8 +508,30 @@
     schnitteAlt = true;
   }
   function massWertJetzt(m){
-    if(m.art === "l") return dist(m.P, m.Q) / 10;
+    if(m.art === "l") return (m.ax === "h" ? Math.abs(m.Q.x - m.P.x) : m.ax === "v" ? Math.abs(m.Q.y - m.P.y) : dist(m.P, m.Q)) / 10;
     return winkelBei(m.P1, m.V, m.P2) * 180 / Math.PI;
+  }
+  // 16.12.2026 (Wunsch Markus, wie in Onshape): Maß antippen und ziehen = Maßlinie (Seite/Abstand) bzw. Winkelbogen verschieben
+  function massLage(d, p){
+    if(d.t === "w") return Math.hypot(p.x - d.sx, p.y - d.sy);
+    if(d.ax === "h") return p.y - (d.y1 + d.y2) / 2;
+    if(d.ax === "v") return p.x - (d.x1 + d.x2) / 2;
+    var dx = d.x2 - d.x1, dy = d.y2 - d.y1, L = Math.hypot(dx, dy) || 1;
+    return ((p.x - d.x1) * dy - (p.y - d.y1) * dx) / L;
+  }
+  function massZiehen(p){
+    var mt = tmp.massTap, d = mt.di != null ? S.dims[mt.di] : null; if(!d) return;
+    if(!tmp.massZug){
+      if(dist(p, tmp.start) * ppm() < 6) return;   // kleines Zittern bleibt ein Tipp
+      var k = 1 / ppm(), jetzt;
+      if(d.t === "w") jetzt = d.r || 26 * k;
+      else if(d.o != null) jetzt = d.o;
+      else { var ddx = d.x2 - d.x1, ddy = d.y2 - d.y1, LL = Math.hypot(ddx, ddy) || 1, ny = -ddx / LL, nx = ddy / LL; jetzt = (ny > 1e-9 || (Math.abs(ny) <= 1e-9 && nx > 0)) ? -18 * k : 18 * k; }
+      merke(); tmp.massZug = { d0: massLage(d, tmp.start) - jetzt };
+    }
+    var v = massLage(d, p) - tmp.massZug.d0;
+    if(d.t === "w") d.r = Math.max(10 / ppm(), v); else d.o = v;
+    zeichne();
   }
   function massOeffnen(m){
     massEdit = m;
@@ -606,7 +628,9 @@
     if(m.art === "l"){
       var L = dist(m.P, m.Q); if(L < 0.01){ hinweis("hMassFehler"); return; }
       merke();
-      bewegePunkt(m.Q, { x: m.P.x + (m.Q.x - m.P.x) / L * v * 10, y: m.P.y + (m.Q.y - m.P.y) / L * v * 10 });
+      if(m.ax === "h") bewegePunkt(m.Q, { x: m.P.x + (m.Q.x >= m.P.x ? 1 : -1) * v * 10, y: m.Q.y });
+      else if(m.ax === "v") bewegePunkt(m.Q, { x: m.Q.x, y: m.P.y + (m.Q.y >= m.P.y ? 1 : -1) * v * 10 });
+      else bewegePunkt(m.Q, { x: m.P.x + (m.Q.x - m.P.x) / L * v * 10, y: m.P.y + (m.Q.y - m.P.y) / L * v * 10 });
     } else {
       V = m.V; P1 = m.P1; P2 = m.P2;
       var a1 = Math.atan2(P1.y - V.y, P1.x - V.x), a2 = Math.atan2(P2.y - V.y, P2.x - V.x), w = a2 - a1, r = dist(V, P2);
@@ -709,7 +733,7 @@
       if(st) a.style = st;
       svg.appendChild(el("line", a));
     });
-    S.dims.forEach(function(d){ zeichneBem(d); });
+    S.dims.forEach(function(d, i){ zeichneBem(d, false, i); });
     S.texte.forEach(function(n){ svg.appendChild(el("text", { x: n.x, y: n.y, "class": "notiz", "font-size": 5, "stroke-width": 1 }, n.s)); });
     // Dreiecke + Maße
     var D = dreiecke();
@@ -793,13 +817,22 @@
     vorschau();
     document.getElementById("rueck").disabled = !hist.length; document.getElementById("vor").disabled = !zukunft.length;
   }
-  function zeichneBem(d, vor){
+  function zeichneBem(d, vor, di){
     var k = 1 / ppm(), p, pf = 7 * k, cls = vor ? "bem bem-vor" : "bem";
     var pfeil = function(tx, ty, dx, dy){   // Pfeilspitze bei (tx, ty), zeigt in Richtung (dx, dy)
       var L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
       return "M" + (tx - dx * pf - dy * pf * 0.4) + " " + (ty - dy * pf + dx * pf * 0.4) + "L" + tx + " " + ty + "L" + (tx - dx * pf + dy * pf * 0.4) + " " + (ty - dy * pf - dx * pf * 0.4);
     };
-    if(d.t === "l"){
+    if(d.t === "l" && d.ax){
+      // 16.12.2026: waagrechtes/senkrechtes Maß zwischen zwei Punkten (wie in Onshape); o = Lage der Maßlinie ab der Mitte
+      var ax, ay, bx, by, ex, ey, ux, uy, L;
+      if(d.ax === "h"){ var yl = (d.y1 + d.y2) / 2 + (d.o || 0); ax = d.x1; ay = yl; bx = d.x2; by = yl; ex = 0; ey = yl >= (d.y1 + d.y2) / 2 ? 1 : -1; }
+      else { var xl = (d.x1 + d.x2) / 2 + (d.o || 0); ax = xl; ay = d.y1; bx = xl; by = d.y2; ey = 0; ex = xl >= (d.x1 + d.x2) / 2 ? 1 : -1; }
+      L = Math.hypot(bx - ax, by - ay) || 1; ux = (bx - ax) / L; uy = (by - ay) / L;
+      var hl = function(Px, Py, Qx, Qy){ var vx = Qx - Px, vy = Qy - Py, vl = Math.hypot(vx, vy); if(vl < 3.5 * k) return ""; vx /= vl; vy /= vl;
+        return "M" + (Px + vx * 3 * k) + " " + (Py + vy * 3 * k) + "L" + (Qx + vx * 5 * k) + " " + (Qy + vy * 5 * k); };
+      p = hl(d.x1, d.y1, ax, ay) + hl(d.x2, d.y2, bx, by);
+    } else if(d.t === "l"){
       var dx = d.x2 - d.x1, dy = d.y2 - d.y1, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, ux = dx / L, uy = dy / L, o;
       if(d.o != null) o = d.o;
       else { o = 18 * k; if(ny > 1e-9 || (Math.abs(ny) <= 1e-9 && nx > 0)){ nx = -nx; ny = -ny; } }
@@ -808,6 +841,8 @@
       // Hilfslinien (mit kleiner Lücke an der Kante, 5 px über die Maßlinie hinaus) wie in Onshape
       p = "M" + (d.x1 + ex * 3 * k) + " " + (d.y1 + ey * 3 * k) + "L" + (ax + ex * 5 * k) + " " + (ay + ey * 5 * k) + "M" + (d.x2 + ex * 3 * k) + " " + (d.y2 + ey * 3 * k) + "L" + (bx + ex * 5 * k) + " " + (by + ey * 5 * k);
       if(oa < 3.5 * k) p = "";
+    }
+    if(d.t === "l"){
       var innen = L > 2.6 * pf + 30 * k;   // zu kurz: Pfeile von außen
       p += "M" + ax + " " + ay + "L" + bx + " " + by;
       if(innen) p += pfeil(ax, ay, -ux, -uy) + pfeil(bx, by, ux, uy);
@@ -815,7 +850,7 @@
       svg.appendChild(el("path", { d: p, "class": cls, "vector-effect": "non-scaling-stroke" }));
       var to = (9 + 20 * Math.abs(ex)) * k, tx = (ax + bx) / 2 + ex * to, ty = (ay + by) / 2 + ey * to;   // senkrechte Maßlinie: Text weiter weg, damit er die Linie nicht kreuzt
       svg.appendChild(text(tx, ty + 5 * k, cm(L) + " cm", "bemtext", 13));
-      if(!vor) massLabels.push({ el: svg.lastChild, x: tx, y: ty, art: "l", fest: !!d.fest, P: { x: d.x1, y: d.y1 }, Q: { x: d.x2, y: d.y2 } });
+      if(!vor) massLabels.push({ el: svg.lastChild, x: tx, y: ty, art: "l", ax: d.ax || null, di: di, fest: !!d.fest, P: { x: d.x1, y: d.y1 }, Q: { x: d.x2, y: d.y2 } });
     } else {
       var a1 = Math.atan2(d.y1 - d.sy, d.x1 - d.sx) + (d.f1 ? Math.PI : 0), a2 = Math.atan2(d.y2 - d.sy, d.x2 - d.sx) + (d.f2 ? Math.PI : 0), w = a2 - a1, R = d.r || 26 * k;
       while(w > Math.PI) w -= 2 * Math.PI; while(w <= -Math.PI) w += 2 * Math.PI;
@@ -829,7 +864,7 @@
       svg.appendChild(el("path", { d: p, "class": cls, "vector-effect": "non-scaling-stroke" }));
       var m = a1 + w / 2, tr = R + 16 * k;
       svg.appendChild(text(d.sx + tr * Math.cos(m), d.sy + tr * Math.sin(m) + 5 * k, grad(Math.abs(w)) + "°", "bemtext", 13));
-      if(!vor) massLabels.push({ el: svg.lastChild, x: d.sx + tr * Math.cos(m), y: d.sy + tr * Math.sin(m), art: "w", fest: !!d.fest, V: { x: d.sx, y: d.sy }, P1: { x: d.x1, y: d.y1 }, P2: { x: d.x2, y: d.y2 } });
+      if(!vor) massLabels.push({ el: svg.lastChild, x: d.sx + tr * Math.cos(m), y: d.sy + tr * Math.sin(m), art: "w", di: di, fest: !!d.fest, V: { x: d.sx, y: d.sy }, P1: { x: d.x1, y: d.y1 }, P2: { x: d.x2, y: d.y2 } });
     }
   }
   // ---------- 16.12.2026: Bemaßung wie in Onshape ----------
@@ -857,7 +892,15 @@
     };
     if(sel.length === 1) return sel[0].k === "l" ? laenge({ x: sel[0].x1, y: sel[0].y1 }, { x: sel[0].x2, y: sel[0].y2 }) : null;
     var a = sel[0], b = sel[1];
-    if(a.k === "p" && b.k === "p") return laenge(a, b);
+    if(a.k === "p" && b.k === "p"){
+      // wie Onshape: Zeiger rechts/links neben den Punkten (innerhalb ihrer Höhe) = senkrechtes Maß,
+      // darüber/darunter (innerhalb ihrer Breite) = waagrechtes Maß, sonst schräg (wahre Länge)
+      if(c && Math.abs(b.x - a.x) > 0.5 && Math.abs(b.y - a.y) > 0.5){
+        var inX = c.x > Math.min(a.x, b.x) && c.x < Math.max(a.x, b.x), inY = c.y > Math.min(a.y, b.y) && c.y < Math.max(a.y, b.y);
+        if(inX !== inY){ var hz = inX; return { t: "l", ax: hz ? "h" : "v", x1: a.x, y1: a.y, x2: b.x, y2: b.y, o: hz ? c.y - (a.y + b.y) / 2 : c.x - (a.x + b.x) / 2 }; }
+      }
+      return laenge(a, b);
+    }
     if(a.k !== b.k){ var P = a.k === "p" ? a : b, Ln = a.k === "l" ? a : b; return laenge(P, bemLotfuss(P, Ln), 1); }
     // zwei Strecken: Winkel am Schnittpunkt der Geraden (parallel: Abstand)
     var d1x = a.x2 - a.x1, d1y = a.y2 - a.y1, d2x = b.x2 - b.x1, d2y = b.y2 - b.y1, kr = d1x * d2y - d1y * d2x;
@@ -1106,8 +1149,8 @@
     var f = fang(p);
     if(tool === "radieren"){ tmp = { rad: p, radSpur: [p] }; radiere(p, true); return; }
     if(tool === "auswahl" && auswahlZahl() && drehGriffTreffer(p)){ auswahlDrehenStart(p); return; }
-    if((tool === "auswahl" || tool === "bemassung" || tool === "messen") && !(tmp.m && tmp.m.length)){
-      var mz = massTreffer(p); if(mz){ tmp = { massTap: mz }; return; }
+    if((tool === "auswahl" || tool === "bemassung" || tool === "messen") && !(tmp.m && tmp.m.length) && !(tmp.bs && tmp.bs.length)){
+      var mz = massTreffer(p, true); if(mz){ tmp = { massTap: mz, start: p }; return; }
     }
     if(tool === "lineal"){
       if(tmp.kette){ // Linie ohne Absetzen: neues Stück beginnt am letzten Endpunkt
@@ -1156,7 +1199,7 @@
   }
   function bewegt(p){
     var f;
-    if(tmp.massTap) return;
+    if(tmp.massTap){ massZiehen(p); return; }
     if(tool === "radieren" && tmp.rad){ var sp = tmp.rad, schritte = Math.max(1, Math.ceil(dist(sp, p) * ppm() / 6));
       for(var si = 1; si <= schritte; si++) radiere({ x: sp.x + (p.x - sp.x) * si / schritte, y: sp.y + (p.y - sp.y) * si / schritte }, true);
       tmp.rad = p; tmp.radSpur = (tmp.radSpur || []).concat([p]).slice(-30); tmp.radBewegt = true; zeichne(); return; }
@@ -1229,7 +1272,10 @@
     tmp.w = A ? (d < 0 ? -1 : 1) * Math.min(A, 180) * Math.PI / 180 : Math.round(d * 180 / Math.PI) * Math.PI / 180;
   }
   function los(p){
-    if(tmp.massTap){ var mt = tmp.massTap; tmp = {}; massOeffnen(mt); return; }
+    if(tmp.massTap){ var mt = tmp.massTap, gez = tmp.massZug; tmp = {};
+      if(gez){ fertig(); return; }
+      if(mt.fest){ zeichne(); hinweis(); return; }
+      massOeffnen(mt); return; }
     var f = fang(p);
     if(tool === "hand"){ tmp = {}; return; }
     if(tool === "punkt"){
