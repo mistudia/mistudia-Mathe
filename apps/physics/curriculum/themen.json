@@ -413,7 +413,9 @@
     "pt": "Relatividade especial",
     "it": "Relatività ristretta"
    },
-   "kacheln": []
+   "kacheln": [
+    "relativ"
+   ]
   },
   {
    "id": "energieversorgung",
@@ -537,7 +539,8 @@
     "it": "Fisica quantistica"
    },
    "kacheln": [
-    "wellen"
+    "wellen",
+    "quanten"
    ]
   },
   {

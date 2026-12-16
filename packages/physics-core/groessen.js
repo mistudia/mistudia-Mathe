@@ -27,7 +27,7 @@
   def("m", 1, L); def("km", 1000, L); def("dm", 0.1, L); def("cm", 0.01, L); def("mm", 0.001, L); def("µm μm um", 1e-6, L); def("nm", 1e-9, L);
   def("m² m^2 m2", 1, hoch(L, 2)); def("cm² cm^2 cm2", 1e-4, hoch(L, 2)); def("km² km^2 km2", 1e6, hoch(L, 2));
   def("m³ m^3 m3", 1, hoch(L, 3)); def("cm³ cm^3 cm3 ml mL", 1e-6, hoch(L, 3)); def("dm³ dm^3 dm3 l L", 1e-3, hoch(L, 3));
-  def("s sek", 1, T); def("ms", 1e-3, T); def("min", 60, T); def("h std", 3600, T); def("d", 86400, T);
+  def("s sek", 1, T); def("ms", 1e-3, T); def("µs μs us", 1e-6, T); def("ns", 1e-9, T);   /* µs, ns: 16.12.2026 (Kachel Relativität) */ def("min", 60, T); def("h std", 3600, T); def("d", 86400, T);
   // 15.12.2026 (Kachel Atome und Radioaktivität): Jahr (365,25 d), Aktivität (1 Bq = 1 Zerfall pro s), Dosis in Sievert (J/kg) und Dosisleistung
   def("a Jahr Jahre", 365.25 * 86400, T);
   def("Bq", 1, hoch(T, -1)); def("kBq", 1e3, hoch(T, -1)); def("MBq", 1e6, hoch(T, -1)); def("GBq", 1e9, hoch(T, -1));
@@ -137,6 +137,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261216a" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261216b" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);

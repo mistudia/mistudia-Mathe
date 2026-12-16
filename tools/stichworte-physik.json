@@ -544,5 +544,244 @@
    "geocentric",
    "heliocentric"
   ]
+ },
+ "quanten": {
+  "de": [
+   "Quantenphysik",
+   "Quanten",
+   "Photoeffekt",
+   "lichtelektrischer Effekt",
+   "Photon",
+   "Photonenenergie",
+   "Lichtquant",
+   "Plancksches Wirkungsquantum",
+   "Planck-Konstante",
+   "Austrittsarbeit",
+   "Grenzwellenlänge",
+   "Grenzfrequenz",
+   "Einstein",
+   "de Broglie",
+   "de-Broglie-Wellenlänge",
+   "Materiewelle",
+   "Elektronenbeugung",
+   "Elektronenbeugungsröhre",
+   "Welle-Teilchen-Dualismus",
+   "Elektronenvolt",
+   "Gegenfeldmethode",
+   "Planck’sches Wirkungsquantum",
+   "Wirkungsquantum",
+   "Komplementarität"
+  ],
+  "en": [
+   "quantum physics",
+   "photoelectric effect",
+   "photon",
+   "photon energy",
+   "Planck constant",
+   "work function",
+   "threshold wavelength",
+   "threshold frequency",
+   "de Broglie",
+   "matter wave",
+   "electron diffraction",
+   "wave-particle duality",
+   "electronvolt"
+  ],
+  "es": [
+   "física cuántica",
+   "efecto fotoeléctrico",
+   "fotón",
+   "constante de Planck",
+   "trabajo de extracción",
+   "de Broglie",
+   "difracción de electrones",
+   "dualidad onda-partícula"
+  ],
+  "zh": [
+   "量子物理",
+   "光电效应",
+   "光子",
+   "普朗克常数",
+   "逸出功",
+   "德布罗意",
+   "物质波",
+   "电子衍射",
+   "波粒二象性"
+  ],
+  "fr": [
+   "physique quantique",
+   "effet photoélectrique",
+   "photon",
+   "constante de Planck",
+   "travail d’extraction",
+   "de Broglie",
+   "diffraction d’électrons",
+   "dualité onde-corpuscule"
+  ],
+  "ru": [
+   "квантовая физика",
+   "фотоэффект",
+   "фотон",
+   "постоянная Планка",
+   "работа выхода",
+   "де Бройль",
+   "дифракция электронов",
+   "корпускулярно-волновой дуализм"
+  ],
+  "ar": [
+   "فيزياء الكم",
+   "التأثير الكهروضوئي",
+   "فوتون",
+   "ثابت بلانك",
+   "دالة الشغل",
+   "دي برولي",
+   "حيود الإلكترونات"
+  ],
+  "ja": [
+   "量子物理",
+   "光電効果",
+   "光子",
+   "プランク定数",
+   "仕事関数",
+   "ド・ブロイ",
+   "電子回折",
+   "粒子と波動の二重性"
+  ],
+  "pt": [
+   "física quântica",
+   "efeito fotoelétrico",
+   "fotão",
+   "fóton",
+   "constante de Planck",
+   "trabalho de extração",
+   "de Broglie",
+   "difração de eletrões"
+  ],
+  "it": [
+   "fisica quantistica",
+   "effetto fotoelettrico",
+   "fotone",
+   "costante di Planck",
+   "lavoro di estrazione",
+   "de Broglie",
+   "diffrazione di elettroni"
+  ]
+ },
+ "relativ": {
+  "de": [
+   "Relativitätstheorie",
+   "Spezielle Relativitätstheorie",
+   "Relativität",
+   "Zeitdilatation",
+   "Längenkontraktion",
+   "Lichtuhr",
+   "Lorentz-Faktor",
+   "Gammafaktor",
+   "Eigenzeit",
+   "Myon",
+   "Myonen",
+   "Myonenexperiment",
+   "E = mc²",
+   "E=mc²",
+   "Ruheenergie",
+   "Masse-Energie-Äquivalenz",
+   "Lichtgeschwindigkeit",
+   "Einstein",
+   "Zwillingsparadoxon",
+   "Bezugssystem",
+   "Einsteinsche Postulate",
+   "Einstein’sche Postulate",
+   "Postulate der Relativitätstheorie"
+  ],
+  "en": [
+   "relativity",
+   "special relativity",
+   "time dilation",
+   "length contraction",
+   "light clock",
+   "Lorentz factor",
+   "proper time",
+   "muon",
+   "E = mc²",
+   "rest energy",
+   "mass-energy equivalence",
+   "speed of light",
+   "twin paradox"
+  ],
+  "es": [
+   "relatividad",
+   "dilatación del tiempo",
+   "contracción de longitudes",
+   "reloj de luz",
+   "factor de Lorentz",
+   "muón",
+   "E = mc²"
+  ],
+  "zh": [
+   "相对论",
+   "狭义相对论",
+   "时间膨胀",
+   "长度收缩",
+   "光钟",
+   "洛伦兹因子",
+   "μ子",
+   "质能方程"
+  ],
+  "fr": [
+   "relativité",
+   "relativité restreinte",
+   "dilatation du temps",
+   "contraction des longueurs",
+   "horloge de lumière",
+   "facteur de Lorentz",
+   "muon",
+   "E = mc²"
+  ],
+  "ru": [
+   "теория относительности",
+   "замедление времени",
+   "сокращение длины",
+   "световые часы",
+   "Лоренц-фактор",
+   "мюон",
+   "E = mc²"
+  ],
+  "ar": [
+   "النسبية",
+   "النسبية الخاصة",
+   "تمدد الزمن",
+   "انكماش الطول",
+   "الساعة الضوئية",
+   "معامل لورنتز",
+   "ميون"
+  ],
+  "ja": [
+   "相対性理論",
+   "特殊相対性理論",
+   "時間の遅れ",
+   "長さの収縮",
+   "光時計",
+   "ローレンツ因子",
+   "ミューオン"
+  ],
+  "pt": [
+   "relatividade",
+   "relatividade restrita",
+   "dilatação do tempo",
+   "contração do comprimento",
+   "relógio de luz",
+   "fator de Lorentz",
+   "muão",
+   "múon"
+  ],
+  "it": [
+   "relatività",
+   "relatività ristretta",
+   "dilatazione del tempo",
+   "contrazione delle lunghezze",
+   "orologio a luce",
+   "fattore di Lorentz",
+   "muone"
+  ]
  }
 }

@@ -101,7 +101,19 @@
     return '<svg viewBox="0 0 600 280" class="kreis energie" id="svgE" role="img" aria-label="' + esc(t("b_h")) + '">' + lin +
       '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>' +
       '<line x1="' + px(-XM) + '" y1="' + py(B.hmax) + '" x2="' + px(XM) + '" y2="' + py(B.hmax) + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 5" opacity=".7"/>' +
-      '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="12" class="griff"/></svg>';
+      umkehrMarken() + '<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="12" class="griff"/></svg>';
+  }
+  // 16.12.2026 (Wunsch Markus, nach Pendel-Skizzen): Umkehrpunkte (v = 0, nur E_pot) und Tiefpunkt (v_max, nur E_kin) beschriften, Höhe h als Pfeil
+  function umkehrMarken(){
+    if(B.hmax < 0.05) return "";
+    var xu = Math.sqrt(B.hmax / K), yu = py(B.hmax) - 12, yb = py(0), s = "", lab = function(x, y, txt, anchor){ return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" class="kt klein" text-anchor="' + anchor + '">' + esc(txt).replace(/([Ev])_(kin|pot|max)/g, '$1<tspan baseline-shift="sub" font-size="9">$2</tspan>') + "</text>"; };
+    [-1, 1].forEach(function(sg){ var x = px(sg * xu); s += '<circle cx="' + x.toFixed(1) + '" cy="' + yu.toFixed(1) + '" r="12" class="geist"/>';
+      var ax = sg < 0 ? x + 18 : x - 18, an = sg < 0 ? "start" : "end";
+      s += lab(ax, yu - 26, t("umkehr"), an) + lab(ax, yu - 12, "v = 0 · E_kin = 0", an) + lab(ax, yu + 2, "E_pot = max", an); });
+    var vmax = Math.sqrt(2 * GG * B.hmax), xa = px(0) + 46;
+    s += '<line x1="' + xa + '" y1="' + yb + '" x2="' + xa + '" y2="' + py(B.hmax).toFixed(1) + '" class="hpfeil" marker-start="url(#epf)" marker-end="url(#epf)"/>' + lab(xa + 6, (yb + py(B.hmax)) / 2 + 4, "h = " + G(B.hmax, "m", 2), "start");
+    s += lab(px(0), yb + 22, t("tiefpkt") + ": E_kin = max · E_pot = 0 · v_max = √(2gh) = " + G(vmax, "m/s", 1), "middle");
+    return '<defs><marker id="epf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>' + s;
   }
   function balken(){
     var m = B.m, h = B.lauf ? hx(B.x) : B.h0, Ep = m * GG * h, Ek = Math.max(0, m * GG * (B.hmax - h)), Q = Math.max(0, m * GG * (B.h0 - B.hmax)), Eg = m * GG * B.h0, sk = 380 / Math.max(Eg, 1e-9);
@@ -112,7 +124,7 @@
   function bahnZeigen(){
     $("eBahn").innerHTML = bahnSvg(); $("eBalken").innerHTML = balken();
     var h = B.lauf ? hx(B.x) : B.h0, v = Math.sqrt(Math.max(0, 2 * GG * (B.hmax - h)));
-    $("eWerte").innerHTML = '<p><bdi dir="ltr">' + esc(t("hoehe") + ": h = " + G(h, "m", 2) + " · " + t("tempo") + ": v = " + G(v, "m/s", 1)) + "</bdi></p>";
+    $("eWerte").innerHTML = '<p><bdi dir="ltr">' + esc(t("hoehe") + ": h = " + G(h, "m", 2) + " · " + t("tempo") + ": v = " + G(v, "m/s", 1) + " · " + t("vmaxW") + ": v_max = √(2 · g · h) = " + G(Math.sqrt(2 * GG * B.hmax), "m/s", 1)) + '</bdi></p><p class="muted hinw">' + esc(t("b_umkehr")) + "</p>";
     $("eLos").textContent = B.lauf ? t("halt") : t("los");
     $("ePause").hidden = !B.lauf; $("ePause").textContent = t(B.pause ? "weiterB" : "pauseB"); $("ePause").setAttribute("aria-pressed", String(B.pause));
     var svg = $("svgE");

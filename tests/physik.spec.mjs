@@ -742,7 +742,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["felder", "induktion", "wellen"]);
     await expect(page.locator("#kLeer")).toBeHidden();
     await page.click('#kKl button[data-kl="13"]');
-    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["atom", "kernenergie", "teilchen", "wellen"]);
+    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["atom", "kernenergie", "quanten", "teilchen", "wellen"]);
     await page.click('#kKl button[data-kl=""]');
     await expect(page.locator("#kacheln .kachel:not(.ausgeblendet)")).toHaveCount(await page.locator("#kacheln .kachel").count());
     // Sprache wechseln behält die Auswahl

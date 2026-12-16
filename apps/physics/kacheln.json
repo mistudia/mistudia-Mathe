@@ -334,5 +334,37 @@
   },
   "c": "#1e3a8a",
   "b": "☉"
+ },
+ "quanten": {
+  "n": {
+   "de": "Quantenphysik",
+   "en": "Quantum physics",
+   "es": "Física cuántica",
+   "zh": "量子物理",
+   "fr": "Physique quantique",
+   "ru": "Квантовая физика",
+   "ar": "فيزياء الكم",
+   "ja": "量子物理",
+   "pt": "Física quântica",
+   "it": "Fisica quantistica"
+  },
+  "c": "#0e7490",
+  "b": "h·f"
+ },
+ "relativ": {
+  "n": {
+   "de": "Relativitätstheorie",
+   "en": "Relativity",
+   "es": "Relatividad",
+   "zh": "相对论",
+   "fr": "Relativité",
+   "ru": "Теория относительности",
+   "ar": "النسبية",
+   "ja": "相対性理論",
+   "pt": "Relatividade",
+   "it": "Relatività"
+  },
+  "c": "#7c2d12",
+  "b": "γ"
  }
 }
