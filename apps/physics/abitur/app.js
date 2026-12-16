@@ -4,7 +4,8 @@
 // Jede Teilaufgabe hat Bewertungseinheiten (BE): richtig im 1. Versuch = volle BE, im 2. Versuch = halbe BE (abgerundet),
 // Lösung gezeigt = 0 BE. Am Ende Notenpunkte nach der üblichen 15-Punkte-Tabelle. Zahlen bei jedem Aufruf neu („Neue Zahlen“).
 // Aufgaben: fs Fadenstrahlrohr · ko Plattenkondensator · in Induktion (Leiterschleife) · ph Photoeffekt (Gegenfeld) ·
-//           ra Radioaktivität (Iod-131) · gi optisches Gitter. Antworten als Größe mit Einheit (/physics-core/groessen.js), Toleranz 2 %.
+//           ra Radioaktivität (Iod-131) · gi optisches Gitter · seit 16.12.2026 (2): fh Franck-Hertz · hs Wasserstoffspektrum ·
+//           kb Kernbindungsenergie · sk Schwingkreis · dp Doppler-Effekt. Antworten als Größe mit Einheit (/physics-core/groessen.js), Toleranz 2 %.
 // ============================================================
 (function(){
   "use strict";
@@ -57,9 +58,36 @@
       platz: function(w){ return { N: String(w.N), a: G(w.a, "m", 1), s1: G(w.s1, "cm", 1) }; },
       teile: [["q_gi1", 2, "µm", 2, function(w){ return w.g; }, function(w){ return ["g = 1 mm : N", "g = 1 mm : " + w.N + " = " + G(w.g, "µm", 2)]; }],
         ["q_gi2", 3, "nm", 0, function(w){ return w.lam; }, function(w){ return ["tan α₁ = s₁ : a;  g · sin α₁ = 1 · λ", "α₁ = arctan(" + G(w.s1, "cm", 1) + " : " + G(w.a, "m", 1) + ") = " + dez((Math.atan(w.s1 / w.a) * 180 / Math.PI).toFixed(1)) + "°;  λ = " + G(w.g, "µm", 2) + " · sin α₁ = " + G(w.lam, "nm", 0)]; }],
-        ["q_gi3", 3, "cm", 1, function(w){ return w.s2; }, function(w){ return ["sin α₂ = 2 · λ : g;  s₂ = a · tan α₂  – " + t("r_gi3"), "α₂ = arcsin(2 · " + G(w.lam, "nm", 0) + " : " + G(w.g, "µm", 2) + ") = " + dez((Math.asin(2 * w.lam / w.g) * 180 / Math.PI).toFixed(1)) + "°;  s₂ = " + G(w.a, "m", 1) + " · tan α₂ = " + G(w.s2, "cm", 1)]; }]] }
+        ["q_gi3", 3, "cm", 1, function(w){ return w.s2; }, function(w){ return ["sin α₂ = 2 · λ : g;  s₂ = a · tan α₂  – " + t("r_gi3"), "α₂ = arcsin(2 · " + G(w.lam, "nm", 0) + " : " + G(w.g, "µm", 2) + ") = " + dez((Math.asin(2 * w.lam / w.g) * 180 / Math.PI).toFixed(1)) + "°;  s₂ = " + G(w.a, "m", 1) + " · tan α₂ = " + G(w.s2, "cm", 1)]; }]] },
+    // 16.12.2026 (2): Franck-Hertz, Wasserstoffspektrum, Kernbindungsenergie, Schwingkreis, Doppler-Effekt
+    fh: { werte: function(){ var dU = wahl([4.8, 4.9, 5.0]), E = dU * E0; return { dU: dU, E: E, lam: H * C / E, v: Math.sqrt(2 * E / ME) }; },
+      platz: function(w){ return { dU: G(w.dU, "V", 1) }; },
+      teile: [["q_fh1", 2, "eV", 1, function(w){ return w.E; }, function(w){ return ["E = e · ΔU", "E = e · " + G(w.dU, "V", 1) + " = " + G(w.E, "eV", 1) + " = " + sci(w.E, "J")]; }],
+        ["q_fh2", 3, "nm", 0, function(w){ return w.lam; }, function(w){ return ["E = h · c : λ  →  λ = h · c : E", "λ = " + K_H() + " · " + K_C + " : " + sci(w.E, "J") + " = " + G(w.lam, "nm", 0)]; }],
+        ["q_fh3", 3, "km/s", 0, function(w){ return w.v; }, function(w){ return ["½ · m · v² = E  →  v = √(2 · E : m)", "v = √(2 · " + sci(w.E, "J") + " : " + K_M() + ") = " + G(w.v, "km/s", 0)]; }]] },
+    hs: { werte: function(){ var n = wahl([3, 4, 5]), E = 13.6 * (1 / 4 - 1 / (n * n)) * E0; return { n: n, E: E, lam: H * C / E, ion: 13.6 / (n * n) * E0 }; },
+      platz: function(w){ return { n: String(w.n) }; },
+      teile: [["q_hs1", 3, "eV", 2, function(w){ return w.E; }, function(w){ return ["E = Eₙ − E₂ = 13,6 eV · (1/2² − 1/" + w.n + "²)".replace("13,6", dez("13.6")), "E = " + G(w.E, "eV", 2)]; }],
+        ["q_hs2", 3, "nm", 0, function(w){ return w.lam; }, function(w){ return ["λ = h · c : E", "λ = " + K_H() + " · " + K_C + " : " + sci(w.E, "J") + " = " + G(w.lam, "nm", 0)]; }],
+        ["q_hs3", 2, "eV", 2, function(w){ return w.ion; }, function(w){ return ["E_ion = 0 − Eₙ = " + dez("13.6") + " eV : " + w.n + "²", "E_ion = " + G(w.ion, "eV", 2)]; }]] },
+    kb: { werte: function(){ var k = wahl([["⁴He", 2, 2, 4.001506], ["¹²C", 6, 6, 11.996709], ["¹⁶O", 8, 8, 15.990526], ["⁵⁶Fe", 26, 30, 55.920673]]), U = 1.66053906660e-27, dm = k[1] * 1.007276 + k[2] * 1.008665 - k[3], EB = dm * 931.5 * 1.602176634e-13;
+        return { kern: k[0], Z: k[1], N: k[2], mK: k[3] * U, dm: dm * U, dmu: dm, EB: EB, EA: EB / (k[1] + k[2]) }; },
+      platz: function(w){ return { kern: w.kern, Z: String(w.Z), N: String(w.N), mK: G(w.mK, "u", 6) }; },
+      teile: [["q_kb1", 3, "u", 5, function(w){ return w.dm; }, function(w){ return ["Δm = Z · m_p + N · m_n − m_K", "Δm = " + w.Z + " · " + dez("1.007276") + " u + " + w.N + " · " + dez("1.008665") + " u − " + G(w.mK, "u", 6) + " = " + G(w.dm, "u", 5)]; }],
+        ["q_kb2", 2, "MeV", 1, function(w){ return w.EB; }, function(w){ return ["E_B = Δm · c²", "E_B = " + G(w.dm, "u", 5) + " · " + dez("931.5") + " MeV/u = " + G(w.EB, "MeV", 1)]; }],
+        ["q_kb3", 2, "MeV", 2, function(w){ return w.EA; }, function(w){ return ["E_B : A  (A = Z + N = " + (w.Z + w.N) + ")", "E_B : A = " + G(w.EB, "MeV", 1) + " : " + (w.Z + w.N) + " = " + G(w.EA, "MeV", 2)]; }]] },
+    sk: { werte: function(){ var L = wahl([10, 20, 50]) * 1e-3, Cc = wahl([1, 2, 4.7]) * 1e-6, U0 = wahl([10, 20]), T = 2 * Math.PI * Math.sqrt(L * Cc); return { L: L, C: Cc, U0: U0, T: T, f: 1 / T, I: U0 * Math.sqrt(Cc / L) }; },
+      platz: function(w){ return { C: G(w.C, "µF", 1), U0: G(w.U0, "V", 0), L: G(w.L, "mH", 0) }; },
+      teile: [["q_sk1", 3, "Hz", 0, function(w){ return w.f; }, function(w){ return ["f = 1 : (2π · √(L · C))  (Thomson)", "f = 1 : (2π · √(" + G(w.L, "H", 3) + " · " + sci(w.C, "F") + ")) = " + G(w.f, "Hz", 0)]; }],
+        ["q_sk2", 2, "ms", 2, function(w){ return w.T; }, function(w){ return ["T = 1 : f", "T = 1 : " + G(w.f, "Hz", 0) + " = " + G(w.T, "ms", 2)]; }],
+        ["q_sk3", 3, "mA", 0, function(w){ return w.I; }, function(w){ return ["½ · C · U₀² = ½ · L · I_max²  →  I_max = U₀ · √(C : L)", "I_max = " + G(w.U0, "V", 0) + " · √(" + sci(w.C, "F") + " : " + G(w.L, "H", 3) + ") = " + G(w.I, "mA", 0)]; }]] },
+    dp: { werte: function(){ var f0 = wahl([600, 700, 800]), v = wahl([20, 25, 30]), f1 = f0 * 340 / (340 - v), f2 = f0 * 340 / (340 + v); return { f0: f0, v: v, f1: f1, f2: f2, df: f1 - f2 }; },
+      platz: function(w){ return { v: G(w.v, "m/s", 0), f0: G(w.f0, "Hz", 0) }; },
+      teile: [["q_dp1", 3, "Hz", 0, function(w){ return w.f1; }, function(w){ return ["f₁ = f₀ · c : (c − v)", "f₁ = " + G(w.f0, "Hz", 0) + " · 340 : (340 − " + w.v + ") = " + G(w.f1, "Hz", 0)]; }],
+        ["q_dp2", 2, "Hz", 0, function(w){ return w.f2; }, function(w){ return ["f₂ = f₀ · c : (c + v)", "f₂ = " + G(w.f0, "Hz", 0) + " · 340 : (340 + " + w.v + ") = " + G(w.f2, "Hz", 0)]; }],
+        ["q_dp3", 2, "Hz", 0, function(w){ return w.df; }, function(w){ return ["Δf = f₁ − f₂", "Δf = " + G(w.f1, "Hz", 0) + " − " + G(w.f2, "Hz", 0) + " = " + G(w.df, "Hz", 0)]; }]] }
   };
-  var LISTE = ["fs", "ko", "in", "ph", "ra", "gi"];
+  var LISTE = ["fs", "ko", "in", "sk", "gi", "dp", "ph", "fh", "hs", "kb", "ra"];
   var akt = "fs", W = null, S = [];   // S[i] = { v: Versuche, be: erreichte BE, fertig, txt }
   try { var q0 = new URLSearchParams(location.search).get("a"); if(AUFG[q0]) akt = q0; } catch(e){}
   function npAus(p){ var T = [95, 90, 85, 80, 75, 70, 65, 60, 55, 50, 45, 40, 33, 27, 20]; for(var i = 0; i < T.length; i++) if(p >= T[i]) return 15 - i; return 0; }

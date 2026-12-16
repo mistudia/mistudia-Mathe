@@ -805,7 +805,21 @@
    "Halbwertszeit",
    "optisches Gitter",
    "Bewertungseinheiten",
-   "Notenpunkte"
+   "Notenpunkte",
+   "Franck-Hertz-Versuch",
+   "Franck-Hertz",
+   "Wasserstoffspektrum",
+   "Wasserstoffatom",
+   "Balmer-Serie",
+   "Energieniveaus",
+   "Bindungsenergie",
+   "Kernbindungsenergie",
+   "Massendefekt",
+   "Schwingkreis",
+   "Thomson-Formel",
+   "Eigenfrequenz",
+   "Doppler-Effekt",
+   "Dopplereffekt"
   ],
   "en": [
    "Abitur",
@@ -814,7 +828,15 @@
    "exam practice",
    "fine-beam tube",
    "capacitor",
-   "diffraction grating"
+   "diffraction grating",
+   "Franck-Hertz",
+   "hydrogen spectrum",
+   "Balmer series",
+   "binding energy",
+   "mass defect",
+   "LC circuit",
+   "oscillating circuit",
+   "Doppler effect"
   ],
   "es": [
    "Abitur",
