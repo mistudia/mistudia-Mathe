@@ -27,7 +27,7 @@
   var zeigeMasse = true;
   var modus = "frei", aufg = null, meldung = null;
   var schnitte = [], schnitteAlt = true;
-  var hilfen = true, bemArt = "l", letzteKopie = null, raster = false, auswahl = null, zukunft = [];
+  var hilfen = true, letzteKopie = null, raster = false, auswahl = null, zukunft = [];
   // Geodreieck (Overlay): Nullpunkt x/y in mm, Drehung w; lokale Hypotenuse von −80 bis 80 mm, Spitze bei (0, −80)
   var GD = { on: false, x: 60, y: 60, w: 0 };
 
@@ -495,7 +495,7 @@
   function gleichP(a, b){ return Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01; }
   function massTreffer(p){
     var tol = 24 / ppm(), best = null;
-    massLabels.forEach(function(m){ var d = Math.hypot(p.x - m.x, p.y - m.y); if(d < tol){ tol = d; best = m; } });
+    massLabels.forEach(function(m){ if(m.fest) return; var d = Math.hypot(p.x - m.x, p.y - m.y); if(d < tol){ tol = d; best = m; } });   // fest = abgeleitetes Maß (Lot, gespiegelter Winkel): nur anzeigen
     return best;
   }
   function bewegePunkt(alt, neu){
@@ -709,7 +709,7 @@
       if(st) a.style = st;
       svg.appendChild(el("line", a));
     });
-    S.dims.forEach(zeichneBem);
+    S.dims.forEach(function(d){ zeichneBem(d); });
     S.texte.forEach(function(n){ svg.appendChild(el("text", { x: n.x, y: n.y, "class": "notiz", "font-size": 5, "stroke-width": 1 }, n.s)); });
     // Dreiecke + Maße
     var D = dreiecke();
@@ -793,27 +793,97 @@
     vorschau();
     document.getElementById("rueck").disabled = !hist.length; document.getElementById("vor").disabled = !zukunft.length;
   }
-  function zeichneBem(d){
-    var k = 1 / ppm(), p, pf = 7 * k;
+  function zeichneBem(d, vor){
+    var k = 1 / ppm(), p, pf = 7 * k, cls = vor ? "bem bem-vor" : "bem";
+    var pfeil = function(tx, ty, dx, dy){   // Pfeilspitze bei (tx, ty), zeigt in Richtung (dx, dy)
+      var L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      return "M" + (tx - dx * pf - dy * pf * 0.4) + " " + (ty - dy * pf + dx * pf * 0.4) + "L" + tx + " " + ty + "L" + (tx - dx * pf + dy * pf * 0.4) + " " + (ty - dy * pf - dx * pf * 0.4);
+    };
     if(d.t === "l"){
-      var dx = d.x2 - d.x1, dy = d.y2 - d.y1, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, ux = dx / L, uy = dy / L, o = 18 * k;
-      if(ny > 1e-9 || (Math.abs(ny) <= 1e-9 && nx > 0)){ nx = -nx; ny = -ny; }
+      var dx = d.x2 - d.x1, dy = d.y2 - d.y1, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, ux = dx / L, uy = dy / L, o;
+      if(d.o != null) o = d.o;
+      else { o = 18 * k; if(ny > 1e-9 || (Math.abs(ny) <= 1e-9 && nx > 0)){ nx = -nx; ny = -ny; } }
+      var sg = o < 0 ? -1 : 1, ex = nx * sg, ey = ny * sg, oa = Math.abs(o);
       var ax = d.x1 + nx * o, ay = d.y1 + ny * o, bx = d.x2 + nx * o, by = d.y2 + ny * o;
-      p = "M" + (d.x1 + nx * 3 * k) + " " + (d.y1 + ny * 3 * k) + "L" + (ax + nx * 5 * k) + " " + (ay + ny * 5 * k) + "M" + (d.x2 + nx * 3 * k) + " " + (d.y2 + ny * 3 * k) + "L" + (bx + nx * 5 * k) + " " + (by + ny * 5 * k) + "M" + ax + " " + ay + "L" + bx + " " + by;
-      p += "M" + (ax + ux * pf + nx * pf * 0.4) + " " + (ay + uy * pf + ny * pf * 0.4) + "L" + ax + " " + ay + "L" + (ax + ux * pf - nx * pf * 0.4) + " " + (ay + uy * pf - ny * pf * 0.4);
-      p += "M" + (bx - ux * pf + nx * pf * 0.4) + " " + (by - uy * pf + ny * pf * 0.4) + "L" + bx + " " + by + "L" + (bx - ux * pf - nx * pf * 0.4) + " " + (by - uy * pf - ny * pf * 0.4);
-      svg.appendChild(el("path", { d: p, "class": "bem", "vector-effect": "non-scaling-stroke" }));
-      svg.appendChild(text((ax + bx) / 2 + nx * 9 * k, (ay + by) / 2 + ny * 9 * k + 5 * k, cm(L) + " cm", "bemtext", 13));
-      massLabels.push({ el: svg.lastChild, x: (ax + bx) / 2 + nx * 9 * k, y: (ay + by) / 2 + ny * 9 * k, art: "l", P: { x: d.x1, y: d.y1 }, Q: { x: d.x2, y: d.y2 } });
+      // Hilfslinien (mit kleiner Lücke an der Kante, 5 px über die Maßlinie hinaus) wie in Onshape
+      p = "M" + (d.x1 + ex * 3 * k) + " " + (d.y1 + ey * 3 * k) + "L" + (ax + ex * 5 * k) + " " + (ay + ey * 5 * k) + "M" + (d.x2 + ex * 3 * k) + " " + (d.y2 + ey * 3 * k) + "L" + (bx + ex * 5 * k) + " " + (by + ey * 5 * k);
+      if(oa < 3.5 * k) p = "";
+      var innen = L > 2.6 * pf + 30 * k;   // zu kurz: Pfeile von außen
+      p += "M" + ax + " " + ay + "L" + bx + " " + by;
+      if(innen) p += pfeil(ax, ay, -ux, -uy) + pfeil(bx, by, ux, uy);
+      else p += "M" + (ax - ux * 2.2 * pf) + " " + (ay - uy * 2.2 * pf) + "L" + ax + " " + ay + pfeil(ax, ay, ux, uy) + "M" + (bx + ux * 2.2 * pf) + " " + (by + uy * 2.2 * pf) + "L" + bx + " " + by + pfeil(bx, by, -ux, -uy);
+      svg.appendChild(el("path", { d: p, "class": cls, "vector-effect": "non-scaling-stroke" }));
+      var to = (9 + 20 * Math.abs(ex)) * k, tx = (ax + bx) / 2 + ex * to, ty = (ay + by) / 2 + ey * to;   // senkrechte Maßlinie: Text weiter weg, damit er die Linie nicht kreuzt
+      svg.appendChild(text(tx, ty + 5 * k, cm(L) + " cm", "bemtext", 13));
+      if(!vor) massLabels.push({ el: svg.lastChild, x: tx, y: ty, art: "l", fest: !!d.fest, P: { x: d.x1, y: d.y1 }, Q: { x: d.x2, y: d.y2 } });
     } else {
-      var a1 = Math.atan2(d.y1 - d.sy, d.x1 - d.sx), a2 = Math.atan2(d.y2 - d.sy, d.x2 - d.sx), w = a2 - a1, R = 26 * k;
+      var a1 = Math.atan2(d.y1 - d.sy, d.x1 - d.sx) + (d.f1 ? Math.PI : 0), a2 = Math.atan2(d.y2 - d.sy, d.x2 - d.sx) + (d.f2 ? Math.PI : 0), w = a2 - a1, R = d.r || 26 * k;
       while(w > Math.PI) w -= 2 * Math.PI; while(w <= -Math.PI) w += 2 * Math.PI;
-      p = "M" + (d.sx + R * Math.cos(a1)) + " " + (d.sy + R * Math.sin(a1)) + "A" + R + " " + R + " 0 0 " + (w > 0 ? 1 : 0) + " " + (d.sx + R * Math.cos(a2)) + " " + (d.sy + R * Math.sin(a2));
-      svg.appendChild(el("path", { d: p, "class": "bem", "vector-effect": "non-scaling-stroke" }));
-      var m = a1 + w / 2;
-      svg.appendChild(text(d.sx + (R + 16 * k) * Math.cos(m), d.sy + (R + 16 * k) * Math.sin(m) + 5 * k, grad(Math.abs(w)) + "°", "bemtext", 13));
-      massLabels.push({ el: svg.lastChild, x: d.sx + (R + 16 * k) * Math.cos(m), y: d.sy + (R + 16 * k) * Math.sin(m), art: "w", V: { x: d.sx, y: d.sy }, P1: { x: d.x1, y: d.y1 }, P2: { x: d.x2, y: d.y2 } });
+      var c1 = Math.cos(a1), s1 = Math.sin(a1), c2 = Math.cos(a2), s2 = Math.sin(a2), dr = w > 0 ? 1 : -1;
+      p = "M" + (d.sx + R * c1) + " " + (d.sy + R * s1) + "A" + R + " " + R + " 0 0 " + (w > 0 ? 1 : 0) + " " + (d.sx + R * c2) + " " + (d.sy + R * s2);
+      // Hilfslinien, wenn der Bogen außerhalb der Schenkel liegt
+      var arm1 = d.f1 ? 0 : Math.hypot(d.x1 - d.sx, d.y1 - d.sy), arm2 = d.f2 ? 0 : Math.hypot(d.x2 - d.sx, d.y2 - d.sy);
+      if(R > arm1 + 3 * k) p += "M" + (d.sx + (arm1 + 3 * k) * c1) + " " + (d.sy + (arm1 + 3 * k) * s1) + "L" + (d.sx + (R + 5 * k) * c1) + " " + (d.sy + (R + 5 * k) * s1);
+      if(R > arm2 + 3 * k) p += "M" + (d.sx + (arm2 + 3 * k) * c2) + " " + (d.sy + (arm2 + 3 * k) * s2) + "L" + (d.sx + (R + 5 * k) * c2) + " " + (d.sy + (R + 5 * k) * s2);
+      if(R * Math.abs(w) > 2.6 * pf) p += pfeil(d.sx + R * c1, d.sy + R * s1, s1 * dr, -c1 * dr) + pfeil(d.sx + R * c2, d.sy + R * s2, -s2 * dr, c2 * dr);
+      svg.appendChild(el("path", { d: p, "class": cls, "vector-effect": "non-scaling-stroke" }));
+      var m = a1 + w / 2, tr = R + 16 * k;
+      svg.appendChild(text(d.sx + tr * Math.cos(m), d.sy + tr * Math.sin(m) + 5 * k, grad(Math.abs(w)) + "°", "bemtext", 13));
+      if(!vor) massLabels.push({ el: svg.lastChild, x: d.sx + tr * Math.cos(m), y: d.sy + tr * Math.sin(m), art: "w", fest: !!d.fest, V: { x: d.sx, y: d.sy }, P1: { x: d.x1, y: d.y1 }, P2: { x: d.x2, y: d.y2 } });
     }
+  }
+  // ---------- 16.12.2026: Bemaßung wie in Onshape ----------
+  // Objekt unter dem Finger: Punkt (vorhandener Punkt, Streckenende, Schnittpunkt) vor Strecke
+  function bemObjekt(p, f){
+    if(f && !f.raster) return { k: "p", x: f.x, y: f.y };
+    var tol = 14 / ppm(), best = -1;
+    S.lines.forEach(function(l, i){ var d = abstandGerade(p, l); if(d < tol){ tol = d; best = i; } });
+    if(best < 0) return null;
+    var l = S.lines[best]; return { k: "l", i: best, x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2 };
+  }
+  function bemGleich(a, b){ return a.k === b.k && (a.k === "l" ? a.i === b.i : gleichP(a, b)); }
+  function bemLotfuss(P, l){ var dx = l.x2 - l.x1, dy = l.y2 - l.y1, A = dx * dx + dy * dy || 1, u = ((P.x - l.x1) * dx + (P.y - l.y1) * dy) / A; return { x: l.x1 + u * dx, y: l.y1 + u * dy }; }
+  // Maß aus der Auswahl; c = Zeigerposition (bestimmt Seite/Abstand bzw. Winkelfeld und Bogenradius), null = Standardlage
+  function bemAus(sel, c){
+    if(!sel || !sel.length) return null;
+    var k = 1 / ppm();
+    var laenge = function(A, B, fest){
+      if(dist(A, B) < 0.5) return null;
+      var d = { t: "l", x1: A.x, y1: A.y, x2: B.x, y2: B.y };
+      if(fest) d.fest = 1;
+      if(c){ var dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy), o = ((c.x - A.x) * dy - (c.y - A.y) * dx) / L;
+        if(Math.abs(o) < 8 * k) o = (o < 0 ? -8 : 8) * k; d.o = o; }
+      return d;
+    };
+    if(sel.length === 1) return sel[0].k === "l" ? laenge({ x: sel[0].x1, y: sel[0].y1 }, { x: sel[0].x2, y: sel[0].y2 }) : null;
+    var a = sel[0], b = sel[1];
+    if(a.k === "p" && b.k === "p") return laenge(a, b);
+    if(a.k !== b.k){ var P = a.k === "p" ? a : b, Ln = a.k === "l" ? a : b; return laenge(P, bemLotfuss(P, Ln), 1); }
+    // zwei Strecken: Winkel am Schnittpunkt der Geraden (parallel: Abstand)
+    var d1x = a.x2 - a.x1, d1y = a.y2 - a.y1, d2x = b.x2 - b.x1, d2y = b.y2 - b.y1, kr = d1x * d2y - d1y * d2x;
+    var n1 = Math.hypot(d1x, d1y) || 1, n2 = Math.hypot(d2x, d2y) || 1;
+    if(Math.abs(kr) / (n1 * n2) < 0.01){ var M = { x: (a.x1 + a.x2) / 2, y: (a.y1 + a.y2) / 2 }; return laenge(M, bemLotfuss(M, b), 1); }
+    var tt = ((b.x1 - a.x1) * d2y - (b.y1 - a.y1) * d2x) / kr, V = { x: a.x1 + tt * d1x, y: a.y1 + tt * d1y };
+    var u1 = { x: d1x / n1, y: d1y / n1 }, u2 = { x: d2x / n2, y: d2y / n2 };
+    var ende = function(l, u, s){   // Streckenende auf der gewünschten Seite des Scheitels (sonst das andere, Strahl gespiegelt)
+      var E = [{ x: l.x1, y: l.y1 }, { x: l.x2, y: l.y2 }], pr = E.map(function(q){ return ((q.x - V.x) * u.x + (q.y - V.y) * u.y) * s; });
+      var i = pr[0] >= pr[1] ? 0 : 1;
+      if(pr[i] > 0.5) return { E: E[i], f: 0, arm: pr[i] };
+      return { E: E[1 - i], f: 1, arm: 0 };
+    };
+    var s1, s2;
+    if(c){ var cx = c.x - V.x, cy = c.y - V.y, det = u1.x * u2.y - u1.y * u2.x;
+      s1 = (cx * u2.y - cy * u2.x) / det >= 0 ? 1 : -1; s2 = (u1.x * cy - u1.y * cx) / det >= 0 ? 1 : -1; }
+    else {   // Standard: das Feld, in dem die Strecken liegen
+      var mA = { x: (a.x1 + a.x2) / 2 - V.x, y: (a.y1 + a.y2) / 2 - V.y }, mB = { x: (b.x1 + b.x2) / 2 - V.x, y: (b.y1 + b.y2) / 2 - V.y };
+      s1 = mA.x * u1.x + mA.y * u1.y >= 0 ? 1 : -1; s2 = mB.x * u2.x + mB.y * u2.y >= 0 ? 1 : -1; }
+    var e1 = ende(a, u1, s1), e2 = ende(b, u2, s2);
+    var d = { t: "w", x1: e1.E.x, y1: e1.E.y, sx: V.x, sy: V.y, x2: e2.E.x, y2: e2.E.y };
+    if(e1.f) d.f1 = 1; if(e2.f) d.f2 = 1;
+    if(c) d.r = Math.max(10 * k, dist(c, V));
+    var echt = S.pts.some(function(q){ return gleichP(q, V); });
+    if(d.f1 || d.f2 || !echt) d.fest = 1;   // Ändern per Zahl nur bei echtem Scheitelpunkt ohne gespiegelte Schenkel
+    return d;
   }
   // Ecke unter dem Finger: Scheitel V (Endpunkt von mind. 2 Strecken) in der Nähe, Tipp liegt im (kleineren) Winkel zwischen zwei Strecken
   function eckWinkel(p){
@@ -841,10 +911,10 @@
     return best;
   }
   function bemMitte(d){
-    if(d.t === "l") return { x: (d.x1 + d.x2) / 2, y: (d.y1 + d.y2) / 2 };
-    var a1 = Math.atan2(d.y1 - d.sy, d.x1 - d.sx), a2 = Math.atan2(d.y2 - d.sy, d.x2 - d.sx), w = a2 - a1;
+    if(d.t === "l"){ var dx = d.x2 - d.x1, dy = d.y2 - d.y1, L = Math.hypot(dx, dy) || 1, o = d.o || 0; return { x: (d.x1 + d.x2) / 2 + dy / L * o, y: (d.y1 + d.y2) / 2 - dx / L * o }; }
+    var a1 = Math.atan2(d.y1 - d.sy, d.x1 - d.sx) + (d.f1 ? Math.PI : 0), a2 = Math.atan2(d.y2 - d.sy, d.x2 - d.sx) + (d.f2 ? Math.PI : 0), w = a2 - a1;
     while(w > Math.PI) w -= 2 * Math.PI; while(w <= -Math.PI) w += 2 * Math.PI;
-    var R = 30 / ppm(); return { x: d.sx + R * Math.cos(a1 + w / 2), y: d.sy + R * Math.sin(a1 + w / 2) };
+    var R = d.r || 30 / ppm(); return { x: d.sx + R * Math.cos(a1 + w / 2), y: d.sy + R * Math.sin(a1 + w / 2) };
   }
   // Werkzeug-Vorschau (Zirkel, Lineal-Linie, Geodreieck, neue Werkzeuge)
   // Zirkel als Bild: c = Einstich (Nadel), m = Mine, h = Gelenk, n = Richtung „oben“ (Einheitsvektor), k = 1 Bildschirm-Pixel
@@ -920,6 +990,11 @@
         var ddx = tl0.x2 - tl0.x1, ddy = tl0.y2 - tl0.y1, dn = Math.hypot(ddx, ddy) || 1; if(tool === "lot"){ var sw = ddx; ddx = -ddy; ddy = sw; }
         svg.appendChild(el("line", { x1: tmp.cur.x - ddx / dn * 80, y1: tmp.cur.y - ddy / dn * 80, x2: tmp.cur.x + ddx / dn * 80, y2: tmp.cur.y + ddy / dn * 80, "class": "strecke hilf vor", "vector-effect": "non-scaling-stroke" }));
       }
+    }
+    if(tool === "bemassung" && tmp.bs && tmp.bs.length){
+      tmp.bs.forEach(function(e){ if(e.k === "l") svg.appendChild(el("line", { x1: e.x1, y1: e.y1, x2: e.x2, y2: e.y2, "class": "ref", "vector-effect": "non-scaling-stroke" }));
+        else svg.appendChild(el("circle", { cx: e.x, cy: e.y, r: 8 * k, "class": "fang", "vector-effect": "non-scaling-stroke" })); });
+      var bv = bemAus(tmp.bs, tmp.cur); if(bv) zeichneBem(bv, true);
     }
     if(tmp.m && tmp.m.length) tmp.m.forEach(function(q){ svg.appendChild(el("circle", { cx: q.x, cy: q.y, r: 8 * k, "class": "fang", "vector-effect": "non-scaling-stroke" })); });
     if(tmp.fang) svg.appendChild(el("circle", { cx: tmp.fang.x, cy: tmp.fang.y, r: 9 * k, "class": "fang", "vector-effect": "non-scaling-stroke" }));
@@ -1021,9 +1096,10 @@
   svg.addEventListener("pointercancel", function(ev){ delete zeiger[ev.pointerId]; pinch = null; if(drag){ drag = false; abbrechen(); } });
   svg.addEventListener("wheel", function(ev){ ev.preventDefault(); var p = welt(ev); zoom(ev.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, { passive: false });
   function hover(p){ if(tool === "hand" || tool === "radieren" || tool === "auswahl" || tool === "trimmen") return; var f = fang(p);
+    if(tool === "bemassung" && tmp.bs && tmp.bs.length){ tmp.cur = p; tmp.fang = f; zeichne(); return; }
     if(tool === "lineal" && tmp.kette && !tmp.a){ tmp.hov = f || p; tmp.fang = f; zeichne(); return; } var alt = tmp.fang; tmp.fang = f; if((alt && !f) || f && (!alt || alt.x !== f.x || alt.y !== f.y)) zeichne(); }
 
-  function abbrechen(){ drag = false; delete tmp.gd; tmp.info = null; if(tool === "auswahl"){ if(tmp.zieh && tmp.zieh.moved){ var aw = auswahl; S = JSON.parse(tmp.zieh.orig); hist.pop(); auswahl = aw; schnitteAlt = true; } tmp = {}; } else if(KONSTR.indexOf(tool) >= 0 || tool === "trimmen"){ tmp = {}; step = 0; } else if(tool === "lineal"){ tmp = tmp.kette ? { kette: tmp.kette, start: tmp.start } : {}; } else if(tool === "kreis" || tool === "rechteck" || tool === "kopieren"){ tmp = {}; if(tool === "kreis") step = 0; } else if(tool === "vieleck") tmp.cur = null; else if(tool === "zirkel"){ if(tmp.bogen) tmp.bogen = null; else if(!tmp.r){ tmp = {}; step = 0; } } else if(tool === "hand") tmp = {}; zeichne(); hinweis(); }
+  function abbrechen(){ drag = false; delete tmp.gd; tmp.info = null; if(tool === "auswahl"){ if(tmp.zieh && tmp.zieh.moved){ var aw = auswahl; S = JSON.parse(tmp.zieh.orig); hist.pop(); auswahl = aw; schnitteAlt = true; } tmp = {}; } else if(KONSTR.indexOf(tool) >= 0 || tool === "trimmen"){ tmp = {}; step = 0; } else if(tool === "lineal"){ tmp = tmp.kette ? { kette: tmp.kette, start: tmp.start } : {}; } else if(tool === "kreis" || tool === "rechteck" || tool === "kopieren"){ tmp = {}; if(tool === "kreis") step = 0; } else if(tool === "vieleck") tmp.cur = null; else if(tool === "zirkel"){ if(tmp.bogen) tmp.bogen = null; else if(!tmp.r){ tmp = {}; step = 0; } } else if(tool === "hand" || tool === "bemassung") tmp = {}; zeichne(); hinweis(); }
   function reset(){ tmp = {}; step = 0; }
 
   function runter(p){
@@ -1253,21 +1329,23 @@
       poly.push({ x: P.x, y: P.y, pid: P.id }); fertig(); return;
     }
     if(tool === "bemassung"){
-      // 12.12.2026 (Meldung Markus: „Bemaßen von Winkeln klappt noch nicht so“): zusätzlich reicht ein Tipp IN die Ecke eines
-      // Winkels (nicht auf einen Punkt) – der Winkel zwischen den beiden Strecken an diesem Scheitel wird bemaßt
-      if(bemArt === "w" && !f && !(tmp.m && tmp.m.length)){ var ew = eckWinkel(p); if(ew){ merke(); S.dims.push({ t: "w", x1: ew.a.x, y1: ew.a.y, sx: ew.v.x, sy: ew.v.y, x2: ew.b.x, y2: ew.b.y }); tmp = {}; fertig(); return; } }
-      var bq = f ? { x: f.x, y: f.y } : { x: p.x, y: p.y };
-      tmp.m = (tmp.m || []).concat([bq]);
-      if(bemArt === "l" && tmp.m.length === 2){
-        if(dist(tmp.m[0], tmp.m[1]) > 0.5){ merke(); S.dims.push({ t: "l", x1: tmp.m[0].x, y1: tmp.m[0].y, x2: tmp.m[1].x, y2: tmp.m[1].y }); }
+      // 16.12.2026 (Wunsch Markus: „Winkel GHI bemaßen gibt immer einen Abstand“, „wie in Onshape“): ein Werkzeug, das am
+      // Angetippten erkennt, was gemessen wird – Strecke = Länge, zwei Punkte = Abstand, zwei Strecken = Winkel,
+      // Punkt + Strecke = Abstand zur Geraden. Danach folgt das Maß dem Zeiger; ein Tipp an eine freie Stelle setzt es ab
+      // (Seite und Abstand der Maßlinie bzw. welcher der Winkel und wie groß der Bogen). Tipp in eine Ecke = Winkel sofort.
+      var ent = bemObjekt(p, f), sel = tmp.bs || [], schon = !!ent && sel.some(function(e){ return bemGleich(e, ent); });
+      if(ent && !schon && sel.length === 2 && sel[0].k === "p" && sel[1].k === "p" && ent.k === "p"){   // dritter Punkt: Winkel P1 – Scheitel P2 – P3
+        if(dist(sel[0], sel[1]) > 0.5 && dist(ent, sel[1]) > 0.5){ merke(); S.dims.push({ t: "w", x1: sel[0].x, y1: sel[0].y, sx: sel[1].x, sy: sel[1].y, x2: ent.x, y2: ent.y }); }
         tmp = {}; fertig(); return;
       }
-      if(bemArt === "w" && tmp.m.length === 3){
-        var m3 = tmp.m; tmp = {};
-        if(dist(m3[0], m3[1]) > 0.5 && dist(m3[2], m3[1]) > 0.5){ merke(); S.dims.push({ t: "w", x1: m3[0].x, y1: m3[0].y, sx: m3[1].x, sy: m3[1].y, x2: m3[2].x, y2: m3[2].y }); }
-        fertig(); return;
+      if(ent && !schon && sel.length < 2){ tmp.bs = sel.concat([ent]); zeichne(); hinweis(); return; }
+      if(sel.length){   // absetzen: freie Stelle (oder ein schon gewähltes Objekt) bestimmt die Lage
+        var dn = bemAus(sel, p);
+        if(dn){ merke(); S.dims.push(dn); tmp = {}; fertig(); return; }
+        tmp = {}; zeichne(); hinweis(); return;
       }
-      zeichne(); return;
+      if(!sel.length && !ent){ var ew = eckWinkel(p); if(ew){ merke(); S.dims.push({ t: "w", x1: ew.a.x, y1: ew.a.y, sx: ew.v.x, sy: ew.v.y, x2: ew.b.x, y2: ew.b.y }); tmp = {}; fertig(); return; } }
+      zeichne(); hinweis(); return;
     }
     if(tool === "text"){
       var tx = String(document.getElementById("feld").value).trim();
@@ -1346,7 +1424,7 @@
     if(!k && massEdit) k = "hMassEdit";
     if(!k){
       k = { punkt: "hPunkt", lineal: "hLineal", messen: "hMessen", radieren: "hRad", hand: "hHand", rechteck: "hRechteck", vieleck: "hVieleck", text: "hText", kopieren: "hKopie",
-        bemassung: bemArt === "l" ? "hBemL" : "hBemW", kreis: step === 1 ? "hKreis1" : "hKreis0",
+        bemassung: tmp.bs && tmp.bs.length ? (bemAus(tmp.bs, null) ? "hBemSetzen" : "hBemZweites") : "hBem", kreis: step === 1 ? "hKreis1" : "hKreis0",
         mitte: "hMitte", lot: step === 1 ? "hLot1" : "hLot0", parallele: step === 1 ? "hPar1" : "hPar0", msenk: "hMsenk", whalb: "hWhalb", kreis3: "hKreis3", auswahl: "hAuswahl", trimmen: "hTrim" }[tool] || (tool === "zirkel" ? (step === 2 ? "hZ2" : step === 1 ? "hZ1" : "hZ0") : (step === 2 ? "hG2" : step === 1 ? "hG1" : "hG0"));
     }
     var h = document.getElementById("hinweis");
@@ -1367,10 +1445,6 @@
       B.push(["strich", gestr ? t("durchgezogen") : t("gestrichelt"), function(){ stilSetzen({ d: !gestr }); }]);
     }
     if(tool === "vieleck" && tmp.poly && tmp.poly.length) B.push(["fertigV", t("fertig"), function(){ reset(); zeichne(); hinweis(); }]);
-    if(tool === "bemassung"){
-      B.push(["bemL", t("bemLaenge"), function(){ bemArt = "l"; tmp = {}; zeichne(); hinweis(); }, bemArt === "l"]);
-      B.push(["bemW", t("bemWinkel"), function(){ bemArt = "w"; tmp = {}; zeichne(); hinweis(); }, bemArt === "w"]);
-    }
     if(tool === "auswahl"){
       B.push(["alle", t("alle"), allesWaehlen]);
       if(auswahlZahl()){
