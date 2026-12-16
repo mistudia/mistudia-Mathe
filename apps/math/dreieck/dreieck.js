@@ -32,7 +32,7 @@
   var GD = { on: false, x: 60, y: 60, w: 0 };
 
   function merke(){ hist.push(JSON.stringify(S)); if(hist.length > 100) hist.shift(); zukunft = []; auswahl = null; schnitteAlt = true; }
-  function laden(json){ if(massEdit){ massEdit = null; feldZurueck(); } S = JSON.parse(json); S.texte = S.texte || []; S.dims = S.dims || []; letzteKopie = null; auswahl = null; schnitteAlt = true; reset(); speichern(); zeichne(); hinweis(); }
+  function laden(json){ if(massEdit){ massEdit = null; feldZurueck(); } if(nameEdit){ nameEdit = null; if(namePop) namePop.hidden = true; } S = JSON.parse(json); S.texte = S.texte || []; S.dims = S.dims || []; letzteKopie = null; auswahl = null; schnitteAlt = true; reset(); speichern(); zeichne(); hinweis(); }
   function rueck(){ if(!hist.length) return; zukunft.push(JSON.stringify(S)); laden(hist.pop()); }
   function vor(){ if(!zukunft.length) return; hist.push(JSON.stringify(S)); laden(zukunft.pop()); }
   function speichern(){ try{ localStorage.setItem("msDreieckBlatt", JSON.stringify(S)); }catch(e){} }
@@ -40,6 +40,21 @@
   function freierName(){ for(var i = 0; ; i++){ var n = name(i); if(!S.pts.some(function(q){ return q.n === n; })) return n; } }
   function neuerPunkt(x, y){ var p = { id: ++S.nr, x: x, y: y, n: freierName() }; S.pts.push(p); return p; }
   function punkt(id){ for(var i = 0; i < S.pts.length; i++) if(S.pts[i].id === id) return S.pts[i]; return null; }
+  // 16.12.2026 (Wunsch Markus): Eckpunkte, Seiten und Winkel umbenennen.
+  // Seiten/Winkel-Namen liegen in S.sn / S.wn (Schlüssel aus Punkt-IDs, damit sie Verschieben/Drehen überstehen).
+  // Ohne eigenen Namen: Seite = Kleinbuchstabe der gegenüberliegenden Ecke (A → a, D → d), Winkel = α β γ δ ε ζ für A–F.
+  var EIN_BUCHSTABE = /^[A-Za-zÀ-ÖØ-öø-ÿ][′'’″0-9₀-₉]*$/;
+  function seitenSchluessel(p, q){ return [p.id, q.id].sort(function(a, b){ return a - b; }).join("-"); }
+  function winkelSchluessel(v, p, q){ return v.id + "|" + [p.id, q.id].sort(function(a, b){ return a - b; }).join(","); }
+  function seitenName(gegen, p, q, ersatz){
+    var e = S.sn && S.sn[seitenSchluessel(p, q)]; if(e) return e;
+    return gegen && EIN_BUCHSTABE.test(gegen.n || "") ? gegen.n.toLowerCase() : ersatz;
+  }
+  function winkelName(v, p, q, ersatz){
+    var e = S.wn && S.wn[winkelSchluessel(v, p, q)]; if(e) return e;
+    var i = "ABCDEF".indexOf(v.n || "");
+    return (v.n || "").length === 1 && i >= 0 ? "αβγδεζ"[i] : ersatz;
+  }
 
   // ---------- Geometrie ----------
   function dist(a, b){ return Math.hypot(a.x - b.x, a.y - b.y); }
@@ -491,7 +506,7 @@
 
   // ---------- Maße antippen und ändern, Aussehen (Farbe, Linienart, Füllung) ----------
   var FARBEN = ["#1a2233", "#dc2626", "#16a34a", "#1565c0", "#ea580c", "#7c3aed"];
-  var massLabels = [], massEdit = null;
+  var massLabels = [], massEdit = null, nameLabels = [], nameEdit = null;
   function gleichP(a, b){ return Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01; }
   function massTreffer(p, auchFest){
     var tol = 24 / ppm(), best = null;
@@ -534,6 +549,7 @@
     zeichne();
   }
   function massOeffnen(m){
+    if(nameEdit){ nameEdit = null; if(namePop) namePop.hidden = true; }
     massEdit = m;
     var feld = document.getElementById("feldbox"), fe = document.getElementById("feld");
     feld.hidden = false; feld.classList.remove("breit"); fe.setAttribute("inputmode", "decimal");
@@ -576,20 +592,89 @@
     }
     massPopSetzen();
   }
+  // ---------- Umbenennen (Punkte direkt; Seiten/Winkel zusätzlich im Maß-Fenster) ----------
+  function nameTreffer(p){
+    var best = null, bd = Infinity;
+    nameLabels.forEach(function(n){
+      var bb; try{ bb = n.el.getBBox(); }catch(e){ return; }
+      var pd = 6 / ppm();
+      if(p.x >= bb.x - pd && p.x <= bb.x + bb.width + pd && p.y >= bb.y - pd && p.y <= bb.y + bb.height + pd){
+        var d = Math.hypot(p.x - (bb.x + bb.width / 2), p.y - (bb.y + bb.height / 2)); if(d < bd){ bd = d; best = n; }
+      }
+    });
+    return best;
+  }
+  function nameSauber(v){ return String(v || "").replace(/\s+/g, " ").trim().slice(0, 12); }
+  function nameSetzen(m, neu){   // true = übernommen
+    neu = nameSauber(neu);
+    if(m.art === "p"){
+      var q = punkt(m.id); if(!q) return false;
+      if(!neu){ hinweis("hNameLeer"); return false; }
+      if(neu === q.n) return true;
+      if(S.pts.some(function(o){ return o.id !== q.id && o.n === neu; })){ hinweis("hNameDoppelt"); return false; }
+      merke(); q.n = neu; return true;
+    }
+    var key = m.sk || m.wk, feld = m.sk ? "sn" : "wn"; if(!key) return true;
+    if(neu === m.nm) return true;
+    merke(); S[feld] = S[feld] || {};
+    if(neu) S[feld][key] = neu; else delete S[feld][key];   // leer = wieder Standardname
+    return true;
+  }
+  var namePop = null;
+  function namePopBauen(){
+    if(namePop) return namePop;
+    namePop = document.createElement("div"); namePop.className = "masspop namepop"; namePop.hidden = true;
+    namePop.innerHTML = '<div class="mp-kopf"></div><div class="mp-zeile"><input class="mp-feld mp-name" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="mp-zeile"><button type="button" class="mp-ok"></button><button type="button" class="mp-zu" aria-label="✕">✕</button></div>';
+    document.body.appendChild(namePop);
+    var fe = namePop.querySelector(".mp-feld");
+    var ok = function(){ var m = nameEdit; if(!m) return; if(nameSetzen(m, fe.value)){ nameEdit = null; namePop.hidden = true; fertig(); } else fe.focus(); };
+    namePop.querySelector(".mp-ok").addEventListener("click", ok);
+    namePop.querySelector(".mp-zu").addEventListener("click", nameSchliessen);
+    fe.addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); ok(); }
+      else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); nameSchliessen(); }
+    });
+    window.addEventListener("scroll", function(){ if(nameEdit) popAnSetzen(namePop, nameEdit); }, true);
+    window.addEventListener("resize", function(){ if(nameEdit) popAnSetzen(namePop, nameEdit); });
+    return namePop;
+  }
+  function popAnSetzen(P, m){
+    var ctm = svg.getScreenCTM(); if(!ctm) return;
+    var pt = svg.createSVGPoint(); pt.x = m.x; pt.y = m.y; pt = pt.matrixTransform(ctm);
+    var pz = P.currentCSSZoom || 1, w = (P.offsetWidth || 220) * pz, h = (P.offsetHeight || 110) * pz;
+    var x = Math.max(8, Math.min(window.innerWidth - w - 8, pt.x - w / 2));
+    var y = pt.y + 22; if(y + h > window.innerHeight - 8) y = pt.y - h - 22;
+    P.style.left = (x / pz) + "px"; P.style.top = (Math.max(8, y) / pz) + "px";
+  }
+  function nameOeffnen(m){
+    if(massEdit) massSchliessen();
+    nameEdit = m;
+    var P = namePopBauen(), fe = P.querySelector(".mp-feld");
+    P.querySelector(".mp-kopf").textContent = t("nameAendern", { n: m.nm });
+    P.querySelector(".mp-ok").textContent = "✓ " + t("uebernehmen");
+    fe.value = m.nm;
+    P.hidden = false; popAnSetzen(P, m); hinweis("hName");
+    setTimeout(function(){ try{ fe.focus(); fe.select(); }catch(e){} }, 30);
+  }
+  function nameSchliessen(){ nameEdit = null; if(namePop) namePop.hidden = true; zeichne(); hinweis(); }
+
   var massPop = null;
   function massPopBauen(){
     if(massPop) return massPop;
     massPop = document.createElement("div"); massPop.className = "masspop"; massPop.hidden = true;
-    massPop.innerHTML = '<div class="mp-kopf"></div><div class="mp-zeile"><button type="button" class="mp-minus" aria-label="−">−</button><input class="mp-feld" type="text" inputmode="decimal" autocomplete="off"><span class="mp-einheit"></span><button type="button" class="mp-plus" aria-label="+">+</button></div><div class="mp-zeile"><button type="button" class="mp-ok"></button><button type="button" class="mp-zu" aria-label="✕">✕</button></div>';
+    massPop.innerHTML = '<div class="mp-kopf"></div><div class="mp-zeile"><button type="button" class="mp-minus" aria-label="−">−</button><input class="mp-feld" type="text" inputmode="decimal" autocomplete="off"><span class="mp-einheit"></span><button type="button" class="mp-plus" aria-label="+">+</button></div><div class="mp-zeile mp-namezeile"><span class="mp-namelbl"></span><input class="mp-nfeld" type="text" maxlength="12" autocomplete="off" spellcheck="false"></div><div class="mp-zeile"><button type="button" class="mp-ok"></button><button type="button" class="mp-zu" aria-label="✕">✕</button></div>';
     document.body.appendChild(massPop);
     var fe = massPop.querySelector(".mp-feld");
     var schritt = function(r){ var v = parseFloat(String(fe.value).replace(",", ".")) || 0, st = massEdit && massEdit.art === "w" ? 1 : 0.1; v = Math.max(st, Math.round((v + r * st) / st) * st); fe.value = zahl(v, st < 1 ? 1 : 0); fe.focus(); };
     massPop.querySelector(".mp-minus").addEventListener("click", function(){ schritt(-1); });
     massPop.querySelector(".mp-plus").addEventListener("click", function(){ schritt(1); });
-    massPop.querySelector(".mp-ok").addEventListener("click", function(){ document.getElementById("feld").value = fe.value; massUebernehmen(); });
+    massPop.querySelector(".mp-ok").addEventListener("click", massOk);
+    massPop.querySelector(".mp-nfeld").addEventListener("keydown", function(e){
+      if(e.key === "Enter"){ e.preventDefault(); massOk(); } else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); massSchliessen(); }
+    });
     massPop.querySelector(".mp-zu").addEventListener("click", massSchliessen);
     fe.addEventListener("keydown", function(e){
-      if(e.key === "Enter"){ e.preventDefault(); document.getElementById("feld").value = fe.value; massUebernehmen(); }
+      if(e.key === "Enter"){ e.preventDefault(); massOk(); }
       else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); massSchliessen(); }
       else if(e.key === "ArrowUp"){ e.preventDefault(); schritt(1); } else if(e.key === "ArrowDown"){ e.preventDefault(); schritt(-1); }
     });
@@ -598,6 +683,19 @@
     return massPop;
   }
   function massPopZu(){ if(massPop) massPop.hidden = true; }
+  // ✓ im Maß-Fenster: erst einen geänderten Namen (Seite/Winkel) übernehmen, dann – falls geändert – den Wert
+  function massOk(){
+    var m = massEdit; if(!m || !massPop) return;
+    var fe = massPop.querySelector(".mp-feld"), nf = massPop.querySelector(".mp-nfeld");
+    var wertNeu = String(fe.value).trim() !== String(massPop.dataset.wert0 || "").trim();
+    if((m.sk || m.wk) && nameSauber(nf.value) !== m.nm){
+      nameSetzen(m, nf.value);
+      if(!wertNeu){ massEdit = null; feldZurueck(); fertig(); return; }
+      m.nm = nameSauber(nf.value);
+    }
+    if(!wertNeu){ massSchliessen(); return; }
+    document.getElementById("feld").value = fe.value; massUebernehmen();
+  }
   function massPopSetzen(){
     var P = massPopBauen(); if(!massEdit) return;
     var m = massEdit, ctm = svg.getScreenCTM(); if(!ctm) return;
@@ -615,7 +713,10 @@
     P.querySelector(".mp-kopf").textContent = (name && /=/.test(m.el.textContent) ? name + " – " : "") + t("massWert");
     P.querySelector(".mp-einheit").textContent = m.art === "w" ? "°" : "cm";
     P.querySelector(".mp-ok").textContent = "✓ " + t("uebernehmen");
-    fe.value = document.getElementById("feld").value;
+    fe.value = document.getElementById("feld").value; P.dataset.wert0 = fe.value;
+    var nz = P.querySelector(".mp-namezeile"), mitName = !!(m.sk || m.wk);
+    nz.hidden = !mitName;
+    if(mitName){ P.querySelector(".mp-namelbl").textContent = t("nameFeld"); P.querySelector(".mp-nfeld").value = m.nm || ""; }
     P.hidden = false; massPopSetzen();
     setTimeout(function(){ try{ fe.focus(); fe.select(); }catch(e){} }, 30);
   }
@@ -751,16 +852,17 @@
       });
       if(zeigeMasse){
         var mx = (d0.P[0].x + d0.P[1].x + d0.P[2].x) / 3, my = (d0.P[0].y + d0.P[1].y + d0.P[2].y) / 3;
-        [[1, 2, "a"], [0, 2, "b"], [0, 1, "c"]].forEach(function(s){
+        [[1, 2, "a", 0], [0, 2, "b", 1], [0, 1, "c", 2]].forEach(function(s){
           var p = d0.P[s[0]], q = d0.P[s[1]], cx = (p.x + q.x) / 2, cy = (p.y + q.y) / 2, ox = cx - mx, oy = cy - my, o = Math.hypot(ox, oy) || 1;
-          svg.appendChild(text(cx + ox / o * 16 * k, cy + oy / o * 16 * k + 5 * k, s[2] + " = " + cm(d0[s[2]]) + " cm", "mass", 13));
-          massLabels.push({ el: svg.lastChild, x: cx + ox / o * 16 * k, y: cy + oy / o * 16 * k, art: "l", P: { x: p.x, y: p.y }, Q: { x: q.x, y: q.y } });
+          var sn = seitenName(d0.P[s[3]], p, q, s[2]);
+          svg.appendChild(text(cx + ox / o * 16 * k, cy + oy / o * 16 * k + 5 * k, sn + " = " + cm(d0[s[2]]) + " cm", "mass", 13));
+          massLabels.push({ el: svg.lastChild, x: cx + ox / o * 16 * k, y: cy + oy / o * 16 * k, art: "l", P: { x: p.x, y: p.y }, Q: { x: q.x, y: q.y }, sk: seitenSchluessel(p, q), nm: sn });
         });
         [["al", 0, "α"], ["be", 1, "β"], ["ga", 2, "γ"]].forEach(function(w){
           var p = d0.P[w[1]], ox = mx - p.x, oy = my - p.y, o = Math.hypot(ox, oy) || 1;
-          svg.appendChild(text(p.x + ox / o * 38 * k, p.y + oy / o * 38 * k + 5 * k, w[2] + " = " + grad(d0[w[0]]) + "°", "mass winkel", 13));
-          var q1w = d0.P[(w[1] + 1) % 3], q2w = d0.P[(w[1] + 2) % 3];
-          massLabels.push({ el: svg.lastChild, x: p.x + ox / o * 38 * k, y: p.y + oy / o * 38 * k, art: "w", V: { x: p.x, y: p.y }, P1: { x: q1w.x, y: q1w.y }, P2: { x: q2w.x, y: q2w.y } });
+          var q1w = d0.P[(w[1] + 1) % 3], q2w = d0.P[(w[1] + 2) % 3], wn = winkelName(p, q1w, q2w, w[2]);
+          svg.appendChild(text(p.x + ox / o * 38 * k, p.y + oy / o * 38 * k + 5 * k, wn + " = " + grad(d0[w[0]]) + "°", "mass winkel", 13));
+          massLabels.push({ el: svg.lastChild, x: p.x + ox / o * 38 * k, y: p.y + oy / o * 38 * k, art: "w", V: { x: p.x, y: p.y }, P1: { x: q1w.x, y: q1w.y }, P2: { x: q2w.x, y: q2w.y }, wk: winkelSchluessel(p, q1w, q2w), nm: wn });
         });
       }
     }
@@ -800,6 +902,7 @@
       svg.appendChild(el("polyline", { points: tmp.radSpur.map(function(q){ return q.x + "," + q.y; }).join(" "), "class": "radspur", "vector-effect": "non-scaling-stroke" }));
     }
     // Punkte
+    nameLabels = [];
     var dz = D.length ? D[D.length - 1] : null;
     S.pts.forEach(function(p){
       var g = el("g", { "class": "punkt" }), s = 5 * k;
@@ -811,6 +914,7 @@
       }
       g.appendChild(text(nx, ny, p.n, "pname", 17));
       svg.appendChild(g);
+      nameLabels.push({ id: p.id, el: g.lastChild, x: nx, y: ny });
     });
     massHervorheben(k);
     zeichneGeo();
@@ -1150,6 +1254,7 @@
     if(tool === "radieren"){ tmp = { rad: p, radSpur: [p] }; radiere(p, true); return; }
     if(tool === "auswahl" && auswahlZahl() && drehGriffTreffer(p)){ auswahlDrehenStart(p); return; }
     if((tool === "auswahl" || tool === "bemassung" || tool === "messen") && !(tmp.m && tmp.m.length) && !(tmp.bs && tmp.bs.length)){
+      var nz = nameTreffer(p); if(nz){ tmp = { nameTap: nz, start: p }; return; }
       var mz = massTreffer(p, true); if(mz){ tmp = { massTap: mz, start: p }; return; }
     }
     if(tool === "lineal"){
@@ -1200,6 +1305,7 @@
   function bewegt(p){
     var f;
     if(tmp.massTap){ massZiehen(p); return; }
+    if(tmp.nameTap) return;
     if(tool === "radieren" && tmp.rad){ var sp = tmp.rad, schritte = Math.max(1, Math.ceil(dist(sp, p) * ppm() / 6));
       for(var si = 1; si <= schritte; si++) radiere({ x: sp.x + (p.x - sp.x) * si / schritte, y: sp.y + (p.y - sp.y) * si / schritte }, true);
       tmp.rad = p; tmp.radSpur = (tmp.radSpur || []).concat([p]).slice(-30); tmp.radBewegt = true; zeichne(); return; }
@@ -1272,6 +1378,9 @@
     tmp.w = A ? (d < 0 ? -1 : 1) * Math.min(A, 180) * Math.PI / 180 : Math.round(d * 180 / Math.PI) * Math.PI / 180;
   }
   function los(p){
+    if(tmp.nameTap){ var nt = tmp.nameTap, ns = tmp.start; tmp = {};
+      if(dist(p, ns) * ppm() < 8) nameOeffnen({ art: "p", id: nt.id, x: nt.x, y: nt.y, nm: (punkt(nt.id) || {}).n || "" });
+      return; }
     if(tmp.massTap){ var mt = tmp.massTap, gez = tmp.massZug; tmp = {};
       if(gez){ fertig(); return; }
       if(mt.fest){ zeichne(); hinweis(); return; }
@@ -1451,7 +1560,7 @@
     document.getElementById("feld").placeholder = t(fc[2]);
   }
   function waehle(tl){
-    tool = tl; reset(); tmp = {}; massEdit = null;
+    tool = tl; reset(); tmp = {}; massEdit = null; if(nameEdit){ nameEdit = null; if(namePop) namePop.hidden = true; }
     if(tl !== "auswahl") auswahl = null;
     for(var g in GRUPPEN) if(GRUPPEN[g].indexOf(tl) >= 0 && g !== gruppe) zeigeGruppe(g);
     document.querySelectorAll(".wz").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.t === tl ? "true" : "false"); });
@@ -1545,6 +1654,15 @@
     if(e.key === "Escape"){ var warMass = !!massEdit; massEdit = null; feldZurueck(); abbrechen(); reset(); if(tool === "auswahl") auswahl = null; if(!warMass && tool !== "auswahl" && tool !== "hand") waehle("auswahl"); else { zeichne(); hinweis(); } }
   });
   window.addEventListener("resize", function(){ zeichne(); });
+  // 16.12.2026: Ändert sich die Höhe des Blatts (Hinweis- oder Info-Zeile wird länger/kürzer), neu zeichnen –
+  // sonst liegen Namen und Maße außerhalb der Ansicht und lassen sich nicht antippen
+  if(window.ResizeObserver){
+    var blattGr = svg.clientWidth + "x" + svg.clientHeight, roPlan = 0;
+    new ResizeObserver(function(){
+      var g = svg.clientWidth + "x" + svg.clientHeight; if(g === blattGr || roPlan) return; blattGr = g;
+      roPlan = requestAnimationFrame(function(){ roPlan = 0; zeichne(); if(massEdit) massPopSetzen(); if(nameEdit && namePop) popAnSetzen(namePop, nameEdit); });
+    }).observe(svg);
+  }
 
   // ---------- Aufgaben ----------
   function zuf(a, b, s){ var n = Math.round((b - a) / s); return a + Math.floor(Math.random() * (n + 1)) * s; }
