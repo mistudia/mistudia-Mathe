@@ -310,7 +310,7 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
@@ -490,7 +490,7 @@ test.describe("Physik-Vorschau und Größen", () => {
 
   test("Flaggen auf den Physik-Kacheln: Sprache wechseln, Adresse behält tab/aufgabe, Wahl gilt seitenübergreifend", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const u of ["/physik/bewegung/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
       await page.goto(u); await expect(page.locator(".langs.klein button"), u).toHaveCount(10);
       await expect(page.locator('.langs.klein [data-l="de"]'), u).toHaveAttribute("aria-pressed", "true");
     }
@@ -739,10 +739,10 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug))).toEqual(["atom", "kernenergie"]);
     // Gymnasium 12 und 13: seit 15.12.2026 mit „Wellen und Licht“ (vorher leer)
     await page.click('#kSa button[data-sa="gy"]'); await page.click('#kKl button[data-kl="12"]');
-    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["felder", "induktion", "wellen"]);
+    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["abitur", "felder", "induktion", "wellen"]);
     await expect(page.locator("#kLeer")).toBeHidden();
     await page.click('#kKl button[data-kl="13"]');
-    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["atom", "kernenergie", "quanten", "teilchen", "wellen"]);
+    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["abitur", "atom", "kernenergie", "quanten", "teilchen", "wellen"]);
     await page.click('#kKl button[data-kl=""]');
     await expect(page.locator("#kacheln .kachel:not(.ausgeblendet)")).toHaveCount(await page.locator("#kacheln .kachel").count());
     // Sprache wechseln behält die Auswahl

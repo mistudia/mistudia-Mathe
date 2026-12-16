@@ -790,5 +790,69 @@
    "fattore di Lorentz",
    "muone"
   ]
+ },
+ "abitur": {
+  "de": [
+   "Abitur",
+   "Abi",
+   "Abiturprüfung",
+   "Abituraufgaben",
+   "Abi-Training",
+   "Prüfungsvorbereitung",
+   "Fadenstrahlrohr",
+   "Plattenkondensator",
+   "Gegenfeldmethode",
+   "Halbwertszeit",
+   "optisches Gitter",
+   "Bewertungseinheiten",
+   "Notenpunkte"
+  ],
+  "en": [
+   "Abitur",
+   "final exam",
+   "exam training",
+   "exam practice",
+   "fine-beam tube",
+   "capacitor",
+   "diffraction grating"
+  ],
+  "es": [
+   "Abitur",
+   "examen final",
+   "entrenamiento"
+  ],
+  "zh": [
+   "高考",
+   "毕业考试",
+   "Abitur"
+  ],
+  "fr": [
+   "Abitur",
+   "bac",
+   "baccalauréat",
+   "examen"
+  ],
+  "ru": [
+   "Abitur",
+   "выпускной экзамен",
+   "экзамен"
+  ],
+  "ar": [
+   "الأبيتور",
+   "الامتحان النهائي"
+  ],
+  "ja": [
+   "アビトゥーア",
+   "卒業試験"
+  ],
+  "pt": [
+   "Abitur",
+   "exame final"
+  ],
+  "it": [
+   "Abitur",
+   "maturità",
+   "esame"
+  ]
  }
 }

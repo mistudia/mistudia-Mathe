@@ -366,5 +366,21 @@
   },
   "c": "#7c2d12",
   "b": "γ"
+ },
+ "abitur": {
+  "n": {
+   "de": "Abi-Training",
+   "en": "Exam training (Abitur)",
+   "es": "Entrenamiento Abitur",
+   "zh": "高考练习（Abitur）",
+   "fr": "Entraînement au bac",
+   "ru": "Подготовка к Abitur",
+   "ar": "تدريب الأبيتور",
+   "ja": "アビトゥーア対策",
+   "pt": "Treino Abitur",
+   "it": "Allenamento maturità"
+  },
+  "c": "#4338ca",
+  "b": "Abi"
  }
 }
