@@ -611,8 +611,7 @@
       var q = punkt(m.id); if(!q) return false;
       if(!neu){ hinweis("hNameLeer"); return false; }
       if(neu === q.n) return true;
-      if(S.pts.some(function(o){ return o.id !== q.id && o.n === neu; })){ hinweis("hNameDoppelt"); return false; }
-      merke(); q.n = neu; return true;
+      merke(); q.n = neu; return true;   // gleiche Namen sind erlaubt (z. B. zweites Dreieck wieder mit A)
     }
     var key = m.sk || m.wk, feld = m.sk ? "sn" : "wn"; if(!key) return true;
     if(neu === m.nm) return true;
@@ -624,8 +623,13 @@
   function namePopBauen(){
     if(namePop) return namePop;
     namePop = document.createElement("div"); namePop.className = "masspop namepop"; namePop.hidden = true;
-    namePop.innerHTML = '<div class="mp-kopf"></div><div class="mp-zeile"><input class="mp-feld mp-name" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="mp-zeile"><button type="button" class="mp-ok"></button><button type="button" class="mp-zu" aria-label="✕">✕</button></div>';
+    namePop.innerHTML = '<div class="mp-kopf"></div><div class="mp-zeile"><input class="mp-feld mp-name" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="mp-zeile"><button type="button" class="mp-ok"></button><button type="button" class="mp-zu" aria-label="✕">✕</button></div><button type="button" class="mp-weg"></button>';
     document.body.appendChild(namePop);
+    namePop.querySelector(".mp-weg").addEventListener("click", function(){
+      var m = nameEdit; if(!m || m.art !== "p") return;
+      nameEdit = null; namePop.hidden = true;
+      merke(); S.pts = S.pts.filter(function(q){ return q.id !== m.id; }); auswahl = null; letzteKopie = null; fertig();
+    });
     var fe = namePop.querySelector(".mp-feld");
     var ok = function(){ var m = nameEdit; if(!m) return; if(nameSetzen(m, fe.value)){ nameEdit = null; namePop.hidden = true; fertig(); } else fe.focus(); };
     namePop.querySelector(".mp-ok").addEventListener("click", ok);
@@ -652,6 +656,7 @@
     var P = namePopBauen(), fe = P.querySelector(".mp-feld");
     P.querySelector(".mp-kopf").textContent = t("nameAendern", { n: m.nm });
     P.querySelector(".mp-ok").textContent = "✓ " + t("uebernehmen");
+    var weg = P.querySelector(".mp-weg"); weg.hidden = m.art !== "p"; weg.textContent = "🗑 " + t("punktLoeschen");
     fe.value = m.nm;
     P.hidden = false; popAnSetzen(P, m); hinweis("hName");
     setTimeout(function(){ try{ fe.focus(); fe.select(); }catch(e){} }, 30);
@@ -1273,8 +1278,9 @@
     if(tool === "rechteck"){ tmp = { a: f || p, af: f, b: f || p }; zeichne(); return; }
     if(tool === "auswahl"){
       var tr = treffer(p);
+      var schonMarkiert = !!(tr && tr[0] === "pts" && imAuswahl(tr) && auswahlZahl() === 1);
       if(tr && tr[0] === "pts" && !imAuswahl(tr)) auswahl = auswahlAus(tr); // Punkt direkt ziehen (Zugmodus)
-      if(auswahlZahl() && imAuswahl(tr)){ tmp = { zieh: { start: p, orig: JSON.stringify(S), p0: tr[0] === "pts" ? { x: S.pts[tr[1]].x, y: S.pts[tr[1]].y } : null, moved: false } }; zeichne(); return; }
+      if(auswahlZahl() && imAuswahl(tr)){ tmp = { zieh: { start: p, orig: JSON.stringify(S), p0: tr[0] === "pts" ? { x: S.pts[tr[1]].x, y: S.pts[tr[1]].y } : null, moved: false, pid: schonMarkiert ? S.pts[tr[1]].id : null } }; zeichne(); return; }
       if(!tr){ // in ein Dreieck getippt → ganzes Dreieck wählen (und gleich verschiebbar)
         var Dd = dreiecke();
         for(var di = Dd.length - 1; di >= 0; di--) if(inDreieck(p, Dd[di].P)){
@@ -1448,7 +1454,9 @@
     if(tool === "trimmen"){ trimme(p); return; }
     if(KONSTR.indexOf(tool) >= 0){ tmp.fang = null; tmp.cur = null; konstruiere(p); return; }
     if(tool === "auswahl"){
-      if(tmp.zieh){ var mv = tmp.zieh.moved; tmp = {}; if(mv) fertig(); else { zeichne(); hinweis(); } return; }
+      if(tmp.zieh){ var mv = tmp.zieh.moved, zp = tmp.zieh.pid; tmp = {}; if(mv) fertig(); else { zeichne(); hinweis();
+        // 16.12.2026: markierten Punkt noch einmal antippen → Umbenennen / Löschen
+        if(zp){ var nl = nameLabels.filter(function(n){ return n.id === zp; })[0], qz = punkt(zp); if(qz) nameOeffnen({ art: "p", id: zp, x: nl ? nl.x : qz.x, y: nl ? nl.y : qz.y, nm: qz.n }); } } return; }
       if(tmp.rahmen){
         var rr = tmp.rahmen; tmp = {};
         if(dist(rr.a, rr.b) * ppm() < 6){ var tq = treffer(p); auswahl = tq ? auswahlAus(tq) : null; }

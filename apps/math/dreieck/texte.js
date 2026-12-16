@@ -893,3 +893,20 @@ it: {
   };
   for(var l in X){ for(var k in X[l]) DT[l][k] = X[l][k]; DT[l].hAuswahl = (DT[l].hAuswahl || DT.de.hAuswahl) + X[l].nameTipp; }
 })();
+
+// 16.12.2026: Punkt im Umbenennen-Fenster löschen; markierten Punkt erneut antippen
+(function(){
+  var X = {
+  de: { punktLoeschen: "Punkt löschen", tipp2: " Einen markierten Punkt noch einmal antippen: umbenennen oder löschen." },
+  en: { punktLoeschen: "Delete point", tipp2: " Tap a selected point again to rename or delete it." },
+  es: { punktLoeschen: "Borrar punto", tipp2: " Toca otra vez un punto seleccionado para cambiarle el nombre o borrarlo." },
+  zh: { punktLoeschen: "删除点", tipp2: " 再次点击已选中的点，可重命名或删除。" },
+  fr: { punktLoeschen: "Supprimer le point", tipp2: " Touche encore un point sélectionné pour le renommer ou le supprimer." },
+  ru: { punktLoeschen: "Удалить точку", tipp2: " Нажми ещё раз на выделенную точку, чтобы переименовать или удалить её." },
+  ar: { punktLoeschen: "حذف النقطة", tipp2: " اضغط مرة أخرى على نقطة محددة لإعادة تسميتها أو حذفها." },
+  ja: { punktLoeschen: "点を削除", tipp2: " 選んだ点をもう一度タップすると、名前の変更や削除ができます。" },
+  pt: { punktLoeschen: "Apagar ponto", tipp2: " Toque de novo num ponto selecionado para o renomear ou apagar." },
+  it: { punktLoeschen: "Elimina punto", tipp2: " Tocca di nuovo un punto selezionato per rinominarlo o eliminarlo." }
+  };
+  for(var l in X){ DT[l].punktLoeschen = X[l].punktLoeschen; DT[l].hAuswahl += X[l].tipp2; }
+})();
