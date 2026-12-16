@@ -27,6 +27,18 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
+  test("Startseite Physik: Suche wie bei Mathe (Kacheln, Erklärungen, Aufgaben)", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/");
+    await page.fill("#suche", "Halbwertszeit");
+    await expect(page.locator('#treffer a.kachel[href="atom/"]')).toBeVisible();
+    await expect(page.locator("#ohneSuche")).toBeHidden();
+    await expect(page.locator("#treffer mark").first()).toBeVisible();
+    await page.fill("#suche", "");
+    await expect(page.locator("#ohneSuche")).toBeVisible();
+    expect(f).toEqual([]);
+  });
+
   test("Startseite Physik: Lehrplan je Schulart (Gymnasium 7–13, Realschule I und II/III, Mittelschule), Kacheln verlinkt, 10 Sprachen", async ({ page }) => {
     const f = await vorbereiten(page);
     await page.goto("/physik/");

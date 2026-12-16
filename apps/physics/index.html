@@ -77,6 +77,21 @@
   .kl button { min-width: 42px; padding: 6px 10px; border-radius: 10px; border: 2px solid #b0b0b8; background: #ffffff; color: #1a2233; font: 700 15px system-ui, sans-serif; cursor: pointer; }
   .kl button[aria-pressed="true"] { background: #6d28d9; border-color: #6d28d9; color: #ffffff; }
   .kInfo { margin: 6px 0 0; font-size: 13px; } .kachel.ausgeblendet { display: none; }
+  /* 16.12.2026 (Wunsch Markus): Suche wie auf der Mathe-Startseite */
+  .suche { position: relative; max-width: 560px; margin: 0 auto 14px; }
+  .suche input { width: 100%; font: 17px system-ui, sans-serif; padding: 12px 14px 12px 42px; border: 2px solid #b0b0b8; border-radius: 12px; background: #ffffff; color: #1a2233; }
+  .suche input:focus { outline: none; border-color: #6d28d9; box-shadow: 0 0 0 3px rgba(109,40,217,0.18); }
+  .suche svg { position: absolute; inset-inline-start: 13px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; stroke: #4f5b6e; fill: none; stroke-width: 2.4; pointer-events: none; }
+  [dir="rtl"] .suche input { padding: 12px 42px 12px 14px; }
+  .treffer-info { text-align: center; color: #4f5b6e; margin: 0 0 10px; font-size: 15px; }
+  .kachel span.hit { display: block; margin-top: 4px; font-size: 13px; color: #7c2d12; line-height: 1.35; }
+  .kachel mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
+  html.ms-nacht .suche input { background: #0e1a30; color: #e6edf7; border-color: #64748b; } html.ms-nacht .suche svg { stroke: #c7d2e4; }
+  html.ms-nacht .treffer-info { color: #c7d2e4; } html.ms-nacht .kachel span.hit { color: #fdba74; } html.ms-nacht .kachel mark { background: #854d0e; color: #fff7ed; }
+  .vb-promo { display: flex; align-items: center; gap: 12px; max-width: 560px; margin: 18px auto 0; padding: 12px 16px; border-radius: 14px; border: 2px solid #1E6FE8; background: #ffffff; color: inherit; text-decoration: none; }
+  .vb-promo:hover { background: #f3f7ff; } .vb-promo-ico { font-size: 30px; }
+  .vb-promo b { display: block; color: #0B1E3F; font-size: 16px; } .vb-promo small { display: block; color: #4f5b6e; font-size: 13px; }
+  html.ms-nacht .vb-promo { background: #13233f; border-color: #60a5fa; } html.ms-nacht .vb-promo:hover { background: #1b2d4f; } html.ms-nacht .vb-promo b { color: #e6edf7; } html.ms-nacht .vb-promo small { color: #c7d2e4; }
   html.ms-nacht .kl button { background: #0e1a30; color: #e6edf7; border-color: #64748b; } html.ms-nacht .kl button[aria-pressed="true"] { background: #7c3aed; border-color: #a78bfa; color: #ffffff; }
 </style>
 </head>
@@ -89,6 +104,10 @@
     <button type="button" data-l="de" title="Deutsch">🇩🇪</button><button type="button" data-l="en" title="English">🇺🇸</button><button type="button" data-l="es" title="Español">🇪🇸</button><button type="button" data-l="zh" title="中文">🇨🇳</button><button type="button" data-l="fr" title="Français">🇫🇷</button><button type="button" data-l="ru" title="Русский">🇷🇺</button><button type="button" data-l="ar" title="العربية">🇸🇦</button><button type="button" data-l="ja" title="日本語">🇯🇵</button><button type="button" data-l="pt" title="Português">🇧🇷</button><button type="button" data-l="it" title="Italiano">🇮🇹</button>
   </div>
   <p class="fachLink"><a id="zuFach" href="https://math.mistudia.com/"><b aria-hidden="true">x²</b><span id="zuFachT">miStudia Mathe</span> ›</a></p>
+  <div class="suche" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="22" y2="22"/></svg><input type="search" id="suche" autocomplete="off" spellcheck="false"></div>
+  <p class="treffer-info" id="trefferInfo" hidden></p>
+  <div class="kacheln" id="treffer" hidden></div>
+  <div id="ohneSuche">
   <h2 id="hK"></h2>
   <div class="kfilt"><div class="sa" id="kSa" role="group"></div><div class="kl" id="kKl" role="group"></div><p class="muted kInfo" id="kInfo"></p></div>
   <div class="kacheln" id="kacheln">
@@ -119,7 +138,9 @@
   <p class="muted" id="lInfo"></p>
   <div id="lehrplan"></div>
   <p class="muted"><a href="https://math.mistudia.com/" id="zurMathe"></a></p>
-  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
+  </div>
+  <a id="vbPromo" class="vb-promo" href="https://vocabboss.com/" target="_blank" rel="noopener"><span class="vb-promo-ico" aria-hidden="true">🐘</span><span><b id="vbPromoT"></b><small id="vbPromoS"></small></span></a>
+  <div class="footer"><a id="privacy" href="/privacy.html">Datenschutz</a> · <a id="imprint" href="https://mistudia.com/impressum" target="_blank" rel="noopener">Impressum</a> · © 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
 <script>
 (function(){
@@ -200,6 +221,9 @@
     var SK = KSK[lang] || KSK.de; $("kSk").textContent = SK[0]; $("kSkt").textContent = SK[1];
     var IN = KIN[lang] || KIN.de; $("kIn").textContent = IN[0]; $("kInt").textContent = IN[1];
     $("hL").textContent = T[4]; $("zurMathe").textContent = T[7];
+    var US = SU[lang] || SU.de; $("suche").placeholder = US.such; $("suche").setAttribute("aria-label", US.such); $("privacy").textContent = US.privacy; $("imprint").textContent = US.imprint;
+    var vb = VBP[lang] || VBP.en; $("vbPromoT").textContent = vb[0]; $("vbPromoS").textContent = vb[1]; $("vbPromo").href = "https://vocabboss.com/?ui=" + lang;
+    suchen();
     $("saWahl").innerHTML = SA.map(function(k, i){ return '<button type="button" data-sa="' + k + '" aria-pressed="' + (k === sa) + '">' + esc(X[2 + i]) + "</button>"; }).join("");
     $("saWahl").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ sa = b.dataset.sa; try { localStorage.setItem("msPhysikSchulart", sa); } catch(e){} alles(); }); });
     $("lInfo").textContent = X[8 + SA.indexOf(sa)] + " " + X[12];
@@ -240,6 +264,49 @@
     $("kInfo").textContent = L[3] + " · " + L[4].replace("{n}", sichtbar);
     $("kLeer").hidden = sichtbar > 0; $("kLeer").textContent = L[2];
   }
+  // ---------- Suche wie auf der Mathe-Startseite (16.12.2026): Kacheln, Erklärungen, Aufgaben (Index tools/suchindex-physik.mjs) ----------
+  var SU = {"de": {"such": "Suchen: App, Aufgabe, Thema …", "keine": "Keine Treffer.", "treffer": "{n} Treffer", "privacy": "Datenschutz", "imprint": "Impressum"}, "en": {"such": "Search: app, exercise, topic …", "keine": "No results.", "treffer": "{n} results", "privacy": "Privacy", "imprint": "Legal notice"}, "es": {"such": "Buscar: app, ejercicio, tema …", "keine": "Sin resultados.", "treffer": "{n} resultados", "privacy": "Privacidad", "imprint": "Aviso legal"}, "zh": {"such": "搜索：应用、练习、主题……", "keine": "没有结果。", "treffer": "{n} 个结果", "privacy": "隐私政策", "imprint": "法律声明"}, "fr": {"such": "Rechercher : appli, exercice, thème …", "keine": "Aucun résultat.", "treffer": "{n} résultats", "privacy": "Confidentialité", "imprint": "Mentions légales"}, "ru": {"such": "Поиск: приложение, задание, тема …", "keine": "Ничего не найдено.", "treffer": "Найдено: {n}", "privacy": "Конфиденциальность", "imprint": "Выходные данные"}, "ar": {"such": "بحث: تطبيق، تمرين، موضوع …", "keine": "لا توجد نتائج.", "treffer": "{n} نتيجة", "privacy": "الخصوصية", "imprint": "بيانات قانونية"}, "ja": {"such": "検索：アプリ、問題、テーマ …", "keine": "見つかりませんでした。", "treffer": "{n} 件", "privacy": "プライバシー", "imprint": "運営者情報"}, "pt": {"such": "Buscar: app, exercício, tema …", "keine": "Nenhum resultado.", "treffer": "{n} resultados", "privacy": "Privacidade", "imprint": "Aviso legal"}, "it": {"such": "Cerca: app, esercizio, argomento …", "keine": "Nessun risultato.", "treffer": "{n} risultati", "privacy": "Privacy", "imprint": "Note legali"}};
+  var VBP = {"de": ["Vokabeln lernen?", "VocabBoss: Schulbuch-Vokabeln abfotografieren und gegen die Klasse spielen"], "en": ["Learning vocabulary?", "VocabBoss: snap your textbook word list and play against your class"], "es": ["¿Aprendes vocabulario?", "VocabBoss: fotografía el vocabulario de tu libro y juega contra tu clase"], "zh": ["要背单词？", "VocabBoss：拍下课本单词表，和全班比赛"], "fr": ["Tu apprends du vocabulaire ?", "VocabBoss : photographie la liste de ton manuel et joue contre ta classe"], "ru": ["Учишь слова?", "VocabBoss: сфотографируй слова из учебника и играй против класса"], "ar": ["تتعلّم المفردات؟", "VocabBoss: صوّر قائمة كلمات كتابك والعب ضد صفّك"], "ja": ["単語をおぼえたい？", "VocabBoss：教科書の単語リストを写真にとって、クラスで対戦しよう"], "pt": ["Aprendendo vocabulário?", "VocabBoss: fotografe a lista do seu livro e jogue contra a turma"], "it": ["Imparare i vocaboli?", "VocabBoss: fotografa i vocaboli del libro di scuola e gioca contro la classe"]};
+  function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss"); }
+  function markiere(txt, w){ var n = norm(txt), out = "", i = 0, tr = [];
+    w.forEach(function(x){ var p = n.indexOf(x); if(p >= 0) tr.push([p, p + x.length]); });
+    tr.sort(function(a, b){ return a[0] - b[0]; });
+    tr.forEach(function(r){ if(r[0] < i) return; out += esc(txt.slice(i, r[0])) + "<mark>" + esc(txt.slice(r[0], r[1])) + "</mark>"; i = r[1]; });
+    return out + esc(txt.slice(i)); }
+  function kurz(x, W){   // langer Satz: nur ein Ausschnitt um das erste Suchwort
+    if(x.length <= 70) return x;
+    var n = norm(x), p = Math.min.apply(null, W.map(function(w){ var i = n.indexOf(w); return i < 0 ? 1e9 : i; }));
+    if(p >= 1e9) p = 0; var a = Math.max(0, p - 25), b = Math.min(x.length, a + 70);
+    return (a > 0 ? "… " : "") + x.slice(a, b).trim() + (b < x.length ? " …" : "");
+  }
+  function suchen(){
+    var US = SU[lang] || SU.de, q = norm($("suche").value.trim()), info = $("trefferInfo"), tr = $("treffer"), rest = $("ohneSuche");
+    if(!q){ info.hidden = true; tr.hidden = true; rest.hidden = false; return; }
+    var W = q.split(/\s+/).filter(Boolean), IDX = (window.MS_SUCHE && (MS_SUCHE[lang] || MS_SUCHE.de)) || {}, R = [];
+    document.querySelectorAll("#kacheln .kachel[data-slug]").forEach(function(a){
+      var slug = a.dataset.slug, name = a.querySelector("b").textContent, desc = a.querySelector("small").textContent, teile = IDX[slug] || [];
+      var alles2 = norm([name, desc, slug].concat(teile).join(" "));
+      if(!W.every(function(w){ return alles2.indexOf(w) >= 0; })) return;
+      var p = 0, hits = [];
+      W.forEach(function(w){ if(norm(name).indexOf(w) >= 0) p += 10; if(norm(desc).indexOf(w) >= 0) p += 4; });
+      teile.forEach(function(x){ var n = norm(x); if(W.some(function(w){ return n.indexOf(w) >= 0; })){ p += 1; if(hits.length < 3 && hits.indexOf(x) < 0) hits.push(kurz(x, W)); } });
+      R.push({ a: a, p: p, html: '<a class="kachel" href="' + a.getAttribute("href") + '">' + a.querySelector(".badge").outerHTML + "<span><b>" + markiere(name, W) + "</b><small>" + markiere(desc, W) + "</small>" +
+        (hits.length ? '<span class="hit">' + hits.map(function(x){ return markiere(x, W); }).join(" · ") + "</span>" : "") + "</span></a>" });
+    });
+    R.sort(function(x, y){ return y.p - x.p; });
+    info.hidden = false; info.textContent = R.length ? US.treffer.replace("{n}", R.length) : US.keine;
+    tr.hidden = !R.length; rest.hidden = true;
+    tr.innerHTML = R.map(function(r){ return r.html; }).join("");
+  }
+  var suchLaden = null;
+  function suchIndex(fertig){
+    if(window.MS_SUCHE) return fertig();
+    if(!suchLaden){ suchLaden = []; var sc = document.createElement("script"); sc.src = "suchindex.js?v=20261216a"; sc.onload = sc.onerror = function(){ var l = suchLaden; suchLaden = null; l.forEach(function(f){ f(); }); }; document.head.appendChild(sc); }
+    if(suchLaden) suchLaden.push(fertig);
+  }
+  $("suche").addEventListener("focus", function(){ suchIndex(function(){}); });
+  $("suche").addEventListener("input", function(){ suchen(); if(!window.MS_SUCHE) suchIndex(suchen); });
+  window.addEventListener("load", function(){ if($("suche").value) suchIndex(suchen); });
   window.MS_LANG = { apply: function(l){ if(TX[l]){ lang = l; alles(); } } };
   document.querySelectorAll(".langs button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -258,5 +325,7 @@
 <script src="/learning/task.js?v=20261215r"></script>
 <script src="/learning/meister.js?v=20261215b"></script>
 <script src="/home-button.js?v=20261214b"></script>
+<script src="/seitenzoom.js" defer></script>
+<script src="/vorschlag.js?v=20261209h" defer></script>
 </body>
 </html>
