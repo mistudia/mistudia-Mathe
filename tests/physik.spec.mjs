@@ -648,7 +648,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     await page.click("#mWasser");
     await expect(page.locator("#svgBrett")).toHaveClass(/wasser/);
     await expect(page.locator("#bWerte")).toContainText("Pumpe");
-    await expect(page.locator("#waTab tr")).toHaveCount(9);
+    await expect(page.locator("#waTab tr")).toHaveCount(10);
     await page.goto("/physik/stromkreis/?tab=ueben&aufgabe=physics.stromkreis:4:2");
     await ereignisse(page);
     const ant = await page.evaluate(() => MS_TASK.typ("physics.stromkreis").answer(MS_TASK.erzeuge("physics.stromkreis", { seed: 2, level: 4, anzeige: false })));

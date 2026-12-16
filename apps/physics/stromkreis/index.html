@@ -127,6 +127,22 @@
   table.tab th { color: var(--violett); }
   html.ms-nacht svg.brett .draht { stroke: #cbd5e1; } html.ms-nacht svg.brett .bt { stroke: #e6edf7; fill: #13233f; } html.ms-nacht svg.brett .punkt { fill: #c4b5fd; }
   html.ms-nacht table.tab th { color: #c4b5fd; } html.ms-nacht table.tab th, html.ms-nacht table.tab td { border-color: #4b3f78; }
+  /* 16.12.2026: Nebeneinander Strom/Wasser */
+  .nb { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } @media (max-width: 700px) { .nb { grid-template-columns: 1fr; } }
+  .nbp { border: 2px dashed #b0b0b8; border-radius: 14px; padding: 10px; } .nbp.el { background: #fff8ec; border-color: #e0a526; } .nbp.wa { background: #f0f7ff; border-color: #60a5fa; }
+  .nbtag { display: inline-block; font: 700 12px system-ui, sans-serif; padding: 3px 10px; border-radius: 999px; } .el .nbtag { background: #f5c876; color: #5c3a00; } .wa .nbtag { background: #93c5fd; color: #0c2d6b; }
+  .nbp svg { width: 100%; height: auto; display: block; } .nbp svg text { font: 700 13px system-ui, sans-serif; }
+  .nbw { display: flex; flex-wrap: wrap; gap: 4px 14px; font-variant-numeric: tabular-nums; } .nbw div { flex: 1 1 90px; } .nbw small { display: block; color: var(--muted); font-size: 12px; } .nbw b { font-size: 17px; }
+  .el .nbw b { color: #8a4b00; } .wa .nbw b { color: #0d47a1; }
+  svg .bahn0 { fill: none; stroke-width: 10; stroke-linecap: round; } .el svg .bahn0 { stroke: #f2dfb0; } .wa svg .bahn0 { stroke: #cfe6f5; }
+  svg .puls { fill: none; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 2 20; animation: nbfl linear infinite; animation-duration: var(--d, 2s); } .el svg .puls { stroke: #c9861a; } .wa svg .puls { stroke: #1976d2; }
+  @keyframes nbfl { to { stroke-dashoffset: -220; } } svg .dreh { transform-box: fill-box; transform-origin: center; animation: nbdr linear infinite; animation-duration: var(--d, 2s); } @keyframes nbdr { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { svg .puls, svg .dreh { animation: none; } }
+  .el svg text { fill: #6b3d00; } .wa svg text { fill: #0d47a1; }
+  html.ms-nacht .nbp.el { background: #2a2412; border-color: #a16207; } html.ms-nacht .nbp.wa { background: #10264a; border-color: #3b82f6; }
+  html.ms-nacht .el svg text { fill: #fde68a; } html.ms-nacht .wa svg text { fill: #bfdbfe; } html.ms-nacht .el .nbw b { color: #fcd34d; } html.ms-nacht .wa .nbw b { color: #93c5fd; }
+  .nbp svg text.mt, html.ms-nacht .nbp svg text.mt { fill: #1a2233; } html.ms-nacht .nbw small { color: #c7d2e4; }
+  html.ms-nacht .el svg .bahn0 { stroke: #5b4a2c; } html.ms-nacht .wa svg .bahn0 { stroke: #1e3a5f; }
   @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; border-radius: 14px; } .tabs button { padding: 8px 12px; font-size: 14px; } }
 </style>
 </head>
@@ -148,6 +164,20 @@
       <div class="reihe"><span id="tModell"></span> <div class="wahl"><button type="button" id="mStrom" aria-pressed="true"></button><button type="button" id="mWasser" aria-pressed="false"></button></div></div>
       <div id="brett" class="bild breit"></div>
       <div id="bWerte" class="rech"></div>
+    </div>
+    <div class="karte">
+      <h2 id="nb_h"></h2>
+      <p id="nb_intro"></p>
+      <div class="nb" data-ms-nacht-aus>
+        <div class="nbp el"><span class="nbtag" id="nbE"></span><div id="nbSvgE"></div><div class="nbw" id="nbWE"></div></div>
+        <div class="nbp wa"><span class="nbtag" id="nbW"></span><div id="nbSvgW"></div><div class="nbw" id="nbWW"></div></div>
+      </div>
+      <div class="regler">
+        <label><span id="tNbU"></span> <input type="range" id="nbU" min="1" max="12" step="0.5" value="6"> <b id="vNbU"></b></label>
+        <label><span id="tNbR"></span> <input type="range" id="nbR" min="1" max="12" step="0.5" value="4"> <b id="vNbR"></b></label>
+      </div>
+      <p class="rech" id="nbFormel"></p>
+      <p class="muted" id="nbHinw"></p>
     </div>
     <div class="karte">
       <h2 id="wa_h"></h2>
@@ -184,8 +214,8 @@
 </div>
 <script src="/learning/task.js?v=20261216a"></script>
 <script src="/physics-core/groessen.js?v=20261216b"></script>
-<script src="texte.js?v=20261215a"></script>
-<script src="app.js?v=20261215a"></script>
+<script src="texte.js?v=20261216b"></script>
+<script src="app.js?v=20261216b"></script>
 <script src="/physics-core/sprachwahl.js?v=20261215a"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>

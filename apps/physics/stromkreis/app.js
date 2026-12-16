@@ -3,6 +3,7 @@
 // Steckbrett: 5 × 3 Punkte, jede Lücke (waagrecht/senkrecht) nimmt ein Bauteil auf: Kabel, Lampe (10 Ω), Widerstand (20 Ω), Schalter (an/aus), Batterie (4,5 V, Innenwiderstand 0,2 Ω, umdrehbar).
 // Rechnung: Knotenpotentialverfahren (Leitwerte, Batterie als Stromquelle mit Innenleitwert), kleine Ableitung je Knoten gegen Masse → immer lösbar.
 // Kurzschluss: Batteriestrom > 3 A. Lampenhelligkeit ~ Leistung. Strompfeile/Wasserfluss als laufende Striche, Tempo ~ Stromstärke.
+// 16.12.2026: Karte „Nebeneinander“ (Vorlage „Strom & Wasser“ von Markus): Strom- und Wasserkreis mit gemeinsamen Reglern U und R, I = Q; Tabelle mit Spalte „Bedeutung“.
 // Ansicht „Wasserkreislauf“: dieselbe Schaltung als Rohre, Pumpe, Wasserräder, Engstellen, Ventile (Modell aus dem Merke-Kasten).
 // Üben über die Aufgaben-Engine (Fach physics), Typ physics.stromkreis, Thema stromkreise:
 //   Stufe 1 Reihe: I = U : (R₁ + R₂) · 2 Parallel: I = U : R₁ + U : R₂ · 3 Teilspannung U₁ = R₁ · I · 4 Ersatzwiderstand (Reihe/parallel)
@@ -187,13 +188,44 @@
     $("s_erkl").hidden = k !== "erkl"; $("s_ueben").hidden = k !== "ueben";
     if(k === "ueben" && !A) neueAufgabe();
   }
+  // ---------- 16.12.2026 (Wunsch Markus, Vorlage „Strom & Wasser“): Strom- und Wasserkreislauf nebeneinander, gleiche Regler ----------
+  var NBP = "M 80 60 H 320 A 40 40 0 0 1 360 100 V 200 A 40 40 0 0 1 320 240 H 80 A 40 40 0 0 1 40 200 V 100 A 40 40 0 0 1 80 60 Z";
+  function nbZahl(x, st){ var s = x.toFixed(st); return ["en", "zh", "ja"].indexOf(lang) < 0 ? s.replace(".", ",") : s; }
+  function nbBild(){
+    var u = +$("nbU").value, r = +$("nbR").value, i = u / r, d = Math.max(0.35, Math.min(6, 3.2 / i)), eng = Math.max(0, Math.min(1, (r - 1) / 11)), zz = 5 + eng * 12, py = 14 - eng * 13;
+    var gl = Math.max(0.15, Math.min(1, i / 6));
+    var e = '<svg viewBox="0 0 400 300" style="direction:ltr" role="img" aria-label="' + esc(t("e_tag")) + '"><path class="bahn0" d="' + NBP + '"/><path class="puls" style="--d:' + d.toFixed(2) + 's" d="' + NBP + '"/>' +
+      '<g transform="translate(40,150)"><rect x="-9" y="-12" width="18" height="24" fill="#f2dfb0" stroke="#a15c02" stroke-width="2"/><rect x="-6" y="-32" width="12" height="20" fill="#f7ecd2" stroke="#a15c02" stroke-width="2"/><text x="16" y="-18">+</text><text x="16" y="14">−</text></g>' +
+      '<text x="62" y="155">' + esc(t("batt")) + '</text>' +
+      '<g transform="translate(200,60)"><rect x="-50" y="-23" width="100" height="46" rx="6" fill="#ffe0a3" stroke="#7a4a02" stroke-width="3"/><path d="M -36 0 L -24 ' + (-zz) + ' L -12 ' + zz + ' L 0 ' + (-zz) + ' L 12 ' + zz + ' L 24 ' + (-zz) + ' L 36 0" fill="none" stroke="#7a4a02" stroke-width="3.4" stroke-linejoin="round"/><text x="0" y="44" text-anchor="middle">' + esc(t("wid")) + '</text></g>' +
+      '<g transform="translate(200,240)"><circle r="' + (22 + gl * 10).toFixed(1) + '" fill="#fde047" opacity="' + (gl * 0.55).toFixed(2) + '"/><circle r="20" fill="#fff7cc" stroke="#a15c02" stroke-width="2.4"/><path d="M -8 -6 L 8 6 M 8 -6 L -8 6" stroke="#a15c02" stroke-width="2"/><text x="0" y="-30" text-anchor="middle">' + esc(t("lampe")) + '</text></g>' +
+      '<g transform="translate(360,150)"><circle r="16" fill="#fff8ec" stroke="#a15c02" stroke-width="2"/><text class="mt" x="0" y="5" text-anchor="middle">A</text></g></svg>';
+    var w = '<svg viewBox="0 0 400 300" style="direction:ltr" role="img" aria-label="' + esc(t("w_tag")) + '"><path class="bahn0" d="' + NBP + '"/><path class="puls" style="--d:' + d.toFixed(2) + 's" d="' + NBP + '"/>' +
+      '<g transform="translate(40,150)"><circle r="18" fill="#cfe6f5" stroke="#1565c0" stroke-width="2.4"/><path class="dreh" style="--d:' + (d * 1.1).toFixed(2) + 's" d="M -10 0 L 10 0 M 0 -10 L 0 10 M -7 -7 L 7 7 M -7 7 L 7 -7" stroke="#1565c0" stroke-width="2"/></g>' +
+      '<text x="64" y="155">' + esc(t("pumpe")) + '</text>' +
+      '<g transform="translate(200,60)"><rect x="-50" y="-14" width="100" height="28" rx="6" fill="#cfe6f5" stroke="#0d47a1" stroke-width="3"/><path d="M -34 -14 Q 0 ' + (-py).toFixed(1) + ' 34 -14 M -34 14 Q 0 ' + py.toFixed(1) + ' 34 14" fill="none" stroke="#0d47a1" stroke-width="3.4" stroke-linecap="round"/><text x="0" y="36" text-anchor="middle">' + esc(t("ventil")) + '</text></g>' +
+      '<g transform="translate(200,240)"><circle r="20" fill="#f4f9ff" stroke="#1565c0" stroke-width="2.4"/><g class="dreh" style="--d:' + (d * 1.1).toFixed(2) + 's"><path d="M -16 0 L 16 0 M 0 -16 L 0 16 M -11 -11 L 11 11 M -11 11 L 11 -11" stroke="#1565c0" stroke-width="2"/></g><text x="0" y="-30" text-anchor="middle">' + esc(t("rad")) + '</text></g>' +
+      '<g transform="translate(360,150)"><circle r="16" fill="#f4f9ff" stroke="#1565c0" stroke-width="2"/><text class="mt" x="0" y="5" text-anchor="middle">Q</text></g></svg>';
+    $("nbSvgE").innerHTML = e; $("nbSvgW").innerHTML = w;
+    function z(lbl, v){ return "<div><small>" + esc(lbl) + '</small><b dir="ltr">' + esc(v) + "</b></div>"; }
+    $("nbWE").innerHTML = z(t("nU"), nbZahl(u, 1) + " V") + z(t("nR"), nbZahl(r, 1) + " Ω") + z(t("nI"), nbZahl(i, 2) + " A");
+    $("nbWW").innerHTML = z(t("nH"), nbZahl(u, 1) + " m") + z(t("nV"), nbZahl(r, 1)) + z(t("nQ"), nbZahl(i, 2) + " L/s");
+    $("vNbU").textContent = nbZahl(u, 1); $("vNbR").textContent = nbZahl(r, 1);
+  }
+  function nbTexte(){
+    ["nb_h", "nb_intro"].forEach(function(k){ $(k).textContent = t(k); });
+    $("nbE").textContent = t("e_tag"); $("nbW").textContent = t("w_tag"); $("tNbU").textContent = t("sU"); $("tNbR").textContent = t("sR");
+    $("nbFormel").textContent = t("formel"); $("nbHinw").textContent = t("modellHinw"); nbBild();
+  }
   function tabelle(){
-    $("waTab").innerHTML = "<thead><tr><th>" + esc(t("wa_s1")) + "</th><th>" + esc(t("wa_s2")) + "</th></tr></thead><tbody>" + t("wa_t").map(function(r){ return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody>";
+    var B = t("wa_b") || [], rows = t("wa_t").concat([t("wa_m")]);   // 16.12.2026: 3. Spalte „Bedeutung“ + Strommesser/Durchflussmesser
+    $("waTab").innerHTML = "<thead><tr><th>" + esc(t("wa_s1")) + "</th><th>" + esc(t("wa_s2")) + "</th><th>" + esc(t("wa_s3")) + "</th></tr></thead><tbody>" + rows.map(function(r, i){ return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(B[i] || "") + "</td></tr>"; }).join("") + "</tbody>";
   }
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia Physik – " + t("titel");
     ["titel", "vorschau", "bau_h", "bau_intro", "wa_h", "wa_intro", "wa_grenze", "f1", "f2", "f3", "f4", "f5", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
+    nbTexte();
     $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zurueck");
     document.querySelector('[data-tab="erkl"]').textContent = t("t_erkl"); document.querySelector('[data-tab="ueben"]').textContent = t("t_ueben");
     $("tVor").textContent = t("vor") + ":"; $("tModell").textContent = t("modell") + ":";
@@ -215,6 +247,7 @@
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });
   $("loesBtn").addEventListener("click", function(){ if(!fertig){ $("meldung").textContent = ""; ende(false, true); } });
   $("weiterBtn").addEventListener("click", neueAufgabe);
+  $("nbU").addEventListener("input", nbBild); $("nbR").addEventListener("input", nbBild);
   window.MS_LANG = { apply: function(l){ if(PD[l]){ lang = l; alles(); } } };
   vorlage("reihe");
   alles();

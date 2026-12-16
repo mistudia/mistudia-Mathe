@@ -199,7 +199,11 @@
    "Reihenschaltung",
    "Parallelschaltung",
    "Wassermodell",
-   "Elektronen"
+   "Elektronen",
+   "Wasseranalogie",
+   "Durchflussmesser",
+   "Pumpe",
+   "Wasserrad"
   ],
   "en": [
    "circuit",
@@ -207,7 +211,10 @@
    "switch",
    "battery",
    "series",
-   "parallel"
+   "parallel",
+   "water analogy",
+   "flow meter",
+   "pump"
   ]
  },
  "haushalt": {

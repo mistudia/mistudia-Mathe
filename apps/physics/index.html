@@ -314,7 +314,7 @@
   var suchLaden = null;
   function suchIndex(fertig){
     if(window.MS_SUCHE) return fertig();
-    if(!suchLaden){ suchLaden = []; var sc = document.createElement("script"); sc.src = "suchindex.js?v=20261216d"; sc.onload = sc.onerror = function(){ var l = suchLaden; suchLaden = null; l.forEach(function(f){ f(); }); }; document.head.appendChild(sc); }
+    if(!suchLaden){ suchLaden = []; var sc = document.createElement("script"); sc.src = "suchindex.js?v=20261216e"; sc.onload = sc.onerror = function(){ var l = suchLaden; suchLaden = null; l.forEach(function(f){ f(); }); }; document.head.appendChild(sc); }
     if(suchLaden) suchLaden.push(fertig);
   }
   $("suche").addEventListener("focus", function(){ suchIndex(function(){}); });
