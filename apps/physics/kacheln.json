@@ -302,5 +302,37 @@
   },
   "c": "#0f766e",
   "b": "uud"
+ },
+ "schwingung": {
+  "n": {
+   "de": "Schwingungen und Pendel",
+   "en": "Oscillations and pendulums",
+   "es": "Oscilaciones y péndulos",
+   "zh": "振动与摆",
+   "fr": "Oscillations et pendules",
+   "ru": "Колебания и маятники",
+   "ar": "الاهتزازات والبندول",
+   "ja": "振動と振り子",
+   "pt": "Oscilações e pêndulos",
+   "it": "Oscillazioni e pendoli"
+  },
+  "c": "#db2777",
+  "b": "T"
+ },
+ "astronomie": {
+  "n": {
+   "de": "Astronomie",
+   "en": "Astronomy",
+   "es": "Astronomía",
+   "zh": "天文学",
+   "fr": "Astronomie",
+   "ru": "Астрономия",
+   "ar": "الفلك",
+   "ja": "天文学",
+   "pt": "Astronomia",
+   "it": "Astronomia"
+  },
+  "c": "#1e3a8a",
+  "b": "☉"
  }
 }

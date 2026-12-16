@@ -33,6 +33,9 @@
   def("Bq", 1, hoch(T, -1)); def("kBq", 1e3, hoch(T, -1)); def("MBq", 1e6, hoch(T, -1)); def("GBq", 1e9, hoch(T, -1));
   var SV = mal(J_, hoch(M, -1)); def("Sv", 1, SV); def("mSv", 1e-3, SV); def("µSv μSv uSv", 1e-6, SV);
   def("Sv/h", 1 / 3600, mal(SV, hoch(T, -1))); def("mSv/h", 1e-3 / 3600, mal(SV, hoch(T, -1))); def("µSv/h μSv/h uSv/h", 1e-6 / 3600, mal(SV, hoch(T, -1)));
+  // 16.12.2026 (Kachel Astronomie): Astronomische Einheit (AE, engl. AU), Lichtjahr (Lj, engl. ly), Parsec
+  def("AE", 1.495978707e11, L); def("AU au", 1.495978707e11, L); def("Lj LJ", 9.4607304725808e15, L); def("ly", 9.4607304725808e15, L);
+  def("pc", 3.0856775814913673e16, L); def("kpc", 3.0856775814913673e19, L); def("Mpc", 3.0856775814913673e22, L);
   def("m/s ms^-1", 1, V); def("km/h kmh km/std", 1 / 3.6, V); def("cm/s", 0.01, V); def("km/s", 1000, V);
   def("m/s² m/s^2 m/s2 ms^-2", 1, A_);
   def("kgm/s Ns kgms^-1", 1, mal(M, V)); ["kgm/s", "Ns", "kgms^-1"].forEach(function(k){ E[k].sym = "kg·m/s"; }); def("rad/s", 1, hoch(T, -1)); def("U/min", 1 / 60, hoch(T, -1));   // 15.12.2026 (Kachel Impuls und Kreisbewegung): Impuls in kg·m/s = N·s, Winkelgeschwindigkeit, Drehzahl
@@ -134,6 +137,6 @@
     if(["en", "zh", "ja"].indexOf(o.lang || "de") < 0) s = s.replace(".", ",");
     return s.replace("-", "−") + (e.sym === "°" ? "" : " ") + e.sym;
   }
-  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261215r" };
+  var API = { lies: lies, zahl: zahl, einheit: einheit, vergleiche: vergleiche, um: um, zeige: zeige, dimGleich: dimGleich, EINHEITEN: E, version: "20261216a" };
   if(typeof module === "object" && module.exports) module.exports = API; else root.MS_GR = API;
 })(typeof window !== "undefined" ? window : globalThis);
