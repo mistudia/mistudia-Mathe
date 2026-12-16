@@ -165,6 +165,33 @@
     $("gWerte").innerHTML = info.map(function(x){ return '<p><bdi dir="ltr">' + esc(x) + "</bdi></p>"; }).join("");
   }
 
+  // ---------- 16.12.2026: Erklärung 3: Doppelspalt (Wunsch Markus: „wir haben doch was zum Doppelspalt“) ----------
+  // Zwei Spalte, Kreiswellen von beiden, Streifenmuster auf dem Schirm (Intensität cos²(π·d·sin α/λ), Einhüllende der Spaltbreite d/10),
+  // Schirm zeigt ±3 cm; Streifenabstand Δx = λ · e : d.
+  var DS = { nm: 633, d: 0.2, e: 2 };
+  function doppelspalt(){
+    var W = 600, Hh = 240, xs = 70, xsch = 500, ym = 120, YM = 0.03, lam = DS.nm * 1e-9, d = DS.d * 1e-3, b = d / 10, farbe = rgb(DS.nm), s = "";
+    var I = function(y){ var a = Math.atan(y / DS.e), sa = Math.sin(a), ph = Math.PI * d * sa / lam, be = Math.PI * b * sa / lam, env = be ? Math.pow(Math.sin(be) / be, 2) : 1; return Math.pow(Math.cos(ph), 2) * env; };
+    s += '<defs><clipPath id="dsClip"><rect x="' + xs + '" y="0" width="' + (xsch - xs) + '" height="' + Hh + '"/></clipPath></defs>';
+    s += '<line x1="15" y1="' + ym + '" x2="' + xs + '" y2="' + ym + '" stroke="' + farbe + '" stroke-width="5"/>';
+    var sp = 14;   // Spalte im Bild (nicht maßstäblich)
+    [ym - sp, ym + sp].forEach(function(y0){ var g = '<g clip-path="url(#dsClip)">'; for(var r = 18; r < 460; r += 18) g += '<circle cx="' + xs + '" cy="' + y0 + '" r="' + r + '" fill="none" stroke="' + farbe + '" stroke-opacity="0.28" stroke-width="1.5"/>'; s += g + "</g>"; });
+    s += '<rect x="' + (xs - 3) + '" y="15" width="6" height="' + (ym - sp - 4 - 15) + '" class="gitter"/><rect x="' + (xs - 3) + '" y="' + (ym - sp + 4) + '" width="6" height="' + (2 * sp - 8) + '" class="gitter"/><rect x="' + (xs - 3) + '" y="' + (ym + sp + 4) + '" width="6" height="' + (Hh - 15 - ym - sp - 4) + '" class="gitter"/>';
+    s += '<text x="' + xs + '" y="11" class="kt klein" text-anchor="middle">' + esc(t("ds_sp")) + "</text>";
+    // Schirm mit Streifen und Intensitätskurve
+    var n = 220, y0s = 12, hS = Hh - 24, kurve = "";
+    for(var i = 0; i < n; i++){ var yy = YM - (i + 0.5) / n * 2 * YM, v = I(yy), py = y0s + i * hS / n;
+      s += '<rect x="' + xsch + '" y="' + py.toFixed(1) + '" width="14" height="' + (hS / n + 0.6).toFixed(2) + '" fill="' + farbe + '" opacity="' + v.toFixed(3) + '"/>';
+      kurve += (i ? "L" : "M") + (xsch + 22 + v * 60).toFixed(1) + " " + py.toFixed(1); }
+    s += '<rect x="' + xsch + '" y="' + y0s + '" width="14" height="' + hS + '" fill="none" stroke="#94a3b8"/>';
+    s += '<path d="' + kurve + '" fill="none" stroke="' + farbe + '" stroke-width="1.6"/>';
+    s += '<text x="' + (xsch + 7) + '" y="' + (Hh - 2) + '" class="kt klein" text-anchor="middle">' + esc(t("schirm")) + "</text>";
+    var dx = lam * DS.e / d, hell = 0; for(var k = -60; k <= 60; k++) if(Math.abs(k * dx) <= YM) hell++;
+    $("dBild").innerHTML = '<svg viewBox="0 0 ' + W + " " + Hh + '" class="kreis gitterbild" role="img" aria-label="' + esc(t("ds_h")) + '"><rect x="0" y="0" width="' + W + '" height="' + Hh + '" rx="10" class="dunkel"/>' + s + "</svg>";
+    $("vDl").textContent = G(lam, "nm", 0); $("vDd").textContent = G(d, "mm", 2); $("vDe").textContent = G(DS.e, "m", 1); $("dFarbe").style.background = farbe;
+    $("dWerte").innerHTML = [t("ds_abst", { x: G(dx, "mm", 1) }), t("ds_anz", { n: hell }), t("ds_gang")].map(function(x){ return '<p><bdi dir="ltr">' + esc(x) + "</bdi></p>"; }).join("");
+  }
+
   // ---------- Üben ----------
   function zeigeAufgabe(){
     versuch = 0; fertig = false;
@@ -209,16 +236,17 @@
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia Physik – " + t("titel");
-    ["titel", "vorschau", "sp_h", "sp_intro", "g_h", "g_intro", "f1", "f2", "f3", "f4", "f5", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
+    ["titel", "vorschau", "sp_h", "sp_intro", "g_h", "g_intro", "ds_h", "ds_intro", "f1", "f2", "f3", "f4", "f5", "f6", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
     $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zurueck");
     document.querySelector('[data-tab="erkl"]').textContent = t("t_erkl"); document.querySelector('[data-tab="ueben"]').textContent = t("t_ueben");
     $("tL").textContent = t("wl"); $("tGl").textContent = t("g_lam"); $("tGn").textContent = t("g_g"); $("tGe").textContent = t("g_e"); $("tWeiss").textContent = t("weiss");
+    $("tDl").textContent = t("g_lam"); $("tDd").textContent = t("ds_d"); $("tDe").textContent = t("g_e");
     $("spPre").innerHTML = PRESETS.map(function(p){ return '<button type="button" data-l="' + p[1] + '" aria-pressed="false">' + esc(t(p[0])) + "</button>"; }).join("");
     document.querySelectorAll("#spPre button").forEach(function(b){ b.addEventListener("click", function(){ SP.l = +b.dataset.l; SP.x = xAusLam(SP.l); $("spX").value = SP.x; spektrum(); }); });
     $("tStufe").textContent = t("stufe"); $("tGeg").textContent = t("gegeben") + ":"; $("tGes").textContent = t("gesucht") + ":";
     $("eingabe").placeholder = t("eingabe"); $("eingabe").setAttribute("aria-label", t("eingabe"));
     $("pruefBtn").textContent = t("pruefen"); $("loesBtn").textContent = t("loesung"); $("weiterBtn").textContent = t("weiter") + " ›";
-    stufenKnoepfe(); spektrum(); gitter();
+    stufenKnoepfe(); spektrum(); gitter(); doppelspalt();
     if(A){ var war = fertig; zeigeAufgabe(); if(war){ fertig = true; $("uLoes").innerHTML = loesungHtml(); $("weiterBtn").hidden = false; ["eingabe", "pruefBtn", "loesBtn"].forEach(function(i){ $(i).disabled = true; }); } }
     stand();
   }
@@ -229,6 +257,9 @@
   $("gN").addEventListener("input", function(){ GI.n = +$("gN").value; gitter(); });
   $("gE").addEventListener("input", function(){ GI.e = +$("gE").value / 100; gitter(); });
   $("gWeiss").addEventListener("change", function(){ GI.weiss = $("gWeiss").checked; gitter(); });
+  $("dL").addEventListener("input", function(){ DS.nm = +$("dL").value; doppelspalt(); });
+  $("dD").addEventListener("input", function(){ DS.d = +$("dD").value; doppelspalt(); });
+  $("dE").addEventListener("input", function(){ DS.e = +$("dE").value; doppelspalt(); });
   document.querySelectorAll("#stufen button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; stufenKnoepfe(); neueAufgabe(); }); });
   $("pruefBtn").addEventListener("click", pruefe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(); } });

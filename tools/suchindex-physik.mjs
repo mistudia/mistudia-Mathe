@@ -19,7 +19,10 @@ for (const slug of fs.readdirSync(ROOT).sort()) {
   const sets = {}; LANGS.forEach((l) => (sets[l] = new Set()));
   const sammle = (v, l, tiefe) => {
     if (tiefe > 8 || v == null) return;
-    if (typeof v === "string"){ const s = sauber(v); if (s.length >= 3 && s.length <= 160) sets[l].add(s); return; }
+    // 16.12.2026: lange Erklärtexte nicht mehr verwerfen (sonst fehlten z. B. „Generator“, „Amplitude“), sondern in Sätze teilen
+    if (typeof v === "string"){ const s = sauber(v); if (s.length < 3) return;
+      if (s.length <= 160) { sets[l].add(s); return; }
+      s.split(/(?<=[.!?。！？])\s*/).forEach((t) => { t = t.trim(); if (t.length >= 3) sets[l].add(t.length > 220 ? t.slice(0, 220) : t); }); return; }
     if (Array.isArray(v)) { v.forEach((x) => sammle(x, l, tiefe + 1)); return; }
     if (typeof v === "object") Object.values(v).forEach((x) => sammle(x, l, tiefe + 1));
   };
@@ -29,11 +32,14 @@ for (const slug of fs.readdirSync(ROOT).sort()) {
     Object.values(o).forEach((x) => lauf(x, tiefe + 1));
   };
   lauf(alle, 0);
-  LANGS.forEach((l) => { const a = [...sets[l]].slice(0, 600); if (a.length) out[l][slug] = a; });
+  LANGS.forEach((l) => { const a = [...sets[l]].slice(0, 900); if (a.length) out[l][slug] = a; });
 }
+// 16.12.2026: zusätzliche Stichworte (Lehrplanbegriffe, Synonyme) aus tools/stichworte-physik.json – nach dem Filter unten angehängt
+const STW = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "stichworte-physik.json"), "utf8"));
 // Texte, die in vielen Kacheln gleich vorkommen (Kopfzeile, „Zur Physik-Übersicht“, Knöpfe), helfen nicht beim Suchen
 LANGS.forEach((l) => { const n = {}; Object.values(out[l]).forEach((a) => a.forEach((t) => (n[t] = (n[t] || 0) + 1)));
   Object.keys(out[l]).forEach((k) => (out[l][k] = out[l][k].filter((t) => n[t] < 4))); });
+Object.keys(STW).forEach((slug) => { if (slug[0] === "_") return; LANGS.forEach((l) => { const w = (l === "de" ? STW[slug].de : STW[slug].en) || []; if (!w.length) return; out[l][slug] = (out[l][slug] || []).concat(w.filter((x) => !(out[l][slug] || []).includes(x))); }); });
 const js = "// Automatisch erzeugt von tools/suchindex-physik.mjs – Suchbegriffe pro Physik-Kachel und Sprache (aus texte.js).\nvar MS_SUCHE = " + JSON.stringify(out) + ";\n";
 fs.writeFileSync(path.join(ROOT, "suchindex.js"), js);
 console.log("apps/physics/suchindex.js: " + Math.round(js.length / 1024) + " KB, Kacheln de: " + Object.keys(out.de).length + ", Texte de: " + Object.values(out.de).reduce((s, a) => s + a.length, 0));
