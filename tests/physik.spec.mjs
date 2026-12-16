@@ -517,10 +517,14 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.wellen", level: 3, seed: 5, ok: true, topic: "atome", subject: "physics" });
     const r = await page.evaluate(() => {
       const o = [];
-      for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.wellen", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.wellen").answer(a)).ok && a.thema === (lv === 3 ? "atome" : "em-wellen")); }
+      for (let lv = 1; lv <= 5; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.wellen", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.wellen").answer(a)).ok && a.thema === (lv === 3 ? "atome" : "em-wellen")); }
       return { alle: o.every(Boolean), thz: MS_GR.vergleiche("545 THz", { si: 3e8 / 550e-9, dim: MS_GR.einheit("Hz").dim }, { lang: "de" }).ok, ev: MS_GR.vergleiche("2,25 eV", { si: 6.626e-34 * 3e8 / 550e-9, dim: MS_GR.einheit("J").dim }, { lang: "de" }).ok };
     });
     expect(r).toEqual({ alle: true, thz: true, ev: true });
+    // 16.12.2026: Stufe 5 Doppelspalt – Streifenabstand Δx = λ · e : d (633 nm, 2 m, 0,2 mm → 6,33 mm), Antwort in cm wird auch erkannt
+    const ds = await page.evaluate(() => { for (let s = 1; s < 400; s++){ const a = MS_TASK.erzeuge("physics.wellen", { seed: s, level: 5, anzeige: false });
+      if(a.art === "dsAbst" && Math.abs(a.w.l - 633e-9) < 1e-12 && a.w.e === 2 && Math.abs(a.w.d - 2e-4) < 1e-12) return { si: a.si, ok: MS_TASK.pruefe(a, "6,33 mm").ok, cm: MS_TASK.pruefe(a, "0,633 cm").ok, falsch: MS_TASK.pruefe(a, "3,2 mm").ok }; } return null; });
+    expect(ds).not.toBeNull(); expect(ds.ok && ds.cm && !ds.falsch).toBe(true); expect(Math.abs(ds.si - 6.33e-3) < 1e-6).toBe(true);
     await page.click('[data-tab="erkl"]');
     // Spektrum: grünes Licht 532 nm, roter Laser, Röntgen
     await expect(page.locator("#spFarbe")).toHaveText("Grün");

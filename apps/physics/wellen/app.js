@@ -4,7 +4,8 @@
 // Erklärung 2: Gitter – Wellenlänge, Linien pro mm, Schirmabstand; Maxima k = 0, ±1, ±2 auf dem Schirm (d · sin α = k · λ), wahlweise weißes Licht.
 // Üben über die Aufgaben-Engine (Fach physics), Typ physics.wellen:
 //   Stufe 1 Licht λ ↔ f · 2 Radio/WLAN/Mikrowelle · 3 Photonenenergie E = h · f in eV · 4 Gitter (Winkel bzw. Wellenlänge)
-//   Themen: em-wellen (Stufen 1, 2, 4), atome (Stufe 3, Gymnasium Ph9 Photonenmodell).
+//   Stufe 5 (16.12.2026): Doppelspalt – Streifenabstand bzw. Wellenlänge (Δx = λ · e : d)
+//   Themen: em-wellen (Stufen 1, 2, 4, 5), atome (Stufe 3, Gymnasium Ph9 Photonenmodell).
 // ============================================================
 (function(){
   "use strict";
@@ -57,6 +58,12 @@
       if(A.art === "eL"){ w.l = wahl([400, 450, 500, 550, 600, 650, 700, 250]) * 1e-9; w.E = H * C / w.l; A.geg = [["λ", w.l, "nm"], ["c", C, "m/s"], ["h", H, "Js"]]; A.ges = ["E", "eV"]; A.si = w.E; }
       else if(A.art === "eF"){ w.f = wahl([5e14, 6e14, 7.5e14, 1e15, 3e15]); w.E = H * w.f; A.geg = [["f", w.f, "Hz"], ["h", H, "Js"]]; A.ges = ["E", "eV"]; A.si = w.E; }
       else { w.Eev = wahl([1.8, 2, 2.5, 3, 3.1]); w.E = w.Eev * EV; w.l = H * C / w.E; A.geg = [["E", w.E, "eV"], ["c", C, "m/s"], ["h", H, "Js"]]; A.ges = ["λ", "nm"]; A.si = w.l; }
+    } else if(lv === 5){
+      // 16.12.2026 (Wunsch Markus): Doppelspalt – Streifenabstand Δx = λ · e : d bzw. Wellenlänge aus dem Streifenabstand
+      A.art = wahl(["dsAbst", "dsAbst", "dsLam"]);
+      w.d = wahl([0.1, 0.2, 0.25, 0.4, 0.5]) * 1e-3; w.e = wahl([1, 1.5, 2, 2.5, 3]);
+      if(A.art === "dsAbst"){ w.l = wahl([450, 532, 600, 633, 650]) * 1e-9; w.dx = w.l * w.e / w.d; A.geg = [["λ", w.l, "nm"], ["d", w.d, "mm"], ["e", w.e, "m"]]; A.ges = ["Δx", "mm"]; A.si = w.dx; }
+      else { w.dx = Math.round(wahl([450, 532, 600, 633, 650]) * 1e-9 * w.e / w.d * 1e4) / 1e4; w.l = w.dx * w.d / w.e; A.geg = [["Δx", w.dx, "mm"], ["d", w.d, "mm"], ["e", w.e, "m"]]; A.ges = ["λ", "nm"]; A.si = w.l; }
     } else {
       A.art = wahl(["gWin", "gWin", "gLam"]);
       w.n = wahl([100, 200, 300, 500, 600]); w.d = 1e-3 / w.n;
@@ -79,7 +86,7 @@
     return G(x[1], x[2], x[2] === "°" ? 1 : x[2] === "µm" ? 3 : 4);
   }
   function geg(A, k){ for(var i = 0; i < A.geg.length; i++) if(A.geg[i][0] === k) return gTxt(A.geg[i]); return ""; }
-  function ergebnis(A){ return A.ges[1] === "°" ? G(A.si, "°", 1) : A.ges[1] === "eV" ? G(A.si, "eV", 2) : A.ges[1] === "nm" ? G(A.si, "nm", 0) : G(A.si, A.ges[1], 3); }
+  function ergebnis(A){ if(A.ges[1] === "mm") return G(A.si, "mm", 2); return A.ges[1] === "°" ? G(A.si, "°", 1) : A.ges[1] === "eV" ? G(A.si, "eV", 2) : A.ges[1] === "nm" ? G(A.si, "nm", 0) : G(A.si, A.ges[1], 3); }
   function wegZeilen(A){
     var w = A.w, e = ergebnis(A);
     switch(A.art){
@@ -88,6 +95,8 @@
       case "eL": return ["E = h · f = h · c : λ", "E = " + geg(A, "h") + " · " + geg(A, "c") + " : " + geg(A, "λ") + " = " + sci(w.E, "J") + " = " + e, "1 eV = " + dez("1.602") + " · 10⁻¹⁹ J"];
       case "eF": return ["E = h · f", "E = " + geg(A, "h") + " · " + geg(A, "f") + " = " + sci(w.E, "J") + " = " + e, "1 eV = " + dez("1.602") + " · 10⁻¹⁹ J"];
       case "eLam": return ["E = h · c : λ → λ = h · c : E", "λ = " + geg(A, "h") + " · " + geg(A, "c") + " : " + sci(w.E, "J") + " = " + e];
+      case "dsAbst": return ["Δx = λ · e : d", "Δx = " + geg(A, "λ") + " · " + geg(A, "e") + " : " + geg(A, "d") + " = " + e];
+      case "dsLam": return ["Δx = λ · e : d → λ = Δx · d : e", "λ = " + geg(A, "Δx") + " · " + geg(A, "d") + " : " + geg(A, "e") + " = " + e];
       case "gWin": return ["d · sin α = k · λ → sin α = k · λ : d", "sin α = " + w.k + " · " + geg(A, "λ") + " : " + geg(A, "d") + " = " + dez((w.k * w.l / w.d).toFixed(3)) + " → α = " + e];
       default: return ["d · sin α = λ (k = 1)", "λ = " + geg(A, "d") + " · sin " + geg(A, "α") + " = " + e];
     }
@@ -98,8 +107,8 @@
     return { ok: r.ok, grund: r.grund };
   }
   function antwort(A){ return ergebnis(A); }
-  function hinweise(A){ return [esc(t("f" + (A.lv === 1 || A.lv === 2 ? 1 : A.lv === 3 ? 3 : 5))), '<bdi dir="ltr">' + esc(wegZeilen(A)[0]) + "</bdi>"]; }
-  var TASK = window.MS_TASK ? MS_TASK.register({ id: "physics.wellen", topics: ["em-wellen", "atome"], levels: [1, 2, 3, 4],
+  function hinweise(A){ return [esc(t("f" + (A.lv === 1 || A.lv === 2 ? 1 : A.lv === 3 ? 3 : A.lv === 5 ? 6 : 5))), '<bdi dir="ltr">' + esc(wegZeilen(A)[0]) + "</bdi>"]; }
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "physics.wellen", topics: ["em-wellen", "atome"], levels: [1, 2, 3, 4, 5],
     generate: function(seed, level){ var A = MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); A.thema = level === 3 ? "atome" : "em-wellen"; return A; }, check: checkA, answer: antwort, hints: hinweise }) : null;
 
   // ---------- Erklärung 1: Spektrum ----------
