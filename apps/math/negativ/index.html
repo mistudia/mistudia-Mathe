@@ -117,6 +117,8 @@
   .vzeile { display: block; width: 100%; border: 0; border-top: 1px solid #e3eefc; background: #ffffff; color: var(--text); font: 17px system-ui, sans-serif; padding: 7px 6px; text-align: center; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .vbox.strich .vkopf { background: #f3edff; color: #7c3aed; }
   .vbox.punkt .vkopf { background: #fdf6dc; color: #b8860b; }
+  .vbild { flex-basis: 100%; display: block; margin-top: 4px; } .vbild svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  .vbildleg { margin: 4px 0 8px; color: #4f5b6e; font-size: 15px; } body.night .vbildleg { color: #cbd5e1; }
   .vzeile:hover { background: #f4f8ff; } .vzeile.an { background: #fef3c7; }
   @media (max-width: 860px) { .varianten { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .varianten { grid-template-columns: 1fr; } .vzeile { font-size: 17px; padding-bottom: 6px; } }
@@ -238,6 +240,7 @@
       <p class="zeile" id="varH"></p>
       <div class="vmodus" id="varModus" role="group"><button type="button" data-m="zeigen"></button><button type="button" data-m="vz"></button><button type="button" data-m="selbst"></button></div>
       <label class="vmarkschalter"><input type="checkbox" id="varMark"> <span id="varMarkTxt"></span></label>
+      <label class="vmarkschalter"><input type="checkbox" id="varBild"> <span id="varBildTxt"></span></label>
       <div class="vleg"><p class="s" id="varLegS"></p><p class="p" id="varLegP"></p></div>
       <div class="vleiste" id="varSelbstLeiste">
         <span class="muted" id="varSelbstH"></span>
@@ -268,11 +271,11 @@
   </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
-<script src="/grundlagen.js?v=20261217a"></script>
+<script src="/grundlagen.js?v=20261217b"></script>
 <script src="/learning/task.js?v=20261217a"></script>
-<script src="texte.js?v=20261215a"></script>
+<script src="texte.js?v=20261217a"></script>
 <script src="/pfeil.js?v=20261210a"></script>
-<script src="app.js?v=20261215a"></script>
+<script src="app.js?v=20261217b"></script>
 <script src="minusmal.js"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>

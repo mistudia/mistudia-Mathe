@@ -245,6 +245,45 @@
   var VA = 3, VB = 4;
   var VMOD = (function(){ try { var m = localStorage.getItem("msNegVarModus"); if(m === "zeigen" || m === "vz" || m === "selbst") return m; return localStorage.getItem("msNegSelbst") === "1" ? "selbst" : "zeigen"; } catch(e){ return "zeigen"; } })();
   var VE = {}, VS = {}, VZEIG = false;
+  // 17.12.2026 (Wunsch Markus): jede Variante zusätzlich als Bild am Zahlenstrahl
+  var VBILD = (function(){ try { return localStorage.getItem("msNegVarBild") === "1"; } catch(e){ return false; } })();
+  function vBild(x, op, y, r){
+    var W = 250, H = 58, AX = 44, pkt = [0, x, r], tl = [];
+    var mul = op === "*", div = op === ":", P = mul ? Math.abs(x) * y : div ? x / Math.abs(y) : 0;
+    if(mul) pkt.push(P); if(div) pkt.push(x, P);
+    var lo = Math.min.apply(null, pkt), hi = Math.max.apply(null, pkt); lo = Math.floor(lo) - 1; hi = Math.ceil(hi) + 1;
+    var span = hi - lo, X = function(v){ return 10 + (v - lo) * (W - 20) / span; };
+    var dark = document.body.classList.contains("night"), ax = dark ? "#cbd5e1" : "#475569";
+    var o = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" aria-hidden="true"><defs>' +
+      ["g:#16a34a", "r:#dc2626", "v:#7c3aed", "b:#2563eb"].map(function(c){ var k = c.split(":"); return '<marker id="vm' + k[0] + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="' + k[1] + '"/></marker>'; }).join("") + "</defs>";
+    o += '<line x1="4" y1="' + AX + '" x2="' + (W - 4) + '" y2="' + AX + '" stroke="' + ax + '" stroke-width="1.2"/>';
+    var st = span <= 24 ? 1 : span <= 60 ? 5 : 10;
+    for(var v = Math.ceil(lo / st) * st; v <= hi; v += st) o += '<line x1="' + X(v) + '" y1="' + (AX - 3) + '" x2="' + X(v) + '" y2="' + (AX + 3) + '" stroke="' + ax + '" stroke-width="' + (v === 0 ? 2 : 1) + '"/>' + (v === 0 ? '<text x="' + X(v) + '" y="' + (AX + 14) + '" font-size="10" text-anchor="middle" fill="' + ax + '">0</text>' : "");
+    // Beschriftung: Start (bei +, −, :) und Ergebnis
+    function marke(v, fett){ if(v === 0 || Math.abs(X(v) - X(0)) < 12) return ""; return '<text x="' + X(v) + '" y="' + (AX + 14) + '" font-size="' + (fett ? 11 : 10) + '" font-weight="' + (fett ? 700 : 400) + '" text-anchor="middle" fill="' + (fett ? (dark ? "#fcd34d" : "#92400e") : ax) + '">' + z(Math.round(v * 100) / 100).replace(".", ",") + "</text>"; }
+    tl.push([x, false]);
+    function pfeil(a, b, yy, f, m, gestr){ if(Math.abs(X(b) - X(a)) < 2) return ""; return '<line x1="' + X(a) + '" y1="' + yy + '" x2="' + X(b) + '" y2="' + yy + '" stroke="' + f + '" stroke-width="2.2"' + (gestr ? ' stroke-dasharray="4 3"' : "") + ' marker-end="url(#vm' + m + ')"/>'; }
+    function bogen(a, b, f, m){ var x1 = X(a), x2 = X(b); return '<path d="M' + x1 + " " + (AX - 2) + " Q" + ((x1 + x2) / 2) + " " + (AX - 30) + " " + x2 + " " + (AX - 2) + '" fill="none" stroke="' + f + '" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#vm' + m + ')"/>'; }
+    if(op === "+" || op === "-"){
+      var d = op === "+" ? y : -y, f = d > 0 ? "#16a34a" : "#dc2626", m = d > 0 ? "g" : "r";
+      o += '<circle cx="' + X(x) + '" cy="' + AX + '" r="3.5" fill="' + ax + '"/>' + pfeil(x, r, AX - 12, f, m);
+      o += '<text x="' + ((X(x) + X(r)) / 2) + '" y="' + (AX - 17) + '" font-size="11" font-weight="700" text-anchor="middle" fill="' + f + '">' + (d > 0 ? "+" : "−") + Math.abs(d) + "</text>";
+    } else if(mul){
+      var n = Math.abs(x), hh = Math.max(4, Math.min(9, 26 / Math.max(n, 1)));
+      for(var i = 0; i < n; i++) o += pfeil(i * y, (i + 1) * y, AX - 8 - (i % 2) * hh, "#2563eb", "b");
+      if(x < 0 && P !== 0) o += bogen(P, -P, "#7c3aed", "v");
+    } else if(div){
+      var n2 = Math.abs(y), sx = 0;
+      o += '<line x1="' + X(0) + '" y1="' + (AX - 9) + '" x2="' + X(x) + '" y2="' + (AX - 9) + '" stroke="#94a3b8" stroke-width="6" stroke-linecap="butt"/>';
+      for(var j = 1; j < n2; j++) o += '<line x1="' + X(x * j / n2) + '" y1="' + (AX - 14) + '" x2="' + X(x * j / n2) + '" y2="' + (AX - 4) + '" stroke="' + (dark ? "#0f172a" : "#ffffff") + '" stroke-width="2"/>';
+      o += '<line x1="' + X(0) + '" y1="' + (AX - 9) + '" x2="' + X(P) + '" y2="' + (AX - 9) + '" stroke="#2563eb" stroke-width="6"/>';
+      if(y < 0 && P !== 0) o += bogen(P, -P, "#7c3aed", "v");
+    }
+    if(!mul && Math.abs(X(x) - X(r)) >= 22) o += marke(x, false);
+    o += marke(r, true);
+    o += '<circle cx="' + X(r) + '" cy="' + AX + '" r="4.5" fill="#f59e0b" stroke="#78350f" stroke-width="1"/>';
+    return '<span class="vbild">' + o + "</svg></span>";
+  }
   var VMARK = (function(){ try { return localStorage.getItem("msNegVarMark") !== "0"; } catch(e){ return true; } })();
   function vRund(r){ return Math.round(r * 100) / 100; }
   function vzc(v){ return v < 0 ? "−" : "+"; }
@@ -353,6 +392,9 @@
     $("varLoes").hidden = VMOD === "zeigen";
     $("varLoes").textContent = VZEIG ? t("selbstVerbergen") : t("selbstLoes"); $("varNeu").textContent = t("neuesBsp");
     $("varMarkTxt").textContent = t("markZeigen"); $("varMark").checked = VMARK;
+    $("varBildTxt").textContent = t("bildZeigen"); $("varBild").checked = VBILD;
+    var bl = $("varBildLeg"); if(!bl){ bl = document.createElement("p"); bl.id = "varBildLeg"; bl.className = "vbildleg"; tb.parentNode.insertBefore(bl, tb); }
+    bl.textContent = t("bildLeg"); bl.hidden = !(VBILD && VMOD === "zeigen");
     $("varianten").classList.toggle("ohneMark", !VMARK);
     $("varLegS").textContent = t("legS"); $("varLegP").textContent = t("legP");
     var paare = [[A, B], [A, -B], [-A, B], [-A, -B]], h = "";
@@ -361,7 +403,7 @@
       h += '<div class="vbox ' + (op === "+" || op === "-" ? "strich" : "punkt") + '"><div class="vkopf">' + opZ(op) + "</div>";
       paare.forEach(function(p){
         var x = p[0], y = p[1], r = rechne(x, op, y), ex = isFinite(r) && Math.abs(r * 100 - Math.round(r * 100)) > 1e-9, an = x === a && y === b;
-        var inhalt = vZeile(x, op, y, r, ex);
+        var inhalt = vZeile(x, op, y, r, ex) + (VBILD && VMOD === "zeigen" && isFinite(r) ? vBild(x, op, y, r) : "");
         if(VMOD === "zeigen") h += '<button type="button" dir="ltr" class="vzeile mitm' + (an ? " an" : "") + '" data-a="' + x + '" data-b="' + y + '">' + inhalt + "</button>";
         else h += '<div dir="ltr" class="vzeile vselbst' + (an ? " an" : "") + '">' + inhalt + "</div>";
       });
@@ -416,6 +458,10 @@
   }); });
   $("varMark").addEventListener("change", function(){
     VMARK = this.checked; try { localStorage.setItem("msNegVarMark", VMARK ? "1" : "0"); } catch(e){}
+    varianten();
+  });
+  $("varBild").addEventListener("change", function(){
+    VBILD = this.checked; try { localStorage.setItem("msNegVarBild", VBILD ? "1" : "0"); } catch(e){}
     varianten();
   });
   $("varLoes").addEventListener("click", function(){ VZEIG = !VZEIG; varianten(); });
