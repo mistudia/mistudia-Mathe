@@ -116,8 +116,18 @@
     schnittpunkte().forEach(function(q){ var d = dist(p, q); if(d < bd){ bd = d; best = { x: q.x, y: q.y, schnitt: true }; } });
     if(best) return best;
     S.lines.forEach(function(l){ [{ x: l.x1, y: l.y1 }, { x: l.x2, y: l.y2 }].forEach(function(q){ var d = dist(p, q); if(d < bd){ bd = d; best = { x: q.x, y: q.y }; } }); });
+    if(!best && GD.on && hilfen && (tool === "punkt" || tool === "lineal")) best = gradFang(p);
     if(!best && raster) best = { x: Math.round(p.x / 5) * 5, y: Math.round(p.y / 5) * 5, raster: true };
     return best;
+  }
+  // 17.12.2026 (Wunsch Markus): Gradfang am Geodreieck – auf der Winkelskala rastet der Punkt auf ganze Grad ein (Anzeige innen/außen wie auf der Skala)
+  function gradFang(p){
+    var c = Math.cos(GD.w), s0 = Math.sin(GD.w), dx = p.x - GD.x, dy = p.y - GD.y, lx = dx * c + dy * s0, ly = -dx * s0 + dy * c, r = Math.hypot(lx, ly);
+    if(ly <= 0 || r < 18 || r > 79 || ly > 80 - Math.abs(lx)) return null;
+    var g = Math.atan2(ly, lx) * 180 / Math.PI, gr = Math.round(g);
+    if(Math.abs(g - gr) * Math.PI / 180 * r > 6 / ppm()) return null;
+    var q = { x: GD.x + r * Math.cos(gr * Math.PI / 180) * c - r * Math.sin(gr * Math.PI / 180) * s0, y: GD.y + r * Math.cos(gr * Math.PI / 180) * s0 + r * Math.sin(gr * Math.PI / 180) * c };
+    q.grad = gr; return q;
   }
   function sicherePunkt(f, x, y){ // vorhandenen Punkt nehmen oder neuen anlegen
     if(f && f.pid) return punkt(f.pid);
@@ -135,14 +145,29 @@
     var L = festL || dist(a, b), w = Math.atan2(b.y - a.y, b.x - a.x), info = null;
     if(L < 0.5 || !hilfen) return { p: festL ? { x: a.x + L * Math.cos(w), y: a.y + L * Math.sin(w) } : b, info: null };
     var best = null, bd = 3 * Math.PI / 180;
-    richtungen().forEach(function(c){ var d = modPi(w - c[0]); if(d < bd - 1e-9){ bd = d; best = c; } });
-    if(best){ w = best[0] + Math.round((w - best[0]) / Math.PI) * Math.PI; info = { sym: best[1], ref: best[2] }; }
+    // 17.12.2026 (Wunsch Markus): Linie von B durch A – zieht die Linie nahe an einem Punkt (oder Schnittpunkt) vorbei, rastet sie durch ihn ein
+    var durch = durchPunkt(a, b, L);
+    if(durch){ w = Math.atan2(durch.y - a.y, durch.x - a.x); info = { sym: "→ " + (durch.n || "•"), ref: null, durch: durch }; }
+    else {
+      richtungen().forEach(function(c){ var d = modPi(w - c[0]); if(d < bd - 1e-9){ bd = d; best = c; } });
+      if(best){ w = best[0] + Math.round((w - best[0]) / Math.PI) * Math.PI; info = { sym: best[1], ref: best[2] }; }
+    }
     if(!festL){
       var L0 = L, tol = 8 / ppm(), gl = null;
       S.lines.forEach(function(l){ var len = Math.hypot(l.x2 - l.x1, l.y2 - l.y1); if(!l.h && Math.abs(len - L0) < tol){ tol = Math.abs(len - L0); gl = l; L = len; } });
       if(gl){ info = info || { sym: "", ref: null }; info.gleich = gl; info.sym = (info.sym ? info.sym + " " : "") + "="; }
     }
     return { p: { x: a.x + L * Math.cos(w), y: a.y + L * Math.sin(w) }, info: info };
+  }
+  // Punkt (vorhandener Punkt oder Schnittpunkt), durch den die Linie a → b gerade fast läuft: senkrechter Abstand < 9 px, zwischen a und b (etwas darüber hinaus erlaubt)
+  function durchPunkt(a, b, L){
+    var w = Math.atan2(b.y - a.y, b.x - a.x), ux = Math.cos(w), uy = Math.sin(w), tol = 9 / ppm(), best = null;
+    S.pts.concat(schnittpunkte()).forEach(function(q){
+      var dx = q.x - a.x, dy = q.y - a.y, u = dx * ux + dy * uy, d = Math.abs(dx * uy - dy * ux);
+      if(u < 3 || u > L + 12 / ppm() || dist(q, b) < 18 / ppm()) return;   // ganz in der Nähe des Endes fängt fang() den Punkt selbst
+      if(d < tol){ tol = d; best = q; }
+    });
+    return best;
   }
   function abstandGerade(p, l){ // Abstand zur Strecke, nur wenn der Lotfußpunkt auf ihr liegt
     var dx = l.x2 - l.x1, dy = l.y2 - l.y1, A = dx * dx + dy * dy; if(A < 1e-9) return Infinity;
@@ -1103,6 +1128,7 @@
     if(tmp.info){
       [tmp.info.ref, tmp.info.gleich].forEach(function(l){ if(l) svg.appendChild(el("line", { x1: l.x1, y1: l.y1, x2: l.x2, y2: l.y2, "class": "ref", "vector-effect": "non-scaling-stroke" })); });
       if(tmp.info.refA) svg.appendChild(bogenEl(tmp.info.refA, "ref"));
+      if(tmp.info.durch){ var dq = tmp.info.durch; svg.appendChild(el("circle", { cx: dq.x, cy: dq.y, r: 11 * k, "class": "fang durch", "vector-effect": "non-scaling-stroke" })); }
       var ip = tmp.infoPos || tmp.b || tmp.cur || tmp.stift;
       if(ip && tmp.info.sym) svg.appendChild(text(ip.x + 14 * k, ip.y + 26 * k, tmp.info.sym, "sym", 18));
     }
@@ -1150,6 +1176,14 @@
     }
     if(tmp.m && tmp.m.length) tmp.m.forEach(function(q){ svg.appendChild(el("circle", { cx: q.x, cy: q.y, r: 8 * k, "class": "fang", "vector-effect": "non-scaling-stroke" })); });
     if(tmp.fang) svg.appendChild(el("circle", { cx: tmp.fang.x, cy: tmp.fang.y, r: 9 * k, "class": "fang", "vector-effect": "non-scaling-stroke" }));
+    var gf = (tmp.fang && tmp.fang.grad != null) ? tmp.fang : (tmp.bf && tmp.bf.grad != null ? tmp.bf : null);
+    if(gf){ svg.appendChild(el("line", { x1: GD.x, y1: GD.y, x2: gf.x, y2: gf.y, "class": "gradstrahl", "vector-effect": "non-scaling-stroke" })); svg.appendChild(text(gf.x + 12 * k, gf.y - 12 * k, gf.grad + "° / " + (180 - gf.grad) + "°", "sym", 17)); }
+    // 17.12.2026: Element unter der Maus hervorheben (Messen, Bemaßen, Radieren, Auswählen, Trimmen, Kopieren)
+    if(tmp.hovT){ var hv = tmp.hovT;
+      if(hv[0] === "lines" && S.lines[hv[1]]){ var hl = S.lines[hv[1]]; svg.appendChild(el("line", { x1: hl.x1, y1: hl.y1, x2: hl.x2, y2: hl.y2, "class": "hov" + (tool === "radieren" ? " weg" : ""), "vector-effect": "non-scaling-stroke" })); }
+      else if(hv[0] === "arcs" && S.arcs[hv[1]]) svg.appendChild(bogenEl(S.arcs[hv[1]], "hov" + (tool === "radieren" ? " weg" : "")));
+      else if(hv[0] === "pts" && S.pts[hv[1]]) svg.appendChild(el("circle", { cx: S.pts[hv[1]].x, cy: S.pts[hv[1]].y, r: 10 * k, "class": "hov punkt" + (tool === "radieren" ? " weg" : ""), "vector-effect": "non-scaling-stroke" }));
+    }
     if(tool === "lineal" && tmp.kette){
       if(!tmp.a && tmp.hov) svg.appendChild(el("line", { x1: tmp.kette.x, y1: tmp.kette.y, x2: tmp.hov.x, y2: tmp.hov.y, "class": "strecke vor", "vector-effect": "non-scaling-stroke" }));
       svg.appendChild(el("circle", { cx: tmp.kette.x, cy: tmp.kette.y, r: 4 * k, "class": "einstich" }));
@@ -1247,9 +1281,18 @@
   svg.addEventListener("pointerup", hoch);
   svg.addEventListener("pointercancel", function(ev){ delete zeiger[ev.pointerId]; pinch = null; if(drag){ drag = false; abbrechen(); } });
   svg.addEventListener("wheel", function(ev){ ev.preventDefault(); var p = welt(ev); zoom(ev.deltaY < 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, { passive: false });
-  function hover(p){ if(tool === "hand" || tool === "radieren" || tool === "auswahl" || tool === "trimmen") return; var f = fang(p);
+  var HOVER_WZ = ["messen", "bemassung", "radieren", "auswahl", "trimmen", "kopieren"];
+  function hoverTreffer(p){
+    if(HOVER_WZ.indexOf(tool) < 0) return null;
+    if(tool === "bemassung" || tool === "trimmen"){ var near = S.pts.some(function(q){ return dist(p, q) < 8 / ppm(); }); if(!near){ var li = linieBei(p); if(li >= 0) return ["lines", li]; } }
+    var tr = treffer(p); return tr && (tr[0] === "lines" || tr[0] === "arcs" || tr[0] === "pts") ? tr : null;
+  }
+  function hover(p){
+    var hvA = tmp.hovT, hvN = hoverTreffer(p); tmp.hovT = hvN;
+    var hvW = String(hvA) !== String(hvN);
+    if(tool === "hand" || tool === "radieren" || tool === "auswahl" || tool === "trimmen"){ if(hvW) zeichne(); return; } var f = fang(p);
     if(tool === "bemassung" && tmp.bs && tmp.bs.length){ tmp.cur = p; tmp.fang = f; zeichne(); return; }
-    if(tool === "lineal" && tmp.kette && !tmp.a){ tmp.hov = f || p; tmp.fang = f; zeichne(); return; } var alt = tmp.fang; tmp.fang = f; if((alt && !f) || f && (!alt || alt.x !== f.x || alt.y !== f.y)) zeichne(); }
+    if(tool === "lineal" && tmp.kette && !tmp.a){ tmp.hov = f || p; tmp.fang = f; zeichne(); return; } var alt = tmp.fang; tmp.fang = f; if(hvW || (alt && !f) || f && (!alt || alt.x !== f.x || alt.y !== f.y)) zeichne(); }
 
   function abbrechen(){ drag = false; delete tmp.gd; tmp.info = null; if(tool === "auswahl"){ if(tmp.zieh && tmp.zieh.moved){ var aw = auswahl; S = JSON.parse(tmp.zieh.orig); hist.pop(); auswahl = aw; schnitteAlt = true; } tmp = {}; } else if(KONSTR.indexOf(tool) >= 0 || tool === "trimmen"){ tmp = {}; step = 0; } else if(tool === "lineal"){ tmp = tmp.kette ? { kette: tmp.kette, start: tmp.start } : {}; } else if(tool === "kreis" || tool === "rechteck" || tool === "kopieren"){ tmp = {}; if(tool === "kreis") step = 0; } else if(tool === "vieleck") tmp.cur = null; else if(tool === "zirkel"){ if(tmp.bogen) tmp.bogen = null; else if(!tmp.r){ tmp = {}; step = 0; } } else if(tool === "hand" || tool === "bemassung") tmp = {}; zeichne(); hinweis(); }
   function reset(){ tmp = {}; step = 0; }
@@ -1409,8 +1452,18 @@
         zeichne(); hinweis(); return;
       }
       merke();
-      var A = sicherePunkt(tmp.af, tmp.a.x, tmp.a.y), B = sicherePunkt(bf, b.x, b.y);
-      S.lines.push({ x1: A.x, y1: A.y, x2: B.x, y2: B.y });
+      // 17.12.2026 (Wunsch Markus): Linie verlängern – beginnt die neue Strecke am Ende einer vorhandenen und läuft in derselben Richtung weiter,
+      // wird die vorhandene Strecke länger (statt eines zweiten Stücks); am Startpunkt entsteht kein neuer Punkt.
+      var lang = null;
+      S.lines.forEach(function(l){ if(lang || l.h) return;
+        [[l.x1, l.y1, l.x2, l.y2, 1], [l.x2, l.y2, l.x1, l.y1, 2]].forEach(function(e){ if(lang) return;
+          if(Math.hypot(e[0] - tmp.a.x, e[1] - tmp.a.y) > 0.01) return;
+          var ox = e[0] - e[2], oy = e[1] - e[3], nx = b.x - e[0], ny = b.y - e[1], lo = Math.hypot(ox, oy), ln = Math.hypot(nx, ny);
+          if(lo < 1e-6 || ln < 1e-6) return;
+          if(Math.abs(ox * ny - oy * nx) / (lo * ln) < 0.003 && ox * nx + oy * ny > 0) lang = { l: l, ende: e[4] }; }); });
+      var A = lang && !(tmp.af && tmp.af.pid) ? { x: tmp.a.x, y: tmp.a.y, id: tmp.af && tmp.af.pid } : sicherePunkt(tmp.af, tmp.a.x, tmp.a.y), B = sicherePunkt(bf, b.x, b.y);
+      if(lang){ if(lang.ende === 1){ lang.l.x1 = B.x; lang.l.y1 = B.y; } else { lang.l.x2 = B.x; lang.l.y2 = B.y; } meldeMessung(t("verlaengert")); }
+      else S.lines.push({ x1: A.x, y1: A.y, x2: B.x, y2: B.y });
       if(kante){ tmp = {}; fertig(); return; }
       if(!st) st = { x: A.x, y: A.y, pid: A.id, n: 0 };
       st.n++;
@@ -1591,7 +1644,7 @@
         mitte: "hMitte", lot: step === 1 ? "hLot1" : "hLot0", parallele: step === 1 ? "hPar1" : "hPar0", msenk: "hMsenk", whalb: "hWhalb", kreis3: "hKreis3", auswahl: "hAuswahl", trimmen: "hTrim" }[tool] || (tool === "zirkel" ? (step === 2 ? "hZ2" : step === 1 ? "hZ1" : "hZ0") : (step === 2 ? "hG2" : step === 1 ? "hG1" : "hG0"));
     }
     var h = document.getElementById("hinweis");
-    h.textContent = t(k) + (!key && !massEdit && (tool === "auswahl" || tool === "bemassung" || tool === "messen") && (S.dims.length || dreiecke().length) ? " " + t("hMassTipp") + (tool === "auswahl" ? " " + t("hAuswahlDreieck") : "") : "");
+    h.textContent = t(k) + (!key && !massEdit && tool === "lineal" ? " " + t("hLinieX") : "") + (!key && !massEdit && GD.on && (tool === "punkt" || tool === "lineal") ? " " + t("hGradfang") : "") + (!key && !massEdit && (tool === "auswahl" || tool === "bemassung" || tool === "messen") && (S.dims.length || dreiecke().length) ? " " + t("hMassTipp") + (tool === "auswahl" ? " " + t("hAuswahlDreieck") : "") : "");
     if(!key && !massEdit && tool === "auswahl" && auswahlZahl()) h.textContent += " " + t("hDrehGriff");
     h.classList.toggle("warn", !!key);
     optionen();

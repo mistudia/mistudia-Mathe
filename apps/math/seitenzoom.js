@@ -29,6 +29,8 @@
     if(leiste) leiste.style.zoom = stufe === 100 ? "" : String(100 / stufe);
     try { localStorage.setItem("msZoom", String(stufe)); } catch(e){}
     var r = document.getElementById("msZoomR"), z = document.getElementById("msZoomZ"); if(r) r.value = stufe; if(z) z.textContent = stufe + "%";
+    // 17.12.2026: Seiten, die ihre Fläche an den Bildschirm anpassen (z. B. Dreiecke konstruieren), sollen nachmessen
+    clearTimeout(setze.tm); setze.tm = setTimeout(function(){ try { window.dispatchEvent(new Event("resize")); } catch(e){} }, 50);
   }
   var css = document.createElement("style");
   css.textContent =
@@ -99,4 +101,6 @@
     setze(stufe);
   }
   if(document.body) bauen(); else document.addEventListener("DOMContentLoaded", bauen);
+  // 17.12.2026 (Wunsch Markus): Hinweis, wenn der BROWSER gezoomt ist (dann wirkt auch diese Leiste winzig oder riesig)
+  if(!window.MS_BZT){ var bz = document.createElement("script"); bz.src = "/browser-zoom-tipp.js?v=20261217a"; document.head.appendChild(bz); }
 })();

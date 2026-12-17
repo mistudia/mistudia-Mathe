@@ -148,6 +148,12 @@
   .winkelbogen { fill: none; stroke: var(--geo); stroke-width: 2.5; }
   .geo { fill: rgba(13, 148, 136, 0.06); stroke: rgba(13, 148, 136, 0.5); stroke-width: 1.2; }
   .ref { stroke: #16a34a; stroke-width: 4; fill: none; opacity: 0.55; stroke-linecap: round; }
+  /* 17.12.2026: Hervorhebung unter der Maus, Durch-Punkt-Fang, Gradfang am Geodreieck */
+  .hov { stroke: #f59e0b; stroke-width: 7; fill: none; opacity: 0.55; stroke-linecap: round; pointer-events: none; }
+  .hov.punkt { fill: rgba(245, 158, 11, 0.25); stroke-width: 3; }
+  .hov.weg { stroke: #dc2626; } .hov.punkt.weg { fill: rgba(220, 38, 38, 0.2); }
+  .fang.durch { stroke: #16a34a; fill: rgba(22, 163, 74, 0.18); stroke-width: 3; }
+  .gradstrahl { stroke: #0d9488; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; pointer-events: none; }
   .sym { fill: #15803d; font-weight: 800; paint-order: stroke; stroke: #ffffff; stroke-linejoin: round; font-family: system-ui, sans-serif; }
   .bem { fill: none; stroke: #7c3aed; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
   .bem-vor { opacity: .7; }
@@ -258,8 +264,8 @@
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
 <script src="/learning/task.js?v=20261217a"></script>
-<script src="texte.js?v=20261216d"></script>
-<script src="dreieck.js?v=20261216d"></script>
+<script src="texte.js?v=20261217a"></script>
+<script src="dreieck.js?v=20261217a"></script>
 <script src="/alltag.js"></script>
 <script src="alltag-daten.js"></script>
 <script src="/home-button.js?v=20261214b"></script>
@@ -279,9 +285,18 @@
     var t = teile(); if(!t.B || !t.start || !t.K || !t.B.getClientRects().length) return;
     var oben = t.start.getBoundingClientRect().top, unten = t.K.getBoundingClientRect().bottom, hb = t.B.getBoundingClientRect().height;
     var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    var rest = (unten - oben) - hb, h = Math.floor(vh - rest - 16 - obenFrei());
-    h = Math.max(200, Math.min(h, Math.round(t.B.getBoundingClientRect().width * 1.25)));
-    if(Math.abs(h - hb) > 4){ t.B.style.height = h + "px"; t.B.style.minHeight = "0"; try { window.dispatchEvent(new Event("resize")); } catch(e){} }
+    // 17.12.2026: Seitenzoom (CSS zoom am <body>, Zoom-Leiste) – Maße auf dem Bildschirm ≠ CSS-Pixel. Erst setzen, dann nachmessen und korrigieren.
+    var rest = (unten - oben) - hb, ziel = vh - rest - 16 - obenFrei(), alt = parseFloat(t.B.style.height) || t.B.offsetHeight || hb;
+    var skala = hb && alt ? hb / alt : 1, h = Math.floor(ziel / (skala || 1));
+    h = Math.max(200, Math.min(h, Math.round(t.B.getBoundingClientRect().width / (skala || 1) * 1.25)));
+    if(Math.abs(h - alt) > 4){
+      t.B.style.height = h + "px"; t.B.style.minHeight = "0";
+      for(var i = 0; i < 3; i++){   // nachmessen: steht die Knopfzeile noch unter dem Bildschirmrand?
+        var u2 = t.K.getBoundingClientRect().bottom, s2 = t.B.getBoundingClientRect().height / h, zu = u2 - (vh - 8 - (window.innerWidth <= 600 ? 0 : 0));
+        if(zu <= 2 || !s2) break; h = Math.max(200, Math.floor(h - zu / s2)); t.B.style.height = h + "px";
+      }
+      try { window.dispatchEvent(new Event("resize")); } catch(e){}
+    }
   }
   function hin(){ var t = teile(); if(!t.start || !t.start.offsetParent) return; passe(); var y = t.start.getBoundingClientRect().top + window.scrollY - 8 - obenFrei(); window.scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
   var tm = 0; window.addEventListener("resize", function(){ clearTimeout(tm); tm = setTimeout(passe, 120); });

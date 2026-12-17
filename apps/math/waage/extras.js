@@ -53,6 +53,14 @@
   window.zieheGeist = function(){
     if(!drag) return;
     var it = drag.h.item, x = drag.x, y = drag.y, s = 46;
+    // 17.12.2026 (Wunsch Markus): Bereich zeigen – innerhalb des gestrichelten Kreises passiert beim Loslassen nichts, außerhalb wird weggenommen
+    var weit0 = Math.hypot(drag.x - drag.x0, drag.y - drag.y0) > 70;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(drag.x0, drag.y0, 70, 0, Math.PI * 2);
+    ctx.fillStyle = weit0 ? "rgba(22,163,74,0.08)" : "rgba(100,116,139,0.12)"; ctx.fill();
+    ctx.setLineDash([8, 6]); ctx.lineWidth = 2.5; ctx.strokeStyle = weit0 ? (istNacht() ? "#86efac" : "#16a34a") : (istNacht() ? "#94a3b8" : "#64748b"); ctx.stroke(); ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(drag.x0, drag.y0); ctx.lineTo(x, y); ctx.lineWidth = 2; ctx.strokeStyle = ctx.strokeStyle; ctx.globalAlpha = 0.5; ctx.stroke(); ctx.globalAlpha = 1;
+    ctx.restore();
     ctx.save(); ctx.globalAlpha = 0.9;
     if(it.negative) drawBalloon(x, y, it.label, it.type, s * 1.2);
     else if(it.type === "q") drawSquareX(x, y, it.label, false, s * 1.12);

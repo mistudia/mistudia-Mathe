@@ -55,6 +55,7 @@
       h += '<figure class="msbb-f msbb-klick" tabindex="0" role="button" aria-label="' + esc(ui("oeffnen") + ": " + sauber(t[0])) + '"><img src="/img/beispiele/' + b.f + '" alt="' + esc(sauber(t[0]) + ": " + sauber(t[1])) + '" loading="lazy" decoding="async"><figcaption><b>' + esc(sauber(t[0])) + "</b><br>" + esc(ersterSatz(t[1])) + "</figcaption></figure>";
     });
     box.innerHTML = h + "</div>";
+    box.hidden = !box.querySelector("figure");   // 17.12.2026: ohne Bilder (z. B. Gleichungssysteme) keine leere Überschrift „Beispiele in Bildern“
     box.querySelectorAll(".msbb-klick").forEach(function(f){
       f.addEventListener("click", oeffnen);
       f.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); oeffnen(); } });

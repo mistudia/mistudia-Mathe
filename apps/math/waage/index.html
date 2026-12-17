@@ -205,8 +205,9 @@ button:active{
 /* Kugeln (Zahlen): positiv = blau, negativ = orange */
 .group-number button.btn-num-pos{ background:#0ea5e9; border:3px solid #075985; }
 .group-number button.btn-num-pos:hover{ background:#0284c7; }
-.group-number button.btn-num-neg{ background:#f97316; border:3px solid #9a3412; }
-.group-number button.btn-num-neg:hover{ background:#ea580c; }
+/* 17.12.2026 (Wunsch Markus): −1 auf der Waage ist ein roter Ballon – Knopf in derselben Farbe (vorher orange) */
+.group-number button.btn-num-neg{ background:#e11d48; border:3px solid #881337; }
+.group-number button.btn-num-neg:hover{ background:#be123c; }
 
 .group-multdiv button.btn-negate{ background:#ef4444; }
 .group-multdiv button.btn-negate:hover{ background:#dc2626; }
@@ -621,6 +622,8 @@ h1{
 }
 
 #historyList{
+    min-height:0;
+    flex:1 1 auto;
     overflow-y:auto;
     display:flex;
     flex-direction:column;
@@ -628,6 +631,7 @@ h1{
 }
 
 .historyStep{
+    flex-shrink:0;
     display:flex;
     flex-direction:column;
     align-items:center;
@@ -827,7 +831,7 @@ h1{
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
 <link rel="stylesheet" href="/home-button.css?v=20261214f">
-<link rel="stylesheet" href="layout.css?v=20261210a">
+<link rel="stylesheet" href="layout.css?v=20261217a">
 </head>
 
 <body>
@@ -1827,10 +1831,10 @@ function drawBalloon(x, y, label, type, size){
     ctx.beginPath();
     ctx.moveTo(x - 4, y + h + 5); ctx.lineTo(x + 4, y + h + 5); ctx.lineTo(x, y + h - 1); ctx.closePath();
     ctx.fillStyle = rand; ctx.fill();
-    // Glanzlicht
+    // Glanzlicht: 17.12.2026 (Wunsch Markus) – vorher ein heller Fleck mitten über der Schrift; jetzt ein schmaler Bogen am Rand oben links
     ctx.beginPath();
-    ctx.ellipse(x - w * 0.35, y - h * 0.4, w * 0.18, h * 0.22, -0.5, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(255,255,255,0.45)"; ctx.fill();
+    ctx.ellipse(x, y, w * 0.78, h * 0.8, 0, Math.PI * 1.08, Math.PI * 1.38);
+    ctx.lineWidth = Math.max(2, size * 0.06); ctx.lineCap = "round"; ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.stroke();
     if(size >= 15){
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold " + Math.max(11, Math.round(size * 0.4)) + "px Arial";
@@ -2736,8 +2740,9 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 <!-- 09.12.2026 (Wunsch Markus): Verbindung mit „Gleichungen lösen“ – Gleichung per Link (?l=…&r=…), Knopf „Neue Aufgabe“
      mit Stufe (Generator /gleichungen/gen.js), Meldung „Geschafft!“ + Konfetti-Elefant, sobald x allein auf einer Seite steht. -->
 <script src="quadratisch.js?v=20261209d"></script>
-<script src="extras.js?v=20261214a"></script>
-<script src="layout.js?v=20261210a"></script>
+<script src="extras.js?v=20261217a"></script>
+<script src="layout.js?v=20261217a"></script>
+<script src="demo.js?v=20261217a"></script>
 <script src="/learning/task.js?v=20261217a"></script>
 <script src="/gleichungen/texte.js?v=20261209g"></script>
 <script src="/gleichungen/gen.js?v=20261209i"></script>

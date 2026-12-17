@@ -27,6 +27,11 @@ body.wl .equationCenter{position:static!important;transform:none!important;width
 /* 5. Zwischenschritte als Leiste, ganze Liste aufklappbar */
 #wlHist{display:flex;align-items:center;gap:8px;width:100%;max-width:1000px;margin:0 auto 6px;padding:6px 12px;border-radius:10px;border:1.5px solid #b0b0b8;background:#f8fafc;color:#1e293b;font:14.5px system-ui,sans-serif;cursor:pointer;text-align:start}
 #wlHist b{color:#334155;flex:none}#wlHist .wlL{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#475569}#wlHist .wlPf{margin-inline-start:auto;flex:none;transition:transform .2s}
+/* 17.12.2026 (Wunsch Markus): Pfeile der Aufklapp-Leisten deutlich sichtbar (vorher ein winziges ▾) */
+#wlHist .wlPf{width:26px;height:26px;border-radius:50%;background:#1565c0;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:0}
+#wlHist .wlPf::before{content:"";width:8px;height:8px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+#wlHist:hover{border-color:#1565c0}
+body.night #wlHist .wlPf{background:#60a5fa;color:#0f172a}
 body.wl-hist #wlHist .wlPf{transform:rotate(180deg)}
 body.wl .historyPanel{display:none!important}
 body.wl.wl-hist .historyPanel{display:flex!important;width:100%!important;max-width:1000px;margin:0 auto 8px;flex:none!important;max-height:240px}
@@ -49,8 +54,9 @@ body.wl .group-special button:hover{border-color:#7c2d12!important;background:#f
 /* 7. Beispiele in Bildern eingeklappt */
 section.msbb.wl-zu .msbb-grid{display:none}
 section.msbb h2[role="button"]{cursor:pointer;user-select:none}
-section.msbb h2[role="button"]::after{content:" ▾";font-size:.8em}
-section.msbb:not(.wl-zu) h2[role="button"]::after{content:" ▴"}
+section.msbb h2[role="button"]{display:flex;align-items:center;gap:10px}
+section.msbb h2[role="button"]::after{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:#1565c0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
+section.msbb:not(.wl-zu) h2[role="button"]::after{transform:rotate(180deg)}
 /* 4. Handy: Umformen-Knöpfe als feste Leiste unten */
 @media (max-width:700px){
   body.wl .header{gap:10px}
