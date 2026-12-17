@@ -20,6 +20,8 @@
     pt: { dTop: "Classificação do diploma – tempo mais rápido sem erros", h: "Como queres praticar?", dip: "Teste do diploma", prac: "Praticar (sem diploma)", dipGo: "Começar teste", hunt: "Caça à matriz", huntSub: "Pontos, corações, contagem decrescente – até onde chegas?", huntGo: "Começar caça", rows: "Tabuadas", all: "Todas", rowsHint: "Com tabuadas soltas praticas sem diploma.", best: "O teu melhor tempo (diploma): {t}", noBest: "Ainda sem melhor tempo – ganha o teu primeiro diploma!", rec: "O teu recorde na caça: {n} pontos", top: "Classificação da caça", topLogin: "Com uma conta VocabBoss (e-mail) entras na classificação.", topEmpty: "Ainda sem resultados – sê o primeiro!", back: "Resumo", pracInfo: "Prática: tabuadas {r} – {n} contas em {m} minutos. O diploma só com todas as tabuadas.", pracDone: "Tudo certo – fantástico! Para o diploma pratica todas as tabuadas de uma vez.", you: "tu" },
     it: { dTop: "Classifica del diploma – tempo più veloce senza errori", h: "Come vuoi esercitarti?", dip: "Test del diploma", prac: "Esercizio (senza diploma)", dipGo: "Inizia il test", hunt: "Caccia alla matrice", huntSub: "Punti, cuori, conto alla rovescia – fin dove arrivi?", huntGo: "Inizia la caccia", rows: "Tabelline", all: "Tutte", rowsHint: "Con singole tabelline ti eserciti senza diploma.", best: "Il tuo tempo migliore (diploma): {t}", noBest: "Ancora nessun tempo migliore – prendi il tuo primo diploma!", rec: "Il tuo record nella caccia: {n} punti", top: "Classifica della caccia", topLogin: "Con un account VocabBoss (e-mail) entri in classifica.", topEmpty: "Ancora nessun risultato – sii il primo!", back: "Panoramica", pracInfo: "Esercizio: tabelline {r} – {n} esercizi in {m} minuti. Il diploma solo con tutte le tabelline.", pracDone: "Tutto giusto – super! Per il diploma esercitati con tutte le tabelline insieme.", you: "tu" }
   };
+  // 17.12.2026: Hinweis fürs Diplom – Bestenliste jetzt auch mit Kopplungs-Code (SQL vocabboss/math_bestenliste_code.sql)
+  (function(){ var D = {"de": "Melde dich in der Mathe-App mit deinem VocabBoss-Konto an oder kopple sie mit dem Code aus VocabBoss – dann kommst du in die Bestenliste.", "en": "Log in to the math app with your VocabBoss account or link it with the code from VocabBoss – then you get onto the leaderboard.", "es": "Inicia sesión en la app de mates con tu cuenta de VocabBoss o vincúlala con el código de VocabBoss: así entras en la clasificación.", "zh": "在数学应用里用 VocabBoss 账号登录，或用 VocabBoss 的代码关联——这样就能进入排行榜。", "fr": "Connecte-toi à l’appli de maths avec ton compte VocabBoss ou associe-la avec le code de VocabBoss – tu entres alors dans le classement.", "ru": "Войди в приложение по математике с аккаунтом VocabBoss или свяжи его кодом из VocabBoss – тогда попадёшь в таблицу лидеров.", "ar": "سجّل الدخول إلى تطبيق الرياضيات بحساب VocabBoss أو اربطه بالرمز من VocabBoss – عندها تدخل قائمة المتصدرين.", "ja": "算数アプリに VocabBoss アカウントでログインするか、VocabBoss のコードで連携すると、ランキングに入れます。", "pt": "Entra na app de matemática com a tua conta VocabBoss ou vincula-a com o código do VocabBoss – assim entras na classificação.", "it": "Accedi all’app di matematica con il tuo account VocabBoss o collegala con il codice di VocabBoss – così entri in classifica."}; for(var l in D) if(TX[l]) TX[l].dipLogin = D[l]; })();
   function L(){ var l = (typeof aktivSprache !== "undefined" && aktivSprache) || "de"; return TX[l] ? l : "de"; }
   function T(k, v){ var s = TX[L()][k] || TX.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -73,24 +75,42 @@
     return cl.auth.getUser().then(function(r){ var u = r && r.data && r.data.user; if(!u) return "?";
       return cl.from("profiles").select("username").eq("id", u.id).maybeSingle().then(function(pp){ dName = (pp && pp.data && pp.data.username) || (u.email ? u.email.split("@")[0] : "?"); return dName; }, function(){ dName = u.email ? u.email.split("@")[0] : "?"; return dName; }); });
   }
-  function dipSenden(secs){
+  function koppelCode(){ try { var v = K() && K().verbindung(); return (v && !v.sitzung && v.code) || ""; } catch(e){ return ""; } }
+  // 17.12.2026 (Frage Markus): auch nur gekoppelt (Code aus VocabBoss, ohne E-Mail-Anmeldung in der Mathe-App) in die Bestenliste
+  function dipSenden(secs, modus){
     var doppelt = false; try { doppelt = localStorage.getItem("msEEDoppelt") === "1"; } catch(e){}
-    if(doppelt || !angemeldet() || !(secs >= 30)) return;
-    var modus_ = aktivModus;
-    K().client().then(function(cl){ return dipName(cl).then(function(n){ return cl.rpc("submit_math_diploma", { p_app: DAPP, p_mode: modus_, p_name: n, p_secs: Math.round(secs) }); }); }).catch(function(){});
+    var modus_ = modus || aktivModus, code = koppelCode();
+    if(doppelt || !(secs >= 30) || (!angemeldet() && !code)) return Promise.resolve(false);
+    return K().client().then(function(cl){
+      if(angemeldet()) return dipName(cl).then(function(n){ return cl.rpc("submit_math_diploma", { p_app: DAPP, p_mode: modus_, p_name: n, p_secs: Math.round(secs) }); });
+      return cl.rpc("submit_math_diploma_code", { p_code: code, p_app: DAPP, p_mode: modus_, p_secs: Math.round(secs) });
+    }).then(function(r){ return !!(r && !r.error); }, function(){ return false; });
+  }
+  // Bestzeit von diesem Gerät einmal nachtragen (z. B. Diplom von vor der Anmeldung/Kopplung)
+  function dipNachtragen(){
+    var bz = bestzeit(); if(!(bz >= 30) || (!angemeldet() && !koppelCode())) return Promise.resolve(false);
+    var key = "msEEDipSent:" + DAPP + "-" + aktivModus + ":" + (angemeldet() ? "s" : koppelCode()), alt = 0;
+    try { alt = +localStorage.getItem(key) || 0; } catch(e){}
+    if(alt && alt <= bz) return Promise.resolve(false);
+    return dipSenden(bz).then(function(ok){ if(ok) try { localStorage.setItem(key, String(bz)); } catch(e){} return ok; });
   }
   function ladeDipTop(){
     var ol = document.getElementById("eeDipTop"); if(!ol) return;
     var put = function(h){ if(document.getElementById("eeDipTop") === ol) ol.innerHTML = h; };
     var k = K();
     if(!k){ if((ladeDipTop.n = (ladeDipTop.n || 0) + 1) <= 12) setTimeout(ladeDipTop, 500); else put('<li class="ee-top-x">' + esc(T("topEmpty")) + "</li>"); return; }
-    k.client().then(function(cl){ return cl.rpc("get_math_diploma_top", { p_app: DAPP, p_mode: aktivModus }); }).then(function(r){
+    var code = koppelCode();
+    dipNachtragen().then(function(){ return k.client(); }).then(function(cl){
+      if(!code || angemeldet()) return cl.rpc("get_math_diploma_top", { p_app: DAPP, p_mode: aktivModus });
+      // gekoppelt: „ich“ über den Code markieren (falls das SQL noch fehlt: normale Liste)
+      return cl.rpc("get_math_diploma_top_code", { p_code: code, p_app: DAPP, p_mode: aktivModus }).then(function(r){ return r.error ? cl.rpc("get_math_diploma_top", { p_app: DAPP, p_mode: aktivModus }) : r; });
+    }).then(function(r){
       if(r.error) throw r.error;
       var list = r.data || [];
       var h = list.length ? list.slice(0, 6).map(function(x){ return '<li class="' + (x.is_me ? "me" : "") + '"><span>' + x.rank + '.</span><span class="n">' + esc(x.name) + (x.is_me ? " (" + esc(T("you")) + ")" : "") + "</span><b>" + fmt(x.secs) + "</b></li>"; }).join("") : '<li class="ee-top-x">' + esc(T("topEmpty")) + "</li>";
-      if(!angemeldet()) h += '<li class="ee-top-x">' + esc(T("topLogin")) + "</li>";
+      if(!angemeldet() && !code) h += '<li class="ee-top-x">' + esc(T("dipLogin")) + "</li>";
       put(h);
-    }).catch(function(){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); });
+    }).catch(function(){ put('<li class="ee-top-x">' + esc(T("dipLogin")) + "</li>"); });
   }
   var origDiplom = zeigeDiplom;
   zeigeDiplom = function(){

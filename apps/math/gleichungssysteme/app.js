@@ -38,7 +38,8 @@
   function ggT(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var x = a % b; a = b; b = x; } return a; }
 
   // Schritte: [{ h: Überschrift, z: [Formelzeilen] }]
-  function block(S, h, z){ S.push({ h: h, z: z }); }
+  // 17.12.2026: gleiche Zeile nie zweimal hintereinander (z. B. „−3x = 15“, wenn die andere Variable fehlt)
+  function block(S, h, z){ S.push({ h: h, z: z.filter(function(x, i){ return !i || x !== z[i - 1]; }) }); }
   // Kürzen, wenn alle Zahlen ganz sind und einen gemeinsamen Teiler haben (oder alle Koeffizienten negativ)
   function kuerzen(E, S){
     var alle = E.k.concat([E.r]);

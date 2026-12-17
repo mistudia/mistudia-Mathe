@@ -720,6 +720,7 @@ h1{
 .wegTab td{ padding:5px 7px; white-space:nowrap; vertical-align:middle; }
 .wegTab td.l{ text-align:right; } .wegTab td.o{ color:#c2410c; font-size:18px; font-weight:700; padding-left:16px; }
 .wegTab tr.ende td{ font-weight:800; border-top:2px solid #b0b0b8; }
+.wegTausch{ cursor:help; border-bottom:1px dotted currentColor; }
 .wegFazit{ text-align:center; font-weight:700; margin-top:10px; }
 .probeTitle{
     font-size:24px;
@@ -2669,7 +2670,10 @@ function loesungsweg(){
             Z[Z.length - 1][2] = R.x === -1 ? "| · (−1)" : "| : " + (R.x < 0 ? "(−" + wegZahl(-R.x) + ")" : wegZahl(R.x));
             L = { x:0, c:rat(L.c / R.x) }; R = { x:1, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]);
         }
-        Z[Z.length - 1][2] = "| ⇄"; Z.push([wegSeite(R), wegSeite(L), ""]);
+        // ⇄ mit Erklärung „Seiten tauschen“ (Tooltip, Text vom Knopf ohne Pfeil, 10 Sprachen über msm-i18n.js)
+        { const st = msW("swap", "⇄ Seiten tauschen").replace(/^\s*⇄\s*/, "").replace(/"/g, "&quot;");
+          Z[Z.length - 1][2] = '<span class="wegTausch" title="' + st + '" aria-label="' + st + '">| ⇄</span>'; }
+        Z.push([wegSeite(R), wegSeite(L), ""]);
         return wegTabelle(Z);
     }
     if(R.x !== 0){ Z[Z.length - 1][2] = wegOp(R.x, "x"); L = { x:rat(L.x - R.x), c:L.c }; R = { x:0, c:R.c }; Z.push([wegSeite(L), wegSeite(R), ""]); }
