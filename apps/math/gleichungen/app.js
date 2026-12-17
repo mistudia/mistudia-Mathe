@@ -86,10 +86,50 @@
     if(m){ var tx2 = (m[1] === "−" ? "−" : m[1]) + m[2].replace(/<[^>]+>/g, ""); o += '<text x="48" y="11" font-size="12" font-weight="800" text-anchor="middle" fill="' + c + '">' + tx2 + '</text><text x="152" y="11" font-size="12" font-weight="800" text-anchor="middle" fill="' + c + '">' + tx2 + "</text>"; }
     return o + "</svg>";
   }
+  // 17.12.2026 (Wunsch Markus): Waage als kurze Animation – Zeile für Zeile; bei einer Umformung fallen auf beide Schalen
+  //  gleichzeitig Gewichte/Ballons/x-Kästen (Plus/Minus) bzw. „: 5“ / „· 7“ erscheint über beiden Schalen, dann der neue Stand.
+  var WEGE = {}, WEG_ID = 0, ANIM = 0;
+  function animSpielen(id){
+    var Z = WEGE[id], tb = document.querySelector('table.weg[data-weg="' + id + '"]'); if(!Z || !tb) return;
+    var box = tb.parentNode.querySelector('.gl-wanim[data-weg="' + id + '"]');
+    if(!box){ box = document.createElement("div"); box.className = "gl-wanim"; box.dataset.weg = id; tb.parentNode.insertBefore(box, tb); }
+    var lauf = ++ANIM, ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, zeilen = tb.querySelectorAll("tr");
+    var idx = Z.map(function(z, i){ return seiteLin(z.L) && seiteLin(z.R) ? i : -1; }).filter(function(i){ return i >= 0; });
+    function zeig(i){ box.innerHTML = waageSvg({ L: Z[i].L, R: Z[i].R, op: "" }); zeilen.forEach(function(r, k){ r.classList.toggle("an", k === i); }); }
+    function tween(ms, fn, fertig){ var t0 = null; function f(ts){ if(lauf !== ANIM) return; if(t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / ms); fn(p); if(p < 1) requestAnimationFrame(f); else if(fertig) fertig(); } requestAnimationFrame(f); }
+    function schritt(n){
+      if(lauf !== ANIM) return;
+      if(n >= idx.length){ setTimeout(function(){ if(lauf === ANIM) zeilen.forEach(function(r){ r.classList.remove("an"); }); }, 1200); return; }
+      var i = idx[n], z = Z[i]; zeig(i);
+      var m = /^\| ([+−·:]) (.+)$/.exec(z.op || "");
+      if(!m || ruhig || n === idx.length - 1){ setTimeout(function(){ schritt(n + 1); }, ruhig ? 900 : 1100); return; }
+      var sv = box.querySelector("svg"), c = opFarbe(z.op), NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g");
+      var plusMinus = m[1] === "+" || m[1] === "−", v = m[2].replace(/<[^>]+>/g, ""), xTerm = /x$/.test(v), k = xTerm ? (parseFloat(v.replace("x", "")) || 1) : parseFloat(v.replace("−", "-"));
+      var neg = m[1] === "−", h = "";
+      [48, 152].forEach(function(cx){
+        if(plusMinus){
+          var anz = Math.min(3, Math.abs(k)), x0 = cx - anz * 7;
+          for(var q = 0; q < anz; q++){
+            var xx = x0 + q * 14;
+            if(xTerm) h += '<rect x="' + xx + '" y="14" width="12" height="15" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + 6) + '" y="25" font-size="10" text-anchor="middle" fill="#14532d">x</text>';
+            else h += neg ? '<circle cx="' + (xx + 5) + '" cy="12" r="5" fill="#fecaca" stroke="#dc2626"/><line x1="' + (xx + 5) + '" y1="17" x2="' + (xx + 5) + '" y2="30" stroke="#dc2626" stroke-width="0.9"/>' : '<circle cx="' + (xx + 5) + '" cy="24" r="5" fill="#fde68a" stroke="#d97706"/>';
+          }
+          if(Math.abs(k) > 3) h += '<text x="' + (x0 + anz * 14 + 2) + '" y="26" font-size="11" font-weight="700" fill="' + c + '">×' + Math.abs(k) + "</text>";
+        } else h += '<text x="' + cx + '" y="26" font-size="16" font-weight="800" text-anchor="middle" fill="' + c + '">' + m[1] + " " + v + "</text>";
+      });
+      g.innerHTML = h; sv.appendChild(g);
+      // fallen bzw. einblenden, kurz stehen lassen, dann der nächste Stand
+      tween(650, function(p){ var e = 1 - Math.pow(1 - p, 3); g.setAttribute("transform", "translate(0 " + (plusMinus ? (-30 * (1 - e)).toFixed(1) : 0) + ")"); g.setAttribute("opacity", String(Math.min(1, p * 1.6))); },
+        function(){ setTimeout(function(){ tween(300, function(p){ g.setAttribute("opacity", String(1 - p)); sv.querySelectorAll("rect,circle,line,text").forEach(function(e){ if(!g.contains(e)) e.setAttribute("opacity", String(1 - p * 0.6)); }); }, function(){ schritt(n + 1); }); }, 450); });
+    }
+    schritt(0);
+  }
+  document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".glWaageSpiel"); if(b) animSpielen(b.dataset.weg); });
   function wegHTML(Z){
-    var F = wegFarbig(Z), mitW = Z.some(function(z){ return seiteLin(z.L) && seiteLin(z.R); });
-    return '<p class="gl-wschalt"><label><input type="checkbox" class="glWaageAn"' + (WAAGE_AN ? " checked" : "") + "> " + t("waageWeg") + "</label></p>" +
-      '<table class="weg" dir="ltr">' + Z.map(function(z, i){
+    var F = wegFarbig(Z), mitW = Z.some(function(z){ return seiteLin(z.L) && seiteLin(z.R); }), id = String(++WEG_ID); WEGE[id] = Z;
+    return '<p class="gl-wschalt"><label><input type="checkbox" class="glWaageAn"' + (WAAGE_AN ? " checked" : "") + "> " + t("waageWeg") + "</label>" +
+      (mitW ? ' <button type="button" class="glWaageSpiel" data-weg="' + id + '">' + t("waageSpiel") + "</button>" : "") + "</p>" +
+      '<table class="weg" dir="ltr" data-weg="' + id + '">' + Z.map(function(z, i){
       return '<tr' + (i === Z.length - 1 ? ' class="end"' : "") + '><td class="l">' + bdi(F[i].L) + '</td><td class="g">=</td><td class="r">' + bdi(F[i].R) + '</td><td class="o"' + (z.op ? ' style="color:' + opFarbe(z.op) + '"' : "") + ">" + (z.op ? bdi(MS_GL.op(z.op)) : "") + "</td>" +
         (mitW ? '<td class="w"' + (WAAGE_AN ? "" : " hidden") + ">" + waageSvg(z) + "</td>" : "") + "</tr>";
     }).join("") + "</table>";
