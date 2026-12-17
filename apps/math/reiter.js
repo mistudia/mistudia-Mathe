@@ -450,7 +450,8 @@
     box.querySelector(".msr-los").addEventListener("click", function(){ zeige("ueben"); window.scrollTo({ top: tabs.getBoundingClientRect().top + window.scrollY - 10, behavior: "smooth" }); });
     // „Woher kommt das Wort?“ gehört in die Erklärung („Aus dem Alltag“ bleibt in beiden Reitern sichtbar)
     // Anschauliche Karten der Kachel (Regler-Bild, Flächenmodell) gehören ebenfalls in die Erklärung – nach den Texten
-    var anschau = function(){ if(!K.dazu) return; var e = document.querySelector(K.dazu), los = box.querySelector(".msr-los"); if(e && !box.contains(e)) box.insertBefore(e, los); };
+    // 17.12.2026: alle passenden Karten (z. B. Brüche: „Brüche sehen“ und „Warum rechnet man so?“), in Seitenreihenfolge
+    var anschau = function(){ if(!K.dazu) return; var los = box.querySelector(".msr-los"); document.querySelectorAll(K.dazu).forEach(function(e){ if(!box.contains(e)) box.insertBefore(e, los); }); };
     anschau(); setTimeout(anschau, 400); setTimeout(anschau, 1500);
     var umziehen = function(){ var o = box.querySelector(".msr-oben"); [".msw-box"].forEach(function(s){ var e = document.querySelector(s); if(e && !box.contains(e)){ o.appendChild(e); if(s === ".msw-box") e.open = true; } }); };
     umziehen(); setTimeout(umziehen, 400); setTimeout(umziehen, 1500);
