@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     physik/fliegen/index.html – Fliegen: Auftrieb an Flügel und Foil (miStudia Physik), 17.12.2026
+     Erklärung: Flügelprofil im Windkanal (Anstellwinkel, Geschwindigkeit, Fläche, Luft/Wasser, Strömungsabriss, Irrtum „gleiche Laufzeit“);
+     Abheben von Foilboard, Segelflugzeug und Verkehrsflugzeug (F_A ≥ F_G).
+     Üben: 4 Stufen über die Aufgaben-Engine (physics.fliegen; Thema druck-auftrieb).
+     Logik: app.js, Texte: texte.js (10 Sprachen). noindex nur in der Vorschau, build-physik.mjs nimmt es heraus.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>miStudia Physik – Fliegen – Auftrieb an Flügel und Foil</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Warum fliegen Flugzeuge? Flügel im animierten Windkanal: Anstellwinkel, Strömung, Druck, Strömungsabriss – und warum ein Foilboard schon bei 15 km/h über das Wasser schwebt. F = ½·ρ·v²·A·c, kostenlos mit miStudia, in 10 Sprachen.">
+<link rel="canonical" href="https://physics.mistudia.com/fliegen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="miStudia Physik – Fliegen – Auftrieb an Flügel und Foil">
+<meta property="og:description" content="Warum fliegen Flugzeuge? Flügel im animierten Windkanal: Anstellwinkel, Strömung, Druck, Strömungsabriss – und warum ein Foilboard schon bei 15 km/h über das Wasser schwebt. F = ½·ρ·v²·A·c, kostenlos mit miStudia, in 10 Sprachen.">
+<meta property="og:url" content="https://physics.mistudia.com/fliegen/">
+<meta property="og:image" content="https://physics.mistudia.com/img/physik/fliegen-auftrieb-fluegel-foil.webp">
+<meta property="og:image:width" content="1650">
+<meta property="og:image:height" content="1629">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://physics.mistudia.com/img/physik/fliegen-auftrieb-fluegel-foil.webp">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
+<script>window.MS_FACH = "physics";</script>
+<script src="/core/ms-core.js?v=20261215a"></script>
+<link rel="stylesheet" href="/home-button.css?v=20261214f">
+<style>
+  :root { --violett: #6d28d9; --text: #1a2233; --muted: #4f5b6e; --line: #b0b0b8; --gut: #15803d; --schlecht: #b91c1c; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #f3efff; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .app { max-width: 1000px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.10); }
+  #logoOben { display: block; margin: 0 auto 10px; max-width: 280px; width: 100%; height: auto; }
+  h1 { text-align: center; color: var(--violett); margin: 0 0 4px; font-size: 28px; }
+  .vorschau { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  .vorschau a { color: var(--violett); font-weight: 700; }
+  .tabs { display: flex; gap: 4px; justify-content: center; margin: 0 auto 14px; background: #ede9fe; border-radius: 999px; padding: 4px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+  .tabs button { font: 700 15px system-ui, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--violett); cursor: pointer; }
+  .app .tabs button[aria-selected="true"] { background: var(--violett); color: #ffffff; }
+  .karte { border: 2px solid #ddd6fe; border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #ffffff; }
+  .merke { background: #fff8e1; border-inline-start: 4px solid #f59e0b; padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .merke h2 { font-size: 18px; margin: 0 0 6px; color: #7c2d12; }
+  .merke p { margin: 4px 0; }
+  .muted { color: var(--muted); font-size: 14px; margin: 4px 0; }
+  .wahl { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #ede9fe; border-radius: 12px; padding: 4px; }
+  .wahl button { font: 700 15px system-ui, sans-serif; padding: 7px 14px; border-radius: 9px; border: 0; background: transparent; color: var(--violett); cursor: pointer; }
+  .wahl button[aria-pressed="true"] { background: var(--violett); color: #fff; }
+  .reihe { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+  .knopf { font: 700 16px system-ui, sans-serif; padding: 9px 18px; border-radius: 12px; border: 0; background: var(--violett); color: #fff; cursor: pointer; }
+  .knopf.hell { background: #ede9fe; color: var(--violett); }
+  .knopf:disabled { opacity: .5; cursor: default; }
+  #ctx { font-size: 18px; margin: 8px 0; }
+  .gg { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; font-size: 18px; margin: 6px 0 12px; }
+  .gg b { color: var(--violett); }
+  #geg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  #ges small { color: var(--muted); font-size: 14px; }
+  .antwortzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #eingabe { font: 20px system-ui, sans-serif; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; width: 13em; max-width: 100%; color: var(--text); background: #fff; }
+  .meldung { min-height: 1.4em; font-weight: 700; margin: 10px 0 4px; }
+  .meldung.gut { color: var(--gut); } .meldung.schlecht { color: var(--schlecht); }
+  #uLoes { line-height: 1.7; font-variant-numeric: tabular-nums; }
+  .stand { float: inline-end; color: var(--muted); font-weight: 700; }
+  .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .footer a { color: var(--violett); }
+  /* Nachtmodus (html.ms-nacht aus /core/ms-core.js): Farben ausdrücklich */
+  html.ms-nacht body { background: #0e1a30; }
+  html.ms-nacht .app { background: #13233f; color: #e6edf7; }
+  html.ms-nacht h1, html.ms-nacht .gg b { color: #c4b5fd; }
+  html.ms-nacht .vorschau, html.ms-nacht .muted, html.ms-nacht #ges small, html.ms-nacht .stand, html.ms-nacht .footer { color: #c7d2e4; }
+  html.ms-nacht .vorschau a, html.ms-nacht .footer a { color: #c4b5fd; }
+  html.ms-nacht .karte { background: #13233f; border-color: #4b3f78; }
+  html.ms-nacht .tabs, html.ms-nacht .wahl { background: #241a45; }
+  html.ms-nacht .tabs button, html.ms-nacht .wahl button { color: #ddd6fe; }
+  html.ms-nacht .app .tabs button[aria-selected="true"], html.ms-nacht .wahl button[aria-pressed="true"] { background: #7c3aed; color: #ffffff; }
+  html.ms-nacht .knopf { background: #7c3aed; color: #ffffff; }
+  html.ms-nacht .knopf.hell { background: #241a45; color: #ddd6fe; }
+  html.ms-nacht .merke { background: #2a2412; color: #f8e7b9; }
+  html.ms-nacht .merke h2 { color: #fde68a; }
+  html.ms-nacht #eingabe { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  html.ms-nacht .meldung.gut { color: #86efac; } html.ms-nacht .meldung.schlecht { color: #fca5a5; }
+  html.ms-nacht .msb { background: #13233f !important; color: #e6edf7 !important; }
+  .karte h2 { color: var(--violett); font-size: 20px; margin: 0 0 6px; }
+  .regler { display: grid; gap: 8px; margin: 10px 0; }
+  .regler label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+  .regler label span { min-width: 7em; } .regler input { flex: 1 1 160px; accent-color: #6d28d9; } .regler b { min-width: 5em; font-variant-numeric: tabular-nums; }
+  .bild { color: #1a2233; --wid: #fde68a; --bg: #ffffff; --wasser: #bfdbfe; --wuerfel: #fde68a; --boden: #e7d3a8; max-width: 420px; margin: 6px auto; }
+  svg.kreis { width: 100%; height: auto; display: block; } svg.kreis .kt { font: 600 13px system-ui, sans-serif; fill: currentColor; } svg.kreis .b { font-weight: 800; }
+  .rech p { margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .warn { background: #fee2e2; color: #7f1d1d; border-radius: 8px; padding: 6px 10px; font-weight: 700; }
+  html.ms-nacht .bild { color: #e6edf7; --wid: #6b5a2a; --bg: #13233f; --wasser: #1e3a8a; --wuerfel: #6b5a2a; --boden: #5b4a2c; }
+  .regler select { font: 16px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); flex: 1 1 200px; }
+  html.ms-nacht .regler select { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  html.ms-nacht .karte h2 { color: #c4b5fd; }
+  html.ms-nacht .warn { background: #451a1a; color: #fecaca; }
+  .bild.breit { max-width: 640px; }
+  svg.energie { touch-action: none; user-select: none; } svg.energie .griff, .griff { fill: #facc15; stroke: #1a2233; stroke-width: 2; cursor: grab; } svg .kt.klein { font-size: 11px; }
+  .haken { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; } .haken input { width: 20px; height: 20px; accent-color: #6d28d9; }
+  html.ms-nacht .griff { stroke: #e6edf7; }
+  .kw { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; } .kw .bild { flex: 1 1 380px; margin: 0; } .teilchen { width: 170px; color: #1a2233; } html.ms-nacht .teilchen { color: #e6edf7; } svg.waerme { touch-action: none; user-select: none; }
+  .regler select { font: 16px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); flex: 1 1 200px; }
+  html.ms-nacht .regler select { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  svg .wand { fill: #94a3b8; } html.ms-nacht svg .wand { fill: #475569; }
+  .hinw { font-size: 14px; }
+  svg .decke { fill: #94a3b8; } svg .bahn { fill: none; stroke: #c4b5fd; stroke-width: 2; stroke-dasharray: 5 5; } svg .lot { stroke: #94a3b8; stroke-dasharray: 3 4; }
+  svg .faden { stroke: currentColor; stroke-width: 2; } svg .kugel { fill: #db2777; stroke: #1a2233; stroke-width: 2; }
+  svg .feder { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; } svg .koerper { fill: #db2777; stroke: #1a2233; stroke-width: 2; }
+  svg .achse { stroke: currentColor; stroke-width: 1.5; } svg .kurve { fill: none; stroke: #6d28d9; stroke-width: 3; } svg .f0lin { stroke: #db2777; stroke-dasharray: 4 4; } svg .marke { fill: #facc15; stroke: #1a2233; stroke-width: 2; }
+  .res-ja { background: #dcfce7; color: #14532d; border-radius: 8px; padding: 6px 10px; font-weight: 700; }
+  html.ms-nacht svg .decke { fill: #475569; } html.ms-nacht svg .kugel, html.ms-nacht svg .koerper { stroke: #e6edf7; } html.ms-nacht svg .kurve { stroke: #c4b5fd; } html.ms-nacht .res-ja { background: #14532d; color: #dcfce7; }
+  @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; border-radius: 14px; } .tabs button { padding: 8px 12px; font-size: 14px; } }
+
+  /* 17.12.2026: Kachel Fliegen */
+  .fl-luft { fill: #e0f2fe; } .fl-wasser { fill: #bfdbfe; }
+  svg .fl-linie { fill: none; stroke: #64748b; stroke-width: 1.4; opacity: .55; }
+  svg .fl-teil-o { fill: #2563eb; } svg .fl-teil-u { fill: #ea580c; }
+  svg .fl-fluegel { fill: #334155; stroke: #0f172a; stroke-width: 1.5; }
+  svg .fl-fa { stroke: #15803d; stroke-width: 5; color: #15803d; } svg .fl-fat { fill: #15803d; }
+  svg .fl-fw { stroke: #b91c1c; stroke-width: 4; color: #b91c1c; }
+  svg .fl-wirbel { fill: none; stroke: #b91c1c; stroke-width: 2.5; }
+  svg .fl-blau { fill: #1d4ed8; font-weight: 700; } svg .fl-rot { fill: #b91c1c; font-weight: 700; }
+  svg .fl-himmel { fill: #e0f2fe; } svg .fl-see { fill: #60a5fa; } svg .fl-welle { fill: none; stroke: #eff6ff; stroke-width: 2; }
+  svg .fl-boden { fill: #a3a3a3; } svg .fl-strich { fill: #fafafa; } svg .fl-rumpf { fill: #f8fafc; stroke: #0f172a; stroke-width: 2; } svg .fl-rad { fill: #0f172a; }
+  svg .fl-mast { stroke: #334155; stroke-width: 5; } svg .fl-brett { fill: #f97316; stroke: #7c2d12; stroke-width: 1.5; }
+  svg .fl-person { stroke: #0f172a; stroke-width: 4; stroke-linecap: round; fill: #0f172a; }
+  .fl-balken { display: grid; grid-template-columns: 3em 1fr 7em; gap: 8px; align-items: center; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .fl-balken i { display: block; height: 16px; border-radius: 6px; border: 1.5px solid #0f172a; min-width: 2px; }
+  .fl-bA { background: #22c55e; } .fl-bG { background: #f97316; }
+  .irrtum { border: 2px solid #b91c1c; background: #fef2f2; color: #7f1d1d; border-radius: 12px; padding: 8px 12px; margin: 10px 0; }
+  .irrtum h3 { margin: 0 0 4px; font-size: 17px; }
+  .wahl.klein button { font-size: 14px; padding: 6px 12px; }
+  html.ms-nacht .fl-luft, html.ms-nacht svg .fl-himmel { fill: #0b2540; } html.ms-nacht .fl-wasser { fill: #0c2a5e; }
+  html.ms-nacht svg .fl-linie { stroke: #cbd5e1; } html.ms-nacht svg .fl-fluegel { fill: #cbd5e1; stroke: #f8fafc; }
+  html.ms-nacht svg .fl-teil-o { fill: #93c5fd; } html.ms-nacht svg .fl-teil-u { fill: #fdba74; }
+  html.ms-nacht svg .fl-fa { stroke: #4ade80; color: #4ade80; } html.ms-nacht svg .fl-fat { fill: #4ade80; }
+  html.ms-nacht svg .fl-fw { stroke: #f87171; color: #f87171; } html.ms-nacht svg .fl-wirbel { stroke: #f87171; }
+  html.ms-nacht svg .fl-blau { fill: #93c5fd; } html.ms-nacht svg .fl-rot { fill: #fca5a5; }
+  html.ms-nacht svg .fl-see { fill: #1e40af; } html.ms-nacht svg .fl-boden { fill: #404040; } html.ms-nacht svg .fl-rumpf { fill: #e2e8f0; }
+  html.ms-nacht svg .fl-person { stroke: #e2e8f0; fill: #e2e8f0; } html.ms-nacht svg .fl-mast { stroke: #cbd5e1; }
+  html.ms-nacht .fl-balken i { border-color: #e6edf7; }
+  html.ms-nacht .irrtum { background: #451a1a; color: #fecaca; border-color: #f87171; }
+</style>
+</head>
+<body>
+<div class="app" data-nofz data-nobr>
+  <a href="../"><img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game" width="900" height="467"></a>
+  <h1 id="titel">Fliegen – Auftrieb an Flügel und Foil</h1>
+  <p class="vorschau"><span id="vorschau"></span> <a href="../" id="zurueck"></a></p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="erkl" aria-selected="true"></button>
+    <button type="button" role="tab" data-tab="ueben" aria-selected="false"></button>
+  </div>
+  <section id="s_erkl">
+    <div class="karte">
+      <h2 id="a_h"></h2>
+      <p id="a_intro"></p>
+      <div class="regler">
+        <label><span id="tWa"></span> <input type="range" id="wa" min="-6" max="22" step="1" value="6"> <b id="vWa"></b></label>
+        <label><span id="tWv"></span> <input type="range" id="wV" min="5" max="300" step="1" value="100"> <b id="vWv"></b></label>
+        <label><span id="tWA"></span> <input type="range" id="wA" min="5" max="130" step="1" value="15"> <b id="vWA"></b></label>
+        <div class="reihe"><span id="tWm"></span> <div class="wahl klein" id="wMed"><button type="button" data-m="luft" aria-pressed="true"></button><button type="button" data-m="wasser" aria-pressed="false"></button></div></div>
+      </div>
+      <div id="wBild" class="bild breit"></div>
+      <div id="wWerte" class="rech"></div>
+      <div class="irrtum"><h3 id="mythos_h"></h3><p id="mythos" style="margin:0"></p></div>
+    </div>
+    <div class="karte">
+      <h2 id="b_h"></h2>
+      <p id="b_intro"></p>
+      <div class="reihe"><div class="wahl klein" id="sArt"><button type="button" data-a="foil" aria-pressed="true"></button><button type="button" data-a="seg" aria-pressed="false"></button><button type="button" data-a="jet" aria-pressed="false"></button></div></div>
+      <div class="regler">
+        <label><span id="tSv"></span> <input type="range" id="sV0" min="0" max="30" step="1" value="10"> <b id="vSv"></b></label>
+        <label><span id="tSm"></span> <input type="range" id="sM" min="40" max="120" step="1" value="80"> <b id="vSm"></b></label>
+      </div>
+      <div class="bild breit"><svg id="sBild" viewBox="0 0 600 240" class="kreis" role="img" aria-label=""></svg></div>
+      <div id="sWerte" class="rech"></div>
+    </div>
+    <div class="merke">
+      <h2 id="merkeH"></h2>
+      <p id="f1" dir="auto"></p><p id="f2" dir="auto"></p><p id="f3" dir="auto"></p><p id="f4" dir="auto"></p><p id="f5" dir="auto"></p>
+      <p class="muted" id="zeichen"></p>
+    </div>
+    <p class="muted" id="lehrplan"></p>
+    <!-- 17.12.2026: Übersichtsbild (auch für Google Bilder); Bildtext und Bild wechseln mit der Sprache (/physics-core/sprachwahl.js) -->
+  <figure class="ph-ueb" data-en="/img/physik/flight-lift-wing-foil.webp" data-t='{&quot;de&quot;: &quot;Fliegen – Auftrieb an Flügel und Foil&quot;, &quot;en&quot;: &quot;Flying – lift on wings and foils&quot;, &quot;es&quot;: &quot;Volar – sustentación en alas y foils&quot;, &quot;zh&quot;: &quot;飞行——机翼和水翼的升力&quot;, &quot;fr&quot;: &quot;Voler – la portance des ailes et des foils&quot;, &quot;ru&quot;: &quot;Полёт – подъёмная сила крыла и фойла&quot;, &quot;ar&quot;: &quot;الطيران – قوة الرفع على الأجنحة والفويل&quot;, &quot;ja&quot;: &quot;飛ぶしくみ――翼とフォイルの揚力&quot;, &quot;pt&quot;: &quot;Voar – sustentação em asas e foils&quot;, &quot;it&quot;: &quot;Volare – la portanza su ali e foil&quot;}'><a href="/img/physik/fliegen-auftrieb-fluegel-foil.webp" target="_blank" rel="noopener"><img src="/img/physik/fliegen-auftrieb-fluegel-foil.webp" alt="Fliegen – Auftrieb an Flügel und Foil" width="1650" height="1629" loading="lazy" decoding="async"></a><figcaption>Fliegen – Auftrieb an Flügel und Foil</figcaption></figure>
+</section>
+  <section id="s_ueben" hidden>
+    <div class="karte">
+      <span class="stand" id="stand"></span>
+      <div class="reihe"><span id="tStufe"></span>
+        <div class="wahl" id="stufen"><button type="button" data-s="1" aria-pressed="true"></button><button type="button" data-s="2" aria-pressed="false"></button><button type="button" data-s="3" aria-pressed="false"></button><button type="button" data-s="4" aria-pressed="false"></button></div>
+      </div>
+      <p id="ctx"></p>
+      <div class="gg" id="ggBox"><b id="tGeg"></b><ul id="geg"></ul><b id="tGes"></b><span id="ges"></span></div>
+      <div class="antwortzeile" id="antwortzeile">
+        <input id="eingabe" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="knopf" id="pruefBtn"></button>
+        <button type="button" class="knopf hell" id="loesBtn"></button>
+      </div>
+      <p class="meldung" id="meldung" aria-live="polite"></p>
+      <p id="uLoes"></p>
+      <p><button type="button" class="knopf hell" id="weiterBtn" hidden></button></p>
+    </div>
+  </section>
+  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
+</div>
+<script src="/learning/task.js?v=20261217c"></script>
+<script src="/physics-core/groessen.js?v=20261216c"></script>
+<script src="texte.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
+<script src="/physics-core/sprachwahl.js?v=20261217b"></script>
+<script src="/home-button.js?v=20261214b"></script>
+</body>
+</html>

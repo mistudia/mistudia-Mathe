@@ -910,5 +910,38 @@
    "gravitational field",
    "electric field"
   ]
+ },
+ "fliegen": {
+  "de": [
+   "Fliegen",
+   "Auftrieb",
+   "dynamischer Auftrieb",
+   "Flügel",
+   "Tragfläche",
+   "Flugzeug",
+   "Anstellwinkel",
+   "Strömungsabriss",
+   "Bernoulli",
+   "Tragflügel",
+   "Foil",
+   "Foilboard",
+   "Hydrofoil",
+   "Auftriebsbeiwert",
+   "Windkanal"
+  ],
+  "en": [
+   "flying",
+   "lift",
+   "wing",
+   "aerofoil",
+   "airfoil",
+   "angle of attack",
+   "stall",
+   "Bernoulli",
+   "hydrofoil",
+   "foilboard",
+   "lift coefficient",
+   "wind tunnel"
+  ]
  }
 }

@@ -398,5 +398,21 @@
   },
   "c": "#0e7490",
   "b": "B⃗"
+ },
+ "fliegen": {
+  "n": {
+   "de": "Fliegen – Auftrieb an Flügel und Foil",
+   "en": "Flying – lift on wings and foils",
+   "es": "Volar – sustentación en alas y foils",
+   "zh": "飞行——机翼和水翼的升力",
+   "fr": "Voler – la portance des ailes et des foils",
+   "ru": "Полёт – подъёмная сила крыла и фойла",
+   "ar": "الطيران – قوة الرفع على الأجنحة والفويل",
+   "ja": "飛ぶしくみ――翼とフォイルの揚力",
+   "pt": "Voar – sustentação em asas e foils",
+   "it": "Volare – la portanza su ali e foil"
+  },
+  "c": "#0284c7",
+  "b": "½ρv²"
  }
 }

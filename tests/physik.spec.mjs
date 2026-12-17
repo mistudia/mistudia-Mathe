@@ -310,7 +310,7 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/magnetfeld/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/magnetfeld/", "/physik/fliegen/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
@@ -490,7 +490,7 @@ test.describe("Physik-Vorschau und Größen", () => {
 
   test("Flaggen auf den Physik-Kacheln: Sprache wechseln, Adresse behält tab/aufgabe, Wahl gilt seitenübergreifend", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const u of ["/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/magnetfeld/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/magnetfeld/", "/physik/fliegen/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
       await page.goto(u); await expect(page.locator(".langs.klein button"), u).toHaveCount(10);
       await expect(page.locator('.langs.klein [data-l="de"]'), u).toHaveAttribute("aria-pressed", "true");
     }
@@ -583,6 +583,40 @@ test.describe("Physik-Vorschau und Größen", () => {
     for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
       await page.click(`.langs.klein [data-l="${l}"]`); await page.waitForLoadState("load"); await page.waitForTimeout(150);
       expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
+    }
+    expect(f).toEqual([]);
+  });
+
+  // 17.12.2026 (Wunsch Markus): Kachel Fliegen – Auftrieb an Flügel und Foil
+  test("Fliegen: F_A = ½·ρ·v²·A·c_A, Abheben (Foil, Segelflugzeug, Verkehrsflugzeug), Strömungsabriss, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/physik/fliegen/?tab=ueben&aufgabe=physics.fliegen:1:4");
+    await ereignisse(page);
+    const ant = await page.evaluate(() => MS_TASK.typ("physics.fliegen").answer(MS_TASK.erzeuge("physics.fliegen", { seed: 4, level: 1, anzeige: false })));
+    await page.fill("#eingabe", ant.replace(/[^0-9,.].*$/s, "")); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit fehlt");
+    await page.fill("#eingabe", ant); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.fliegen", level: 1, seed: 4, ok: true, topic: "druck-auftrieb", subject: "physics" });
+    const r = await page.evaluate(() => {
+      const o = [];
+      for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.fliegen", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.fliegen").answer(a)).ok && a.thema === "druck-auftrieb"); }
+      return o.every(Boolean);
+    });
+    expect(r).toBe(true);
+    await page.click('[data-tab="erkl"]');
+    // Luft, 100 km/h, 15 m², α = 6° → c_A = 0,85: ½ · 1,2 · (27,8 m/s)² · 15 · 0,85 ≈ 5903 N
+    await expect(page.locator("#wF")).toContainText("5903 N");
+    await page.locator("#wa").fill("18"); await expect(page.locator("#wText")).toContainText("Strömungsabriss");
+    await expect(page.locator("#wBild svg")).toHaveAttribute("data-abriss", "1");
+    // Foilboard 80 kg, 1200 cm², c_A 0,8 → hebt bei 15 km/h ab
+    await expect(page.locator("#sV")).toContainText("15 km/h");
+    await page.locator("#sV0").fill("10"); await expect(page.locator("#sBild")).toHaveAttribute("data-ab", "0");
+    await page.locator("#sV0").fill("16"); await expect(page.locator("#sBild")).toHaveAttribute("data-ab", "1");
+    await page.click('#sArt [data-a="jet"]'); await expect(page.locator("#sV")).toContainText("284 km/h");
+    for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
+      await page.goto("/physik/fliegen/?lang=" + l);
+      expect(await page.evaluate(() => document.body.innerText.includes("undefined") || document.body.innerText.includes("NaN")), l).toBe(false);
     }
     expect(f).toEqual([]);
   });
