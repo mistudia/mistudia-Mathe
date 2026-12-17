@@ -85,6 +85,7 @@
       divT: "Diviso: quante volte ci sta la 2ª frazione?", div1: "Entrambe in {n}-esimi: {a} = {A} e {b} = {B}.",
       div2: "Quante volte stanno {C} pezzi in {D} pezzi? {D} : {C} = {r}.", div3: "È lo stesso di «per il reciproco»: nella 2ª frazione si scambiano numeratore e denominatore e si moltiplica." }
   };
+  (function(){ var P = {"de": "▶ Abspielen", "en": "▶ Play", "es": "▶ Reproducir", "zh": "▶ 播放", "fr": "▶ Lancer", "ru": "▶ Показать", "ar": "▶ تشغيل", "ja": "▶ 再生", "pt": "▶ Reproduzir", "it": "▶ Avvia"}; for(var l in P) if(TX[l]) TX[l].play = P[l]; })();
   function L(){ var l = typeof aktivSprache !== "undefined" ? aktivSprache : "de"; return TX[l] ? l : "de"; }
   function tx(k, v){ var s = TX[L()][k] || TX.de[k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function ggT(a, b){ while(b){ var t = b; b = a % b; a = t; } return a; }
@@ -110,6 +111,7 @@
     ".bw-br input{width:170px;max-width:50vw;padding:0;border:0;min-height:0;box-shadow:none;margin:0}.bw-br label b{font-size:19px;color:#1d4ed8;min-width:1.4em}" +
     ".bw-op{display:flex;gap:8px;margin:4px 0}.bw-op button{width:auto;min-width:46px;font:700 20px Arial,sans-serif;padding:4px 12px;border-radius:10px;border:2px solid #1d4ed8;background:#fff;color:#1d4ed8;cursor:pointer;box-shadow:none}" +
     ".bw-op button[aria-pressed=true]{background:#1d4ed8;color:#fff}.bw-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:21px;font-weight:bold;color:#1e3a8a;margin:6px 0}" +
+    ".br-karte button.bw-play{width:auto;font:700 15px Arial,sans-serif;padding:7px 16px;border-radius:999px;border:2px solid #1d4ed8;background:#1d4ed8;color:#ffffff;cursor:pointer;box-shadow:none;min-height:0}" +
     ".bw-falsch{color:#b91c1c}.br-warum svg{max-width:640px}" +
     "body.night .br-warum h3{color:#93c5fd}body.night .bw-br label{color:#e2e8f0}body.night .bw-f{color:#bfdbfe}body.night .bw-op button{background:#0f172a;color:#93c5fd}body.night .bw-op button[aria-pressed=true]{background:#1d4ed8;color:#fff}body.night .bw-falsch{color:#fca5a5}";
   document.head.appendChild(css);
@@ -117,10 +119,11 @@
   var BLAU = ["#3b82f6", "#eff6ff"], GRUEN = ["#22c55e", "#f0fdf4"];
   // Streifen: Länge wert (in Ganzen), teile je Ganzes, gefüllt-Bereiche [von, bis, farbe] in kleinen Stücken
   function streifen(y, ganze, teile, felder, W, X0, dunn){
+    // felder: [von, bis, farbe, (optional) function(j) → zusätzliche Attribute für die Animation]
     var n = teile * ganze, o = "";
     for(var j = 0; j < n; j++){
-      var fill = "#ffffff"; felder.forEach(function(F){ if(j >= F[0] && j < F[1]) fill = F[2]; });
-      o += '<rect x="' + (X0 + W * j / n).toFixed(2) + '" y="' + y + '" width="' + (W / n).toFixed(2) + '" height="34" fill="' + fill + '" stroke="#1e3a8a" stroke-width="' + (dunn || n > 36 ? 0.6 : 1.2) + '"/>';
+      var fill = "#ffffff", extra = ""; felder.forEach(function(F){ if(j >= F[0] && j < F[1]){ fill = F[2]; if(F[3]) extra = F[3](j); } });
+      o += '<rect x="' + (X0 + W * j / n).toFixed(2) + '" y="' + y + '" width="' + (W / n).toFixed(2) + '" height="34" fill="' + fill + '" stroke="#1e3a8a" stroke-width="' + (dunn || n > 36 ? 0.6 : 1.2) + '"' + extra + "/>";
     }
     for(var w = 0; w < ganze; w++) o += '<rect x="' + (X0 + W * w / ganze) + '" y="' + y + '" width="' + (W / ganze) + '" height="34" fill="none" stroke="#1e3a8a" stroke-width="3"/>';
     return o;
@@ -138,11 +141,14 @@
     var s2 = txt(4, 33, A + "/" + N) + streifen(10, ganze, N, [[0, A, BLAU[0]]], W, X0) + txt(4, 77, C + "/" + N) + streifen(54, ganze, N, [[0, C, GRUEN[0]]], W, X0);
     if(R >= 0){
       // Ergebnis: Plus – blau, dann grün angehängt; Minus – von den blauen Stücken werden C (rot umrandet) weggenommen
-      var F = plus ? [[0, A, BLAU[0]], [A, A + C, GRUEN[0]]] : [[0, R, BLAU[0]], [R, A, "#fecaca"]];
+      var stk = W / (N * ganze);
+      var F = plus ? [[0, A, BLAU[0], function(j){ return ' class="bw-an" data-dx="0" data-dy="-88"'; }], [A, A + C, GRUEN[0], function(j){ return ' class="bw-an" data-dx="' + (-(A) * stk).toFixed(2) + '" data-dy="-44"'; }]]
+        : [[0, R, BLAU[0]], [R, A, "#fecaca", function(j){ return ' class="bw-weg" data-f="#fecaca"'; }]];
       s2 += txt(4, 121, R + "/" + N, "#b45309") + streifen(98, ganze, N, F, W, X0);
-      if(!plus && C > 0){ var x1 = X0 + W * R / (N * ganze), x2 = X0 + W * A / (N * ganze); s2 += '<line x1="' + x1 + '" y1="100" x2="' + x2 + '" y2="130" stroke="#b91c1c" stroke-width="2.5"/><line x1="' + x1 + '" y1="130" x2="' + x2 + '" y2="100" stroke="#b91c1c" stroke-width="2.5"/>'; }
+      if(!plus && C > 0){ var x1 = X0 + W * R / (N * ganze), x2 = X0 + W * A / (N * ganze); s2 += '<g class="bw-x"><line x1="' + x1 + '" y1="100" x2="' + x2 + '" y2="130" stroke="#b91c1c" stroke-width="2.5"/><line x1="' + x1 + '" y1="130" x2="' + x2 + '" y2="100" stroke="#b91c1c" stroke-width="2.5"/></g>'; }
     }
     h += svg(R >= 0 ? 140 : 96, s2);
+    if(R >= 0) h += '<p><button type="button" class="bw-play" data-play="add">' + tx("play") + "</button></p>";
     if(R < 0){ h += '<p class="br-text bw-falsch">' + tx("neg") + "</p>"; }
     else {
       h += "<p class=\"br-text\">" + tx("add3") + "</p>";
@@ -171,20 +177,46 @@
     var a = S.a, b = S.b, c = S.c, d = S.d, N = kgV(b, d), A = a * N / b, C = c * N / d, W = 560, X0 = 70, o = "";
     // Stücke von a/b in Gruppen zu je C Stücken abwechselnd färben
     var F = [], farben = ["#3b82f6", "#93c5fd"];
-    for(var s = 0, g = 0; s < A; s += C, g++) F.push([s, Math.min(A, s + C), farben[g % 2]]);
+    for(var s = 0, g = 0; s < A; s += C, g++) (function(g){ F.push([s, Math.min(A, s + C), farben[g % 2], function(){ return ' class="bw-grp" data-grp="' + g + '" data-f="' + farben[g % 2] + '"'; }]); })(g);
     o += txt(4, 33, a + "/" + b) + streifen(10, 1, N, F, W, X0) + txt(4, 77, c + "/" + d) + streifen(54, 1, N, [[0, C, GRUEN[0]]], W, X0);
     // Nummern der Gruppen über dem Streifen
     for(var s2 = 0, g2 = 1; s2 < A; s2 += C, g2++){ var xa = X0 + W * s2 / N, xb = X0 + W * Math.min(A, s2 + C) / N, voll = s2 + C <= A;
-      if(xb - xa > 12) o += '<text x="' + ((xa + xb) / 2) + '" y="31" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif">' + (voll ? g2 : ((A - s2) + "/" + C)) + "</text>"; }
+      if(xb - xa > 12) o += '<text class="bw-grpt" data-grp="' + (g2 - 1) + '" x="' + ((xa + xb) / 2) + '" y="31" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif">' + (voll ? g2 : ((A - s2) + "/" + C)) + "</text>"; }
     var gg = ggT(A, C), r = C / gg === 1 ? String(A / gg) : br(A / gg, C / gg);
     var h = "<p class=\"br-text\">" + tx("div1", { n: N, a: br(a, b), A: br(A, N), b: br(c, d), B: br(C, N) }) + "</p>" + svg(96, o) +
+      '<p><button type="button" class="bw-play" data-play="div">' + tx("play") + "</button></p>" +
       "<p class=\"br-text\">" + tx("div2", { C: C, D: A, r: r }) + "</p>" +
       "<p class=\"br-text\">" + tx("div3") + "</p>" +
       '<div class="bw-f" dir="ltr">' + br(a, b) + " : " + br(c, d) + " = " + br(A, N) + " : " + br(C, N) + " = " + A + " : " + C + " = " + r + "</div>" +
       '<div class="bw-f" dir="ltr">' + br(a, b) + " : " + br(c, d) + " = " + br(a, b) + " · " + br(d, c) + " = " + br(a * d, b * c) + (ggT(a * d, b * c) > 1 ? " = " + gek(a * d, b * c) : "") + "</div>";
     $("bwDiv").innerHTML = h;
   }
+  // 17.12.2026 (Wunsch Markus): kleine Animationen – Plus: Stücke wandern in den Ergebnis-Streifen; Minus: Stücke werden rot und
+  //  durchgestrichen; Geteilt: Gruppen werden nacheinander abgezählt. Bei „weniger Bewegung“ sofort das Endbild.
+  var ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, lauf = 0;
+  function tween(dauer, fn, fertig){ var t0 = null, id = lauf; function f(ts){ if(id !== lauf) return; if(t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / dauer); fn(1 - Math.pow(1 - p, 3)); if(p < 1) requestAnimationFrame(f); else if(fertig) fertig(); } requestAnimationFrame(f); }
+  function spieleAdd(){
+    var box = $("bwAdd"), an = box.querySelectorAll(".bw-an"), weg = box.querySelectorAll(".bw-weg"), kreuz = box.querySelector(".bw-x"); lauf++;
+    if(ruhig) return;
+    an.forEach(function(r){ r.setAttribute("transform", "translate(" + r.dataset.dx + " " + r.dataset.dy + ")"); r.style.opacity = "0.35"; });
+    an.forEach(function(r, i){ setTimeout(function(){ var dx = +r.dataset.dx, dy = +r.dataset.dy; r.style.opacity = "1";
+      tween(450, function(p){ r.setAttribute("transform", "translate(" + (dx * (1 - p)).toFixed(2) + " " + (dy * (1 - p)).toFixed(2) + ")"); }); }, 200 + i * 140); });
+    if(weg.length){ weg.forEach(function(r){ r.setAttribute("fill", BLAU[0]); }); if(kreuz) kreuz.style.opacity = "0";
+      setTimeout(function(){ weg.forEach(function(r, i){ setTimeout(function(){ r.setAttribute("fill", r.dataset.f); }, i * 160); });
+        setTimeout(function(){ if(kreuz) tween(400, function(p){ kreuz.style.opacity = String(p); }); }, weg.length * 160 + 200); }, 600); }
+  }
+  function spieleDiv(){
+    var box = $("bwDiv"), r = box.querySelectorAll(".bw-grp"), tt = box.querySelectorAll(".bw-grpt"), n = 0; lauf++;
+    if(ruhig) return;
+    r.forEach(function(e){ e.setAttribute("fill", "#e5e7eb"); n = Math.max(n, +e.dataset.grp + 1); }); tt.forEach(function(e){ e.style.opacity = "0"; });
+    for(var g = 0; g < n; g++) (function(g){ setTimeout(function(){
+      r.forEach(function(e){ if(+e.dataset.grp === g) e.setAttribute("fill", e.dataset.f); });
+      tt.forEach(function(e){ if(+e.dataset.grp === g) tween(300, function(p){ e.style.opacity = String(p); }); });
+    }, 300 + g * 700); })(g);
+  }
+  sec.addEventListener("click", function(e){ var b = e.target.closest(".bw-play"); if(!b) return; if(b.dataset.play === "add") spieleAdd(); else spieleDiv(); });
   function alles(){
+    lauf++;
     $("bwAW").textContent = S.a; $("bwBW").textContent = S.b; $("bwCW").textContent = S.c; $("bwDW").textContent = S.d;
     sec.querySelectorAll(".bw-op button").forEach(function(bt){ bt.setAttribute("aria-pressed", bt.dataset.op === S.op ? "true" : "false"); });
     addieren(); malnehmen(); teilen();
