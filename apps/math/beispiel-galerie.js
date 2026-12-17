@@ -21,7 +21,14 @@
     pt: { titel: "Exemplos em imagens", graph: "Assim fica no app", oeffnen: "Abrir exemplo" },
     it: { titel: "Esempi in immagini", graph: "Ecco come appare nell’app", oeffnen: "Apri l’esempio" }
   };
-  var lang = "de"; try { lang = localStorage.getItem("msMathLang") || document.documentElement.lang || "de"; } catch(e){}
+  // 17.12.2026: Startsprache wie home-button.js (Adresse → MS_MATH_LANG → gemerkt → <html lang>); spätere Wechsel
+  // siehe start(): MS_LANG.apply, <html lang>, gemerkte Sprache aus anderem Tab, Zurück-Knopf – Bilder wechseln sofort mit.
+  function ok(l){ return l && UI[l] ? l : null; }
+  function aktSprache(){
+    var g = null; try { g = localStorage.getItem("msMathLang"); } catch(e){}
+    return ok(window.MS_URL_LANG) || ok(window.MS_MATH_LANG) || ok(g) || ok((document.documentElement.lang || "").slice(0, 2)) || "de";
+  }
+  var lang = aktSprache();
   function ui(k){ return (UI[lang] || UI.de)[k]; }
   function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function sauber(s){ return String(s || "").replace(/\$/g, "").replace(/\s+/g, " ").trim(); }
@@ -73,7 +80,12 @@
     ".msbb-gross{grid-column:span 2;align-self:start}.msbb-gross img{aspect-ratio:auto}@media (max-width:520px){.msbb-gross{grid-column:auto}}" +
     ".msbb-klick{cursor:pointer}.msbb-klick:hover,.msbb-klick:focus{border-color:#0d9488;box-shadow:0 0 0 2px #99f6e4;outline:none}";
   document.head.appendChild(css);
+  function neu(l){ l = ok(l); if(l && l !== lang){ lang = l; bauen(); } }
   function start(){ bauen(); var A = window.MS_LANG;
-    if(A && A.apply && !A._msbb){ var alt = A.apply; A.apply = function(l){ var r = alt.apply(A, arguments); if(UI[l]) lang = l; bauen(); return r; }; A._msbb = true; } }
+    if(A && A.apply && !A._msbb){ var alt = A.apply; A.apply = function(l){ var r = alt.apply(A, arguments); if(UI[l]) lang = l; bauen(); return r; }; A._msbb = true; }
+    // 17.12.2026: zusätzlich auf <html lang>, gemerkte Sprache (anderer Tab) und Zurück-Knopf (bfcache) achten
+    try { new MutationObserver(function(){ neu((document.documentElement.lang || "").slice(0, 2)); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch(e){}
+    window.addEventListener("storage", function(e){ if(e.key === "msMathLang") neu(e.newValue); });
+    window.addEventListener("pageshow", function(e){ if(e.persisted){ var g = null; try { g = localStorage.getItem("msMathLang"); } catch(x){} neu(g); } }); }
   if(window.MS_ALLTAG && !(window.FA && FA.app && FA.app() === K)) setTimeout(start, 0); else start();
 })();

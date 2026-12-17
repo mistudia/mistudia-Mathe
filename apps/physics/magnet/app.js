@@ -218,7 +218,7 @@
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia Physik – " + t("titel");
-    ["titel", "vorschau", "k_h", "k_intro", "e_h", "e_intro", "f1", "f2", "f3", "f4", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
+    ["titel", "vorschau", "k_h", "k_intro", "e_h", "e_intro", "f1", "f2", "f3", "f4", "f5", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
     $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zurueck"); $("kUm").textContent = t("umdrehen"); $("tFl").textContent = t("feldlinien");
     document.querySelector('[data-tab="erkl"]').textContent = t("t_erkl"); document.querySelector('[data-tab="ueben"]').textContent = t("t_ueben");
     $("tN").textContent = t("windungen"); $("tI").textContent = t("strom"); $("tK").textContent = t("kern"); $("eUm").textContent = t("umpolen");

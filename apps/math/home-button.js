@@ -166,7 +166,7 @@
 (function(){
   if(window.MS_EMBED || location.pathname === "/" || document.querySelector('script[src="/beispiel-galerie.js"]')) return;
   var a = document.createElement("script"); a.src = "/beispiel-bilder.js?v=20261209fd";
-  a.onload = function(){ var k = location.pathname.split("/").filter(Boolean)[0]; if(!window.MS_BB || !MS_BB[k]) return; var b = document.createElement("script"); b.src = "/beispiel-galerie.js?v=20261217a"; document.head.appendChild(b); };
+  a.onload = function(){ var k = location.pathname.split("/").filter(Boolean)[0]; if(!window.MS_BB || !MS_BB[k]) return; var b = document.createElement("script"); b.src = "/beispiel-galerie.js?v=20261217b"; document.head.appendChild(b); };
   document.head.appendChild(a);
 })();
 

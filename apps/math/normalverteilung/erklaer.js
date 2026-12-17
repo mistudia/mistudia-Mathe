@@ -5,7 +5,7 @@
   var NS = "http://www.w3.org/2000/svg";
   // art: h = höchstens x, m = mindestens x, z = zwischen μ − d und μ + d
   var FAELLE = {
-    koerper: { mu: 170, s: 8, art: "h", w: 180, min: 146, max: 194, step: 1 },
+    koerper: { mu: 166, s: 7, art: "h", w: 175, min: 145, max: 187, step: 1 },
     schoko: { mu: 100, s: 2, art: "h", w: 97, min: 94, max: 106, step: 0.5 },
     schulweg: { mu: 20, s: 4, art: "m", w: 25, min: 10, max: 32, step: 1 },
     iq: { mu: 100, s: 15, art: "z", w: 15, min: 1, max: 45, step: 1 },
@@ -30,7 +30,7 @@
       h3: "Die σ-Regeln (zum Merken)", regeln: ["Etwa 68,3 % aller Werte liegen zwischen μ − σ und μ + σ.", "Etwa 95,4 % liegen zwischen μ − 2σ und μ + 2σ.", "Etwa 99,7 % liegen zwischen μ − 3σ und μ + 3σ."], regelT: "Werte, die mehr als 3σ vom Mittelwert entfernt sind, kommen also fast nie vor.",
       h4: "Beispiel aus dem Alltag – Schritt für Schritt", wahl: "Beispiel:", wL: "Wert x =", dL: "Abstand d =",
       f: {
-        koerper: ["Körpergröße", "Die Körpergröße erwachsener Frauen ist etwa normalverteilt mit μ = 170 cm und σ = 8 cm. Welcher Anteil ist höchstens {x} cm groß?", "Etwa {P} der Frauen sind höchstens {x} cm groß.", "cm"],
+        koerper: ["Körpergröße", "Die Körpergröße erwachsener Frauen ist etwa normalverteilt mit μ = 166 cm und σ = 7 cm. Welcher Anteil ist höchstens {x} cm groß?", "Etwa {P} der Frauen sind höchstens {x} cm groß.", "cm"],
         schoko: ["Schokoladentafeln", "Eine Maschine füllt Tafeln mit μ = 100 g und σ = 2 g. Welcher Anteil wiegt weniger als {x} g (zu leicht)?", "Etwa {P} der Tafeln wiegen weniger als {x} g.", "g"],
         schulweg: ["Zu spät zur Schule?", "Dein Schulweg dauert im Mittel μ = 20 min mit σ = 4 min. Du hast {x} min Zeit. Wie wahrscheinlich brauchst du länger?", "Mit etwa {P} Wahrscheinlichkeit brauchst du länger als {x} min.", "min"],
         iq: ["Intelligenztest", "IQ-Werte sind normalverteilt mit μ = 100 und σ = 15. Welcher Anteil hat einen IQ zwischen {a} und {b}?", "Etwa {P} der Menschen haben einen IQ zwischen {a} und {b}.", ""],
@@ -57,7 +57,7 @@
       h3: "The σ rules (to remember)", regeln: ["About 68.3% of all values lie between μ − σ and μ + σ.", "About 95.4% lie between μ − 2σ and μ + 2σ.", "About 99.7% lie between μ − 3σ and μ + 3σ."], regelT: "So values more than 3σ away from the mean hardly ever occur.",
       h4: "Everyday example – step by step", wahl: "Example:", wL: "value x =", dL: "distance d =",
       f: {
-        koerper: ["Height", "The height of adult women is roughly normally distributed with μ = 170 cm and σ = 8 cm. What proportion is at most {x} cm tall?", "About {P} of women are at most {x} cm tall.", "cm"],
+        koerper: ["Height", "The height of adult women is roughly normally distributed with μ = 166 cm and σ = 7 cm. What proportion is at most {x} cm tall?", "About {P} of women are at most {x} cm tall.", "cm"],
         schoko: ["Chocolate bars", "A machine fills bars with μ = 100 g and σ = 2 g. What proportion weighs less than {x} g (too light)?", "About {P} of the bars weigh less than {x} g.", "g"],
         schulweg: ["Late for school?", "Your way to school takes μ = 20 min on average with σ = 4 min. You have {x} min. How likely is it to take longer?", "With a probability of about {P} you need longer than {x} min.", "min"],
         iq: ["IQ test", "IQ scores are normally distributed with μ = 100 and σ = 15. What proportion has an IQ between {a} and {b}?", "About {P} of people have an IQ between {a} and {b}.", ""],
@@ -84,7 +84,7 @@
       h3: "Las reglas de σ (para recordar)", regeln: ["Aproximadamente el 68,3 % de los valores está entre μ − σ y μ + σ.", "Aproximadamente el 95,4 % está entre μ − 2σ y μ + 2σ.", "Aproximadamente el 99,7 % está entre μ − 3σ y μ + 3σ."], regelT: "Los valores a más de 3σ de la media casi nunca aparecen.",
       h4: "Ejemplo de la vida real, paso a paso", wahl: "Ejemplo:", wL: "valor x =", dL: "distancia d =",
       f: {
-        koerper: ["Estatura", "La estatura de las mujeres adultas es aproximadamente normal con μ = 170 cm y σ = 8 cm. ¿Qué proporción mide como mucho {x} cm?", "Aproximadamente el {P} de las mujeres mide como mucho {x} cm.", "cm"],
+        koerper: ["Estatura", "La estatura de las mujeres adultas es aproximadamente normal con μ = 166 cm y σ = 7 cm. ¿Qué proporción mide como mucho {x} cm?", "Aproximadamente el {P} de las mujeres mide como mucho {x} cm.", "cm"],
         schoko: ["Tabletas de chocolate", "Una máquina llena tabletas con μ = 100 g y σ = 2 g. ¿Qué proporción pesa menos de {x} g (demasiado ligera)?", "Aproximadamente el {P} de las tabletas pesa menos de {x} g.", "g"],
         schulweg: ["¿Llegas tarde?", "Tu camino al colegio dura de media μ = 20 min con σ = 4 min. Tienes {x} min. ¿Qué probabilidad hay de tardar más?", "Con una probabilidad de aproximadamente el {P} tardas más de {x} min.", "min"],
         iq: ["Test de inteligencia", "El CI sigue una normal con μ = 100 y σ = 15. ¿Qué proporción tiene un CI entre {a} y {b}?", "Aproximadamente el {P} de las personas tiene un CI entre {a} y {b}.", ""],
@@ -111,7 +111,7 @@
       h3: "σ 法则（要记住）", regeln: ["约 68.3 % 的数值在 μ − σ 和 μ + σ 之间。", "约 95.4 % 在 μ − 2σ 和 μ + 2σ 之间。", "约 99.7 % 在 μ − 3σ 和 μ + 3σ 之间。"], regelT: "所以离平均值超过 3σ 的数值几乎不会出现。",
       h4: "生活中的例子——一步一步", wahl: "例子：", wL: "数值 x =", dL: "距离 d =",
       f: {
-        koerper: ["身高", "成年女性的身高近似服从 μ = 170 cm、σ = 8 cm 的正态分布。身高最多 {x} cm 的占多少？", "约 {P} 的女性身高最多 {x} cm。", "cm"],
+        koerper: ["身高", "成年女性的身高近似服从 μ = 166 cm、σ = 7 cm 的正态分布。身高最多 {x} cm 的占多少？", "约 {P} 的女性身高最多 {x} cm。", "cm"],
         schoko: ["巧克力板", "机器灌装巧克力板，μ = 100 g，σ = 2 g。重量不足 {x} g（太轻）的占多少？", "约 {P} 的巧克力板不足 {x} g。", "g"],
         schulweg: ["上学会迟到吗？", "你上学平均要 μ = 20 分钟，σ = 4 分钟。你有 {x} 分钟。用时更长的概率是多少？", "约有 {P} 的概率你要用超过 {x} 分钟。", "min"],
         iq: ["智力测验", "智商服从 μ = 100、σ = 15 的正态分布。智商在 {a} 到 {b} 之间的占多少？", "约 {P} 的人智商在 {a} 到 {b} 之间。", ""],
@@ -138,7 +138,7 @@
       h3: "Les règles des σ (à retenir)", regeln: ["Environ 68,3 % des valeurs sont entre μ − σ et μ + σ.", "Environ 95,4 % sont entre μ − 2σ et μ + 2σ.", "Environ 99,7 % sont entre μ − 3σ et μ + 3σ."], regelT: "Les valeurs à plus de 3σ de la moyenne n’apparaissent donc presque jamais.",
       h4: "Exemple de la vie courante, étape par étape", wahl: "Exemple :", wL: "valeur x =", dL: "écart d =",
       f: {
-        koerper: ["Taille", "La taille des femmes adultes suit à peu près une loi normale avec μ = 170 cm et σ = 8 cm. Quelle proportion mesure au plus {x} cm ?", "Environ {P} des femmes mesurent au plus {x} cm.", "cm"],
+        koerper: ["Taille", "La taille des femmes adultes suit à peu près une loi normale avec μ = 166 cm et σ = 7 cm. Quelle proportion mesure au plus {x} cm ?", "Environ {P} des femmes mesurent au plus {x} cm.", "cm"],
         schoko: ["Tablettes de chocolat", "Une machine remplit des tablettes avec μ = 100 g et σ = 2 g. Quelle proportion pèse moins de {x} g (trop légère) ?", "Environ {P} des tablettes pèsent moins de {x} g.", "g"],
         schulweg: ["En retard à l’école ?", "Ton trajet dure en moyenne μ = 20 min avec σ = 4 min. Tu as {x} min. Quelle est la probabilité de mettre plus longtemps ?", "Avec une probabilité d’environ {P}, tu mets plus de {x} min.", "min"],
         iq: ["Test de QI", "Les scores de QI suivent une loi normale avec μ = 100 et σ = 15. Quelle proportion a un QI entre {a} et {b} ?", "Environ {P} des personnes ont un QI entre {a} et {b}.", ""],
@@ -165,7 +165,7 @@
       h3: "Правила σ (запомнить)", regeln: ["Около 68,3 % всех значений лежат между μ − σ и μ + σ.", "Около 95,4 % – между μ − 2σ и μ + 2σ.", "Около 99,7 % – между μ − 3σ и μ + 3σ."], regelT: "Значения дальше 3σ от среднего почти не встречаются.",
       h4: "Пример из жизни – шаг за шагом", wahl: "Пример:", wL: "значение x =", dL: "отступ d =",
       f: {
-        koerper: ["Рост", "Рост взрослых женщин примерно нормально распределён с μ = 170 см и σ = 8 см. Какая доля ростом не выше {x} см?", "Около {P} женщин ростом не выше {x} см.", "см"],
+        koerper: ["Рост", "Рост взрослых женщин примерно нормально распределён с μ = 166 см и σ = 7 см. Какая доля ростом не выше {x} см?", "Около {P} женщин ростом не выше {x} см.", "см"],
         schoko: ["Шоколадки", "Машина фасует шоколадки с μ = 100 г и σ = 2 г. Какая доля весит меньше {x} г (слишком лёгкие)?", "Около {P} шоколадок весят меньше {x} г.", "г"],
         schulweg: ["Опоздаешь в школу?", "Дорога в школу в среднем занимает μ = 20 мин, σ = 4 мин. У тебя {x} мин. Какова вероятность потратить больше?", "С вероятностью около {P} ты потратишь больше {x} мин.", "мин"],
         iq: ["Тест на IQ", "IQ распределён нормально с μ = 100 и σ = 15. Какая доля людей имеет IQ от {a} до {b}?", "Около {P} людей имеют IQ от {a} до {b}.", ""],
@@ -192,7 +192,7 @@
       h3: "قواعد σ (للحفظ)", regeln: ["نحو 68.3 % من القيم بين μ − σ و μ + σ.", "نحو 95.4 % بين μ − 2σ و μ + 2σ.", "نحو 99.7 % بين μ − 3σ و μ + 3σ."], regelT: "القيم التي تبعد أكثر من 3σ عن المتوسط نادرة جدًا.",
       h4: "مثال من الحياة اليومية خطوة خطوة", wahl: "المثال:", wL: "القيمة x =", dL: "المسافة d =",
       f: {
-        koerper: ["الطول", "طول النساء البالغات يتبع تقريبًا توزيعًا طبيعيًا بـ μ = 170 cm و σ = 8 cm. ما نسبة من طولهن {x} cm على الأكثر؟", "نحو {P} من النساء طولهن {x} cm على الأكثر.", "cm"],
+        koerper: ["الطول", "طول النساء البالغات يتبع تقريبًا توزيعًا طبيعيًا بـ μ = 166 cm و σ = 7 cm. ما نسبة من طولهن {x} cm على الأكثر؟", "نحو {P} من النساء طولهن {x} cm على الأكثر.", "cm"],
         schoko: ["ألواح الشوكولاتة", "آلة تملأ ألواحًا بـ μ = 100 g و σ = 2 g. ما نسبة الألواح التي تزن أقل من {x} g (خفيفة جدًا)؟", "نحو {P} من الألواح تزن أقل من {x} g.", "g"],
         schulweg: ["هل تتأخر عن المدرسة؟", "يستغرق طريقك إلى المدرسة في المتوسط μ = 20 min مع σ = 4 min. لديك {x} min. ما احتمال أن تحتاج وقتًا أطول؟", "باحتمال نحو {P} تحتاج أكثر من {x} min.", "min"],
         iq: ["اختبار الذكاء", "درجات الذكاء تتبع توزيعًا طبيعيًا بـ μ = 100 و σ = 15. ما نسبة من لديهم درجة بين {a} و {b}؟", "نحو {P} من الناس درجتهم بين {a} و {b}.", ""],
@@ -219,7 +219,7 @@
       h3: "σ のきまり（おぼえよう）", regeln: ["値の約 68.3 % が μ − σ から μ + σ の間にある。", "約 95.4 % が μ − 2σ から μ + 2σ の間にある。", "約 99.7 % が μ − 3σ から μ + 3σ の間にある。"], regelT: "平均から 3σ より遠い値はほとんど出てこない。",
       h4: "身近な例――1 歩ずつ", wahl: "例：", wL: "値 x =", dL: "はば d =",
       f: {
-        koerper: ["身長", "大人の女性の身長はおよそ μ = 170 cm、σ = 8 cm の正規分布。身長が {x} cm 以下の人の割合は？", "約 {P} の女性の身長が {x} cm 以下。", "cm"],
+        koerper: ["身長", "大人の女性の身長はおよそ μ = 166 cm、σ = 7 cm の正規分布。身長が {x} cm 以下の人の割合は？", "約 {P} の女性の身長が {x} cm 以下。", "cm"],
         schoko: ["板チョコ", "機械が μ = 100 g、σ = 2 g で板チョコをつめる。{x} g より軽い（軽すぎる）ものの割合は？", "約 {P} の板チョコが {x} g より軽い。", "g"],
         schulweg: ["学校におくれる？", "通学時間は平均 μ = 20 分、σ = 4 分。使える時間は {x} 分。それより長くかかる確率は？", "約 {P} の確率で {x} 分より長くかかる。", "min"],
         iq: ["知能検査", "IQ は μ = 100、σ = 15 の正規分布。IQ が {a} から {b} の人の割合は？", "約 {P} の人の IQ が {a} から {b} の間。", ""],
@@ -246,7 +246,7 @@
       h3: "As regras de σ (para lembrar)", regeln: ["Cerca de 68,3 % dos valores estão entre μ − σ e μ + σ.", "Cerca de 95,4 % estão entre μ − 2σ e μ + 2σ.", "Cerca de 99,7 % estão entre μ − 3σ e μ + 3σ."], regelT: "Valores a mais de 3σ da média quase nunca aparecem.",
       h4: "Exemplo do dia a dia – passo a passo", wahl: "Exemplo:", wL: "valor x =", dL: "distância d =",
       f: {
-        koerper: ["Altura", "A altura de mulheres adultas é aproximadamente normal com μ = 170 cm e σ = 8 cm. Que proporção mede no máximo {x} cm?", "Cerca de {P} das mulheres medem no máximo {x} cm.", "cm"],
+        koerper: ["Altura", "A altura de mulheres adultas é aproximadamente normal com μ = 166 cm e σ = 7 cm. Que proporção mede no máximo {x} cm?", "Cerca de {P} das mulheres medem no máximo {x} cm.", "cm"],
         schoko: ["Barras de chocolate", "Uma máquina enche barras com μ = 100 g e σ = 2 g. Que proporção pesa menos de {x} g (leve demais)?", "Cerca de {P} das barras pesam menos de {x} g.", "g"],
         schulweg: ["Atrasado para a escola?", "Seu caminho para a escola leva em média μ = 20 min com σ = 4 min. Você tem {x} min. Qual é a probabilidade de demorar mais?", "Com probabilidade de cerca de {P} você demora mais de {x} min.", "min"],
         iq: ["Teste de QI", "O QI é normal com μ = 100 e σ = 15. Que proporção tem QI entre {a} e {b}?", "Cerca de {P} das pessoas têm QI entre {a} e {b}.", ""],
@@ -273,7 +273,7 @@
       h3: "Le regole di σ (da ricordare)", regeln: ["Circa il 68,3 % di tutti i valori sta tra μ − σ e μ + σ.", "Circa il 95,4 % sta tra μ − 2σ e μ + 2σ.", "Circa il 99,7 % sta tra μ − 3σ e μ + 3σ."], regelT: "I valori che distano più di 3σ dalla media quindi non compaiono quasi mai.",
       h4: "Esempio dalla vita quotidiana – passo per passo", wahl: "Esempio:", wL: "Valore x =", dL: "Distanza d =",
       f: {
-        koerper: ["Altezza", "L’altezza delle donne adulte è distribuita circa normalmente con μ = 170 cm e σ = 8 cm. Quale frazione è alta al massimo {x} cm?", "Circa il {P} delle donne è alto al massimo {x} cm.", "cm"],
+        koerper: ["Altezza", "L’altezza delle donne adulte è distribuita circa normalmente con μ = 166 cm e σ = 7 cm. Quale frazione è alta al massimo {x} cm?", "Circa il {P} delle donne è alto al massimo {x} cm.", "cm"],
         schoko: ["Tavolette di cioccolato", "Una macchina riempie tavolette con μ = 100 g e σ = 2 g. Quale frazione pesa meno di {x} g (troppo leggera)?", "Circa il {P} delle tavolette pesa meno di {x} g.", "p"],
         schulweg: ["In ritardo a scuola?", "Il tuo tragitto per la scuola dura in media μ = 20 min con σ = 4 min. Hai {x} min di tempo. Quanto è probabile che ti serva più tempo?", "Con una probabilità di circa il {P} ti servono più di {x} min.", "min"],
         iq: ["Test d’intelligenza", "I valori del QI sono distribuiti normalmente con μ = 100 e σ = 15. Quale frazione ha un QI tra {a} e {b}?", "Circa il {P} delle persone ha un QI tra {a} e {b}.", ""],

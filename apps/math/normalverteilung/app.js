@@ -36,7 +36,7 @@
   function verteilungB(n, p){ var lf = [0]; for(var i = 1; i <= n; i++) lf[i] = lf[i - 1] + Math.log(i); var P = []; for(var k = 0; k <= n; k++) P[k] = Math.exp(lf[n] - lf[k] - lf[n - k] + k * Math.log(p) + (n - k) * Math.log(1 - p)); return P; }
 
   // ---------- Reiter Glockenkurve ----------
-  var BSP = { koerper: [170, 8, "cm", 160, 180], iq: [100, 15, "", 85, 115], abfuell: [500, 4, "g", 495, 505], pruefung: [60, 12, "", 50, 75], lampe: [1000, 80, "h", 900, 1100], eigen: [0, 1, "", -1, 1] };
+  var BSP = { koerper: [166, 7, "cm", 155, 175], iq: [100, 15, "", 85, 115], abfuell: [500, 4, "g", 495, 505], pruefung: [60, 12, "", 50, 75], lampe: [1000, 80, "h", 900, 1100], eigen: [0, 1, "", -1, 1] };
   var art = "zwischen", ARTEN = ["hoechstens", "mindestens", "zwischen"];
   function einheit(){ var B = BSP[$("bsp").value]; return B && B[2] ? " " + t("e_" + B[2]) : ""; }
   function setzeArt(a, werte){

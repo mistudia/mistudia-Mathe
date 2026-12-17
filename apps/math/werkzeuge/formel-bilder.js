@@ -325,7 +325,7 @@ const OPT = seite("Optik – Reflexion, Brechung und Linsengleichung", "α = Ein
 <div class="f" style="font-size:18px">Einfallswinkel = Reflexionswinkel, beide zum Lot gemessen.</div></div>
 <div class="karte"><h3>Brechung (Brechungsgesetz)</h3><div class="regel">n<sub>1</sub> · sin α = n<sub>2</sub> · sin β</div>
 ${kl("Luft (n = 1) → Wasser (n = 1,33), α = 45°")}${zl([["sin β", f("1 · sin 45°", "1,33")], ["", "0,53", "≈"], ["β", "<b>32°</b>", "≈"]])}
-<div class="f" style="font-size:18px">Ins dichtere Medium: zum Lot hin gebrochen.</div></div></div>
+<div class="f" style="font-size:18px">Ins optisch dichtere Medium: zum Lot hin gebrochen.</div></div></div>
 <div class="zwei" style="margin-top:14px">
 <div class="karte"><h3>Totalreflexion</h3><div class="regel">sin α<sub>G&#8203;</sub> = ${f("n<sub>2</sub>", "n<sub>1</sub>")}</div>${kl("Wasser → Luft")}${zl([["sin α<sub>G&#8203;</sub>", f("1", "1,33")], ["α<sub>G&#8203;</sub>", "<b>49°</b>", "≈"]])}<div class="f" style="font-size:18px">Ist α größer als α<sub>G&#8203;</sub>, wird alles Licht reflektiert (Glasfaser).</div></div>
 <div class="karte"><h3>Linsengleichung (Sammellinse)</h3><div class="regel">${f("1", "f")} = ${f("1", "g")} + ${f("1", "b")}</div>${kl("f = 10 cm, g = 30 cm")}${zl([[f("1", "b"), f("1", "10 cm") + " − " + f("1", "30 cm")], ["", f("2", "30 cm")], ["b", "<b>15 cm</b>"]])}</div></div>
@@ -346,7 +346,7 @@ ${karte("Periodendauer", "T = " + f("1", "f"), kl("f = 50 Hz") + zl([["T", f("1"
 </div>
 <div class="zwei" style="margin-top:14px">
 ${karte("Energie eines Photons", "E = h · f", kl("h = 6,63 · 10<sup>−34</sup> J · s, f = 6 · 10<sup>14</sup> Hz") + zl([["E", "6,63 · 10<sup>−34</sup> J s · 6 · 10<sup>14</sup> Hz"], ["", "<b>4,0 · 10<sup>−19</sup> J</b>", "≈"]]))}
-<div class="karte"><h3>Sichtbares Licht</h3><div class="f" style="font-size:20px;line-height:1.6">rot ≈ 700 nm · grün ≈ 530 nm · violett ≈ 400 nm<br>1 nm = 10<sup>−9</sup> m. Blaues Licht hat mehr Energie als rotes.</div></div></div>
+<div class="karte"><h3>Sichtbares Licht</h3><div class="f" style="font-size:20px;line-height:1.6">rot ≈ 700 nm · grün ≈ 530 nm · violett ≈ 400 nm<br>1 nm = 10<sup>−9</sup> m. Ein Photon blauen Lichts hat mehr Energie als ein Photon roten Lichts.</div></div></div>
 <p class="merke">Alle elektromagnetischen Wellen sind im Vakuum gleich schnell: c ≈ 300 000 km/s. Je kürzer die Wellenlänge, desto größer Frequenz und Energie.</p>`, "physics.mistudia.com/wellen");
 
 const oszi = (() => { const w = (y0, A, k, farbe) => { let d = ""; for(let x = 0; x <= 400; x += 4) d += (x ? "L" : "M") + x + " " + (y0 - A * Math.sin(x / 400 * 2 * Math.PI * k)).toFixed(1); return `<path d="${d}" fill="none" stroke="${farbe}" stroke-width="3"/>`; };
@@ -371,7 +371,7 @@ ${karte("Hydraulik", f("F<sub>1</sub>", "A<sub>1</sub>") + " = " + f("F<sub>2</s
 <div class="zwei" style="margin-top:14px">
 <div class="karte"><h3>Schwimmen, schweben, sinken</h3><div class="f" style="font-size:20px;line-height:1.6">F<sub>A</sub> &gt; F<sub>G</sub> → steigt auf, schwimmt<br>F<sub>A</sub> = F<sub>G</sub> → schwebt<br>F<sub>A</sub> &lt; F<sub>G</sub> → sinkt</div></div>
 <div class="karte"><h3>Einheiten</h3><div class="f" style="font-size:20px;line-height:1.6">1 Pa = 1 N/m<sup>2</sup><br>1 bar = 100 000 Pa = 1000 hPa<br>Luftdruck auf Meereshöhe ≈ 1013 hPa</div></div></div>
-<p class="merke">Gleiche Kraft auf kleiner Fläche ergibt großen Druck (Messer, Nadel), auf großer Fläche kleinen Druck (Schneeschuh). Der Schweredruck hängt nur von der Tiefe ab, nicht von der Form des Gefäßes.</p>`, "physics.mistudia.com/druck");
+<p class="merke">Gleiche Kraft auf kleiner Fläche ergibt großen Druck (Messer, Nadel), auf großer Fläche kleinen Druck (Schneeschuh). Der Schweredruck hängt nur von der Tiefe und der Dichte der Flüssigkeit ab, nicht von der Form des Gefäßes.</p>`, "physics.mistudia.com/druck");
 
 const kurveW = `<svg viewBox="0 0 520 220" width="520" height="220" style="display:block;font-family:Inter,sans-serif"><line x1="50" y1="190" x2="500" y2="190" stroke="#1a2233" stroke-width="2.5"/><line x1="50" y1="190" x2="50" y2="15" stroke="#1a2233" stroke-width="2.5"/>
 <text x="505" y="195" font-size="15">Q</text><text x="40" y="14" font-size="15" text-anchor="end">ϑ</text><text x="44" y="155" font-size="14" text-anchor="end">0 °C</text><text x="44" y="64" font-size="14" text-anchor="end">100 °C</text>
@@ -379,7 +379,7 @@ const kurveW = `<svg viewBox="0 0 520 220" width="520" height="220" style="displ
 <polyline points="50,180 90,150 170,150 270,60 420,60 470,30" fill="none" stroke="${OR}" stroke-width="4" stroke-linejoin="round"/>
 <g font-size="14" font-weight="700" fill="${VI}"><text x="66" y="182">Eis</text><text x="98" y="142">schmilzt</text><text x="160" y="100">Wasser</text><text x="310" y="52">siedet</text><text x="440" y="24">Dampf</text></g></svg>`;
 const WAE = seite("Wärme – Wärmemenge, Schmelzen, Verdampfen", "Q = Wärmemenge (J) · c = spezifische Wärmekapazität · m = Masse · ΔT = Temperaturänderung", `<div class="zwei" style="grid-template-columns:1.1fr 1fr">
-<div class="karte"><h3>Erwärmungskurve von Wasser</h3>${kurveW}<div class="f" style="font-size:17px">Beim Schmelzen und Sieden bleibt die Temperatur gleich – die Wärme löst die Teilchen voneinander.</div></div>
+<div class="karte"><h3>Erwärmungskurve von Wasser</h3>${kurveW}<div class="f" style="font-size:17px">Beim Schmelzen und Sieden bleibt die Temperatur gleich – die Wärme lockert bzw. löst die Bindungen zwischen den Teilchen.</div></div>
 ${karte("Wärmemenge", "Q = c · m · ΔT", kl("2 kg Wasser von 20 °C auf 100 °C, c = 4,19 kJ/(kg · K)") + zl([["Q", "4,19 kJ/(kg K) · 2 kg · 80 K"], ["", "<b>670,4 kJ</b>"]]))}
 </div>
 <div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
@@ -408,12 +408,13 @@ const stab = (() => { let o = '<svg viewBox="0 0 420 200" width="420" height="20
   return o + '<path d="M210 25 l-10 -6 v12 z" fill="#64748b"/><path d="M210 175 l10 -6 v12 z" fill="#64748b" transform="rotate(180 210 175)"/></svg>'; })();
 const MAG = seite("Magnetismus – Pole, Feldlinien, Elektromagnet, Transformator", "N = Nordpol · S = Südpol · N<sub>1</sub>, N<sub>2</sub> = Windungszahlen · U = Spannung · I = Stromstärke", `<div class="zwei">
 <div class="karte"><h3>Stabmagnet und Feldlinien</h3>${stab}<div class="f" style="font-size:18px">Feldlinien laufen außen vom Nordpol zum Südpol. Wo sie dicht liegen, ist das Feld stark.</div></div>
-<div class="karte"><h3>Pole</h3><div class="f" style="font-size:22px;line-height:1.7"><b style="color:#dc2626">N</b> – <b style="color:#2563eb">S</b>: ziehen sich an<br><b style="color:#dc2626">N</b> – <b style="color:#dc2626">N</b> und <b style="color:#2563eb">S</b> – <b style="color:#2563eb">S</b>: stoßen sich ab</div><div class="f" style="font-size:18px;line-height:1.5;margin-top:6px">Magnetisch sind Eisen, Nickel und Cobalt. Die Erde ist ein Magnet: Im Norden liegt ihr magnetischer Südpol – darum zeigt die Kompassnadel (Nordpol) nach Norden.</div></div></div>
+<div class="karte"><h3>Pole</h3><div class="f" style="font-size:22px;line-height:1.7"><b style="color:#dc2626">N</b> – <b style="color:#2563eb">S</b>: ziehen sich an<br><b style="color:#dc2626">N</b> – <b style="color:#dc2626">N</b> und <b style="color:#2563eb">S</b> – <b style="color:#2563eb">S</b>: stoßen sich ab</div><div class="f" style="font-size:18px;line-height:1.5;margin-top:6px">Die Erde ist ein Magnet: Im Norden liegt ihr magnetischer Südpol – darum zeigt die Kompassnadel (Nordpol) nach Norden.</div></div></div>
 <div class="zwei" style="margin-top:14px">
 <div class="karte"><h3>Elektromagnet (Spule)</h3><div class="f" style="font-size:20px;line-height:1.6">Ein Strom erzeugt ein Magnetfeld. Stärker wird es mit<br>• mehr Windungen &nbsp; • mehr Strom &nbsp; • einem Eisenkern</div><div class="f" style="font-size:18px;margin-top:6px">Rechte-Hand-Regel: Finger in Stromrichtung um die Spule, der Daumen zeigt zum Nordpol.</div></div>
 ${karte("Transformator", f("U<sub>1</sub>", "U<sub>2</sub>") + " = " + f("N<sub>1</sub>", "N<sub>2</sub>"), kl("230 V, N₁ = 1000, N₂ = 50") + zl([["U<sub>2</sub>", "230 V · " + f("50", "1000")], ["", "<b>11,5 V</b>"]]) + kl("Für die Ströme gilt umgekehrt: I₁ : I₂ = N₂ : N₁"))}
 </div>
-<p class="merke">Ein Magnet hat immer zwei Pole. Zerbricht man ihn, hat jedes Stück wieder einen Nord- und einen Südpol.</p>`, "physics.mistudia.com/magnet");
+<div class="karte" style="margin-top:14px"><h3>Welche Stoffe reagieren?</h3><div class="f" style="font-size:19px;line-height:1.6"><b>ferromagnetisch</b> – stark angezogen: Eisen, Nickel, Cobalt, die meisten Stähle<br><b>paramagnetisch</b> – extrem schwach angezogen: z. B. Aluminium<br><b>diamagnetisch</b> – extrem schwach abgestoßen: z. B. Kupfer, Wasser, Glas</div></div>
+<p class="merke">Ein Magnet hat immer zwei Pole. Zerbricht man ihn, hat jedes Stück wieder einen Nord- und einen Südpol. Im Alltag merkt man nur den Ferromagnetismus.</p>`, "physics.mistudia.com/magnet");
 
 // ==================== 17.12.2026 (2): Mathe Strahlensatz, Trigonometrie, Flächen, Körper, Pfadregeln ====================
 const strahl = `<svg viewBox="0 0 460 260" width="460" height="260" style="display:block;font-family:Inter,sans-serif">
@@ -569,7 +570,95 @@ ${karte("Energie im Kondensator", "W = " + f("1", "2") + " · C · U<sup>2</sup>
 </div>
 <p class="merke">Gleiche Ladungen stoßen sich ab, ungleiche ziehen sich an. Im Plattenkondensator ist das Feld überall gleich stark (homogen), um eine Punktladung nimmt es mit 1/r² ab.</p>`, "physics.mistudia.com/felder");
 
-const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"], ["optik-reflexion-brechung-linsengleichung", OPT, "physik"], ["wellen-wellenlaenge-frequenz-spektrum", WEL, "physik"], ["schall-frequenz-lautstaerke-schallgeschwindigkeit", SCH, "physik"], ["druck-auftrieb-formeln-beispiele", DRU, "physik"], ["waerme-waermemenge-schmelzen-verdampfen", WAE, "physik"], ["impuls-kreisbewegung-formeln", IMP, "physik"], ["magnetismus-feldlinien-elektromagnet-transformator", MAG, "physik"], ["strahlensaetze-formeln-beispiel", STR], ["trigonometrie-sin-cos-tan-soh-cah-toa", TRI], ["flaechen-formeln-umfang-flaecheninhalt", FLA], ["koerper-volumen-oberflaeche-formeln", KOE], ["pfadregeln-baumdiagramm-beispiel", PFA], ["atome-radioaktivitaet-zerfall-halbwertszeit", ATO, "physik"], ["astronomie-kepler-lichtjahr-gravitation-hubble", AST, "physik"], ["stromkreis-reihenschaltung-parallelschaltung", STK, "physik"], ["induktion-lorentzkraft-formeln", IND, "physik"], ["elektrische-felder-kondensator-coulomb", FEL, "physik"]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
+// ==================== 17.12.2026 (4): Physik Kernenergie, Schwingungen, Quanten, Relativität, Teilchen, Magnetfeld, Haushalt ====================
+const KER = seite("Kernenergie – Massendefekt, Spaltung, Fusion, E = mc²", "Δm = Massendefekt · E<sub>B</sub> = Bindungsenergie · c = 3 · 10<sup>8</sup> m/s · 1 u entspricht 931,5 MeV", `<div class="zwei" style="grid-template-columns:0.75fr 1.25fr">
+${karte("Masse und Energie", "E = m · c<sup>2</sup>", kl("1 g Masse vollständig umgewandelt") + zl([["E", "0,001 kg · (3 · 10<sup>8</sup> m/s)<sup>2</sup>"], ["", "<b>9 · 10<sup>13</sup> J</b>"]]))}
+${karte("Massendefekt und Bindungsenergie", "Δm = Z · m<sub>p</sub> + N · m<sub>n</sub> − m<sub>Kern</sub>", kl("Helium-4: 2 Protonen, 2 Neutronen, m<sub>Kern</sub> = 4,001506 u") + zl([["Δm", "4,031882 u − 4,001506 u"], ["", "0,030376 u"]]) + zl([["E<sub>B</sub>", "0,030376 · 931,5 MeV"], ["", "<b>28,3 MeV</b>", "≈"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Kernspaltung (Kernkraftwerk)</h3><div class="f" style="font-size:22px">n + ${nk("235", "92", "U")} → ${nk("141", "56", "Ba")} + ${nk("92", "36", "Kr")} + 3 n</div>${kl("Etwa 200 MeV pro Spaltung. Summe von A und von Z bleibt gleich: 236 = 141 + 92 + 3, 92 = 56 + 36.")}</div>
+<div class="karte"><h3>Kernfusion (Sonne, Fusionsreaktor)</h3><div class="f" style="font-size:22px">${nk("2", "1", "H")} + ${nk("3", "1", "H")} → ${nk("4", "2", "He")} + n</div>${kl("Deuterium + Tritium: 17,6 MeV pro Fusion. In der Sonne werden aus vier Wasserstoffkernen ein Heliumkern.")}</div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Kettenreaktion</h3><div class="f" style="font-size:20px;line-height:1.6">Jede Spaltung löst im Mittel k neue aus.<br>k &lt; 1: erlischt · k = 1: gleichmäßig (Reaktor) · k &gt; 1: wächst lawinenartig</div></div>
+<div class="karte"><h3>Warum wird Energie frei?</h3><div class="f" style="font-size:19px;line-height:1.55">Eisen und Nickel haben die größte Bindungsenergie pro Nukleon. Spaltet man schwere Kerne oder verschmilzt man leichte, entstehen fester gebundene Kerne – die Masse wird kleiner, die Differenz wird als Energie frei.</div></div></div>
+<p class="merke">Steuerstäbe schlucken Neutronen und halten k bei 1. Die Bindungsenergie wurde frei, als sich der Kern bildete – genau so viel braucht man, um ihn wieder zu zerlegen.</p>`, "physics.mistudia.com/kernenergie");
+
+const sinusT = (() => { let d = ""; for(let x = 0; x <= 460; x += 4) d += (x ? "L" : "M") + (40 + x) + " " + (90 - 55 * Math.sin(x / 230 * 2 * Math.PI)).toFixed(1);
+  return `<svg viewBox="0 0 540 190" width="540" height="190" style="display:block;font-family:Inter,sans-serif"><line x1="40" y1="90" x2="520" y2="90" stroke="#1a2233" stroke-width="2"/><line x1="40" y1="20" x2="40" y2="165" stroke="#1a2233" stroke-width="2"/>
+<text x="523" y="95" font-size="15">t</text><text x="34" y="18" font-size="15" text-anchor="end">y</text><path d="${d}" fill="none" stroke="${VI}" stroke-width="3.5"/>
+<line x1="98" y1="178" x2="328" y2="178" stroke="${OR}" stroke-width="2.5"/><line x1="98" y1="170" x2="98" y2="186" stroke="${OR}" stroke-width="2.5"/><line x1="328" y1="170" x2="328" y2="186" stroke="${OR}" stroke-width="2.5"/><text x="213" y="172" font-size="16" font-weight="800" text-anchor="middle" fill="${OR}">T</text>
+<line x1="20" y1="35" x2="20" y2="90" stroke="${TE}" stroke-width="2.5"/><text x="14" y="68" font-size="16" font-weight="800" text-anchor="end" fill="${TE}">ŷ</text></svg>`; })();
+const SWG = seite("Schwingungen – Fadenpendel, Federpendel, Resonanz", "T = Periodendauer (s) · f = Frequenz (Hz) · ŷ = Amplitude · l = Fadenlänge · D = Federkonstante", `<div class="karte"><h3>Harmonische Schwingung: Auslenkung y über der Zeit t</h3>${sinusT}${kl("Eine Periodendauer T ist eine ganze Schwingung (hin und zurück). f = 1 : T")}</div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Fadenpendel", "T = 2π · " + w(f("l", "g")), kl("l = 1 m, Erde (g = 9,81 m/s²)") + zl([["T", "2π · " + w(f("1 m", "9,81 m/s<sup>2</sup>"))], ["", "<b>2,0 s</b>", "≈"]]))}
+${karte("Federpendel", "T = 2π · " + w(f("m", "D")), kl("m = 0,5 kg, D = 50 N/m") + zl([["T", "2π · " + w("0,01 s<sup>2</sup>")], ["", "<b>0,63 s</b>", "≈"]]))}
+${karte("Eigenfrequenz", "f<sub>0</sub> = " + f("1", "T"), kl("Federpendel von links") + zl([["f<sub>0</sub>", f("1", "0,63 s")], ["", "<b>1,6 Hz</b>", "≈"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Was zählt – und was nicht?</h3><div class="f" style="font-size:19px;line-height:1.6">Fadenpendel: nur Länge l und Ortsfaktor g – nicht die Masse, und bei kleinen Ausschlägen nicht die Auslenkung.<br>Federpendel: Masse m und Federkonstante D.</div></div>
+<div class="karte"><h3>Resonanz</h3><div class="f" style="font-size:19px;line-height:1.6">Regt man einen Schwinger im Takt seiner Eigenfrequenz an, wird der Ausschlag immer größer – nützlich (Schaukel, Instrumente) oder gefährlich (Brücken, Maschinen).</div></div></div>
+<p class="merke">Auf dem Mond (g = 1,62 m/s²) schwingt dasselbe Fadenpendel langsamer: T wird etwa 2,5-mal so groß.</p>`, "physics.mistudia.com/schwingung");
+
+const QUA = seite("Quantenphysik – Photonen, Photoeffekt, de Broglie", "h = 6,63 · 10<sup>−34</sup> J · s · f = Frequenz · λ = Wellenlänge · W = Austrittsarbeit · 1 eV = 1,602 · 10<sup>−19</sup> J", `<div class="zwei" style="grid-template-columns:1fr 1.3fr 0.9fr">
+${karte("Energie eines Photons", "E = h · f = " + f("h · c", "λ"), kl("grünes Licht, λ = 500 nm; praktisch: E in eV ≈ 1240 : λ in nm") + zl([["E", f("1240", "500") + " eV"], ["", "<b>2,48 eV</b>", "≈"]]))}
+${karte("Photoeffekt (Einstein)", "E<sub>kin,max</sub> = h · f − W", kl("λ = 400 nm (3,10 eV), W = 2,3 eV") + zl([["E<sub>kin</sub>", "3,10 eV − 2,3 eV"], ["", "<b>0,8 eV</b>"]]))}
+${karte("Grenzwellenlänge", "λ<sub>G</sub> = " + f("h · c", "W"), kl("W = 2,3 eV") + zl([["λ<sub>G</sub>", f("1240", "2,3") + " nm"], ["", "<b>540 nm</b>", "≈"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("De-Broglie-Wellenlänge", "λ = " + f("h", "m · v"), kl("Elektron, v = 10<sup>6</sup> m/s") + zl([["λ", f("6,63 · 10<sup>−34</sup> J s", "9,11 · 10<sup>−31</sup> kg · 10<sup>6</sup> m/s")], ["", "<b>0,73 nm</b>", "≈"]]))}
+<div class="karte"><h3>Helligkeit oder Farbe?</h3><div class="f" style="font-size:19px;line-height:1.6">Mehr Helligkeit = mehr Photonen = mehr Elektronen, aber nicht schnellere.<br>Kürzere Wellenlänge = mehr Energie pro Photon = schnellere Elektronen.<br>Ist h · f kleiner als W, tritt kein einziges Elektron aus – egal wie hell.</div></div></div>
+<p class="merke">Welle-Teilchen-Dualismus: Licht und Elektronen zeigen je nach Versuch Wellen- (Interferenz, Beugung) oder Teilcheneigenschaften (Photoeffekt).</p>`, "physics.mistudia.com/quanten");
+
+const REL = seite("Spezielle Relativitätstheorie – Zeitdilatation, Längenkontraktion, E = mc²", "c = 3,00 · 10<sup>8</sup> m/s · v = Geschwindigkeit · γ = Lorentz-Faktor · Δt<sub>0</sub> = Eigenzeit · L<sub>0</sub> = Ruhelänge", `<div class="zwei">
+${karte("Lorentz-Faktor", "γ = " + f("1", w("1 − " + f("v<sup>2</sup>", "c<sup>2</sup>"))), kl("v = 0,8 c") + zl([["γ", f("1", w("1 − 0,64"))], ["", f("1", "0,6")], ["", "<b>1,67</b>", "≈"]]))}
+${karte("Zeitdilatation", "Δt = γ · Δt<sub>0</sub>", kl("Im Raumschiff (v = 0,8 c) vergehen 3 s, auf der Erde:") + zl([["Δt", "1,67 · 3 s"], ["", "<b>5 s</b>"]]) + kl("Die bewegte Uhr geht für uns langsamer."))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("Längenkontraktion", "L = " + f("L<sub>0</sub>", "γ"), kl("Raumschiff in Ruhe 100 m, v = 0,8 c") + zl([["L", f("100 m", "1,67")], ["", "<b>60 m</b>"]]))}
+${karte("Ruheenergie", "E<sub>0</sub> = m · c<sup>2</sup>", kl("1 g Masse") + zl([["E<sub>0</sub>", "0,001 kg · (3 · 10<sup>8</sup> m/s)<sup>2</sup>"], ["", "<b>9 · 10<sup>13</sup> J</b>"]]))}
+</div>
+<div class="karte" style="margin-top:14px"><h3>Myonen erreichen den Boden</h3><div class="f" style="font-size:19px;line-height:1.6">Lebensdauer τ = 2,2 µs: ohne Relativität käme ein Myon nur etwa 660 m weit. Mit v = 0,995 c ist γ ≈ 10 – es lebt für uns 10-mal länger und schafft rund 6,6 km. Aus Sicht des Myons ist die Lufthülle 10-mal dünner.</div></div>
+<p class="merke">Grundpostulate (Einstein 1905): Die Lichtgeschwindigkeit ist in jedem Bezugssystem gleich, und die Naturgesetze gelten in allen gleichförmig bewegten Systemen gleich. Bei Alltagsgeschwindigkeiten ist γ fast genau 1.</p>`, "physics.mistudia.com/relativ");
+
+const qk = (s, q, c) => `<td style="text-align:center;padding:6px 10px;background:${c};border-radius:8px;font-weight:800;font-size:22px">${s}<div style="font-size:14px;font-weight:600">${q}</div></td>`;
+const TEI = seite("Teilchenphysik – Quarks, Leptonen, Erhaltungssätze", "Q = Ladung (in e) · B = Baryonenzahl · L = Leptonenzahl · E<sub>0</sub> = m · c<sup>2</sup>", `<div class="zwei" style="grid-template-columns:1.2fr 1fr">
+<div class="karte"><h3>Materieteilchen in drei Generationen</h3><table style="border-collapse:separate;border-spacing:6px;font-family:Inter,sans-serif">
+<tr><td class="f" style="font-size:16px">Quarks</td>${qk("u", "+2/3", "#fde7c4")}${qk("c", "+2/3", "#fde7c4")}${qk("t", "+2/3", "#fde7c4")}</tr>
+<tr><td></td>${qk("d", "−1/3", "#fde7c4")}${qk("s", "−1/3", "#fde7c4")}${qk("b", "−1/3", "#fde7c4")}</tr>
+<tr><td class="f" style="font-size:16px">Leptonen</td>${qk("e", "−1", "#dbeafe")}${qk("μ", "−1", "#dbeafe")}${qk("τ", "−1", "#dbeafe")}</tr>
+<tr><td></td>${qk("ν<sub>e</sub>", "0", "#dbeafe")}${qk("ν<sub>μ</sub>", "0", "#dbeafe")}${qk("ν<sub>τ</sub>", "0", "#dbeafe")}</tr></table></div>
+<div class="karte"><h3>Austauschteilchen</h3><div class="f" style="font-size:19px;line-height:1.7">Photon γ – elektromagnetische Kraft<br>Gluon g – starke Kraft<br>W<sup>±</sup>, Z<sup>0</sup> – schwache Kraft<br>Higgs-Boson – gehört zum Higgs-Feld, das den Elementarteilchen Masse gibt</div></div></div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Proton", "uud", zl([["Q", "+" + f("2", "3") + " + " + f("2", "3") + " − " + f("1", "3")], ["", "<b>+1</b>"]]))}
+${karte("Neutron", "udd", zl([["Q", "+" + f("2", "3") + " − " + f("1", "3") + " − " + f("1", "3")], ["", "<b>0</b>"]]))}
+${karte("Paarerzeugung", "E ≥ 2 · m · c<sup>2</sup>", kl("Elektron und Positron: 2 · 0,511 MeV") + zl([["E", "<b>1,022 MeV</b>", "≥"]]))}
+</div>
+<div class="karte" style="margin-top:14px"><h3>Erhaltungssätze am β⁻-Zerfall: n → p + e<sup>−</sup> + ν̄<sub>e</sub></h3><div class="f" style="font-size:20px;line-height:1.6">Ladung Q: 0 = 1 − 1 + 0 &nbsp;·&nbsp; Baryonenzahl B: 1 = 1 + 0 + 0 &nbsp;·&nbsp; Leptonenzahl L: 0 = 0 + 1 − 1</div></div>
+<p class="merke">Baryonen bestehen aus drei Quarks, Mesonen aus Quark und Antiquark. Freie einzelne Quarks gibt es nicht. Der größte Teil der Masse von Proton und Neutron stammt aus der Bindungsenergie der Quarks.</p>`, "physics.mistudia.com/teilchen");
+
+const MFE = seite("Magnetfelder – Leiter, Spule, Lorentzkraft", "B = magnetische Flussdichte in Tesla (T) · μ<sub>0</sub> = 1,257 · 10<sup>−6</sup> T · m/A · I = Stromstärke · r = Abstand", `<div class="zwei" style="grid-template-columns:1fr 1fr 1fr">
+${karte("Gerader Leiter", "B = " + f("μ<sub>0</sub> · I", "2π · r"), kl("I = 10 A, r = 2 cm") + zl([["B", f("1,257 · 10<sup>−6</sup> · 10", "2π · 0,02") + " T"], ["", "<b>100 µT</b>", "≈"]]))}
+${karte("Lange Spule (innen)", "B = " + f("μ<sub>0</sub> · N · I", "l"), kl("N = 500, I = 2 A, l = 25 cm") + zl([["B", f("1,257 · 10<sup>−6</sup> · 500 · 2", "0,25") + " T"], ["", "<b>5,0 mT</b>", "≈"]]))}
+${karte("Kraft auf einen Leiter", "F = I · l · B", kl("I = 3 A, l = 5 cm, B = 0,2 T") + zl([["F", "3 A · 0,05 m · 0,2 T"], ["", "<b>30 mN</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Handregeln</h3><div class="f" style="font-size:19px;line-height:1.6"><b>Rechte-Faust-Regel:</b> Daumen in Stromrichtung (technisch, + → −), die gekrümmten Finger zeigen die Feldlinien.<br><b>Drei-Finger-Regel (UVW):</b> Daumen = Ursache (I bzw. v), Zeigefinger = Vermittlung (B), Mittelfinger = Wirkung (F). Rechte Hand für positive Ladungen, linke für Elektronen.</div></div>
+<div class="karte"><h3>Drei Felder im Vergleich</h3><div class="f" style="font-size:19px;line-height:1.6">Gravitation: wirkt auf Massen, nur Anziehung<br>Elektrisches Feld: wirkt auf jede Ladung<br>Magnetfeld: wirkt nur auf bewegte Ladungen, Ströme und Magnete<br>Doppelter Abstand: Punktmasse und Punktladung → ¼, gerader Leiter → ½</div></div></div>
+<p class="merke">Ist der Strom parallel zu den Feldlinien, wirkt keine Kraft; am größten ist sie bei senkrechtem Strom. Das Erdmagnetfeld hat etwa 50 µT.</p>`, "physics.mistudia.com/magnetfeld");
+
+const HAU = seite("Strom im Haushalt – Leistung, Energie, Kosten", "P = Leistung (W) · U = 230 V · I = Stromstärke (A) · E = Energie (kWh) · t = Zeit", `<div class="zwei" style="grid-template-columns:0.9fr 0.85fr 1.35fr">
+${karte("Stromstärke eines Geräts", "I = " + f("P", "U"), kl("Wasserkocher 2000 W") + zl([["I", f("2000 W", "230 V")], ["", "<b>8,7 A</b>", "≈"]]))}
+${karte("Energie", "E = P · t", kl("2 kW, 6 Minuten (0,1 h)") + zl([["E", "2 kW · 0,1 h"], ["", "<b>0,2 kWh</b>"]]))}
+${karte("Kosten", "Kosten = E · Preis", kl("Beispielpreis 0,35 €/kWh") + zl([["", "0,2 kWh · 0,35 €/kWh"], ["", "<b>0,07 €</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("Wann springt die Sicherung?", "P<sub>max</sub> = U · I<sub>max</sub>", kl("Sicherung 16 A") + zl([["P<sub>max</sub>", "230 V · 16 A"], ["", "<b>3680 W</b>"]]) + kl("Wasserkocher (2000 W) + Föhn (2000 W) gleichzeitig: zu viel!"))}
+${karte("Standby übers Jahr", "E = P · t", kl("10 W rund um die Uhr, 365 Tage = 8760 h") + zl([["E", "0,01 kW · 8760 h"], ["", "<b>87,6 kWh</b>"]]) + kl("bei 0,35 €/kWh: etwa 31 € im Jahr"))}
+</div>
+<div class="karte" style="margin-top:14px"><h3>Glühlampe gegen LED</h3><div class="f" style="font-size:19px;line-height:1.6">60 W gegen 8 W, je 3 Stunden am Tag: Ersparnis 52 W · 3 h · 365 ≈ 57 kWh im Jahr – bei 0,35 €/kWh rund 20 €.</div></div>
+<p class="merke">1 kWh = 1000 W · 1 h = 3,6 MJ. Der Strompreis ist hier nur ein Beispiel – auf der eigenen Rechnung steht der echte Preis. Die Steckdose (230 V) ist lebensgefährlich.</p>`, "physics.mistudia.com/haushalt");
+
+const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"], ["optik-reflexion-brechung-linsengleichung", OPT, "physik"], ["wellen-wellenlaenge-frequenz-spektrum", WEL, "physik"], ["schall-frequenz-lautstaerke-schallgeschwindigkeit", SCH, "physik"], ["druck-auftrieb-formeln-beispiele", DRU, "physik"], ["waerme-waermemenge-schmelzen-verdampfen", WAE, "physik"], ["impuls-kreisbewegung-formeln", IMP, "physik"], ["magnetismus-feldlinien-elektromagnet-transformator", MAG, "physik"], ["strahlensaetze-formeln-beispiel", STR], ["trigonometrie-sin-cos-tan-soh-cah-toa", TRI], ["flaechen-formeln-umfang-flaecheninhalt", FLA], ["koerper-volumen-oberflaeche-formeln", KOE], ["pfadregeln-baumdiagramm-beispiel", PFA], ["atome-radioaktivitaet-zerfall-halbwertszeit", ATO, "physik"], ["astronomie-kepler-lichtjahr-gravitation-hubble", AST, "physik"], ["stromkreis-reihenschaltung-parallelschaltung", STK, "physik"], ["induktion-lorentzkraft-formeln", IND, "physik"], ["elektrische-felder-kondensator-coulomb", FEL, "physik"], ["kernenergie-massendefekt-spaltung-fusion", KER, "physik"], ["schwingungen-fadenpendel-federpendel-resonanz", SWG, "physik"], ["quantenphysik-photoeffekt-de-broglie", QUA, "physik"], ["relativitaetstheorie-zeitdilatation-laengenkontraktion", REL, "physik"], ["teilchenphysik-quarks-leptonen-erhaltung", TEI, "physik"], ["magnetfelder-leiter-spule-lorentzkraft", MFE, "physik"], ["strom-im-haushalt-leistung-energie-kosten", HAU, "physik"]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
 // ==================== 17.12.2026 (Wunsch Markus): englische Fassungen für die englische Google-Bildersuche ====================
 // Jedes Bild bekommt eine zweite Datei mit englischem Namen (EN_NAME). Übersetzt werden die Textstücke zwischen den Tags
 // (werkzeuge/formel-bilder-en.json: Deutsch → Englisch); Dezimalkomma wird zum Punkt. Fehlt eine Übersetzung, meldet das Skript das Stück.
@@ -584,7 +673,8 @@ const EN_NAME = {"potenzgesetze-alle-regeln-uebersicht": "laws-of-exponents-all-
   "impuls-kreisbewegung-formeln": "momentum-circular-motion-formulas", "magnetismus-feldlinien-elektromagnet-transformator": "magnetism-field-lines-electromagnet-transformer", "strahlensaetze-formeln-beispiel": "intercept-theorem-formulas-example",
   "trigonometrie-sin-cos-tan-soh-cah-toa": "trigonometry-sin-cos-tan-soh-cah-toa", "flaechen-formeln-umfang-flaecheninhalt": "area-perimeter-formulas-shapes", "koerper-volumen-oberflaeche-formeln": "volume-surface-area-formulas-solids",
   "pfadregeln-baumdiagramm-beispiel": "tree-diagram-probability-rules-example",
-  "atome-radioaktivitaet-zerfall-halbwertszeit": "atoms-radioactivity-decay-half-life", "astronomie-kepler-lichtjahr-gravitation-hubble": "astronomy-kepler-light-year-gravity-hubble", "stromkreis-reihenschaltung-parallelschaltung": "electric-circuits-series-parallel", "induktion-lorentzkraft-formeln": "induction-lorentz-force-formulas", "elektrische-felder-kondensator-coulomb": "electric-fields-capacitor-coulomb"};
+  "atome-radioaktivitaet-zerfall-halbwertszeit": "atoms-radioactivity-decay-half-life", "astronomie-kepler-lichtjahr-gravitation-hubble": "astronomy-kepler-light-year-gravity-hubble", "stromkreis-reihenschaltung-parallelschaltung": "electric-circuits-series-parallel", "induktion-lorentzkraft-formeln": "induction-lorentz-force-formulas", "elektrische-felder-kondensator-coulomb": "electric-fields-capacitor-coulomb",
+  "kernenergie-massendefekt-spaltung-fusion": "nuclear-energy-mass-defect-fission-fusion", "schwingungen-fadenpendel-federpendel-resonanz": "oscillations-pendulum-spring-resonance", "quantenphysik-photoeffekt-de-broglie": "quantum-physics-photoelectric-effect-de-broglie", "relativitaetstheorie-zeitdilatation-laengenkontraktion": "special-relativity-time-dilation-length-contraction", "teilchenphysik-quarks-leptonen-erhaltung": "particle-physics-quarks-leptons-conservation", "magnetfelder-leiter-spule-lorentzkraft": "magnetic-fields-wire-coil-lorentz-force", "strom-im-haushalt-leistung-energie-kosten": "electricity-at-home-power-energy-cost"};
 const ENP = path.join(__dirname, "formel-bilder-en.json"), EN = fs.existsSync(ENP) ? JSON.parse(fs.readFileSync(ENP, "utf8")) : {};
 const fehltEN = new Set();
 // 17.12.2026: in den englischen Bildern die dort üblichen Formelbuchstaben (je Bild; "genau" = nur ganze Textstücke)
@@ -602,7 +692,11 @@ const EN_BUCHST = {
   "druck-auftrieb-formeln-beispiele": { genau: { G: "g" } },
   "optik-reflexion-brechung-linsengleichung": { genau: { "G&#8203;": "c" }, re: [[/\bg\b/g, "u"], [/\bb\b/g, "v"], [/\b[GB]\b/g, m => ({ G: "O", B: "I" })[m]]] },
   "waerme-waermemenge-schmelzen-verdampfen": { re: [[/\bq\b/g, "L"]], genau: { s: "f" } },
-  "impuls-kreisbewegung-formeln": { genau: { Z: "c" } }
+  "impuls-kreisbewegung-formeln": { genau: { Z: "c" } },
+  "quantenphysik-photoeffekt-de-broglie": { genau: { G: "0" } },
+  "kernenergie-massendefekt-spaltung-fusion": {},
+  "magnetfelder-leiter-spule-lorentzkraft": {},
+  "strom-im-haushalt-leistung-energie-kosten": { re: [[/\bU\b/g, "V"]] }
 };
 function englisch(html, name){
   const BU = EN_BUCHST[name] || {};
