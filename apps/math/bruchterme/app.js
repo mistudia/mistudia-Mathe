@@ -61,18 +61,22 @@
   }
   // liefert { schritte: [[Überschrift, Zeile, …], …], L: Liste von Q oder "alle" }
   function loese(g){
-    var a = g.a, b = g.b, c = g.c, d = g.d, ex, hn, Z = [], kand = [], L;
+    var a = g.a, b = g.b, c = g.c, d = g.d, ex, hn, Z = [], kand = [], L, W = [];
+    // 17.12.2026 (Wunsch Markus): W = Waage-Zustände zu den Zeilen (Seite = a·x + b; null = Zeile mit Klammer) für /waage-anim.js
+    function w(la, lb, ra, rb){ return { L: { a: la, b: lb }, R: { a: ra, b: rb } }; }
     if(g.typ === "t1"){
       ex = einzig([zahl(b), zahl(d)]); hn = b === d ? lin(b) : "(" + lin(b) + ")·(" + lin(d) + ")";
       if(b === d){ Z = [n(a) + " = " + n(c)]; L = a === c ? "alle" : []; if(a !== c) Z.push(t("wider")); }
       else { Z = [n(a) + "·(" + lin(d) + ") = " + n(c) + "·(" + lin(b) + ")", poly(0, a, -a * d) + " = " + poly(0, c, -c * b), (a - c ? kx(a - c) : "0") + " = " + n(a * d - c * b)];
         if(a === c){ L = a * d - c * b === 0 ? "alle" : []; if(L !== "alle") Z.push(t("wider")); }
-        else { kand = [Q(a * d - c * b, a - c)]; Z.push("x = " + qhtml(kand[0])); } }
+        else { kand = [Q(a * d - c * b, a - c)]; Z.push("x = " + qhtml(kand[0])); }
+        W = [null, w(a, -a * d, c, -c * b), w(a - c, 0, 0, a * d - c * b), a === c ? null : w(1, 0, 0, (a * d - c * b) / (a - c))]; }
     } else if(g.typ === "t2"){
       ex = [zahl(b)]; hn = lin(b);
       // 17.12.2026 (Rückmeldung Markus): Zahl auf die andere Seite bringen → erst „−9 = x“ (bzw. „−12 = 3x“), dann „x = …“
       Z = [n(a) + " = " + n(c) + "·(" + lin(b) + ")", n(a) + " = " + poly(0, c, -c * b), n(a + c * b) + " = " + kx(c)];
       kand = [Q(a + c * b, c)]; Z.push("x = " + qhtml(kand[0]));
+      W = [null, w(0, a, c, -c * b), w(0, a + c * b, c, 0), w(1, 0, 0, (a + c * b) / c)];
     } else if(g.typ === "t3"){
       ex = [zahl(b)]; hn = lin(b);
       Z = ["x² = " + b * b]; kand = einzig([zahl(b), zahl(-b)]);
@@ -81,19 +85,23 @@
       ex = [zahl(b)]; hn = lin(b);
       Z = [kx(a) + " = " + n(a * b) + (c < 0 ? " − " : " + ") + Math.abs(c) + "·(" + lin(b) + ")", kx(a) + " = " + poly(0, c, a * b - c * b), (a - c ? kx(a - c) : "0") + " = " + n(a * b - c * b)];
       if(a === c){ L = "alle"; } else { kand = [zahl(b)]; Z.push("x = " + n(b)); }
+      W = [null, w(a, 0, c, a * b - c * b), w(a - c, 0, 0, a * b - c * b), w(1, 0, 0, b)];
     }
     // 17.12.2026: dieselbe Zeile nicht zweimal hintereinander (z. B. „x = 5“, wenn der Faktor vor x schon 1 ist)
-    Z = Z.filter(function(z, i){ return !i || z !== Z[i - 1]; });
+    W = Z.map(function(z, i){ return W[i] || null; });
+    var behalten = Z.map(function(z, i){ return !i || z !== Z[i - 1]; });
+    Z = Z.filter(function(z, i){ return behalten[i]; }); W = W.filter(function(z, i){ return behalten[i]; });
     var probe = [];
     if(L === undefined){ L = [];
       kand.forEach(function(k){ var drin = !ex.some(function(e){ return gleich(e, k); });
         probe.push(t(drin ? "inD" : "nichtD", { x: qtxt(k) })); if(drin) L.push(k); }); }
     else if(L === "alle") probe.push(t("alle"));
     var Ltxt = L === "alle" ? "L = D" : "L = " + menge(L) + (L.length ? "" : " (" + t("keine") + ")");
-    return { schritte: [[t("s_D"), Dtxt(ex)], [t("s_hn") + ": " + hn].concat([formel(g)]), [t("s_loes")].concat(Z), [t("s_probe")].concat(probe.length ? probe : ["—"])], L: L, Ltxt: Ltxt };
+    return { waage: W, schritte: [[t("s_D"), Dtxt(ex)], [t("s_hn") + ": " + hn].concat([formel(g)]), [t("s_loes")].concat(Z), [t("s_probe")].concat(probe.length ? probe : ["—"])], L: L, Ltxt: Ltxt };
   }
   function wegHtml(r){
-    return '<ol class="schritte">' + r.schritte.map(function(s){ return "<li><b>" + s[0] + "</b>" + s.slice(1).map(function(z){ return '<div class="fz">' + z + "</div>"; }).join("") + "</li>"; }).join("") + '</ol><p class="ergebnis"><b>' + t("L") + ":</b> " + r.Ltxt + "</p>";
+    var wid = window.MS_WANIM && r.waage ? MS_WANIM.neu(r.waage) : null;
+    return '<ol class="schritte">' + r.schritte.map(function(s, k){ var lw = k === 2 && wid; return "<li><b>" + s[0] + "</b>" + (lw ? "<div>" + MS_WANIM.knopf(wid) + "</div>" : "") + s.slice(1).map(function(z, j){ return '<div class="fz"' + (lw ? ' data-wanim="' + wid + '" data-i="' + j + '"' : "") + ">" + z + "</div>"; }).join("") + "</li>"; }).join("") + '</ol><p class="ergebnis"><b>' + t("L") + ":</b> " + r.Ltxt + "</p>";
   }
   function gleichung(){
     var g = S.g, sichtbar = { t1: "abcd", t2: "abc", t3: "b", t4: "abc" }[g.typ];

@@ -2655,39 +2655,41 @@ function wegOp(k, art){ // k auf beiden Seiten abziehen (art "x" oder Zahl)
 }
 function loesungsweg(){
     let o = originalEquation || equation;
-    let L = { x:rat(o.left.x), c:rat(o.left.c) }, R = { x:rat(o.right.x), c:rat(o.right.c) }, Z = [];
+    let L = { x:rat(o.left.x), c:rat(o.left.c) }, R = { x:rat(o.right.x), c:rat(o.right.c) }, Z = [], S = [];
+    const st = (l, r) => ({ L:{ a:l.x, b:l.c }, R:{ a:r.x, b:r.c } });   // 17.12.2026: Zustände für die Waage-Animation (/waage-anim.js)
     let roh = originalInputs ? formatRawInput(originalInputs.left) + " = " + formatRawInput(originalInputs.right) : "";
     let einfach = sideToString(L) + " = " + sideToString(R);
-    if(roh && roh.replace(/[\s\u2009]/g, "") !== einfach.replace(/[\s\u2009]/g, "")) Z.push([formatRawInput(originalInputs.left), formatRawInput(originalInputs.right), msW("wegZf", "zusammenfassen")]);
-    Z.push([wegSeite(L), wegSeite(R), ""]);
+    if(roh && roh.replace(/[\s\u2009]/g, "") !== einfach.replace(/[\s\u2009]/g, "")) Z.push([formatRawInput(originalInputs.left), formatRawInput(originalInputs.right), msW("wegZf", "zusammenfassen")]), S.push(null);
+    Z.push([wegSeite(L), wegSeite(R), ""]); S.push(st(L, R));
     // 17.12.2026 (Wunsch Markus): x nur rechts (z. B. 5 = x + 3) → rechts auflösen: 2 = x, dann Seiten tauschen: x = 2
     if(L.x === 0 && R.x !== 0){
-        if(R.c !== 0){ Z[Z.length - 1][2] = wegOp(R.c, "c"); L = { x:0, c:rat(L.c - R.c) }; R = { x:R.x, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]); }
+        if(R.c !== 0){ Z[Z.length - 1][2] = wegOp(R.c, "c"); L = { x:0, c:rat(L.c - R.c) }; R = { x:R.x, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]); S.push(st(L, R)); }
         if(R.x !== 1){
             Z[Z.length - 1][2] = R.x === -1 ? "| · (−1)" : "| : " + (R.x < 0 ? "(−" + wegZahl(-R.x) + ")" : wegZahl(R.x));
-            L = { x:0, c:rat(L.c / R.x) }; R = { x:1, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]);
+            L = { x:0, c:rat(L.c / R.x) }; R = { x:1, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]); S.push(st(L, R));
         }
         // ⇄ mit Erklärung „Seiten tauschen“ (Tooltip, Text vom Knopf ohne Pfeil, 10 Sprachen über msm-i18n.js)
         { const st = msW("swap", "⇄ Seiten tauschen").replace(/^\s*⇄\s*/, "").replace(/"/g, "&quot;");
           Z[Z.length - 1][2] = '<span class="wegTausch" title="' + st + '" aria-label="' + st + '">| ⇄</span>'; }
-        Z.push([wegSeite(R), wegSeite(L), ""]);
-        return wegTabelle(Z);
+        Z.push([wegSeite(R), wegSeite(L), ""]); S.push(st(R, L));
+        return wegTabelle(Z, S);
     }
-    if(R.x !== 0){ Z[Z.length - 1][2] = wegOp(R.x, "x"); L = { x:rat(L.x - R.x), c:L.c }; R = { x:0, c:R.c }; Z.push([wegSeite(L), wegSeite(R), ""]); }
+    if(R.x !== 0){ Z[Z.length - 1][2] = wegOp(R.x, "x"); L = { x:rat(L.x - R.x), c:L.c }; R = { x:0, c:R.c }; Z.push([wegSeite(L), wegSeite(R), ""]); S.push(st(L, R)); }
     if(L.x === 0){
         Z[Z.length - 1][2] = "";
-        return wegTabelle(Z) + '<p class="wegFazit">' + (L.c === R.c ? msW("allX","Jede Zahl ist eine Lösung (0 = 0).") : msW("noSol","Keine Lösung möglich (Widerspruch).")) + "</p>";
+        return wegTabelle(Z, S) + '<p class="wegFazit">' + (L.c === R.c ? msW("allX","Jede Zahl ist eine Lösung (0 = 0).") : msW("noSol","Keine Lösung möglich (Widerspruch).")) + "</p>";
     }
-    if(L.c !== 0){ Z[Z.length - 1][2] = wegOp(L.c, "c"); R = { x:0, c:rat(R.c - L.c) }; L = { x:L.x, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]); }
+    if(L.c !== 0){ Z[Z.length - 1][2] = wegOp(L.c, "c"); R = { x:0, c:rat(R.c - L.c) }; L = { x:L.x, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]); S.push(st(L, R)); }
     if(L.x !== 1){
         Z[Z.length - 1][2] = L.x === -1 ? "| · (−1)" : "| : " + (L.x < 0 ? "(−" + wegZahl(-L.x) + ")" : wegZahl(L.x));
-        R = { x:0, c:rat(R.c / L.x) }; L = { x:1, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]);
+        R = { x:0, c:rat(R.c / L.x) }; L = { x:1, c:0 }; Z.push([wegSeite(L), wegSeite(R), ""]); S.push(st(L, R));
     }
-    return wegTabelle(Z);
+    return wegTabelle(Z, S);
 }
-function wegTabelle(Z){
-    return '<div class="wegTitel">' + msW("wegT", "Lösungsweg") + '</div><table class="wegTab" dir="ltr">' + Z.map(function(z, i){
-        return '<tr' + (i === Z.length - 1 ? ' class="ende"' : "") + '><td class="l">' + z[0] + '</td><td class="g">=</td><td class="r">' + z[1] + '</td><td class="o">' + z[2] + "</td></tr>";
+function wegTabelle(Z, S){
+    const wid = window.MS_WANIM && S ? MS_WANIM.neu(S) : null;   // 17.12.2026: „▶ Waage abspielen“
+    return '<div class="wegTitel">' + msW("wegT", "Lösungsweg") + '</div>' + (wid ? '<div style="text-align:center">' + MS_WANIM.knopf(wid) + "</div>" : "") + '<table class="wegTab" dir="ltr">' + Z.map(function(z, i){
+        return '<tr' + (i === Z.length - 1 ? ' class="ende"' : "") + (wid ? ' data-wanim="' + wid + '" data-i="' + i + '"' : "") + '><td class="l">' + z[0] + '</td><td class="g">=</td><td class="r">' + z[1] + '</td><td class="o">' + z[2] + "</td></tr>";
     }).join("") + "</table>";
 }
 
@@ -2759,6 +2761,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 <script src="/gleichungen/texte.js?v=20261209g"></script>
 <script src="/gleichungen/gen.js?v=20261209i"></script>
 <script src="/jubel.js"></script>
+<script src="/waage-anim.js?v=20261217a"></script>
 <script>
 (function(){
   var css = document.createElement("style");

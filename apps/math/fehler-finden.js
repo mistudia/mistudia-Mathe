@@ -68,6 +68,8 @@
       g_kuerz: "Semplificare vuol dire dividere numeratore E denominatore per lo stesso numero.", g_kehr: "Dividere per una frazione vuol dire moltiplicare per il reciproco della seconda frazione.", g_mal: "Nella moltiplicazione: numeratore per numeratore e denominatore per denominatore – non in croce.",
       g_sorte: "Si possono raccogliere solo termini simili.", g_pot: "x · x = x² – gli esponenti si sommano, i numeri davanti si moltiplicano.", g_minus: "Un meno davanti alla parentesi cambia ogni segno all’interno.", g_binom: "(a + b)² = a² + 2ab + b² – il termine centrale 2ab non può mancare." }
   };
+  // 17.12.2026 (Wunsch Markus): richtige Zeile selbst eintippen
+  (function(){ var X = {"de": {"schreib": "Schreib die Zeile richtig:", "pruefen": "Prüfen", "loesung": "Lösung zeigen", "kOk": "Richtig korrigiert!", "kNein": "Das stimmt noch nicht. Rechne die Zeile noch einmal von der Zeile davor aus.", "kGl": "Schreib die ganze Gleichung mit „=“, z. B. 3x = 12.", "kUng": "Das kann ich nicht lesen. Schreib z. B. 3x^2 + 5 oder 3/4.", "platz": "z. B. 3x^2 + 5, 3/4, x = 2", "stand2": "{k}× selbst korrigiert"}, "en": {"schreib": "Write the line correctly:", "pruefen": "Check", "loesung": "Show answer", "kOk": "Correctly fixed!", "kNein": "Not right yet. Work the line out again from the line before.", "kGl": "Write the whole equation with “=”, e.g. 3x = 12.", "kUng": "I can’t read that. Write e.g. 3x^2 + 5 or 3/4.", "platz": "e.g. 3x^2 + 5, 3/4, x = 2", "stand2": "{k}× fixed by yourself"}, "es": {"schreib": "Escribe la línea correcta:", "pruefen": "Comprobar", "loesung": "Ver solución", "kOk": "¡Bien corregido!", "kNein": "Todavía no. Vuelve a calcular la línea desde la anterior.", "kGl": "Escribe la ecuación completa con «=», p. ej. 3x = 12.", "kUng": "No lo puedo leer. Escribe p. ej. 3x^2 + 5 o 3/4.", "platz": "p. ej. 3x^2 + 5, 3/4, x = 2", "stand2": "{k}× corregido por ti"}, "zh": {"schreib": "把这一行写对：", "pruefen": "检查", "loesung": "显示答案", "kOk": "改对了！", "kNein": "还不对。从上一行重新算这一行。", "kGl": "请写出带“=”的完整方程，例如 3x = 12。", "kUng": "看不懂。请写成例如 3x^2 + 5 或 3/4。", "platz": "例如 3x^2 + 5、3/4、x = 2", "stand2": "自己改对 {k} 次"}, "fr": {"schreib": "Écris la ligne correcte :", "pruefen": "Vérifier", "loesung": "Voir la solution", "kOk": "Bien corrigé !", "kNein": "Pas encore. Refais la ligne à partir de la ligne précédente.", "kGl": "Écris l’équation entière avec « = », p. ex. 3x = 12.", "kUng": "Je ne peux pas lire ça. Écris p. ex. 3x^2 + 5 ou 3/4.", "platz": "p. ex. 3x^2 + 5, 3/4, x = 2", "stand2": "{k}× corrigé toi-même"}, "ru": {"schreib": "Запиши строку правильно:", "pruefen": "Проверить", "loesung": "Показать ответ", "kOk": "Исправлено верно!", "kNein": "Пока неверно. Пересчитай строку от предыдущей.", "kGl": "Запиши всё уравнение со знаком «=», напр. 3x = 12.", "kUng": "Не могу прочитать. Пиши, напр., 3x^2 + 5 или 3/4.", "platz": "напр. 3x^2 + 5, 3/4, x = 2", "stand2": "исправлено самостоятельно: {k}"}, "ar": {"schreib": "اكتب السطر بشكل صحيح:", "pruefen": "تحقّق", "loesung": "اعرض الحل", "kOk": "تصحيح صحيح!", "kNein": "ليس صحيحًا بعد. احسب السطر من جديد انطلاقًا من السطر السابق.", "kGl": "اكتب المعادلة كاملة مع «=»، مثل 3x = 12.", "kUng": "لا أستطيع قراءة ذلك. اكتب مثلًا 3x^2 + 5 أو 3/4.", "platz": "مثل 3x^2 + 5 أو 3/4 أو x = 2", "stand2": "صحّحت بنفسك {k} مرة"}, "ja": {"schreib": "この行を正しく書こう：", "pruefen": "チェック", "loesung": "答えを見る", "kOk": "正しく直せた！", "kNein": "まだちがうよ。前の行からもう一度計算しよう。", "kGl": "「=」をつけて式全体を書こう（例 3x = 12）。", "kUng": "読み取れません。例：3x^2 + 5、3/4", "platz": "例 3x^2 + 5、3/4、x = 2", "stand2": "自分で直した：{k} 回"}, "pt": {"schreib": "Escreve a linha correta:", "pruefen": "Verificar", "loesung": "Ver solução", "kOk": "Bem corrigido!", "kNein": "Ainda não. Volta a calcular a linha a partir da anterior.", "kGl": "Escreve a equação toda com «=», p. ex. 3x = 12.", "kUng": "Não consigo ler isso. Escreve p. ex. 3x^2 + 5 ou 3/4.", "platz": "p. ex. 3x^2 + 5, 3/4, x = 2", "stand2": "{k}× corrigido por ti"}, "it": {"schreib": "Scrivi la riga corretta:", "pruefen": "Controlla", "loesung": "Mostra la soluzione", "kOk": "Corretto bene!", "kNein": "Non ancora. Rifai la riga partendo da quella prima.", "kGl": "Scrivi l’equazione intera con «=», es. 3x = 12.", "kUng": "Non riesco a leggerlo. Scrivi es. 3x^2 + 5 o 3/4.", "platz": "es. 3x^2 + 5, 3/4, x = 2", "stand2": "{k}× corretto da te"}}; Object.keys(X).forEach(function(l){ if(TX[l]) for(var k in X[l]) TX[l][k] = X[l][k]; }); })();
   // 17.12.2026 (Wunsch Markus): Potenzen, Binome, Ableitungen + Stufe „Schwer: 2 Fehler“
   (function(){ var X = {"de": {"schwer": "Schwer: 2 Fehler", "noch": "Einen Fehler gefunden – einer fehlt noch.", "a_pot": "Vereinfache:", "a_bin": "Multipliziere aus:", "a_abl": "Leite zweimal ab:", "g_pp": "Potenz einer Potenz: Die Hochzahlen werden malgenommen, nicht addiert.", "g_pm": "Gleiche Basis malnehmen: Die Hochzahlen werden addiert, nicht malgenommen.", "g_pd": "Gleiche Basis teilen: Die Hochzahlen werden abgezogen.", "g_pf": "Potenz eines Produkts: Auch die Zahl vor x wird potenziert.", "g_pneg": "Eine negative Hochzahl bedeutet Kehrwert: x⁻² = 1/x², nicht −x².", "g_klq": "Beim Quadrieren wird auch die Zahl vor x quadriert: (3x)² = 9x².", "g_2ab": "Das Mittelglied heißt 2ab – die 2 nicht vergessen.", "g_bin2": "Zweites Binom: (a − b)² = a² − 2ab + b² – Mittelglied minus, b² plus.", "g_bin3": "Drittes Binom: (a + b)(a − b) = a² − b² – ohne Mittelglied, das Minus bleibt.", "g_abl1": "Potenzregel: Die Hochzahl kommt nach vorne und wird um 1 kleiner.", "g_abl0": "Eine Zahl allein (ohne x) fällt beim Ableiten weg.", "g_ablx": "x abgeleitet ist 1: aus 5x wird 5."}, "en": {"schwer": "Hard: 2 mistakes", "noch": "One mistake found – one more to go.", "a_pot": "Simplify:", "a_bin": "Expand:", "a_abl": "Differentiate twice:", "g_pp": "Power of a power: the exponents are multiplied, not added.", "g_pm": "Multiplying with the same base: the exponents are added, not multiplied.", "g_pd": "Dividing with the same base: the exponents are subtracted.", "g_pf": "Power of a product: the number in front of x is raised to the power too.", "g_pneg": "A negative exponent means reciprocal: x⁻² = 1/x², not −x².", "g_klq": "When squaring, the number in front of x is squared too: (3x)² = 9x².", "g_2ab": "The middle term is 2ab – don’t forget the 2.", "g_bin2": "Second binomial: (a − b)² = a² − 2ab + b² – middle term minus, b² plus.", "g_bin3": "Third binomial: (a + b)(a − b) = a² − b² – no middle term, the minus stays.", "g_abl1": "Power rule: the exponent moves to the front and goes down by 1.", "g_abl0": "A number on its own (without x) disappears when differentiating.", "g_ablx": "The derivative of x is 1: 5x becomes 5."}, "es": {"schwer": "Difícil: 2 errores", "noch": "Un error encontrado: falta otro.", "a_pot": "Simplifica:", "a_bin": "Desarrolla:", "a_abl": "Deriva dos veces:", "g_pp": "Potencia de una potencia: los exponentes se multiplican, no se suman.", "g_pm": "Producto de igual base: los exponentes se suman, no se multiplican.", "g_pd": "Cociente de igual base: los exponentes se restan.", "g_pf": "Potencia de un producto: también se eleva el número delante de x.", "g_pneg": "Un exponente negativo significa inverso: x⁻² = 1/x², no −x².", "g_klq": "Al elevar al cuadrado también se eleva el número delante de x: (3x)² = 9x².", "g_2ab": "El término central es 2ab: no olvides el 2.", "g_bin2": "Segundo binomio: (a − b)² = a² − 2ab + b²: el término central con menos, b² con más.", "g_bin3": "Tercer binomio: (a + b)(a − b) = a² − b²: sin término central, el menos se queda.", "g_abl1": "Regla de la potencia: el exponente pasa delante y disminuye en 1.", "g_abl0": "Un número solo (sin x) desaparece al derivar.", "g_ablx": "La derivada de x es 1: 5x pasa a ser 5."}, "zh": {"schwer": "困难：2 个错误", "noch": "找到一个错误——还差一个。", "a_pot": "化简：", "a_bin": "展开：", "a_abl": "求两次导数：", "g_pp": "幂的乘方：指数相乘，不是相加。", "g_pm": "同底数幂相乘：指数相加，不是相乘。", "g_pd": "同底数幂相除：指数相减。", "g_pf": "积的乘方：x 前面的数也要乘方。", "g_pneg": "负指数表示倒数：x⁻² = 1/x²，不是 −x²。", "g_klq": "平方时 x 前面的数也要平方：(3x)² = 9x²。", "g_2ab": "中间项是 2ab——别忘了 2。", "g_bin2": "第二个二项式公式：(a − b)² = a² − 2ab + b²——中间项是减，b² 是加。", "g_bin3": "第三个二项式公式：(a + b)(a − b) = a² − b²——没有中间项，减号保留。", "g_abl1": "幂法则：指数移到前面，再减 1。", "g_abl0": "单独的常数（不含 x）求导后为 0。", "g_ablx": "x 的导数是 1：5x 变成 5。"}, "fr": {"schwer": "Difficile : 2 erreurs", "noch": "Une erreur trouvée – il en reste une.", "a_pot": "Simplifie :", "a_bin": "Développe :", "a_abl": "Dérive deux fois :", "g_pp": "Puissance d’une puissance : on multiplie les exposants, on ne les additionne pas.", "g_pm": "Même base multipliée : on additionne les exposants, on ne les multiplie pas.", "g_pd": "Même base divisée : on soustrait les exposants.", "g_pf": "Puissance d’un produit : le nombre devant x est aussi élevé à la puissance.", "g_pneg": "Un exposant négatif signifie l’inverse : x⁻² = 1/x², pas −x².", "g_klq": "En élevant au carré, le nombre devant x est aussi élevé au carré : (3x)² = 9x².", "g_2ab": "Le terme du milieu est 2ab – n’oublie pas le 2.", "g_bin2": "Deuxième identité : (a − b)² = a² − 2ab + b² – terme du milieu en moins, b² en plus.", "g_bin3": "Troisième identité : (a + b)(a − b) = a² − b² – pas de terme du milieu, le moins reste.", "g_abl1": "Règle de la puissance : l’exposant passe devant et diminue de 1.", "g_abl0": "Un nombre seul (sans x) disparaît quand on dérive.", "g_ablx": "La dérivée de x est 1 : 5x devient 5."}, "ru": {"schwer": "Сложно: 2 ошибки", "noch": "Одна ошибка найдена – осталась ещё одна.", "a_pot": "Упрости:", "a_bin": "Раскрой скобки:", "a_abl": "Найди вторую производную:", "g_pp": "Степень степени: показатели умножаются, а не складываются.", "g_pm": "Умножение при одинаковом основании: показатели складываются, а не умножаются.", "g_pd": "Деление при одинаковом основании: показатели вычитаются.", "g_pf": "Степень произведения: число перед x тоже возводится в степень.", "g_pneg": "Отрицательный показатель – это обратная величина: x⁻² = 1/x², а не −x².", "g_klq": "При возведении в квадрат число перед x тоже возводится: (3x)² = 9x².", "g_2ab": "Средний член – 2ab: не забудь двойку.", "g_bin2": "Квадрат разности: (a − b)² = a² − 2ab + b² – средний член с минусом, b² с плюсом.", "g_bin3": "Разность квадратов: (a + b)(a − b) = a² − b² – без среднего члена, минус остаётся.", "g_abl1": "Степенное правило: показатель выносится вперёд и уменьшается на 1.", "g_abl0": "Число без x при дифференцировании исчезает.", "g_ablx": "Производная x равна 1: 5x становится 5."}, "ar": {"schwer": "صعب: خطآن", "noch": "وجدت خطأً – بقي واحد.", "a_pot": "بسّط:", "a_bin": "انشر:", "a_abl": "اشتق مرتين:", "g_pp": "قوة قوة: تُضرب الأسس ولا تُجمع.", "g_pm": "ضرب أساسات متساوية: تُجمع الأسس ولا تُضرب.", "g_pd": "قسمة أساسات متساوية: تُطرح الأسس.", "g_pf": "قوة حاصل ضرب: العدد أمام x يُرفع للقوة أيضًا.", "g_pneg": "الأس السالب يعني المقلوب: x⁻² = 1/x² وليس −x².", "g_klq": "عند التربيع يُربّع العدد أمام x أيضًا: (3x)² = 9x².", "g_2ab": "الحد الأوسط هو 2ab – لا تنسَ العدد 2.", "g_bin2": "المتطابقة الثانية: (a − b)² = a² − 2ab + b² – الحد الأوسط سالب و b² موجب.", "g_bin3": "المتطابقة الثالثة: (a + b)(a − b) = a² − b² – بلا حد أوسط ويبقى السالب.", "g_abl1": "قاعدة القوة: ينتقل الأس إلى الأمام وينقص بمقدار 1.", "g_abl0": "العدد وحده (بدون x) يختفي عند الاشتقاق.", "g_ablx": "مشتقة x هي 1: 5x تصبح 5."}, "ja": {"schwer": "むずかしい：まちがい2つ", "noch": "まちがいを1つ見つけた――あと1つ。", "a_pot": "簡単にしよう：", "a_bin": "展開しよう：", "a_abl": "2回微分しよう：", "g_pp": "累乗の累乗：指数はかける（たさない）。", "g_pm": "同じ底のかけ算：指数はたす（かけない）。", "g_pd": "同じ底のわり算：指数はひく。", "g_pf": "積の累乗：x の前の数も累乗する。", "g_pneg": "負の指数は逆数：x⁻² = 1/x²（−x² ではない）。", "g_klq": "2乗するときは x の前の数も2乗：(3x)² = 9x²。", "g_2ab": "まん中の項は 2ab――2 をわすれずに。", "g_bin2": "第2公式：(a − b)² = a² − 2ab + b²――まん中はマイナス、b² はプラス。", "g_bin3": "第3公式：(a + b)(a − b) = a² − b²――まん中の項はなく、マイナスが残る。", "g_abl1": "べき乗の微分：指数を前に出して、1 小さくする。", "g_abl0": "x のない数だけの項は、微分すると消える。", "g_ablx": "x の微分は 1：5x は 5 になる。"}, "pt": {"schwer": "Difícil: 2 erros", "noch": "Encontraste um erro – falta outro.", "a_pot": "Simplifica:", "a_bin": "Desenvolve:", "a_abl": "Deriva duas vezes:", "g_pp": "Potência de potência: os expoentes multiplicam-se, não se somam.", "g_pm": "Produto de igual base: os expoentes somam-se, não se multiplicam.", "g_pd": "Quociente de igual base: os expoentes subtraem-se.", "g_pf": "Potência de um produto: o número antes de x também é elevado.", "g_pneg": "Um expoente negativo significa inverso: x⁻² = 1/x², não −x².", "g_klq": "Ao elevar ao quadrado, o número antes de x também é elevado: (3x)² = 9x².", "g_2ab": "O termo do meio é 2ab – não esqueças o 2.", "g_bin2": "Segundo caso notável: (a − b)² = a² − 2ab + b² – termo do meio com menos, b² com mais.", "g_bin3": "Terceiro caso notável: (a + b)(a − b) = a² − b² – sem termo do meio, o menos fica.", "g_abl1": "Regra da potência: o expoente passa para a frente e diminui 1.", "g_abl0": "Um número sozinho (sem x) desaparece ao derivar.", "g_ablx": "A derivada de x é 1: 5x passa a 5."}, "it": {"schwer": "Difficile: 2 errori", "noch": "Un errore trovato – ne manca un altro.", "a_pot": "Semplifica:", "a_bin": "Sviluppa:", "a_abl": "Deriva due volte:", "g_pp": "Potenza di una potenza: gli esponenti si moltiplicano, non si sommano.", "g_pm": "Prodotto con la stessa base: gli esponenti si sommano, non si moltiplicano.", "g_pd": "Quoziente con la stessa base: gli esponenti si sottraggono.", "g_pf": "Potenza di un prodotto: anche il numero davanti a x va elevato.", "g_pneg": "Un esponente negativo significa reciproco: x⁻² = 1/x², non −x².", "g_klq": "Elevando al quadrato si eleva anche il numero davanti a x: (3x)² = 9x².", "g_2ab": "Il termine centrale è 2ab – non dimenticare il 2.", "g_bin2": "Secondo prodotto notevole: (a − b)² = a² − 2ab + b² – termine centrale con meno, b² con più.", "g_bin3": "Terzo prodotto notevole: (a + b)(a − b) = a² − b² – niente termine centrale, il meno resta.", "g_abl1": "Regola della potenza: l’esponente va davanti e diminuisce di 1.", "g_abl0": "Un numero da solo (senza x) sparisce derivando.", "g_ablx": "La derivata di x è 1: 5x diventa 5."}}; for(var l in X) if(TX[l]) for(var k in X[l]) TX[l][k] = X[l][k]; })();
   (function(){ var I = {"de": "In zwei Zeilen steckt je ein Fehler. Tippe beide falschen Zeilen an.", "en": "Two lines each contain a mistake. Tap both wrong lines.", "es": "Dos líneas tienen un error cada una. Toca las dos líneas incorrectas.", "zh": "有两行各有一个错误。把两行错的都点出来。", "fr": "Deux lignes contiennent chacune une erreur. Touche les deux lignes fausses.", "ru": "В двух строках есть по ошибке. Нажми на обе неверные строки.", "ar": "في سطرين خطأ في كل منهما. اضغط على السطرين الخاطئين.", "ja": "2つの行にそれぞれまちがいがある。まちがっている2行をタップしよう。", "pt": "Duas linhas têm um erro cada. Toca nas duas linhas erradas.", "it": "Due righe contengono un errore ciascuna. Tocca entrambe le righe sbagliate."}; for(var l in I) if(TX[l]) TX[l].intro2 = I[l]; })();
@@ -201,6 +203,7 @@
     var art = R(1, 4), Z, f;
     if(art === 1){ // (x^a)^b · x^c
       var a = R(2, 4), b = R(2, 3), c = R(2, 5), pos = W([1, 3]);
+      if(a === 2 && b === 2) a = R(3, 4); // (x²)²: 2 + 2 = 2 · 2 wäre gar kein Fehler
       var e1 = pos === 1 ? a + b : a * b;
       Z = ["(x<sup>" + a + "</sup>)<sup>" + b + "</sup> · " + hx(c), hx(pos === 1 ? a + " + " + b : a + " · " + b) + " · " + hx(c), hx(e1) + " · " + hx(c)];
       var e2 = pos === 3 ? e1 * c : e1 + c;
@@ -290,6 +293,52 @@
     return { aufg: "a_abl", zeilen: Z.map(function(h, i){ return { h: h, op: "" }; }), falsch: falsch, richtig: richtig, grund: "g_" + pos.replace("f2", "abl0") };
   }
 
+
+  // ---------- Eingabe prüfen: kleiner Parser (+ − · : ^, Klammern, x und y, Malpunkt darf fehlen) ----------
+  function ausHtml(h){
+    return String(h).replace(/<sup>(.*?)<\/sup>/g, "^($1)")
+      .replace(/<span class="(?:ff-b|gl-fr)"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, "(($1)/($2))").replace(/<[^>]+>/g, "").replace(/&nbsp;|&thinsp;/g, " ");
+  }
+  function normal(s){
+    return String(s).replace(/[−–]/g, "-").replace(/[·×*]/g, "*").replace(/[:÷]/g, "/").replace(/,/g, ".").replace(/²/g, "^2").replace(/³/g, "^3")
+      .replace(/[⁰¹⁴⁵⁶⁷⁸⁹]+/g, function(m){ return "^" + m.split("").map(function(c){ return "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c); }).join(""); }).replace(/X/g, "x").replace(/Y/g, "y");
+  }
+  function parse(src){ // → Funktion (x, y) oder null
+    var s = normal(src).replace(/\s+/g, ""), i = 0;
+    if(!s || /[^0-9.xy+\-*/^()]/.test(s)) return null;
+    function sieh(){ return s.charAt(i); }
+    function zahlOderVar(){ var c = sieh();
+      if(c === "("){ i++; var e = summe(); if(sieh() !== ")") throw 0; i++; return e; }
+      if(c === "x" || c === "y"){ i++; return function(v){ return v[c]; }; }
+      var m = /^\d+(\.\d+)?|^\.\d+/.exec(s.slice(i)); if(!m) throw 0; i += m[0].length; var z = +m[0]; return function(){ return z; }; }
+    function potenz(){ var b = zahlOderVar(); if(sieh() === "^"){ i++; var e = vorz(); return function(v){ return Math.pow(b(v), e(v)); }; } return b; }
+    function vorz(){ if(sieh() === "-"){ i++; var a = vorz(); return function(v){ return -a(v); }; } if(sieh() === "+"){ i++; return vorz(); } return potenz(); }
+    function produkt(){ var a = vorz();
+      for(;;){ var c = sieh();
+        if(c === "*" || c === "/"){ i++; var b = vorz(); a = (function(a, b, c){ return c === "*" ? function(v){ return a(v) * b(v); } : function(v){ return a(v) / b(v); }; })(a, b, c); }
+        else if(/[0-9.xy(]/.test(c) && c){ var d = potenz(); a = (function(a, d){ return function(v){ return a(v) * d(v); }; })(a, d); }
+        else return a; } }
+    function summe(){ var a = produkt();
+      while(sieh() === "+" || sieh() === "-"){ var c = s.charAt(i++), b = produkt(); a = (function(a, b, c){ return c === "+" ? function(v){ return a(v) + b(v); } : function(v){ return a(v) - b(v); }; })(a, b, c); }
+      return a; }
+    try { var f = summe(); return i === s.length ? f : null; } catch(e){ return null; }
+  }
+  var PUNKTE = [{ x: 0.7, y: 1.9 }, { x: 1.3, y: -0.6 }, { x: -2.1, y: 0.4 }, { x: 2.9, y: 2.3 }, { x: -0.45, y: -1.7 }];
+  function gleichWert(f, g){ return PUNKTE.every(function(p){ var a = f(p), b = g(p); return isFinite(a) && isFinite(b) && Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a)); }); }
+  // Ergebnis: "ok" | "nein" | "gl" (Gleichung ohne „=“) | "ung" (nicht lesbar)
+  function pruefeEingabe(aufg, richtigHtml, ein){
+    var r = ausHtml(richtigHtml), e = String(ein || "").trim().replace(/^=\s*/, "");
+    if(!e) return "ung";
+    if(aufg === "a_abl"){ r = r.slice(r.lastIndexOf("=") + 1); e = e.slice(e.lastIndexOf("=") + 1); }
+    if(aufg === "a_gl"){
+      var rt = r.split("="), et = e.split("="); if(et.length !== 2) return parse(e) ? "gl" : "ung";
+      var rl = parse(rt[0]), rr = parse(rt[1]), el = parse(et[0]), er = parse(et[1]); if(!el || !er) return "ung"; if(!rl || !rr) return "nein";
+      return (gleichWert(rl, el) && gleichWert(rr, er)) || (gleichWert(rl, er) && gleichWert(rr, el)) ? "ok" : "nein";
+    }
+    var fr = parse(r), fe = parse(e); if(!fe) return "ung"; if(!fr) return "nein";
+    return gleichWert(fr, fe) ? "ok" : "nein";
+  }
+
   // ---------- Stufe „Schwer“: zweiter Fehler in der letzten Zeile (ein Rechenfehler, die Zeile davor stimmt) ----------
   function zweiterFehler(A){
     if(!A || A.falsch >= A.zeilen.length - 1) return null;
@@ -316,19 +365,23 @@
     ".ff-b{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 .1em}.ff-b>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}.ff-b>span:last-child{padding:0 .2em}" +
     ".ff-msg{font-weight:700}.ff-msg.gut{color:#15803d}.ff-msg.schlecht{color:#b45309}.ff-korr{background:#ecfdf5;border:2px solid #86efac;border-radius:10px;padding:8px 12px}.ff-korr b{font-size:19px}" +
     ".ff-knoepfe{display:flex;flex-wrap:wrap;gap:8px}.ff-knoepfe button{width:auto;font:700 15px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid #b45309;background:#fff7ed;color:#9a3412;cursor:pointer;box-shadow:none;min-height:0}" +
+    ".ff-ein{background:#fffbeb;border:2px solid #fcd34d;border-radius:10px;padding:8px 12px;margin:6px 0}.ff-ein label{font-weight:700;display:block;margin-bottom:6px}.ff-ein-z{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +
+    ".ff-ein input{flex:1 1 220px;min-width:0;font:600 19px system-ui,sans-serif;padding:7px 10px;border:2px solid #b0b0b8;border-radius:8px;background:#fff;color:#111827;box-sizing:border-box}.ff-ein input:focus{outline:none;border-color:#b45309}" +
+    ".ff-ein button{width:auto;font:700 15px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid #b45309;background:#b45309;color:#fff;cursor:pointer;box-shadow:none;min-height:0}.ff-ein button.ff-leise{background:#fff7ed;color:#9a3412}" +
+    "body.night .ff-ein{background:#2a2110;border-color:#a16207;color:#fde68a}body.night .ff-ein input{background:#0f172a;color:#f1f5f9;border-color:#64748b}body.night .ff-ein button.ff-leise{background:#1f2937;color:#fdba74}" +
     ".ff-stand{color:#64748b;font-size:14px}.ff-schwer{display:inline-flex;gap:6px;align-items:center;font-weight:700;cursor:pointer}" +
     "body.night .ff-karte{background:#111827;color:#e5e7eb;border-color:#475569}body.night .ff-karte h2{color:#fbbf24}body.night .ff-z{background:#1e293b;color:#f1f5f9;border-color:#475569}" +
     "body.night .ff-z.ff-ja{background:#3f1d1d;border-color:#f87171}body.night .ff-z.ff-nein{background:#0f172a}body.night .ff-korr{background:#052e1c;border-color:#15803d}body.night .ff-knoepfe button{background:#1f2937;color:#fdba74;border-color:#b45309}" +
     "body.night .ff-msg.gut{color:#86efac}body.night .ff-msg.schlecht{color:#fdba74}";
   document.head.appendChild(css);
   var sec = document.createElement("section"); sec.className = "ff-karte"; sec.id = "fehlerFinden";
-  var S = { A: null, versuche: 0, fertig: false, getippt: [], gefunden: [], r: 0, n: 0, msg: "", schwer: false };
+  var S = { A: null, versuche: 0, fertig: false, getippt: [], gefunden: [], r: 0, n: 0, k: 0, msg: "", schwer: false, korr: {}, ein: {}, kmsg: {} };
   try { S.schwer = localStorage.getItem("msFFSchwer") === "1"; } catch(e){}
   function liste(x){ return Array.isArray(x) ? x : [x]; }
   function neu(){
     var A = null;
     for(var i = 0; i < 40 && !A; i++){ try { A = GEN(); if(A && S.schwer) A = zweiterFehler(A); } catch(e){ A = null; } }
-    S.A = A; S.versuche = 0; S.fertig = false; S.getippt = []; S.gefunden = []; S.msg = ""; malen(); }
+    S.A = A; S.versuche = 0; S.fertig = false; S.getippt = []; S.gefunden = []; S.msg = ""; S.korr = {}; S.ein = {}; S.kmsg = {}; S.aufgedeckt = false; malen(); }
   function malen(){
     var A = S.A; sec.dir = L() === "ar" ? "rtl" : "ltr";
     if(!A){ sec.innerHTML = ""; return; }
@@ -341,24 +394,46 @@
     });
     h += "</div>";
     if(S.msg) h += '<p class="ff-msg ' + (S.msg === "nein" ? "schlecht" : "gut") + '">' + tx(S.msg) + "</p>";
-    F.forEach(function(fi, k){ if(S.fertig || S.gefunden.indexOf(fi) >= 0) h += '<div class="ff-korr"><p>' + tx("korr") + ' <b dir="ltr">' + RI[k] + "</b></p><p>" + tx(G[k]) + "</p></div>"; });
+    // gefundene Fehler: erst selbst korrigieren (Eingabe), „Lösung zeigen“ oder „Fehler zeigen“ deckt auf
+    F.forEach(function(fi, k){
+      if(!(S.fertig || S.gefunden.indexOf(fi) >= 0)) return;
+      var st = S.korr[k];
+      if(st === "ok" || st === "gezeigt" || S.aufgedeckt) h += '<div class="ff-korr">' + (st === "ok" ? '<p class="ff-msg gut">✓ ' + tx("kOk") + "</p>" : "") + "<p>" + tx("korr") + ' <b dir="ltr">' + RI[k] + "</b></p><p>" + tx(G[k]) + "</p></div>";
+      else h += '<div class="ff-ein"><label for="ffE' + k + '">' + tx("schreib") + '</label><div class="ff-ein-z" dir="ltr"><input id="ffE' + k + '" data-k="' + k + '" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + tx("platz") + '" value="' + String(S.ein[k] || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '">' +
+        '<button type="button" data-a="pruefen" data-k="' + k + '">' + tx("pruefen") + '</button><button type="button" class="ff-leise" data-a="loesung" data-k="' + k + '">' + tx("loesung") + "</button></div>" +
+        (S.kmsg[k] ? '<p class="ff-msg schlecht">' + tx(S.kmsg[k]) + "</p>" : "") + "</div>";
+    });
     h += '<div class="ff-knoepfe">' + (S.fertig ? "" : '<button type="button" data-a="zeigen">' + tx("zeigen") + "</button>") + '<button type="button" data-a="neu">' + tx("neu") + "</button></div>";
-    if(S.n) h += '<p class="ff-stand">' + tx("stand", { r: S.r, n: S.n }) + "</p>";
+    if(S.n || S.k) h += '<p class="ff-stand">' + tx("stand", { r: S.r, n: S.n }) + (S.k ? " · " + tx("stand2", { k: S.k }) : "") + "</p>";
     sec.innerHTML = h;
   }
   sec.addEventListener("change", function(e){ if(e.target.dataset && e.target.dataset.a === "schwer"){ S.schwer = e.target.checked; try { localStorage.setItem("msFFSchwer", S.schwer ? "1" : "0"); } catch(_){} neu(); } });
   sec.addEventListener("click", function(e){
     var z = e.target.closest(".ff-z"), b = e.target.closest("button[data-a]");
-    if(b){ if(b.dataset.a === "neu") neu(); else { if(!S.fertig){ S.n++; S.fertig = true; } S.msg = ""; malen(); } return; }
+    if(b && b.dataset.a === "pruefen"){ pruefen(+b.dataset.k); return; }
+    if(b && b.dataset.a === "loesung"){ S.korr[+b.dataset.k] = "gezeigt"; S.kmsg[+b.dataset.k] = ""; malen(); return; }
+    if(b){ if(b.dataset.a === "neu") neu(); else { if(!S.fertig){ S.n++; S.fertig = true; } S.aufgedeckt = true; S.msg = ""; malen(); } return; }
     if(!z || S.fertig) return;
     var i = +z.dataset.i, F = liste(S.A.falsch); S.versuche++;
     if(F.indexOf(i) >= 0){
       if(S.gefunden.indexOf(i) < 0) S.gefunden.push(i);
       if(S.gefunden.length === F.length){ if(S.versuche === F.length){ S.r++; } S.n++; S.fertig = true; S.msg = "ok"; }
       else S.msg = "noch";
+      malen(); var fe = sec.querySelector('input[data-k="' + F.indexOf(i) + '"]'); if(fe) try { fe.focus({ preventScroll: true }); } catch(_){ fe.focus(); }
+      return;
     } else { if(S.getippt.indexOf(i) < 0) S.getippt.push(i); S.msg = "nein"; }
     malen();
   });
+  function pruefen(k){
+    var inp = sec.querySelector('input[data-k="' + k + '"]'); if(inp) S.ein[k] = inp.value;
+    var res = pruefeEingabe(S.A.aufg, liste(S.A.richtig)[k], S.ein[k]);
+    if(res === "ok"){ S.korr[k] = "ok"; S.kmsg[k] = ""; S.k++; } else S.kmsg[k] = res === "gl" ? "kGl" : res === "ung" ? "kUng" : "kNein";
+    malen();
+    if(res !== "ok"){ var n2 = sec.querySelector('input[data-k="' + k + '"]'); if(n2){ n2.focus(); try { n2.setSelectionRange(n2.value.length, n2.value.length); } catch(e){} } }
+    else { var weiter = sec.querySelector(".ff-ein input"); if(weiter) weiter.focus(); }
+  }
+  sec.addEventListener("input", function(e){ if(e.target.matches && e.target.matches("input[data-k]")) S.ein[+e.target.dataset.k] = e.target.value; });
+  sec.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target.matches && e.target.matches("input[data-k]")){ e.preventDefault(); pruefen(+e.target.dataset.k); } });
   function einbauen(){
     var host = weg === "brueche" || weg === "binome" ? document.querySelector("main") : document.getElementById("s_ueben");
     if(!host){ return; }
@@ -368,5 +443,5 @@
   // Sprachwechsel: neu zeichnen (Seiten mit sprache() bzw. MS_LANG)
   var altS = window.sprache; if(typeof altS === "function") window.sprache = function(l){ altS(l); malen(); };
   var A0 = window.MS_LANG; if(A0 && A0.apply){ var altA = A0.apply; A0.apply = function(l){ var r = altA.apply(A0, arguments); try { malen(); } catch(e){} return r; }; }
-  window.MS_FF = { gen: { gleichungen: genGl, terme: genTe, brueche: genBr, potenzen: genPot, binome: genBin, differential: genAbl }, zwei: zweiterFehler, neu: neu };
+  window.MS_FF = { gen: { gleichungen: genGl, terme: genTe, brueche: genBr, potenzen: genPot, binome: genBin, differential: genAbl }, zwei: zweiterFehler, neu: neu, pruefe: pruefeEingabe };
 })();
