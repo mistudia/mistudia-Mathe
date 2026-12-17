@@ -310,7 +310,7 @@ test.describe("Physik-Vorschau und Größen", () => {
   });
 
   test("Physik-Seiten: keine doppelten IDs (Startseite hatte zwei Kacheln mit id=kS)", async ({ page }) => {
-    for (const u of ["/physik/", "/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/", "/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/magnetfeld/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
       await page.goto(u); await page.waitForTimeout(200);
       const d = await page.evaluate(() => { const c = {}; document.querySelectorAll("[id]").forEach((e) => { c[e.id] = (c[e.id] || 0) + 1; }); return Object.keys(c).filter((k) => c[k] > 1); });
       expect(d, u).toEqual([]);
@@ -490,7 +490,7 @@ test.describe("Physik-Vorschau und Größen", () => {
 
   test("Flaggen auf den Physik-Kacheln: Sprache wechseln, Adresse behält tab/aufgabe, Wahl gilt seitenübergreifend", async ({ page }) => {
     const f = await vorbereiten(page);
-    for (const u of ["/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
+    for (const u of ["/physik/bewegung/", "/physik/abitur/", "/physik/quanten/", "/physik/relativ/", "/physik/strom/", "/physik/dichte/", "/physik/druck/", "/physik/optik/", "/physik/energie/", "/physik/waerme/", "/physik/magnet/", "/physik/schall/", "/physik/hebel/", "/physik/haushalt/", "/physik/atom/", "/physik/wellen/", "/physik/impuls/", "/physik/felder/", "/physik/stromkreis/", "/physik/induktion/", "/physik/magnetfeld/", "/physik/kernenergie/", "/physik/teilchen/", "/physik/wiederholen/"]) {
       await page.goto(u); await expect(page.locator(".langs.klein button"), u).toHaveCount(10);
       await expect(page.locator('.langs.klein [data-l="de"]'), u).toHaveAttribute("aria-pressed", "true");
     }
@@ -582,6 +582,46 @@ test.describe("Physik-Vorschau und Größen", () => {
     await expect(page.locator("#svgKr")).toHaveAttribute("data-riss", "0");
     for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
       await page.click(`.langs.klein [data-l="${l}"]`); await page.waitForLoadState("load"); await page.waitForTimeout(150);
+      expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
+    }
+    expect(f).toEqual([]);
+  });
+
+  // 17.12.2026 (Wunsch Markus): Kachel Magnetische Felder – Feld von Leiter/Spule, Leiterschaukel, Handregeln 3D, Felder im Vergleich
+  test("Magnetische Felder: B = F : (I·l), Leiterfeld, Lorentzkraft, Vergleich g/E/B; Erklärungen, Vergleichstabelle, 10 Sprachen", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.route("https://cdnjs.cloudflare.com/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "window.THREE = undefined;" }));
+    await page.goto("/physik/magnetfeld/?tab=ueben&aufgabe=physics.magnetfeld:1:4");
+    await ereignisse(page);
+    const ant = await page.evaluate(() => MS_TASK.typ("physics.magnetfeld").answer(MS_TASK.erzeuge("physics.magnetfeld", { seed: 4, level: 1, anzeige: false })));
+    await page.fill("#eingabe", ant.replace(/[^0-9,.].*$/s, "")); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Einheit fehlt");
+    await page.fill("#eingabe", ant); await page.click("#pruefBtn");
+    await expect(page.locator("#meldung")).toContainText("Richtig");
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "physics.magnetfeld", level: 1, seed: 4, ok: true, topic: "elektrische-felder", subject: "physics" });
+    const r = await page.evaluate(() => {
+      const o = [];
+      for (let lv = 1; lv <= 4; lv++) for (let s = 1; s <= 60; s++) { const a = MS_TASK.erzeuge("physics.magnetfeld", { seed: s, level: lv, anzeige: false }); o.push(isFinite(a.si) && a.si > 0 && MS_TASK.pruefe(a, MS_TASK.typ("physics.magnetfeld").answer(a)).ok && a.thema === "elektrische-felder"); }
+      return { alle: o.every(Boolean), mt: MS_GR.vergleiche("50 mT", { si: 0.05, dim: MS_GR.einheit("T").dim }, { lang: "de" }).ok };
+    });
+    expect(r).toEqual({ alle: true, mt: true });
+    await page.click('[data-tab="erkl"]');
+    // 10 A im Abstand 2 cm → 100 µT; Spule 400 Windungen, 10 A, 20 cm → 25,1 mT
+    await expect(page.locator("#lfB")).toContainText("100 µT");
+    await page.click("#fSpule"); await expect(page.locator("#lfB")).toContainText("25,1 mT");
+    await expect(page.locator("#svgLf")).toBeVisible();
+    // Leiterschaukel: 2 A · 5 cm · 100 mT = 10 mN, nach oben (aus dem Magneten); umpolen → hinein
+    await expect(page.locator("#lsF")).toContainText("10 mN");
+    await expect(page.locator("#svgLs")).toHaveAttribute("data-up", "1");
+    await page.click("#lsUmI"); await expect(page.locator("#svgLs")).toHaveAttribute("data-up", "0");
+    await page.click("#lsUmB"); await expect(page.locator("#svgLs")).toHaveAttribute("data-up", "1");
+    await page.click('[data-tab="vgl"]');
+    await expect(page.locator("table.vgl tbody tr")).toHaveCount(8);
+    await expect(page.locator("table.vgl")).toContainText("B = F : (I · l)");
+    await page.click('[data-tab="hand"]');
+    await expect(page.locator("#h3Text")).toContainText("Mittelfinger");
+    for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
+      await page.goto("/physik/magnetfeld/?lang=" + l + "&tab=vgl");
       expect(await page.evaluate(() => document.body.innerText.includes("undefined")), l).toBe(false);
     }
     expect(f).toEqual([]);
@@ -739,7 +779,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug))).toEqual(["atom", "kernenergie"]);
     // Gymnasium 12 und 13: seit 15.12.2026 mit „Wellen und Licht“ (vorher leer)
     await page.click('#kSa button[data-sa="gy"]'); await page.click('#kKl button[data-kl="12"]');
-    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["abitur", "felder", "induktion", "wellen"]);
+    expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["abitur", "felder", "induktion", "magnetfeld", "wellen"]);
     await expect(page.locator("#kLeer")).toBeHidden();
     await page.click('#kKl button[data-kl="13"]');
     expect(await page.locator("#kacheln .kachel:not(.ausgeblendet)").evaluateAll((a) => a.map((x) => x.dataset.slug).sort())).toEqual(["abitur", "atom", "kernenergie", "quanten", "teilchen", "wellen"]);

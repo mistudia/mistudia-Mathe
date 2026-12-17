@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     physik/magnetfeld/index.html – Magnetische Felder (miStudia Physik), 17.12.2026 (Wunsch Markus)
+     Erklärung: Feld von Leiter und Spule, Leiterschaukel (B = F : (I·l)) · Handregeln in 3D (three.js) · Felder im Vergleich (g, E, B).
+     Üben: 4 Stufen über die Aufgaben-Engine (physics.magnetfeld; Thema elektrische-felder).
+     Logik: app.js, Texte: texte.js (10 Sprachen). noindex nur in der Vorschau, build-physik.mjs nimmt es heraus.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>miStudia Physik – Magnetische Felder</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Magnetische Felder verstehen und üben: Feld von Leiter und Spule, Lorentzkraft, Handregeln in 3D zum Drehen und der Vergleich von Gravitations-, elektrischem und magnetischem Feld – Physik Klasse 10 und 12, kostenlos mit miStudia.">
+<link rel="canonical" href="https://physics.mistudia.com/magnetfeld/">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png?v=20261208">
+<script>window.MS_FACH = "physics";</script>
+<script src="/core/ms-core.js?v=20261215a"></script>
+<link rel="stylesheet" href="/home-button.css?v=20261214f">
+<style>
+  :root { --violett: #6d28d9; --text: #1a2233; --muted: #4f5b6e; --line: #b0b0b8; --gut: #15803d; --schlecht: #b91c1c; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: #f3efff; color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .app { max-width: 1000px; margin: 0 auto; background: #ffffff; border-radius: 18px; padding: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.10); }
+  #logoOben { display: block; margin: 0 auto 10px; max-width: 280px; width: 100%; height: auto; }
+  h1 { text-align: center; color: var(--violett); margin: 0 0 4px; font-size: 28px; }
+  .vorschau { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  .vorschau a { color: var(--violett); font-weight: 700; }
+  .tabs { display: flex; gap: 4px; justify-content: center; margin: 0 auto 14px; background: #ede9fe; border-radius: 999px; padding: 4px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+  .tabs button { font: 700 15px system-ui, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--violett); cursor: pointer; }
+  .app .tabs button[aria-selected="true"] { background: var(--violett); color: #ffffff; }
+  .karte { border: 2px solid #ddd6fe; border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #ffffff; }
+  .merke { background: #fff8e1; border-inline-start: 4px solid #f59e0b; padding: 8px 12px; border-radius: 8px; margin: 10px 0; }
+  .merke h2 { font-size: 18px; margin: 0 0 6px; color: #7c2d12; }
+  .merke p { margin: 4px 0; }
+  .muted { color: var(--muted); font-size: 14px; margin: 4px 0; }
+  .wahl { display: inline-flex; flex-wrap: wrap; gap: 4px; background: #ede9fe; border-radius: 12px; padding: 4px; }
+  .wahl button { font: 700 15px system-ui, sans-serif; padding: 7px 14px; border-radius: 9px; border: 0; background: transparent; color: var(--violett); cursor: pointer; }
+  .wahl button[aria-pressed="true"] { background: var(--violett); color: #fff; }
+  .reihe { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+  .knopf { font: 700 16px system-ui, sans-serif; padding: 9px 18px; border-radius: 12px; border: 0; background: var(--violett); color: #fff; cursor: pointer; }
+  .knopf.hell { background: #ede9fe; color: var(--violett); }
+  .knopf:disabled { opacity: .5; cursor: default; }
+  #ctx { font-size: 18px; margin: 8px 0; }
+  .gg { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: start; font-size: 18px; margin: 6px 0 12px; }
+  .gg b { color: var(--violett); }
+  #geg { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  #ges small { color: var(--muted); font-size: 14px; }
+  .antwortzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #eingabe { font: 20px system-ui, sans-serif; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; width: 13em; max-width: 100%; color: var(--text); background: #fff; }
+  .meldung { min-height: 1.4em; font-weight: 700; margin: 10px 0 4px; }
+  .meldung.gut { color: var(--gut); } .meldung.schlecht { color: var(--schlecht); }
+  #uLoes { line-height: 1.7; font-variant-numeric: tabular-nums; }
+  .stand { float: inline-end; color: var(--muted); font-weight: 700; }
+  .footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .footer a { color: var(--violett); }
+  /* Nachtmodus (html.ms-nacht aus /core/ms-core.js): Farben ausdrücklich */
+  html.ms-nacht body { background: #0e1a30; }
+  html.ms-nacht .app { background: #13233f; color: #e6edf7; }
+  html.ms-nacht h1, html.ms-nacht .gg b { color: #c4b5fd; }
+  html.ms-nacht .vorschau, html.ms-nacht .muted, html.ms-nacht #ges small, html.ms-nacht .stand, html.ms-nacht .footer { color: #c7d2e4; }
+  html.ms-nacht .vorschau a, html.ms-nacht .footer a { color: #c4b5fd; }
+  html.ms-nacht .karte { background: #13233f; border-color: #4b3f78; }
+  html.ms-nacht .tabs, html.ms-nacht .wahl { background: #241a45; }
+  html.ms-nacht .tabs button, html.ms-nacht .wahl button { color: #ddd6fe; }
+  html.ms-nacht .app .tabs button[aria-selected="true"], html.ms-nacht .wahl button[aria-pressed="true"] { background: #7c3aed; color: #ffffff; }
+  html.ms-nacht .knopf { background: #7c3aed; color: #ffffff; }
+  html.ms-nacht .knopf.hell { background: #241a45; color: #ddd6fe; }
+  html.ms-nacht .merke { background: #2a2412; color: #f8e7b9; }
+  html.ms-nacht .merke h2 { color: #fde68a; }
+  html.ms-nacht #eingabe { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  html.ms-nacht .meldung.gut { color: #86efac; } html.ms-nacht .meldung.schlecht { color: #fca5a5; }
+  html.ms-nacht .msb { background: #13233f !important; color: #e6edf7 !important; }
+  .karte h2 { color: var(--violett); font-size: 20px; margin: 0 0 6px; }
+  .regler { display: grid; gap: 8px; margin: 10px 0; }
+  .regler label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 700; }
+  .regler label span { min-width: 7em; } .regler input { flex: 1 1 160px; accent-color: #6d28d9; } .regler b { min-width: 5em; font-variant-numeric: tabular-nums; }
+  .bild { color: #1a2233; --wid: #fde68a; --bg: #ffffff; --wasser: #bfdbfe; --wuerfel: #fde68a; --boden: #e7d3a8; max-width: 420px; margin: 6px auto; }
+  svg.kreis { width: 100%; height: auto; display: block; } svg.kreis .kt { font: 600 13px system-ui, sans-serif; fill: currentColor; } svg.kreis .b { font-weight: 800; }
+  .rech p { margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .warn { background: #fee2e2; color: #7f1d1d; border-radius: 8px; padding: 6px 10px; font-weight: 700; }
+  html.ms-nacht .bild { color: #e6edf7; --wid: #6b5a2a; --bg: #13233f; --wasser: #1e3a8a; --wuerfel: #6b5a2a; --boden: #5b4a2c; }
+  .regler select { font: 16px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); flex: 1 1 200px; }
+  html.ms-nacht .regler select { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  html.ms-nacht .karte h2 { color: #c4b5fd; }
+  html.ms-nacht .warn { background: #451a1a; color: #fecaca; }
+  .bild.breit { max-width: 640px; }
+  svg.energie { touch-action: none; user-select: none; } svg.energie .griff, .griff { fill: #facc15; stroke: #1a2233; stroke-width: 2; cursor: grab; } svg .kt.klein { font-size: 11px; }
+  .haken { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; } .haken input { width: 20px; height: 20px; accent-color: #6d28d9; }
+  html.ms-nacht .griff { stroke: #e6edf7; }
+  .kw { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; } .kw .bild { flex: 1 1 380px; margin: 0; } .teilchen { width: 170px; color: #1a2233; } html.ms-nacht .teilchen { color: #e6edf7; } svg.waerme { touch-action: none; user-select: none; }
+  .regler select { font: 16px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); flex: 1 1 200px; }
+  html.ms-nacht .regler select { background: #0e1a30; color: #e6edf7; border-color: #64748b; }
+  svg .wand { fill: #94a3b8; } html.ms-nacht svg .wand { fill: #475569; }
+  .hinw { font-size: 14px; }
+  .preset { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .preset button { font: 600 14px system-ui, sans-serif; padding: 6px 11px; border-radius: 999px; border: 2px solid #c4b5fd; background: #fff; color: #4c1d95; cursor: pointer; }
+  .preset button[aria-pressed="true"] { background: var(--violett); border-color: var(--violett); color: #fff; }
+  html.ms-nacht .preset button { background: #0e1a30; color: #ddd6fe; border-color: #4b3f78; } html.ms-nacht .preset button[aria-pressed="true"] { background: #7c3aed; color: #fff; }
+  .regler label span.farbe { min-width: 0; flex: 0 0 1.2em; }
+  .farbe { display: inline-block; width: 1.1em; height: 1.1em; border-radius: 4px; vertical-align: -3px; border: 1px solid #00000033; }
+  svg.gitterbild .dunkel { fill: #0f172a; } svg.gitterbild .gitter { fill: #94a3b8; } svg.gitterbild .schirm { fill: #e2e8f0; } svg.gitterbild .kt { fill: #e2e8f0; }
+  .aus { opacity: .45; }
+  svg .bahn { fill: #94a3b8; } svg .kt.weiss { fill: #ffffff; }
+  table.tab { border-collapse: collapse; margin: 8px 0; font-variant-numeric: tabular-nums; } table.tab th, table.tab td { padding: 4px 12px; border-bottom: 1px solid #ddd6fe; text-align: start; }
+  html.ms-nacht table.tab th, html.ms-nacht table.tab td { border-color: #4b3f78; }
+  @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; border-radius: 14px; } .tabs button { padding: 8px 12px; font-size: 14px; } }
+  /* 17.12.2026: Magnetfeld-Kachel */
+  svg .kompass { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; } html.ms-nacht svg .kompass { fill: #0e1a30; stroke: #64748b; }
+  svg .leiter { fill: #fde68a; stroke: #b45309; stroke-width: 2; } html.ms-nacht svg .leiter { fill: #6b5a2a; stroke: #fbbf24; }
+  svg .hufeisen { fill: #cbd5e1; stroke: #64748b; stroke-width: 2; } html.ms-nacht svg .hufeisen { fill: #334155; stroke: #94a3b8; }
+  svg .pol-n { fill: #dc2626; font-size: 20px; } svg .pol-s { fill: #16a34a; font-size: 20px; }
+  .h3box { width: 100%; max-width: 720px; margin: 8px auto; border: 2px solid #ddd6fe; border-radius: 14px; overflow: hidden; background: linear-gradient(#f8fafc, #ede9fe); min-height: 300px; cursor: grab; }
+  .h3box canvas { display: block; width: 100% !important; }
+  html.ms-nacht .h3box { background: linear-gradient(#0e1a30, #241a45); border-color: #4b3f78; }
+  .legende { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; }
+  .legende li { display: flex; align-items: center; gap: 6px; }
+  .uvw { background: #ecfdf5; border-radius: 8px; padding: 6px 10px; font-weight: 700; color: #065f46; }
+  html.ms-nacht .uvw { background: #0f2e24; color: #a7f3d0; }
+  table.vgl { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  table.vgl th, table.vgl td { border: 1px solid #b0b0b8; padding: 8px 10px; vertical-align: top; text-align: start; }
+  table.vgl thead th { background: #ede9fe; color: #4c1d95; text-align: center; }
+  table.vgl thead th span { display: block; font-size: 15px; }
+  table.vgl tbody th { background: #f5f3ff; color: #4c1d95; width: 18%; }
+  svg.mini { width: 110px; height: auto; margin: 0 auto 4px; color: #1a2233; }
+  html.ms-nacht table.vgl th, html.ms-nacht table.vgl td { border-color: #64748b; }
+  html.ms-nacht table.vgl thead th, html.ms-nacht table.vgl tbody th { background: #241a45; color: #ddd6fe; }
+  html.ms-nacht svg.mini { color: #e6edf7; }
+  @media (max-width: 700px) {
+    table.vgl thead { display: none; } table.vgl, table.vgl tbody, table.vgl tr, table.vgl th, table.vgl td { display: block; width: auto; }
+    table.vgl tbody th { width: auto; } table.vgl tr { border: 1px solid #b0b0b8; border-radius: 10px; margin-bottom: 10px; overflow: hidden; } table.vgl td, table.vgl th { border: 0; border-top: 1px solid #ddd6fe; }
+    table.vgl td::before { content: attr(data-l); display: block; font-size: 13px; font-weight: 700; color: #6d28d9; } html.ms-nacht table.vgl td::before { color: #c4b5fd; }
+  }
+</style>
+</head>
+<body>
+<svg id="mfDefs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="mfP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="currentColor"/></marker><marker id="mfK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#16a34a"/></marker></defs></svg>
+<div class="app" data-nofz data-nobr>
+  <a href="../"><img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game" width="900" height="467"></a>
+  <h1 id="titel">Magnetische Felder</h1>
+  <p class="vorschau"><span id="vorschau"></span> <a href="../" id="zurueck"></a></p>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="erkl" aria-selected="true"></button>
+    <button type="button" role="tab" data-tab="hand" aria-selected="false"></button>
+    <button type="button" role="tab" data-tab="vgl" aria-selected="false"></button>
+    <button type="button" role="tab" data-tab="ueben" aria-selected="false"></button>
+  </div>
+  <section id="s_erkl">
+    <div class="karte">
+      <h2 id="lf_h"></h2>
+      <p id="lf_intro"></p>
+      <div class="reihe"><div class="wahl"><button type="button" id="fLeiter" aria-pressed="true"></button><button type="button" id="fSpule" aria-pressed="false"></button></div> <button type="button" class="knopf hell" id="umpolen"></button></div>
+      <div class="regler">
+        <label><span id="tI"></span> <input type="range" id="sI" min="1" max="20" step="1" value="10"> <b id="vI"></b></label>
+        <label id="rowR"><span id="tR"></span> <input type="range" id="sR" min="1" max="10" step="0.5" value="2"> <b id="vR"></b></label>
+        <label id="rowN" hidden><span id="tN"></span> <input type="range" id="sN" min="100" max="1000" step="50" value="400"> <b id="vN"></b></label>
+        <label id="rowL" hidden><span id="tL"></span> <input type="range" id="sL" min="10" max="50" step="5" value="20"> <b id="vL"></b></label>
+      </div>
+      <div id="lfBild" class="bild breit"></div>
+      <div id="lfWerte" class="rech"></div>
+    </div>
+    <div class="karte">
+      <h2 id="ls_h"></h2>
+      <p id="ls_intro"></p>
+      <div class="regler">
+        <label><span id="tB"></span> <input type="range" id="sB" min="10" max="200" step="10" value="100"> <b id="vB"></b></label>
+        <label><span id="tI2"></span> <input type="range" id="sI2" min="0.5" max="5" step="0.5" value="2"> <b id="vI2"></b></label>
+        <label><span id="tLl"></span> <input type="range" id="sLl" min="2" max="10" step="1" value="5"> <b id="vLl"></b></label>
+      </div>
+      <div class="reihe"><button type="button" class="knopf hell" id="lsUmI"></button><button type="button" class="knopf hell" id="lsUmB"></button></div>
+      <div id="lsBild" class="bild breit"></div>
+      <div id="lsWerte" class="rech"></div>
+    </div>
+    <div class="merke">
+      <h2 id="merkeH"></h2>
+      <p id="f1" dir="auto"></p><p id="f2" dir="auto"></p><p id="f3" dir="auto"></p><p id="f4" dir="auto"></p><p id="f5" dir="auto"></p>
+      <p class="muted" id="zeichen"></p>
+    </div>
+    <p class="muted" id="lehrplan"></p>
+  </section>
+  <section id="s_hand" hidden>
+    <div class="karte">
+      <h2 id="hr_h"></h2>
+      <p id="hr_intro"></p>
+      <div class="preset" id="h3Regeln"><button type="button" data-r="faust" aria-pressed="false"></button><button type="button" data-r="rechts" aria-pressed="true"></button><button type="button" data-r="links" aria-pressed="false"></button></div>
+      <p class="warn" id="h3Fehler" hidden></p>
+      <div class="h3box" id="h3Box"></div>
+      <div class="reihe"><button type="button" class="knopf hell" id="h3Reset"></button><label class="haken"><input type="checkbox" id="h3Auto" checked> <span id="h3AutoT"></span></label></div>
+      <ul class="legende" id="h3Legende"></ul>
+      <p id="h3Text"></p>
+      <p class="uvw" id="uvw"></p>
+    </div>
+  </section>
+  <section id="s_vgl" hidden>
+    <div class="karte">
+      <h2 id="vg_h"></h2>
+      <p id="vg_intro"></p>
+      <div id="vgTab"></div>
+      <p class="merke" id="vg_merk"></p>
+    </div>
+  </section>
+  <section id="s_ueben" hidden>
+    <div class="karte">
+      <span class="stand" id="stand"></span>
+      <div class="reihe"><span id="tStufe"></span>
+        <div class="wahl" id="stufen"><button type="button" data-s="1" aria-pressed="true"></button><button type="button" data-s="2" aria-pressed="false"></button><button type="button" data-s="3" aria-pressed="false"></button><button type="button" data-s="4" aria-pressed="false"></button></div>
+      </div>
+      <p id="ctx"></p>
+      <div class="gg" id="ggBox"><b id="tGeg"></b><ul id="geg"></ul><b id="tGes"></b><span id="ges"></span></div>
+      <div class="antwortzeile" id="antwortzeile">
+        <input id="eingabe" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="knopf" id="pruefBtn"></button>
+        <button type="button" class="knopf hell" id="loesBtn"></button>
+      </div>
+      <p class="meldung" id="meldung" aria-live="polite"></p>
+      <p id="uLoes"></p>
+      <p><button type="button" class="knopf hell" id="weiterBtn" hidden></button></p>
+    </div>
+  </section>
+  <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">Datenschutz</a></div>
+</div>
+<script src="/learning/task.js?v=20261217a"></script>
+<script src="/physics-core/groessen.js?v=20261216c"></script>
+<script src="texte.js?v=20261217a"></script>
+<script src="app.js?v=20261217a"></script>
+<script src="/physics-core/sprachwahl.js?v=20261215a"></script>
+<script src="/home-button.js?v=20261214b"></script>
+</body>
+</html>

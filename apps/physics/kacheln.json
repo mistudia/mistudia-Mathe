@@ -382,5 +382,21 @@
   },
   "c": "#4338ca",
   "b": "Abi"
+ },
+ "magnetfeld": {
+  "n": {
+   "de": "Magnetische Felder",
+   "en": "Magnetic fields",
+   "es": "Campos magnéticos",
+   "zh": "磁场",
+   "fr": "Champs magnétiques",
+   "ru": "Магнитные поля",
+   "ar": "المجالات المغناطيسية",
+   "ja": "磁場",
+   "pt": "Campos magnéticos",
+   "it": "Campi magnetici"
+  },
+  "c": "#0e7490",
+  "b": "B⃗"
  }
 }

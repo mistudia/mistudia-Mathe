@@ -876,5 +876,39 @@
    "maturità",
    "esame"
   ]
+ },
+ "magnetfeld": {
+  "de": [
+   "Magnetfeld",
+   "magnetisches Feld",
+   "magnetische Flussdichte",
+   "Tesla",
+   "Lorentzkraft",
+   "Leiterschaukel",
+   "Rechte-Faust-Regel",
+   "Drei-Finger-Regel",
+   "UVW-Regel",
+   "Linke-Hand-Regel",
+   "Handregel",
+   "Spule",
+   "Feldlinien",
+   "Feldvergleich",
+   "Gravitationsfeld",
+   "elektrisches Feld"
+  ],
+  "en": [
+   "magnetic field",
+   "flux density",
+   "tesla",
+   "Lorentz force",
+   "right-hand rule",
+   "left-hand rule",
+   "grip rule",
+   "three-finger rule",
+   "coil",
+   "field lines",
+   "gravitational field",
+   "electric field"
+  ]
  }
 }
