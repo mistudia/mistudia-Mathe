@@ -96,6 +96,22 @@
       }, function(){ myName = u.email ? u.email.split("@")[0] : "?"; return myName; });
     });
   }
+  // 17.12.2026 (Wunsch Markus): besten Rekord dieses Geräts (z. B. von vor der Anmeldung/Kopplung) einmal in die Bestenliste.
+  //  Der Verlauf kennt nur die Punkte – für die Plausibilitätsprüfung im SQL wird die kleinste passende Zahl richtiger Antworten mitgeschickt.
+  function nachtragen(o){
+    try {
+      var kc = sitzung() ? "" : koppelCode(); if(!sitzung() && !kc) return Promise.resolve();
+      var best = 0; hist().forEach(function(x){ if(x.v === o.variant && x.m === o.mode && x.s > best) best = x.s; });
+      if(!(best > 0)) return Promise.resolve();
+      var key = "mhSent:mal:" + o.variant + ":" + o.mode + ":" + (kc || "s"), alt = +(localStorage.getItem(key) || 0);
+      if(alt >= best) return Promise.resolve();
+      var n = 0; while(n * 9 + Math.floor(n * (n + 1) / 4) < best && n < 5000) n++;
+      return MS_KONTO.client().then(function(cl){
+        if(kc) return cl.rpc("submit_matrix_hunt_code", { p_code: kc, p_variant: o.variant, p_mode: o.mode, p_score: best, p_correct: n });
+        return nameOf(cl).then(function(nm){ return cl.rpc("submit_matrix_hunt", { p_app: "mal", p_variant: o.variant, p_mode: o.mode, p_grp: "", p_name: nm, p_score: best, p_correct: n }); });
+      }).then(function(r){ if(r && !r.error) try { localStorage.setItem(key, String(best)); } catch(e){} }, function(){});
+    } catch(e){ return Promise.resolve(); }
+  }
   var board = {
     scopes: ["global", "me"],
     submit: function(o){
@@ -115,7 +131,7 @@
           .map(function(x){ return { name: new Date(x.d).toLocaleDateString(ui()), score: x.s, me: true }; });
       }
       if(!window.MS_KONTO) return "login";
-      return MS_KONTO.client().then(function(cl){
+      return nachtragen(o).then(function(){ return MS_KONTO.client(); }).then(function(cl){
         var kc = sitzung() ? "" : koppelCode(), normal = function(){ return cl.rpc("get_matrix_hunt_top", { p_app: "mal", p_variant: o.variant, p_mode: o.mode, p_grp: "" }); };
         if(!kc) return normal();
         return cl.rpc("get_matrix_hunt_top_code", { p_code: kc, p_variant: o.variant, p_mode: o.mode }).then(function(r){ return r.error ? normal() : r; });

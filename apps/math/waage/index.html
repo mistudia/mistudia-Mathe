@@ -1507,13 +1507,10 @@ function renderHistory(){
 
 function computeTiltAngle(){
 
-    let leftWeight =
-        Math.abs(equation.left.x)
-        + Math.abs(equation.left.c);
-
-    let rightWeight =
-        Math.abs(equation.right.x)
-        + Math.abs(equation.right.c);
+    // 17.12.2026 (Rückmeldung Markus: „−25 = 5“ zeigte „>“): mit Vorzeichen vergleichen –
+    // Ballons (negativ) ziehen die Schale nach oben, also ist −25 leichter als 5
+    let leftWeight = equation.left.c;
+    let rightWeight = equation.right.c;
 
     let angle = 0;
 
