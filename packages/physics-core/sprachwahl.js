@@ -26,7 +26,10 @@
   if(!anker || !anker.parentNode) return;
   anker.parentNode.insertBefore(box, anker.nextSibling);
   function markieren(){ var l = document.documentElement.lang || "de"; box.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.l === l)); }); bildtext(l); }
-  function bildtext(l){ document.querySelectorAll("figure.ph-ueb[data-t]").forEach(function(f){ var T; try { T = JSON.parse(f.dataset.t); } catch(e){ return; } var t = T[l] || T.de, c = f.querySelector("figcaption"), i = f.querySelector("img"); if(c) c.textContent = t; if(i) i.alt = t; }); }
+  function bildtext(l){ document.querySelectorAll("figure.ph-ueb[data-t]").forEach(function(f){ var T; try { T = JSON.parse(f.dataset.t); } catch(e){ return; } var t = T[l] || T.de, c = f.querySelector("figcaption"), i = f.querySelector("img"); if(c) c.textContent = t; if(i) i.alt = t;
+    // 17.12.2026: außer Deutsch die englische Fassung des Bildes (data-en)
+    var en = f.dataset.en, a = f.querySelector("a"); if(!f.dataset.de && i) f.dataset.de = i.getAttribute("src"); var src = l !== "de" && en ? en : f.dataset.de;
+    if(i && src && i.getAttribute("src") !== src){ i.setAttribute("src", src); if(a) a.setAttribute("href", src); } }); }
   box.addEventListener("click", function(e){
     var b = e.target.closest("button"); if(!b) return;
     var l = b.dataset.l;

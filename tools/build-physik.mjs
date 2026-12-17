@@ -48,7 +48,7 @@ const seiten = [], BILDER = {};
     h = h.replace(/\s*<meta name="robots" content="noindex">/, "");
     fs.writeFileSync(f, h); seiten.push(rel);
     // 17.12.2026: Übersichtsbilder der Seite (figure.ph-ueb) in die Sitemap, damit Google Bilder sie findet
-    BILDER[rel] = [...h.matchAll(/<img src="(\/img\/physik\/[^"]+)"/g)].map((m) => m[1]);
+    BILDER[rel] = [...h.matchAll(/<img src="(\/img\/physik\/[^"]+)"/g), ...h.matchAll(/data-en="(\/img\/physik\/[^"]+)"/g)].map((m) => m[1]);
   }
 })(OUT, "");
 const heute = new Date().toISOString().slice(0, 10);

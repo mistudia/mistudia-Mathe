@@ -18,10 +18,10 @@ const ZUSATZ = { de: "Kostenlos üben mit miStudia, in 10 Sprachen.", en: "Free 
   ar: "تدرّب مجانًا مع miStudia بعشر لغات.", ja: "miStudia で無料練習（10か国語）。", pt: "Pratique grátis com o miStudia, em 10 idiomas.", it: "Esercizi gratis con miStudia, in 10 lingue." };
 function seoTexte(A){ const o = {}; SPR.forEach(l => { o[l] = [(A.name[l] || A.name.de) + " – miStudia Mathe", (A.desc[l] || A.desc.de) + " – " + (A.grade[l] || A.grade.de) + ". " + ZUSATZ[l]]; }); return o; }
 function alternativ(pfad){ return SPR.map(l => '<link rel="alternate" hreflang="' + l + '" href="' + URL0 + pfad + "?lang=" + l + '">\n').join("") + '<link rel="alternate" hreflang="x-default" href="' + URL0 + pfad + '">\n'; }
-function smUrl(pfad, bilder){
+function smUrl(pfad, bilder, bilderEn){
   const alts = SPR.map(l => '<xhtml:link rel="alternate" hreflang="' + l + '" href="' + URL0 + pfad + "?lang=" + l + '"/>').join("") + '<xhtml:link rel="alternate" hreflang="x-default" href="' + URL0 + pfad + '"/>';
   let x = "  <url><loc>" + URL0 + pfad + "</loc><lastmod>" + heute + "</lastmod>" + alts + "</url>\n";
-  SPR.forEach(l => { x += "  <url><loc>" + URL0 + pfad + "?lang=" + l + "</loc><lastmod>" + heute + "</lastmod>" + alts + (l === "de" ? (bilder || []).map(b => "<image:image><image:loc>" + URL0 + "/img/beispiele/" + b + "</image:loc></image:image>").join("") : "") + "</url>\n"; });
+  SPR.forEach(l => { x += "  <url><loc>" + URL0 + pfad + "?lang=" + l + "</loc><lastmod>" + heute + "</lastmod>" + alts + (l === "de" || (l === "en" && bilderEn) ? (l === "en" ? bilderEn : bilder || []).map(b => "<image:image><image:loc>" + URL0 + "/img/beispiele/" + b + "</image:loc></image:image>").join("") : "") + "</url>\n"; });
   return x;
 }
 let sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n';
@@ -29,7 +29,8 @@ sm += smUrl("/", []);
 APPS.forEach(function(A){
   const k = A.slug, f = path.join(W, k, "index.html"); if(!fs.existsSync(f)) return;
   const B = BB[k] || {}, bilder = (B.graph ? [B.graph] : []).concat((B.bsp || []).map(x => x.f));
-  sm += smUrl("/" + k + "/", bilder.concat((B.extra || []).map(x => x.f)));   // 🆕 09.12.2026: auch Übersichtsbilder (extra) in die Bild-Sitemap
+  const en = (B.extra || []).filter(x => x.fe).map(x => x.fe);   // 17.12.2026: englische Übersichtsbilder auf ?lang=en
+  sm += smUrl("/" + k + "/", bilder.concat((B.extra || []).map(x => x.f)), en.length ? en : null);   // 🆕 09.12.2026: auch Übersichtsbilder (extra) in die Bild-Sitemap
   // Kopfzeilen der Kachel
   let h = fs.readFileSync(f, "utf8");
   h = h.replace(/\n?<!-- SEO -->[\s\S]*?<!-- \/SEO -->/, "");

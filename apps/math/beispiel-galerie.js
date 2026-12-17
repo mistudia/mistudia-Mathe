@@ -49,7 +49,8 @@
     var h = '<h2 id="msbbT">' + esc(ui("titel")) + '</h2><div class="msbb-grid">';
     if(E.graph) h += '<figure class="msbb-f"><img src="/img/beispiele/' + E.graph + '" alt="' + esc(name + " – " + ui("graph")) + '" loading="lazy" decoding="async"><figcaption><b>' + esc(name) + "</b><br>" + esc(ui("graph")) + "</figcaption></figure>";
     // 🆕 03.12.2026: Übersichtsbilder (z. B. Potenz- und Wurzelgesetze) mit eigenem Titel je Sprache
-    (E.extra || []).forEach(function(x){ var tt = sauber((x.t && (x.t[lang] || x.t.de)) || name); h += '<figure class="msbb-f msbb-gross"><a href="/img/beispiele/' + x.f + '" target="_blank" rel="noopener"><img src="/img/beispiele/' + x.f + '" alt="' + esc(tt) + '" decoding="async"></a><figcaption><b>' + esc(tt) + "</b></figcaption></figure>"; });
+    (E.extra || []).forEach(function(x){ var tt = sauber((x.t && (x.t[lang] || x.t.de)) || name), xf = lang !== "de" && x.fe ? x.fe : x.f;   // 17.12.2026: außer Deutsch die englische Fassung
+      h += '<figure class="msbb-f msbb-gross"><a href="/img/beispiele/' + xf + '" target="_blank" rel="noopener"><img src="/img/beispiele/' + xf + '" alt="' + esc(tt) + '" decoding="async"></a><figcaption><b>' + esc(tt) + "</b></figcaption></figure>"; });
     (E.bsp || []).forEach(function(b){
       var t = texte(b.i); if(!t) return;
       h += '<figure class="msbb-f msbb-klick" tabindex="0" role="button" aria-label="' + esc(ui("oeffnen") + ": " + sauber(t[0])) + '"><img src="/img/beispiele/' + b.f + '" alt="' + esc(sauber(t[0]) + ": " + sauber(t[1])) + '" loading="lazy" decoding="async"><figcaption><b>' + esc(sauber(t[0])) + "</b><br>" + esc(ersterSatz(t[1])) + "</figcaption></figure>";

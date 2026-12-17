@@ -37,6 +37,10 @@ FORMEL = set()  # Bilder mit eingebauter Leiste
 for w in ("formel-bilder.js", "physik-bilder.js"):
     p = os.path.join(HIER, w)
     if os.path.exists(p): FORMEL |= {m + ".webp" for m in re.findall(r'\["([a-z0-9-]+)", [A-Z_0-9]+(?:, "[a-z]+")?\]', open(p, encoding="utf8").read())}
+    # englische Fassungen (EN_NAME in formel-bilder.js) haben die Leiste ebenfalls schon
+    if os.path.exists(p):
+        q = open(p, encoding="utf8").read(); m = re.search(r"const EN_NAME = (\{.*?\});", q, re.S)
+        if m: FORMEL |= {v + ".webp" for v in json.loads(m.group(1)).values()}
 
 def logo(im, h):
     return im.resize((max(1, round(im.width * h / im.height)), h), Image.LANCZOS)

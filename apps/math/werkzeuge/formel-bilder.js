@@ -316,15 +316,212 @@ const OGP = seite("miStudia Physik – kostenlos üben", "Erklärungen zum Auspr
 ${["⚡ Strom und Ohm", "🚗 Bewegung", "🔋 Energie", "⚖️ Hebel", "🧊 Dichte", "💡 Optik", "🌊 Wellen, Schall", "🧲 Magnetismus", "🌡️ Wärme", "⚛️ Atome und Kerne", "🪐 Astronomie", "🎯 Impuls"].map(t => `<div class="karte" style="font-size:22px;font-weight:700;text-align:center;padding:18px 8px;white-space:nowrap">${t}</div>`).join("")}
 </div><p class="merke">Formeln mit Beispielen, Regler zum Ausprobieren und Übungsaufgaben mit Einheiten – direkt im Browser.</p>`, "physics.mistudia.com");
 
-const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
+// ==================== 17.12.2026 (2): Physik Optik, Wellen, Schall, Druck, Wärme, Impuls, Magnet ====================
+const kl = (t, c) => `<div class="f" style="font-size:18px;margin-bottom:4px${c ? ";color:" + c : ""}">${t}</div>`;
+const OPT = seite("Optik – Reflexion, Brechung und Linsengleichung", "α = Einfallswinkel · β = Brechungswinkel (zum Lot) · f = Brennweite · g = Gegenstandsweite · b = Bildweite", `<div class="zwei">
+<div class="karte"><h3>Reflexionsgesetz</h3><div class="regel">α = α′</div>
+<svg viewBox="0 0 300 150" width="300" height="150" style="display:block;font-family:Inter,sans-serif"><rect x="20" y="120" width="260" height="10" fill="#cbd5e1"/><line x1="150" y1="10" x2="150" y2="120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="50" y1="30" x2="150" y2="120" stroke="${OR}" stroke-width="4"/><line x1="150" y1="120" x2="250" y2="30" stroke="${OR}" stroke-width="4"/><text x="122" y="70" font-size="20" font-weight="800" fill="${VI}">α</text><text x="160" y="70" font-size="20" font-weight="800" fill="${VI}">α′</text><text x="156" y="22" font-size="14" fill="#64748b">Lot</text></svg>
+<div class="f" style="font-size:18px">Einfallswinkel = Reflexionswinkel, beide zum Lot gemessen.</div></div>
+<div class="karte"><h3>Brechung (Brechungsgesetz)</h3><div class="regel">n<sub>1</sub> · sin α = n<sub>2</sub> · sin β</div>
+${kl("Luft (n = 1) → Wasser (n = 1,33), α = 45°")}${zl([["sin β", f("1 · sin 45°", "1,33")], ["", "0,53", "≈"], ["β", "<b>32°</b>", "≈"]])}
+<div class="f" style="font-size:18px">Ins dichtere Medium: zum Lot hin gebrochen.</div></div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Totalreflexion</h3><div class="regel">sin α<sub>G</sub> = ${f("n<sub>2</sub>", "n<sub>1</sub>")}</div>${kl("Wasser → Luft")}${zl([["sin α<sub>G</sub>", f("1", "1,33")], ["α<sub>G</sub>", "<b>49°</b>", "≈"]])}<div class="f" style="font-size:18px">Ist α größer als α<sub>G</sub>, wird alles Licht reflektiert (Glasfaser).</div></div>
+<div class="karte"><h3>Linsengleichung (Sammellinse)</h3><div class="regel">${f("1", "f")} = ${f("1", "g")} + ${f("1", "b")}</div>${kl("f = 10 cm, g = 30 cm")}${zl([[f("1", "b"), f("1", "10 cm") + " − " + f("1", "30 cm")], ["", f("2", "30 cm")], ["b", "<b>15 cm</b>"]])}</div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Abbildungsmaßstab</h3><div class="regel">${f("B", "G")} = ${f("b", "g")}</div>${zl([[f("B", "G"), f("15 cm", "30 cm")], ["", "0,5"]])}<div class="f" style="font-size:18px">Das Bild ist halb so groß und steht auf dem Kopf.</div></div>
+<div class="karte"><h3>Brechkraft</h3><div class="regel">D = ${f("1", "f")}</div>${kl("f = 0,5 m")}${zl([["D", f("1", "0,5 m")], ["", "<b>2 dpt</b>"]])}<div class="f" style="font-size:18px">Einheit Dioptrie: 1 dpt = 1/m.</div></div></div>
+<p class="merke">Lichtstrahlen laufen geradlinig. Parallele Strahlen treffen sich hinter einer Sammellinse im Brennpunkt (Abstand f).</p>`, "physics.mistudia.com/optik");
+
+const spektrum = (() => { const T = [["Radio", "#94a3b8"], ["Mikrowellen", "#a1a1aa"], ["Infrarot", "#b91c1c"], ["sichtbar", "url(#rb)"], ["UV", "#7c3aed"], ["Röntgen", "#475569"], ["Gamma", "#1e293b"]];
+  let o = '<svg viewBox="0 0 980 110" width="980" height="110" style="display:block;font-family:Inter,sans-serif"><defs><linearGradient id="rb"><stop offset="0" stop-color="#ef4444"/><stop offset=".25" stop-color="#f59e0b"/><stop offset=".45" stop-color="#eab308"/><stop offset=".6" stop-color="#22c55e"/><stop offset=".8" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>';
+  T.forEach((x, i) => { o += `<rect x="${i * 140}" y="10" width="136" height="44" rx="8" fill="${x[1]}"/><text x="${i * 140 + 68}" y="38" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">${x[0]}</text>`; });
+  return o + '<path d="M10 80 H960" stroke="#1a2233" stroke-width="3" marker-end="url(#sp)"/><defs><marker id="sp" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#1a2233"/></marker></defs><text x="490" y="104" font-size="17" text-anchor="middle" fill="#1a2233">Wellenlänge immer kürzer, Frequenz und Energie immer größer</text></svg>'; })();
+const WEL = seite("Wellen und Licht – Wellenlänge, Frequenz, Spektrum", "λ = Wellenlänge (m) · f = Frequenz (Hz) · c = Ausbreitungsgeschwindigkeit · Licht: c = 3 · 10<sup>8</sup> m/s", `<div class="karte"><h3>Elektromagnetisches Spektrum</h3>${spektrum}</div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Wellengleichung", "c = λ · f", kl("Radio 100 MHz") + zl([["λ", f("3 · 10<sup>8</sup> m/s", "10<sup>8</sup> Hz")], ["", "<b>3 m</b>"]]))}
+${karte("Frequenz aus der Wellenlänge", "f = " + f("c", "λ"), kl("grünes Licht, λ = 500 nm") + zl([["f", f("3 · 10<sup>8</sup> m/s", "5 · 10<sup>−7</sup> m")], ["", "<b>6 · 10<sup>14</sup> Hz</b>"]]))}
+${karte("Periodendauer", "T = " + f("1", "f"), kl("f = 50 Hz") + zl([["T", f("1", "50 Hz")], ["", "<b>0,02 s</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("Energie eines Photons", "E = h · f", kl("h = 6,63 · 10<sup>−34</sup> J · s, f = 6 · 10<sup>14</sup> Hz") + zl([["E", "6,63 · 10<sup>−34</sup> J s · 6 · 10<sup>14</sup> Hz"], ["", "<b>4,0 · 10<sup>−19</sup> J</b>", "≈"]]))}
+<div class="karte"><h3>Sichtbares Licht</h3><div class="f" style="font-size:20px;line-height:1.6">rot ≈ 700 nm · grün ≈ 530 nm · violett ≈ 400 nm<br>1 nm = 10<sup>−9</sup> m. Blaues Licht hat mehr Energie als rotes.</div></div></div>
+<p class="merke">Alle elektromagnetischen Wellen sind im Vakuum gleich schnell: c ≈ 300 000 km/s. Je kürzer die Wellenlänge, desto größer Frequenz und Energie.</p>`, "physics.mistudia.com/wellen");
+
+const oszi = (() => { const w = (y0, A, k, farbe) => { let d = ""; for(let x = 0; x <= 400; x += 4) d += (x ? "L" : "M") + x + " " + (y0 - A * Math.sin(x / 400 * 2 * Math.PI * k)).toFixed(1); return `<path d="${d}" fill="none" stroke="${farbe}" stroke-width="3"/>`; };
+  return `<svg viewBox="0 0 860 150" width="860" height="150" style="display:block;font-family:Inter,sans-serif"><g transform="translate(10,0)">${w(60, 25, 2, BL)}<text x="200" y="140" font-size="17" text-anchor="middle" fill="#1a2233">tiefer, leiser Ton</text></g><g transform="translate(440,0)">${w(60, 50, 6, OR)}<text x="200" y="140" font-size="17" text-anchor="middle" fill="#1a2233">hoher, lauter Ton</text></g></svg>`; })();
+const SCH = seite("Schall – Frequenz, Lautstärke, Schallgeschwindigkeit", "f = Frequenz in Hertz (Hz) · Lautstärke in Dezibel (dB) · v = Schallgeschwindigkeit", `<div class="karte"><h3>Am Oszilloskop: Frequenz = Tonhöhe, Amplitude = Lautstärke</h3>${oszi}</div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Echo: Weg hin und zurück", "s = " + f("v · t", "2"), kl("Echo nach 2 s, v = 343 m/s") + zl([["s", f("343 m/s · 2 s", "2")], ["", "<b>343 m</b>"]]))}
+${karte("Wellenlänge", "λ = " + f("v", "f"), kl("Kammerton a: 440 Hz") + zl([["λ", f("343 m/s", "440 Hz")], ["", "<b>0,78 m</b>", "≈"]]))}
+${karte("Frequenz", "f = " + f("1", "T"), kl("T = 0,002 s") + zl([["f", f("1", "0,002 s")], ["", "<b>500 Hz</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Schallgeschwindigkeit</h3><table class="zl" style="font-size:21px"><tr><td class="l">Luft (20 °C)</td><td class="g">≈</td><td>343 m/s</td></tr><tr><td class="l">Wasser</td><td class="g">≈</td><td>1 480 m/s</td></tr><tr><td class="l">Stahl</td><td class="g">≈</td><td>5 000 m/s</td></tr></table><div class="f" style="font-size:18px">Im Vakuum gibt es keinen Schall.</div></div>
+<div class="karte"><h3>Lautstärke in dB</h3><table class="zl" style="font-size:20px"><tr><td class="l">Flüstern</td><td class="g">≈</td><td>30 dB</td><td style="padding-left:24px" class="l">Straße</td><td class="g">≈</td><td>80 dB</td></tr><tr><td class="l">Gespräch</td><td class="g">≈</td><td>60 dB</td><td style="padding-left:24px" class="l">Konzert</td><td class="g">≈</td><td>110 dB</td></tr></table><div class="f" style="font-size:18px">+10 dB wirkt etwa doppelt so laut. Ab 130 dB: Schmerzgrenze.</div></div></div>
+<p class="merke">Menschen hören etwa 20 Hz bis 20 000 Hz. Darunter: Infraschall, darüber: Ultraschall (Fledermäuse, Ultraschallbild).</p>`, "physics.mistudia.com/schall");
+
+const DRU = seite("Druck und Auftrieb – Formeln mit Beispielen", "p = Druck in Pascal (Pa = N/m²) · F = Kraft · A = Fläche · ρ = Dichte · g ≈ 9,81 N/kg", `<div class="gitter">
+${karte("Druck", "p = " + f("F", "A"), kl("600 N auf 0,03 m²") + zl([["p", f("600 N", "0,03 m<sup>2</sup>")], ["", "<b>20 000 Pa</b>"]]))}
+${karte("Schweredruck in Flüssigkeiten", "p = ρ · g · h", kl("Wasser, 10 m tief") + zl([["p", "1000 kg/m<sup>3</sup> · 9,81 N/kg · 10 m"], ["", "<b>98 100 Pa</b>"], ["", "1 bar", "≈"]]))}
+${karte("Auftrieb (Archimedes)", "F<sub>A</sub> = ρ<sub>Fl</sub> · g · V", kl("2 dm³ Stein in Wasser") + zl([["F<sub>A</sub>", "1000 kg/m<sup>3</sup> · 9,81 N/kg · 0,002 m<sup>3</sup>"], ["", "<b>19,62 N</b>"]]))}
+${karte("Hydraulik", f("F<sub>1</sub>", "A<sub>1</sub>") + " = " + f("F<sub>2</sub>", "A<sub>2</sub>"), kl("F₁ = 100 N, A₁ = 5 cm², A₂ = 50 cm²") + zl([["F<sub>2</sub>", "100 N · " + f("50 cm<sup>2</sup>", "5 cm<sup>2</sup>")], ["", "<b>1000 N</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Schwimmen, schweben, sinken</h3><div class="f" style="font-size:20px;line-height:1.6">F<sub>A</sub> &gt; F<sub>G</sub> → steigt auf, schwimmt<br>F<sub>A</sub> = F<sub>G</sub> → schwebt<br>F<sub>A</sub> &lt; F<sub>G</sub> → sinkt</div></div>
+<div class="karte"><h3>Einheiten</h3><div class="f" style="font-size:20px;line-height:1.6">1 Pa = 1 N/m<sup>2</sup><br>1 bar = 100 000 Pa = 1000 hPa<br>Luftdruck auf Meereshöhe ≈ 1013 hPa</div></div></div>
+<p class="merke">Gleiche Kraft auf kleiner Fläche ergibt großen Druck (Messer, Nadel), auf großer Fläche kleinen Druck (Schneeschuh). Der Schweredruck hängt nur von der Tiefe ab, nicht von der Form des Gefäßes.</p>`, "physics.mistudia.com/druck");
+
+const kurveW = `<svg viewBox="0 0 520 220" width="520" height="220" style="display:block;font-family:Inter,sans-serif"><line x1="50" y1="190" x2="500" y2="190" stroke="#1a2233" stroke-width="2.5"/><line x1="50" y1="190" x2="50" y2="15" stroke="#1a2233" stroke-width="2.5"/>
+<text x="505" y="195" font-size="15">Q</text><text x="40" y="14" font-size="15" text-anchor="end">ϑ</text><text x="44" y="155" font-size="14" text-anchor="end">0 °C</text><text x="44" y="64" font-size="14" text-anchor="end">100 °C</text>
+<line x1="50" y1="150" x2="500" y2="150" stroke="#cbd5e1" stroke-dasharray="5 5"/><line x1="50" y1="60" x2="500" y2="60" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+<polyline points="50,180 90,150 170,150 270,60 420,60 470,30" fill="none" stroke="${OR}" stroke-width="4" stroke-linejoin="round"/>
+<g font-size="14" font-weight="700" fill="${VI}"><text x="66" y="182">Eis</text><text x="98" y="142">schmilzt</text><text x="160" y="100">Wasser</text><text x="310" y="52">siedet</text><text x="440" y="24">Dampf</text></g></svg>`;
+const WAE = seite("Wärme – Wärmemenge, Schmelzen, Verdampfen", "Q = Wärmemenge (J) · c = spezifische Wärmekapazität · m = Masse · ΔT = Temperaturänderung", `<div class="zwei" style="grid-template-columns:1.1fr 1fr">
+<div class="karte"><h3>Erwärmungskurve von Wasser</h3>${kurveW}<div class="f" style="font-size:17px">Beim Schmelzen und Sieden bleibt die Temperatur gleich – die Wärme löst die Teilchen voneinander.</div></div>
+${karte("Wärmemenge", "Q = c · m · ΔT", kl("2 kg Wasser von 20 °C auf 100 °C, c = 4,19 kJ/(kg · K)") + zl([["Q", "4,19 kJ/(kg K) · 2 kg · 80 K"], ["", "<b>670,4 kJ</b>"]]))}
+</div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Schmelzen", "Q = q<sub>s</sub> · m", kl("1 kg Eis, q<sub>s</sub> = 334 kJ/kg") + zl([["Q", "<b>334 kJ</b>"]]))}
+${karte("Verdampfen", "Q = q<sub>v</sub> · m", kl("1 kg Wasser, q<sub>v</sub> = 2257 kJ/kg") + zl([["Q", "<b>2257 kJ</b>"]]))}
+${karte("Heizdauer", "t = " + f("Q", "P"), kl("670 kJ mit 2 kW") + zl([["t", f("670 kJ", "2 kW")], ["", "<b>335 s</b>"]]))}
+</div>
+<p class="merke">Kelvin und Celsius: T = ϑ + 273 (0 °C = 273 K). Eine Temperaturdifferenz ist in K und °C gleich groß: 80 K = 80 °C Unterschied.</p>`, "physics.mistudia.com/waerme");
+
+const IMP = seite("Impuls und Kreisbewegung – Formeln mit Beispielen", "p = Impuls (kg · m/s) · m = Masse · v = Geschwindigkeit · r = Radius · T = Umlaufdauer", `<div class="zwei" style="grid-template-columns:0.8fr 1.3fr 1.1fr">
+${karte("Impuls", "p = m · v", kl("Auto: 1000 kg, 20 m/s") + zl([["p", "1000 kg · 20 m/s"], ["", "<b>20 000 kg m/s</b>"]]))}
+${karte("Unelastischer Stoß (Wagen haften)", "v′ = " + f("m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub>", "m<sub>1</sub> + m<sub>2</sub>"), kl("2 kg mit 3 m/s auf 1 kg in Ruhe") + zl([["v′", f("2 kg · 3 m/s + 0", "3 kg")], ["", "<b>2 m/s</b>"]]))}
+${karte("Rückstoß", "m<sub>1</sub>v<sub>1</sub> = −m<sub>2</sub>v<sub>2</sub>", kl("Boot 100 kg, Kind 50 kg springt mit 2 m/s") + zl([["v<sub>Boot</sub>", "−" + f("50 kg · 2 m/s", "100 kg")], ["", "<b>−1 m/s</b>"]]))}
+</div>
+<div class="karte" style="margin-top:14px"><h3>Impulserhaltung</h3><div class="regel">m<sub>1</sub>v<sub>1</sub> + m<sub>2</sub>v<sub>2</sub> = m<sub>1</sub>v<sub>1</sub>′ + m<sub>2</sub>v<sub>2</sub>′</div><div class="f" style="font-size:19px">Ohne äußere Kräfte ist der Gesamtimpuls vor und nach dem Stoß gleich – beim elastischen und beim unelastischen Stoß.</div></div>
+<div class="zwei" style="margin-top:14px">
+${karte("Bahngeschwindigkeit", "v = " + f("2π · r", "T"), kl("r = 50 m, eine Runde in 15,7 s") + zl([["v", f("2π · 50 m", "15,7 s")], ["", "<b>20 m/s</b>", "≈"]]))}
+${karte("Zentripetalkraft", "F<sub>Z</sub> = " + f("m · v<sup>2</sup>", "r"), kl("1000 kg, 20 m/s, r = 50 m") + zl([["F<sub>Z</sub>", f("1000 kg · (20 m/s)<sup>2</sup>", "50 m")], ["", "<b>8000 N</b>"]]))}
+</div>
+<p class="merke">Der Impuls hat eine Richtung: Bewegungen nach links zählen negativ. Die Zentripetalkraft zeigt immer zum Kreismittelpunkt.</p>`, "physics.mistudia.com/impuls");
+
+const stab = (() => { let o = '<svg viewBox="0 0 420 200" width="420" height="200" style="display:block;font-family:Inter,sans-serif">';
+  [40, 70, 100].forEach((h, i) => { o += `<path d="M150 100 C 140 ${100 - h} 280 ${100 - h} 270 100" fill="none" stroke="#64748b" stroke-width="2"/><path d="M150 100 C 140 ${100 + h} 280 ${100 + h} 270 100" fill="none" stroke="#64748b" stroke-width="2"/>`; });
+  o += '<line x1="80" y1="100" x2="150" y2="100" stroke="#64748b" stroke-width="2"/><line x1="270" y1="100" x2="340" y2="100" stroke="#64748b" stroke-width="2"/>';
+  o += '<rect x="150" y="82" width="60" height="36" fill="#dc2626"/><rect x="210" y="82" width="60" height="36" fill="#2563eb"/><text x="180" y="107" font-size="22" font-weight="800" text-anchor="middle" fill="#fff">N</text><text x="240" y="107" font-size="22" font-weight="800" text-anchor="middle" fill="#fff">S</text>';
+  return o + '<path d="M210 25 l-10 -6 v12 z" fill="#64748b"/><path d="M210 175 l10 -6 v12 z" fill="#64748b" transform="rotate(180 210 175)"/></svg>'; })();
+const MAG = seite("Magnetismus – Pole, Feldlinien, Elektromagnet, Transformator", "N = Nordpol · S = Südpol · N<sub>1</sub>, N<sub>2</sub> = Windungszahlen · U = Spannung · I = Stromstärke", `<div class="zwei">
+<div class="karte"><h3>Stabmagnet und Feldlinien</h3>${stab}<div class="f" style="font-size:18px">Feldlinien laufen außen vom Nordpol zum Südpol. Wo sie dicht liegen, ist das Feld stark.</div></div>
+<div class="karte"><h3>Pole</h3><div class="f" style="font-size:22px;line-height:1.7"><b style="color:#dc2626">N</b> – <b style="color:#2563eb">S</b>: ziehen sich an<br><b style="color:#dc2626">N</b> – <b style="color:#dc2626">N</b> und <b style="color:#2563eb">S</b> – <b style="color:#2563eb">S</b>: stoßen sich ab</div><div class="f" style="font-size:18px;line-height:1.5;margin-top:6px">Magnetisch sind Eisen, Nickel und Cobalt. Die Erde ist ein Magnet: Im Norden liegt ihr magnetischer Südpol – darum zeigt die Kompassnadel (Nordpol) nach Norden.</div></div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Elektromagnet (Spule)</h3><div class="f" style="font-size:20px;line-height:1.6">Ein Strom erzeugt ein Magnetfeld. Stärker wird es mit<br>• mehr Windungen &nbsp; • mehr Strom &nbsp; • einem Eisenkern</div><div class="f" style="font-size:18px;margin-top:6px">Rechte-Hand-Regel: Finger in Stromrichtung um die Spule, der Daumen zeigt zum Nordpol.</div></div>
+${karte("Transformator", f("U<sub>1</sub>", "U<sub>2</sub>") + " = " + f("N<sub>1</sub>", "N<sub>2</sub>"), kl("230 V, N₁ = 1000, N₂ = 50") + zl([["U<sub>2</sub>", "230 V · " + f("50", "1000")], ["", "<b>11,5 V</b>"]]) + kl("Für die Ströme gilt umgekehrt: I₁ : I₂ = N₂ : N₁"))}
+</div>
+<p class="merke">Ein Magnet hat immer zwei Pole. Zerbricht man ihn, hat jedes Stück wieder einen Nord- und einen Südpol.</p>`, "physics.mistudia.com/magnet");
+
+// ==================== 17.12.2026 (2): Mathe Strahlensatz, Trigonometrie, Flächen, Körper, Pfadregeln ====================
+const strahl = `<svg viewBox="0 0 460 260" width="460" height="260" style="display:block;font-family:Inter,sans-serif">
+<line x1="30" y1="230" x2="440" y2="40" stroke="#1a2233" stroke-width="2.5"/><line x1="30" y1="230" x2="440" y2="230" stroke="#1a2233" stroke-width="2.5"/>
+<line x1="190" y1="156" x2="190" y2="230" stroke="${A}" stroke-width="4"/><line x1="380" y1="68" x2="380" y2="230" stroke="${C}" stroke-width="4"/>
+<g font-size="20" font-weight="800"><text x="14" y="248">Z</text><text x="180" y="146" fill="${A}">A</text><text x="370" y="58" fill="${C}">A′</text><text x="184" y="252" fill="${A}">B</text><text x="372" y="252" fill="${C}">B′</text></g>
+<text x="285" y="200" font-size="16" text-anchor="middle" fill="#64748b">AB ∥ A′B′</text></svg>`;
+const STR = seite("Strahlensätze – Formeln mit Beispiel", "Zwei Strahlen von Z werden von zwei Parallelen geschnitten", `<div style="display:grid;grid-template-columns:470px 1fr;gap:20px;align-items:center">${strahl}
+<div><div class="karte"><h3>1. Strahlensatz (Abschnitte auf den Strahlen)</h3><div class="regel">${f("ZA", "ZA′")} = ${f("ZB", "ZB′")}</div></div>
+<div class="karte" style="margin-top:12px"><h3>2. Strahlensatz (mit den Parallelen)</h3><div class="regel">${f("AB", "A′B′")} = ${f("ZB", "ZB′")}</div></div></div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Baumhöhe über den Schatten</h3>${kl("Ein 2 m langer Stab wirft 1,5 m Schatten, der Baum 12 m.")}${zl([[f("h", "2 m"), f("12 m", "1,5 m")]])}${zl([["h", f("2 m · 12 m", "1,5 m")], ["", "<b>16 m</b>"]])}</div>
+<div class="karte"><h3>Ähnliche Figuren: Streckfaktor k</h3><div class="f" style="font-size:20px;line-height:1.65">Längen · k<br>Flächen · k<sup>2</sup><br>Volumen · k<sup>3</sup></div>${kl("k = 3: Seite 3-mal, Fläche 9-mal, Volumen 27-mal so groß")}</div></div>
+<p class="merke">Beim 2. Strahlensatz müssen die Strecken von Z aus gemessen werden (ZB, ZB′), nicht das Stück BB′ dazwischen.</p>`, "math.mistudia.com/strahlensatz");
+
+const dreieckT = `<svg viewBox="0 0 445 250" width="445" height="250" style="display:block;font-family:Inter,sans-serif">
+<polygon points="40,210 400,210 400,40" fill="#f8fafc" stroke="#1a2233" stroke-width="3"/><rect x="382" y="192" width="18" height="18" fill="none" stroke="#1a2233" stroke-width="2"/>
+<path d="M90 210 A50 50 0 0 0 85 190" fill="none" stroke="${B}" stroke-width="3"/><text x="98" y="200" font-size="22" font-weight="800" fill="${B}">α</text>
+<line x1="40" y1="210" x2="400" y2="210" stroke="${A}" stroke-width="6"/><line x1="400" y1="210" x2="400" y2="40" stroke="${C}" stroke-width="6"/><line x1="40" y1="210" x2="400" y2="40" stroke="#7c3aed" stroke-width="6"/>
+<g font-size="18" font-weight="800"><text x="220" y="238" text-anchor="middle" fill="${A}">Ankathete</text><text x="418" y="125" text-anchor="middle" fill="${C}" transform="rotate(90 418 125)">Gegenkathete</text><text x="190" y="112" text-anchor="middle" fill="#7c3aed" transform="rotate(-25 190 112)">Hypotenuse</text></g></svg>`;
+const TRI = seite("Trigonometrie – sin, cos, tan (SOH‑CAH‑TOA)", "Im rechtwinkligen Dreieck, Seiten von α aus gesehen", `<div style="display:grid;grid-template-columns:450px 1fr;gap:20px;align-items:center">${dreieckT}
+<div class="f" style="font-size:27px;line-height:2.1;font-family:'DejaVu Serif',Georgia,serif;font-weight:700">sin α = ${f(k("Gegenkathete", C), k("Hypotenuse", "#7c3aed"))}<br>cos α = ${f(k("Ankathete", A), k("Hypotenuse", "#7c3aed"))}<br>tan α = ${f(k("Gegenkathete", C), k("Ankathete", A))}</div></div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Seite berechnen", "a = c · sin α", kl("Leiter 5 m, Winkel 70°: Höhe?") + zl([["h", "5 m · sin 70°"], ["", "<b>4,70 m</b>", "≈"]]))}
+${karte("Winkel berechnen", "α = tan<sup>−1</sup>(" + f("a", "b") + ")", kl("Gegenkathete 3, Ankathete 4") + zl([["α", "tan<sup>−1</sup>(0,75)"], ["", "<b>36,9°</b>", "≈"]]))}
+<div class="karte"><h3>Wichtige Werte</h3><table class="zl" style="font-size:19px"><tr><td class="l">α</td><td>0°</td><td>30°</td><td>45°</td><td>60°</td><td>90°</td></tr><tr><td class="l">sin</td><td>0</td><td>${f("1", "2")}</td><td>${f(w("2"), "2")}</td><td>${f(w("3"), "2")}</td><td>1</td></tr><tr><td class="l">cos</td><td>1</td><td>${f(w("3"), "2")}</td><td>${f(w("2"), "2")}</td><td>${f("1", "2")}</td><td>0</td></tr></table></div>
+</div>
+<p class="merke">Merkhilfe SOH-CAH-TOA: Sinus = Gegen- durch Hypotenuse, Cosinus = An- durch Hypotenuse, Tangens = Gegen- durch Ankathete. Immer gilt: sin<sup>2</sup> α + cos<sup>2</sup> α = 1.</p>`, "math.mistudia.com/trigonometrie");
+
+const fz = (svg) => `<svg viewBox="0 0 90 60" width="90" height="60" style="float:right;margin-left:8px">${svg}</svg>`;
+const FS = 'fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"';
+const FLA = seite("Flächen – alle Formeln mit Beispielen", "A = Flächeninhalt · u = Umfang", `<div class="gitter">
+${karte("Rechteck " + fz(`<rect x="5" y="10" width="80" height="44" ${FS}/>`), "A = a · b &nbsp; u = 2a + 2b", kl("a = 8 cm, b = 5 cm") + zl([["A", "<b>40 cm<sup>2</sup></b>"]]) + zl([["u", "<b>26 cm</b>"]]))}
+${karte("Quadrat " + fz(`<rect x="20" y="5" width="50" height="50" ${FS}/>`), "A = a<sup>2</sup> &nbsp; u = 4a", kl("a = 6 m") + zl([["A", "<b>36 m<sup>2</sup></b>"]]) + zl([["u", "<b>24 m</b>"]]))}
+${karte("Dreieck " + fz(`<polygon points="5,55 85,55 30,5" ${FS}/><line x1="30" y1="5" x2="30" y2="55" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>`), "A = " + f("g · h", "2"), kl("g = 10 cm, h = 6 cm") + zl([["A", f("10 cm · 6 cm", "2")], ["", "<b>30 cm<sup>2</sup></b>"]]))}
+${karte("Parallelogramm " + fz(`<polygon points="5,55 65,55 85,5 25,5" ${FS}/>`), "A = g · h", kl("g = 7 m, h = 4 m") + zl([["A", "<b>28 m<sup>2</sup></b>"]]))}
+${karte("Trapez " + fz(`<polygon points="5,55 85,55 65,8 25,8" ${FS}/>`), "A = " + f("a + c", "2") + " · h", kl("a = 9 cm, c = 5 cm, h = 4 cm") + zl([["A", f("9 cm + 5 cm", "2") + " · 4 cm"], ["", "<b>28 cm<sup>2</sup></b>"]]))}
+${karte("Kreis " + fz(`<circle cx="45" cy="30" r="26" ${FS}/><line x1="45" y1="30" x2="71" y2="30" stroke="#dc2626" stroke-width="2"/>`), "A = π · r<sup>2</sup> &nbsp; u = 2π · r", kl("r = 5 cm") + zl([["A", "<b>78,5 cm<sup>2</sup></b>", "≈"]]) + zl([["u", "<b>31,4 cm</b>", "≈"]]))}
+${karte("Raute und Drachen " + fz(`<polygon points="45,3 80,30 45,57 10,30" ${FS}/>`), "A = " + f("e · f", "2"), kl("Diagonalen e = 8 cm, f = 6 cm") + zl([["A", "<b>24 cm<sup>2</sup></b>"]]))}
+<div class="karte"><h3>Einheiten</h3><div class="f" style="font-size:20px;line-height:1.6">1 m<sup>2</sup> = 100 dm<sup>2</sup> = 10 000 cm<sup>2</sup><br>1 a = 100 m<sup>2</sup> &nbsp; 1 ha = 10 000 m<sup>2</sup><br>1 km<sup>2</sup> = 100 ha</div></div>
+</div><p class="merke">Die Höhe h steht immer senkrecht auf der Grundseite g. π ≈ 3,14.</p>`, "math.mistudia.com/flaechen");
+
+const KOE = seite("Körper – Volumen und Oberfläche aller Grundkörper", "V = Volumen · O = Oberfläche · G = Grundfläche · h = Höhe · r = Radius", `<div class="gitter">
+${karte("Würfel", "V = a<sup>3</sup> &nbsp; O = 6a<sup>2</sup>", kl("a = 3 cm") + zl([["V", "<b>27 cm<sup>3</sup></b>"]]) + zl([["O", "<b>54 cm<sup>2</sup></b>"]]))}
+${karte("Quader", "V = a · b · c<br>O = 2(ab + ac + bc)", kl("a = 5, b = 4, c = 2 (cm)") + zl([["V", "<b>40 cm<sup>3</sup></b>"]]) + zl([["O", "2(20 + 10 + 8) cm<sup>2</sup>"], ["", "<b>76 cm<sup>2</sup></b>"]]))}
+${karte("Prisma", "V = G · h", kl("Dreieck als Grundfläche G = 6 cm², h = 10 cm") + zl([["V", "<b>60 cm<sup>3</sup></b>"]]))}
+${karte("Zylinder", "V = π r<sup>2</sup> h<br>O = 2π r<sup>2</sup> + 2π r h", kl("r = 2 cm, h = 5 cm") + zl([["V", "π · 4 · 5 cm<sup>3</sup>"], ["", "<b>62,8 cm<sup>3</sup></b>", "≈"]]))}
+${karte("Pyramide", "V = " + f("1", "3") + " · G · h", kl("quadratische Grundfläche 6 cm × 6 cm, h = 5 cm") + zl([["V", f("1", "3") + " · 36 cm<sup>2</sup> · 5 cm"], ["", "<b>60 cm<sup>3</sup></b>"]]))}
+${karte("Kegel", "V = " + f("1", "3") + " π r<sup>2</sup> h", kl("r = 3 cm, h = 4 cm") + zl([["V", f("1", "3") + " · π · 9 · 4 cm<sup>3</sup>"], ["", "<b>37,7 cm<sup>3</sup></b>", "≈"]]))}
+${karte("Kugel", "V = " + f("4", "3") + " π r<sup>3</sup> &nbsp; O = 4π r<sup>2</sup>", kl("r = 3 cm") + zl([["V", "<b>113,1 cm<sup>3</sup></b>", "≈"]]) + zl([["O", "<b>113,1 cm<sup>2</sup></b>", "≈"]]))}
+<div class="karte"><h3>Einheiten</h3><div class="f" style="font-size:20px;line-height:1.6">1 dm<sup>3</sup> = 1 Liter = 1000 cm<sup>3</sup><br>1 cm<sup>3</sup> = 1 ml<br>1 m<sup>3</sup> = 1000 Liter</div></div>
+</div><p class="merke">Spitze Körper (Pyramide, Kegel) haben ein Drittel des Volumens des passenden Prismas bzw. Zylinders.</p>`, "math.mistudia.com/koerper");
+
+const baum = (() => { const R = "#dc2626", Bl = "#2563eb";
+  const kn = (x, y, c, t) => `<circle cx="${x}" cy="${y}" r="15" fill="${c}"/><text x="${x}" y="${y + 6}" font-size="15" font-weight="800" text-anchor="middle" fill="#fff">${t}</text>`;
+  const ka = (x1, y1, x2, y2, t, dy) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#475569" stroke-width="2.5"/><text x="${(x1 + x2) / 2 - 6}" y="${(y1 + y2) / 2 + dy}" font-size="17" font-weight="700" text-anchor="end" fill="#1a2233">${t}</text>`;
+  return `<svg viewBox="0 0 470 300" width="470" height="300" style="display:block;font-family:Inter,sans-serif">
+${ka(30, 150, 170, 70, "3/5", -4)}${ka(30, 150, 170, 230, "2/5", 18)}${ka(170, 70, 320, 30, "2/4", -2)}${ka(170, 70, 320, 110, "2/4", 16)}${ka(170, 230, 320, 190, "3/4", -2)}${ka(170, 230, 320, 270, "1/4", 16)}
+<circle cx="30" cy="150" r="7" fill="#1a2233"/>${kn(170, 70, R, "r")}${kn(170, 230, Bl, "b")}${kn(320, 30, R, "r")}${kn(320, 110, Bl, "b")}${kn(320, 190, R, "r")}${kn(320, 270, Bl, "b")}
+<g font-size="16" fill="#1a2233"><text x="345" y="35">rr: 6/20</text><text x="345" y="115">rb: 6/20</text><text x="345" y="195">br: 6/20</text><text x="345" y="275">bb: 2/20</text></g></svg>`; })();
+const PFA = seite("Pfadregeln im Baumdiagramm – mit Beispiel", "Urne mit 3 roten und 2 blauen Kugeln, zweimal ziehen ohne Zurücklegen", `<div style="display:grid;grid-template-columns:480px 1fr;gap:20px;align-items:center">${baum}
+<div><div class="karte"><h3>1. Pfadregel (Produktregel)</h3><div class="f" style="font-size:19px;margin-bottom:4px">Entlang eines Pfades multiplizieren</div>${zl([["P(rr)", f("3", "5") + " · " + f("2", "4")], ["", f("6", "20")], ["", "<b>" + f("3", "10") + "</b>"]])}</div></div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>2. Pfadregel (Summenregel)</h3><div class="f" style="font-size:19px;margin-bottom:4px">Passende Pfade addieren – genau eine rote Kugel:</div>${zl([["P", f("6", "20") + " + " + f("6", "20")], ["", f("12", "20")], ["", "<b>" + f("3", "5") + "</b>"]])}</div>
+<div class="karte"><h3>Gegenereignis</h3><div class="f" style="font-size:19px;margin-bottom:4px">mindestens eine blaue Kugel = nicht „rr“:</div>${zl([["P", "1 − " + f("3", "10")], ["", "<b>" + f("7", "10") + "</b>"]])}</div></div>
+<p class="merke">Die Wahrscheinlichkeiten an den Ästen eines Knotens ergeben zusammen 1. Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten beim zweiten Zug.</p>`, "math.mistudia.com/wahrscheinlichkeit");
+
+const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"], ["optik-reflexion-brechung-linsengleichung", OPT, "physik"], ["wellen-wellenlaenge-frequenz-spektrum", WEL, "physik"], ["schall-frequenz-lautstaerke-schallgeschwindigkeit", SCH, "physik"], ["druck-auftrieb-formeln-beispiele", DRU, "physik"], ["waerme-waermemenge-schmelzen-verdampfen", WAE, "physik"], ["impuls-kreisbewegung-formeln", IMP, "physik"], ["magnetismus-feldlinien-elektromagnet-transformator", MAG, "physik"], ["strahlensaetze-formeln-beispiel", STR], ["trigonometrie-sin-cos-tan-soh-cah-toa", TRI], ["flaechen-formeln-umfang-flaecheninhalt", FLA], ["koerper-volumen-oberflaeche-formeln", KOE], ["pfadregeln-baumdiagramm-beispiel", PFA]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
+// ==================== 17.12.2026 (Wunsch Markus): englische Fassungen für die englische Google-Bildersuche ====================
+// Jedes Bild bekommt eine zweite Datei mit englischem Namen (EN_NAME). Übersetzt werden die Textstücke zwischen den Tags
+// (werkzeuge/formel-bilder-en.json: Deutsch → Englisch); Dezimalkomma wird zum Punkt. Fehlt eine Übersetzung, meldet das Skript das Stück.
+const EN_NAME = {"potenzgesetze-alle-regeln-uebersicht": "laws-of-exponents-all-rules-examples", "wurzelgesetze-regeln-beispiele-uebersicht": "laws-of-radicals-roots-rules-examples",
+  "mitternachtsformel-abc-formel-beispiel": "quadratic-formula-abc-example", "pq-formel-beispiel": "pq-formula-reduced-quadratic-example", "zahlenmengen-n-z-q-r-uebersicht": "number-sets-n-z-q-r-overview",
+  "binomische-formeln-beispiele": "binomial-formulas-special-products-examples", "bruchrechnen-regeln-beispiele": "fractions-rules-examples", "satz-des-pythagoras-formel-beispiel": "pythagorean-theorem-formula-examples",
+  "prozentrechnung-formeln-beispiele": "percentages-formulas-examples", "ableitungsregeln-alle-regeln-beispiele": "derivative-rules-all-rules-examples", "logarithmusgesetze-regeln-beispiele": "laws-of-logarithms-rules-examples",
+  "vorzeichenregeln-negative-zahlen": "sign-rules-negative-numbers", "ohmsches-gesetz-formel-dreieck-beispiele": "ohms-law-formula-triangle-examples", "bewegung-geschwindigkeit-beschleunigung-formeln": "motion-speed-acceleration-formulas",
+  "energie-arbeit-leistung-formeln": "energy-work-power-formulas", "hebelgesetz-formel-beispiele": "law-of-the-lever-formula-examples", "dichte-gewichtskraft-federkraft-formeln": "density-weight-spring-force-formulas",
+  "og-physik": "og-physics", "optik-reflexion-brechung-linsengleichung": "optics-reflection-refraction-lens-equation", "wellen-wellenlaenge-frequenz-spektrum": "waves-wavelength-frequency-spectrum",
+  "schall-frequenz-lautstaerke-schallgeschwindigkeit": "sound-frequency-loudness-speed-of-sound", "druck-auftrieb-formeln-beispiele": "pressure-buoyancy-formulas-examples", "waerme-waermemenge-schmelzen-verdampfen": "heat-specific-heat-melting-boiling",
+  "impuls-kreisbewegung-formeln": "momentum-circular-motion-formulas", "magnetismus-feldlinien-elektromagnet-transformator": "magnetism-field-lines-electromagnet-transformer", "strahlensaetze-formeln-beispiel": "intercept-theorem-formulas-example",
+  "trigonometrie-sin-cos-tan-soh-cah-toa": "trigonometry-sin-cos-tan-soh-cah-toa", "flaechen-formeln-umfang-flaecheninhalt": "area-perimeter-formulas-shapes", "koerper-volumen-oberflaeche-formeln": "volume-surface-area-formulas-solids",
+  "pfadregeln-baumdiagramm-beispiel": "tree-diagram-probability-rules-example"};
+const ENP = path.join(__dirname, "formel-bilder-en.json"), EN = fs.existsSync(ENP) ? JSON.parse(fs.readFileSync(ENP, "utf8")) : {};
+const fehltEN = new Set();
+function englisch(html){
+  const i = html.indexOf("<body>");
+  const dek = x => x.replace(/&nbsp;/g, "\u00a0").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+  const enk = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const body = html.slice(i).replace(/>([^<]+)</g, (m, t0) => {
+    const t = dek(t0), kern = t.trim(); if(!kern) return m;
+    let neu = EN[kern] !== undefined ? EN[kern] : kern;
+    if(EN[kern] === undefined && /[a-zäöüß]{3,}/i.test(kern) && /[äöüßÄÖÜ]|\b(und|mit|der|die|das|ist|nicht|von|auf|zum|bei|oder|gesucht|Beispiel|Seite|Regel|immer|wird|eine?n?|im|für)\b/.test(kern)) fehltEN.add(kern);
+    if(kern !== "1,2") neu = neu.replace(/(\d),(\d)/g, "$1.$2");
+    return ">" + enk(t.replace(kern, () => neu)) + "<";
+  });
+  return html.slice(0, i).replace('lang="de"', 'lang="en"') + body;
+}
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1100, height: 1000 }, deviceScaleFactor: 1.5 });
   for(const [name, html, unter] of BILDER){
     await pg.setContent(html); await pg.waitForTimeout(300);
     const ziel = process.env.AUS || (unter ? path.join(ZIEL, "..", unter) : ZIEL); fs.mkdirSync(ziel, { recursive: true });
-    await pg.locator("#b").screenshot({ path: path.join(ziel, name + ".png") });
+    if(process.env.NUR_EN !== "1") await pg.locator("#b").screenshot({ path: path.join(ziel, name + ".png") });
+    if(process.env.DUMP){ const tx = await pg.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while((n = w.nextNode())){ const t = n.nodeValue.trim(); if(t) o.push(t); } return o; }); fs.appendFileSync(process.env.DUMP, JSON.stringify([name, tx]) + "\n"); }
+    if(EN_NAME[name] && process.env.EN !== "0"){ await pg.setContent(englisch(html)); await pg.waitForTimeout(300); await pg.locator("#b").screenshot({ path: path.join(ziel, EN_NAME[name] + ".png") }); }
     console.log("ok", name);
   }
+  if(fehltEN.size) console.log("Englisch fehlt für:\n" + [...fehltEN].join("\n"));
   await b.close();
 })();
