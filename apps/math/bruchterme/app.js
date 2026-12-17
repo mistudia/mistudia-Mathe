@@ -70,7 +70,8 @@
         else { kand = [Q(a * d - c * b, a - c)]; Z.push("x = " + qhtml(kand[0])); } }
     } else if(g.typ === "t2"){
       ex = [zahl(b)]; hn = lin(b);
-      Z = [n(a) + " = " + n(c) + "·(" + lin(b) + ")", n(a) + " = " + poly(0, c, -c * b), kx(c) + " = " + n(a + c * b)];
+      // 17.12.2026 (Rückmeldung Markus): Zahl auf die andere Seite bringen → erst „−9 = x“ (bzw. „−12 = 3x“), dann „x = …“
+      Z = [n(a) + " = " + n(c) + "·(" + lin(b) + ")", n(a) + " = " + poly(0, c, -c * b), n(a + c * b) + " = " + kx(c)];
       kand = [Q(a + c * b, c)]; Z.push("x = " + qhtml(kand[0]));
     } else if(g.typ === "t3"){
       ex = [zahl(b)]; hn = lin(b);
@@ -81,6 +82,8 @@
       Z = [kx(a) + " = " + n(a * b) + (c < 0 ? " − " : " + ") + Math.abs(c) + "·(" + lin(b) + ")", kx(a) + " = " + poly(0, c, a * b - c * b), (a - c ? kx(a - c) : "0") + " = " + n(a * b - c * b)];
       if(a === c){ L = "alle"; } else { kand = [zahl(b)]; Z.push("x = " + n(b)); }
     }
+    // 17.12.2026: dieselbe Zeile nicht zweimal hintereinander (z. B. „x = 5“, wenn der Faktor vor x schon 1 ist)
+    Z = Z.filter(function(z, i){ return !i || z !== Z[i - 1]; });
     var probe = [];
     if(L === undefined){ L = [];
       kand.forEach(function(k){ var drin = !ex.some(function(e){ return gleich(e, k); });
