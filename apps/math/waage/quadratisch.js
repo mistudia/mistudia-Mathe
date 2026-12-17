@@ -433,9 +433,9 @@ var WQ = (function(){
     pq: function(){
       return [
         waageSchritt("z_normal", function(f){ if(f.normal){ basis = { p: f.L.x, q: f.L.c }; return true; } return false; }),
-        { art: "ein", text: function(){ return t("s_pq1") + '<div class="wq-zl">' + zeile(polyTxt(1, basis.p, basis.q), "0") + "</div>" + pqFormel(); },
+        { art: "ein", text: function(s){ return t("s_pq1") + '<div class="wq-zl">' + zeile(s && s.done ? polyFarb(1, basis.p, basis.q, null, CB, CC) : polyTxt(1, basis.p, basis.q), "0") + "</div>" + pqFormel(); },
           felder: [["p", farb("p", CB) + " ="], ["q", farb("q", CC) + " ="]], soll: function(){ return { p: basis.p, q: basis.q }; } },
-        { art: "ein", text: function(){ return t("s_pq2") + '<div class="wq-zl">' + zeile("x₁,₂", "−" + fr(zk(basis.p), "2") + " ± " + wz("(" + fr(zk(basis.p), "2") + ")² − " + zk(basis.q))) + "</div>"; },
+        { art: "ein", text: function(){ return t("s_pq2") + '<div class="wq-zl">' + zeile("x₁,₂", "−" + fr(farb(zk(basis.p), CB), "2") + " ± " + wz("(" + fr(farb(zk(basis.p), CB), "2") + ")² − " + farb(zk(basis.q), CC))) + "</div>"; },
           felder: [["m", "−" + fr("p", "2") + " ="], ["d", "(" + fr("p", "2") + ")² − q ="]], soll: function(){ return { m: rund(-basis.p / 2), d: rund(basis.p * basis.p / 4 - basis.q) }; } },
         { art: "ein", text: function(){ var m = rund(-basis.p / 2), d = rund(basis.p * basis.p / 4 - basis.q);
             return t("s_loes") + '<div class="wq-zl">' + zeile("x₁,₂", zh(m) + " ± " + wz(zh(d))) + (d >= 0 && istQuadrat(d) ? zeile("", zh(m) + " ± " + zh(Math.sqrt(d))) : "") + "</div>"; },
@@ -445,7 +445,7 @@ var WQ = (function(){
     abc: function(){
       return [
         waageSchritt("z_null", function(f){ if(f.nullF){ basis = { a: q(f.L), b: f.L.x, c: f.L.c }; return true; } return false; }),
-        { art: "ein", text: function(){ return t("s_abc1") + '<div class="wq-zl">' + zeile(polyTxt(basis.a, basis.b, basis.c), "0") + "</div>" + abcFormel(); },
+        { art: "ein", text: function(s){ return t("s_abc1") + '<div class="wq-zl">' + zeile(s && s.done ? polyFarb(basis.a, basis.b, basis.c, CA, CB, CC) : polyTxt(basis.a, basis.b, basis.c), "0") + "</div>" + abcFormel(); },
           felder: [["a", farb("a", CA) + " ="], ["b", farb("b", CB) + " ="], ["c", farb("c", CC) + " ="]], soll: function(){ return { a: basis.a, b: basis.b, c: basis.c }; } },
         { art: "ein", text: function(){ return t("s_abc2") + '<div class="wq-zl">' + zeile("D", farb("b", CB) + "² − 4" + farb("a", CA) + farb("c", CC)) + zeile("", farb(zk(basis.b), CB) + "² − 4 · " + farb(zk(basis.a), CA) + " · " + farb(zk(basis.c), CC)) + "</div>"; },
           felder: [["d", "D ="]], soll: function(){ return { d: rund(basis.b * basis.b - 4 * basis.a * basis.c) }; } },
@@ -458,6 +458,12 @@ var WQ = (function(){
   function vz(v){ v = rund(v); return v < 0 ? "− " + zh(-v) : "+ " + zh(v); }
   function glT(k, v, erst){ k = rund(k); if(!k) return ""; var a = Math.abs(k); return (erst ? (k < 0 ? "−" : "") : (k < 0 ? " − " : " + ")) + (a === 1 && v ? "" : zh(a)) + v; }
   function polyTxt(a, b, c){ var s = glT(a, "x²", true); s += glT(b, "x", !s); s += glT(c, "", !s); return s || "0"; }
+  // 17.12.2026 (Wunsch Markus): nach dem Prüfen farbig markieren – Zahl samt Vorzeichen in der Farbe von a/b/c bzw. p/q, x bleibt schwarz
+  function glTF(k, v, erst, col){ k = rund(k); if(!k) return ""; if(!col) return glT(k, v, erst); var a = Math.abs(k);
+    var z = (erst ? (k < 0 ? "−" : "") : (k < 0 ? " − " : " + ")) + (a === 1 && v ? (erst ? "" : "") : zh(a));
+    if(a === 1 && v){ z = (erst ? (k < 0 ? "−" : "") : (k < 0 ? " − " : " + ")) + "1"; }
+    return '<span class="wq-mark" style="color:' + col + ';border-bottom:3px solid ' + col + '">' + z + "</span>" + v; }
+  function polyFarb(a, b, c, ca, cb, cc){ var s = glTF(a, "x²", true, ca); s += glTF(b, "x", !s, cb); s += glTF(c, "", !s, cc); return s || "0"; }
   function zeile(l, r){ return '<div class="wq-z"><span class="wq-l">' + l + '</span><span class="wq-g">' + (l || r ? "=" : "") + '</span><span class="wq-r">' + r + "</span></div>"; }
   function pqFormel(){ return '<div class="wq-formel"><span class="wq-fl">' + t("formel") + "</span> x₁,₂ = −" + fr(farb("p", CB), "2") + " ± " + wz("(" + fr(farb("p", CB), "2") + ")² − " + farb("q", CC)) + "</div>"; }
   function abcFormel(){ return '<div class="wq-formel"><span class="wq-fl">' + t("formel") + "</span> x₁,₂ = " + fr("−" + farb("b", CB) + " ± " + wz(farb("b", CB) + "² − 4" + farb("a", CA) + farb("c", CC)), "2" + farb("a", CA)) + "</div>"; }
@@ -587,7 +593,7 @@ var WQ = (function(){
         if(s.done) h += '<p class="wq-ok">' + t("ok_form") + "</p>";
         else if(form().nullFl && (s.st.ziel === "z_null" || s.st.ziel === "z_normal")) h += '<p class="wq-hin">' + t("tausch") + "</p>";
       } else {
-        h += "<div>" + s.st.text() + "</div>" + felderHTML(s, i, an);
+        h += "<div>" + s.st.text(s) + "</div>" + felderHTML(s, i, an);
         if(an){
           h += '<div class="wq-k"><button type="button" class="wq-p" data-a="pruefen">' + t("pruefen") + "</button>" +
             (s.st.keine ? '<button type="button" class="wq-n" data-a="keine">' + t("keine") + "</button>" : "") +

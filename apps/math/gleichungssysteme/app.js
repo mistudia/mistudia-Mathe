@@ -263,10 +263,12 @@
     var G; try { G = system(ROH[n], n); } catch(e){ $("rFehler").textContent = t("fehler"); $("rWeg").innerHTML = ""; waagenKnopf($("rWaagen"), null); return; }
     $("rFehler").textContent = "";
     var L;
+    var ersatz = false;
     try { L = n === 2 ? loese2(G, verf) : loese3(G); }
-    catch(e){ try { L = n === 2 ? loese2(G, "add") : null; } catch(e2){ L = null; } }
+    catch(e){ try { L = n === 2 ? loese2(G, "add") : null; ersatz = !!L && verf === "gleich"; } catch(e2){ L = null; } }
     if(!L){ $("rFehler").textContent = t("fehler"); $("rWeg").innerHTML = ""; waagenKnopf($("rWaagen"), null); return; }
-    $("rWeg").innerHTML = wegHtml(L.S);
+    // 17.12.2026 (Wunsch Markus): Hinweis statt still aufs Additionsverfahren zu wechseln
+    $("rWeg").innerHTML = (ersatz ? '<p class="gs-hinweis">' + String(t("gleichNicht")).replace(/[&<>]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }) + "</p>" : "") + wegHtml(L.S);
     sicht($("rBild"), n === 2); if(n === 2) graph($("rSvg"), G, L.W);
     $("rMerke").textContent = t(n === 2 ? "merke2" : "merke3"); $("rGraphT").textContent = t("graphT");
     waagenKnopf($("rWaagen"), G);
