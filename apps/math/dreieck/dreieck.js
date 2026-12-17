@@ -1220,7 +1220,7 @@
           svg.appendChild(el("line", { x1: s.x, y1: s.y, x2: s.x + L * Math.cos(e), y2: s.y + L * Math.sin(e), "class": "strecke vor", "vector-effect": "non-scaling-stroke" }));
           var lg = Math.abs(tmp.w) > Math.PI ? 1 : 0, sw = tmp.w > 0 ? 1 : 0;
           svg.appendChild(el("path", { d: "M" + (s.x + R * Math.cos(b0)) + " " + (s.y + R * Math.sin(b0)) + "A" + R + " " + R + " 0 " + lg + " " + sw + " " + (s.x + R * Math.cos(e)) + " " + (s.y + R * Math.sin(e)), "class": "winkelbogen", "vector-effect": "non-scaling-stroke" }));
-          svg.appendChild(text(s.x + (R + 18 * k) * Math.cos(b0 + tmp.w / 2), s.y + (R + 18 * k) * Math.sin(b0 + tmp.w / 2), grad(Math.abs(tmp.w)) + "°", "live", 16));
+          svg.appendChild(text(s.x + (R + 18 * k) * Math.cos(b0 + tmp.w / 2), s.y + (R + 18 * k) * Math.sin(b0 + tmp.w / 2), grad(Math.abs(tmp.w)) + "°", "live" + (tmp.wRund ? " rund" : ""), 16));
         }
         // Geodreieck-Andeutung: Halbkreis um den Scheitel
         svg.appendChild(el("circle", { cx: s.x, cy: s.y, r: 70 * k, "class": "geo", "vector-effect": "non-scaling-stroke" }));
@@ -1424,7 +1424,12 @@
     var b0 = Math.atan2(tmp.basis.y - tmp.s.y, tmp.basis.x - tmp.s.x), wf = Math.atan2(p.y - tmp.s.y, p.x - tmp.s.x), d = wf - b0;
     while(d > Math.PI) d -= 2 * Math.PI; while(d <= -Math.PI) d += 2 * Math.PI;
     var A = feldWert();
-    tmp.w = A ? (d < 0 ? -1 : 1) * Math.min(A, 180) * Math.PI / 180 : Math.round(d * 180 / Math.PI) * Math.PI / 180;
+    // 17.12.2026 (Wunsch Markus): Gradfang wie am Geodreieck – ganze Grad, und runde Werte ziehen stärker an
+    // (15°-Schritte wie 30°, 45°, 60°, 90° auf ±2,5°, 5°-Schritte auf ±1,2°), damit man sie mit der Maus sicher trifft
+    var g = d * 180 / Math.PI, ag = Math.abs(g), sg = g < 0 ? -1 : 1, r15 = Math.round(ag / 15) * 15, r5 = Math.round(ag / 5) * 5;
+    var gg = Math.abs(ag - r15) <= 2.5 ? r15 : Math.abs(ag - r5) <= 1.2 ? r5 : Math.round(ag);
+    tmp.wRund = !A && gg % 5 === 0;
+    tmp.w = A ? sg * Math.min(A, 180) * Math.PI / 180 : sg * gg * Math.PI / 180;
   }
   function los(p){
     if(tmp.nameTap){ var nt = tmp.nameTap, ns = tmp.start; tmp = {};
@@ -1644,7 +1649,7 @@
         mitte: "hMitte", lot: step === 1 ? "hLot1" : "hLot0", parallele: step === 1 ? "hPar1" : "hPar0", msenk: "hMsenk", whalb: "hWhalb", kreis3: "hKreis3", auswahl: "hAuswahl", trimmen: "hTrim" }[tool] || (tool === "zirkel" ? (step === 2 ? "hZ2" : step === 1 ? "hZ1" : "hZ0") : (step === 2 ? "hG2" : step === 1 ? "hG1" : "hG0"));
     }
     var h = document.getElementById("hinweis");
-    h.textContent = t(k) + (!key && !massEdit && tool === "lineal" ? " " + t("hLinieX") : "") + (!key && !massEdit && GD.on && (tool === "punkt" || tool === "lineal") ? " " + t("hGradfang") : "") + (!key && !massEdit && (tool === "auswahl" || tool === "bemassung" || tool === "messen") && (S.dims.length || dreiecke().length) ? " " + t("hMassTipp") + (tool === "auswahl" ? " " + t("hAuswahlDreieck") : "") : "");
+    h.textContent = t(k) + (!key && !massEdit && tool === "lineal" ? " " + t("hLinieX") : "") + (!key && !massEdit && GD.on && (tool === "punkt" || tool === "lineal") ? " " + t("hGradfang") : "") + (!key && !massEdit && tool === "geo" && step === 2 ? " " + t("hWinkelFang") : "") + (!key && !massEdit && (tool === "auswahl" || tool === "bemassung" || tool === "messen") && (S.dims.length || dreiecke().length) ? " " + t("hMassTipp") + (tool === "auswahl" ? " " + t("hAuswahlDreieck") : "") : "");
     if(!key && !massEdit && tool === "auswahl" && auswahlZahl()) h.textContent += " " + t("hDrehGriff");
     h.classList.toggle("warn", !!key);
     optionen();
