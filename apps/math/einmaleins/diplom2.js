@@ -24,7 +24,7 @@
   function L(){ var l = (typeof aktivSprache !== "undefined" && aktivSprache) || "de"; return TX[l] ? l : "de"; }
   function T(k){ return TX[L()][k] || TX.de[k]; }
   function $(id){ return document.getElementById(id); }
-  var SYM = { mal: "1×1", geteilt: "÷", plus: "+", minus: "−" };
+  var SYM = { mal: "1×1", geteilt: "÷", plus: "+", minus: "−", profi: "20²" };
 
   var css = document.createElement("style");
   css.textContent =
@@ -57,7 +57,7 @@
     ".d2-hex #levelLabel{display:block;font:700 10px system-ui,sans-serif;letter-spacing:2px;color:#e2e8f0}" +
     ".d2-hex #levelWert{display:block;font:900 24px system-ui,sans-serif;letter-spacing:2px;color:#f5cf5b}" +
     ".d2-hex.silber #levelWert{color:#e5e7eb}.d2-hex.bronze #levelWert{color:#f0a55a}" +
-    ".d2-karte .diplomFussLinks>div:last-child{display:none}.d2-karte .diplomSiegel{display:none!important}" +
+    ".d2-altid{display:none!important}.d2-karte .diplomSiegel{display:none!important}" +
     ".d2-web{font:600 12px system-ui,sans-serif;color:#475569}" +
     ".d2-karte .diplomUnterschrift{font-family:'Playfair Display',Georgia,serif!important;font-style:italic;font-size:26px!important;color:#1e3a8a!important;border-bottom:1px solid #334155!important}" +
     ".d2-karte #diplomDatum{color:#1d4ed8!important}" +
@@ -87,6 +87,7 @@
     if(lv){ var lab = $("levelLabel"), wert = $("levelWert"), hex = document.createElement("div"); hex.className = "d2-hex"; hex.id = "d2Hex";
       lv.innerHTML = ""; if(lab) hex.appendChild(lab); if(wert) hex.appendChild(wert); lv.appendChild(hex); }
     var fl = document.querySelector(".diplomFussLinks");
+    var altId = $("zertifikatId"); if(altId && altId.parentNode) altId.parentNode.classList.add("d2-altid");
     if(fl){ var w = document.createElement("div"); w.className = "d2-web"; w.textContent = "math.mistudia.com"; fl.insertBefore(w, fl.firstChild); }
     var fr = document.querySelector(".diplomFussRechts");
     if(fr && fr.lastElementChild && /mistudia\.de/.test(fr.lastElementChild.textContent)) fr.lastElementChild.textContent = "mistudia.com";
@@ -111,15 +112,15 @@
     try { var v = k.verbindung && k.verbindung(); if(!(v && v.sitzung)) return; } catch(e){ return; }
     k.client().then(function(cl){ return cl.auth.getUser().then(function(r){ var u = r && r.data && r.data.user; if(!u) return null;
       return cl.from("profiles").select("username").eq("id", u.id).maybeSingle().then(function(pp){ return (pp && pp.data && pp.data.username) || null; }, function(){ return null; }); }); })
-      .then(function(n){ var ni = $("diplomNameInput"), bi = $("d2Name"); if(n && ni && !ni.value.trim()){ ni.value = n; if(bi) bi.value = n; } }).catch(function(){});
+      .then(function(n){ var ni = $("diplomNameInput"), bi = $("d2Name"); if(n && ni && !ni.value.trim()){ ni.value = n; if(bi) bi.value = n; try { ni.dispatchEvent(new Event("input")); } catch(e){} } }).catch(function(){});
   }
   function texte2(){
     if(!karte) return;
     var m = (typeof aktivModus !== "undefined" && aktivModus) || "mal";
     var ti = $("diplomTitel"); if(ti) ti.textContent = (m === "plus" || m === "minus") ? T("re") : T("ee");
     var sy = $("d2Sym"); if(sy) sy.textContent = SYM[m] || "1×1";
-    var f = $("d2Fach"); if(f){ var lb = { mal: "modusMalLabel", geteilt: "modusGeteiltLabel", plus: "modusPlusLabel", minus: "modusMinusLabel" }[m], el = lb && $(lb);
-      var gr = /[?&]gross=1\b/.test(location.search) && (m === "mal" || m === "geteilt"), br = $("badgeReihen");
+    var f = $("d2Fach"); if(f){ var lb = { mal: "modusMalLabel", geteilt: "modusGeteiltLabel", plus: "modusPlusLabel", minus: "modusMinusLabel", profi: "modusProfiLabel" }[m], el = lb && $(lb);
+      var gr = /[?&]gross=1\b/.test(location.search) && (m === "mal" || m === "geteilt" || m === "profi"), br = $("badgeReihen");
       f.textContent = (el ? el.textContent : "").toUpperCase() + (br && br.textContent ? " · " + br.textContent : "") + (gr ? " ★" : ""); }
     var u = document.querySelector(".diplomUnterschrift"); if(u) u.textContent = T("team");
     if(bar){ bar.querySelector("label").textContent = T("bar"); $("d2Name").placeholder = T("ph"); if(bar.classList.contains("fehlt")) bar.querySelector(".d2-msg").textContent = T("leer"); }

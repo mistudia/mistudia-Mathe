@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- 17.12.2026 (Wunsch Markus): Prüfseite für die Diplom-Nummer des Einmaleins-Diploms (QR-Code auf dem Diplom).
+     Daten: sql/math_certificates.sql → get_math_certificate(p_id), auch ohne Anmeldung. Zeigt nur, was auf dem Diplom steht. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diplom prüfen – miStudia Mathe</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png?v=20261208">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+  body { margin: 0; background: #eef5ff; color: #1a2233; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 48px; }
+  .kopf { text-align: center; margin-bottom: 16px; }
+  .kopf img { width: 220px; max-width: 70%; height: auto; }
+  h1 { font: 900 30px 'Playfair Display', Georgia, serif; color: #12245a; margin: 6px 0 4px; }
+  .karte { background: #ffffff; border: 2px solid #b0b0b8; border-radius: 16px; padding: 18px 20px; }
+  form { display: flex; gap: 8px; flex-wrap: wrap; }
+  input { flex: 1 1 220px; min-width: 0; font: 600 18px ui-monospace, Menlo, monospace; padding: 10px 12px; border: 2px solid #b0b0b8; border-radius: 10px; color: #1a2233; background: #ffffff; text-transform: uppercase; }
+  button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 12px; background: #1565c0; color: #ffffff; font: 700 17px system-ui, sans-serif; cursor: pointer; }
+  .erg { margin-top: 16px; }
+  .ok { border: 2px solid #16a34a; background: #f0fdf4; border-radius: 14px; padding: 14px 16px; }
+  .ok h2 { margin: 0 0 8px; color: #14532d; font-size: 20px; }
+  .nein { border: 2px solid #dc2626; background: #fef2f2; border-radius: 14px; padding: 14px 16px; color: #7f1d1d; font-weight: 700; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  dt { color: #475569; } dd { margin: 0; font-weight: 700; color: #0f172a; }
+  .name { font: italic 700 26px 'Playfair Display', Georgia, serif; color: #1d4ed8; }
+  .gold { color: #a16207; } .silber { color: #475569; } .bronze { color: #9a4a12; }
+  .klein { margin-top: 14px; font-size: 13px; color: #4f5b6e; }
+  a { color: #1565c0; }
+  body.nacht { background: #141821; color: #e6e9f0; }
+  body.nacht .karte { background: #1e2430; border-color: #4a5262; }
+  body.nacht h1 { color: #cfe0ff; }
+  body.nacht input { background: #141821; color: #ffffff; border-color: #4a5262; }
+  body.nacht .ok { background: #12301d; border-color: #22c55e; } body.nacht .ok h2 { color: #86efac; }
+  body.nacht dt { color: #b8bfcc; } body.nacht dd { color: #ffffff; } body.nacht .name { color: #93c5fd; }
+  body.nacht .nein { background: #3b1d1d; color: #fecaca; } body.nacht .klein { color: #b8bfcc; } body.nacht a { color: #93c5fd; }
+  body.nacht .gold { color: #facc15; } body.nacht .silber { color: #e5e7eb; } body.nacht .bronze { color: #f0a55a; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kopf"><a href="/"><img src="/img/mistudia-logo-learnbygame.png" alt="miStudia"></a><h1 id="h"></h1><p id="lead"></p></div>
+  <div class="karte">
+    <form id="f"><input id="nr" autocomplete="off" spellcheck="false" placeholder="EE-20261217-ABC123"><button type="submit" id="go"></button></form>
+    <div class="erg" id="erg" role="status" aria-live="polite"></div>
+    <p class="klein" id="hinweis"></p>
+    <p class="klein"><a href="/">← miStudia Mathe</a> · <a href="/einmaleins/">Einmaleins-Diplom</a></p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var TX = {
+    de: { h: "Diplom prüfen", lead: "Gib die Diplom-Nummer ein oder scanne den QR-Code auf dem Diplom.", go: "Prüfen", ok: "✓ Dieses Diplom ist echt.", nein: "Diese Nummer gibt es nicht. Bitte prüf die Schreibweise.", fehler: "Die Prüfung geht gerade nicht. Bitte versuch es später noch einmal.", name: "Name", dip: "Diplom", zeit: "Zeit", level: "Level", datum: "Ausgestellt am", aufg: "Aufgaben", ee: "Einmaleins", ge: "Großes Einmaleins", mal: "Malnehmen", geteilt: "Geteilt", plus: "Plus", minus: "Minus", profi: "Profi", gold: "Gold", silber: "Silber", bronze: "Bronze", alle: "alle {n} richtig", hinweis: "Es werden nur die Angaben gezeigt, die auch auf dem Diplom stehen.", ohne: "(ohne Namen)" },
+    en: { h: "Verify a diploma", lead: "Enter the diploma number or scan the QR code on the diploma.", go: "Verify", ok: "✓ This diploma is genuine.", nein: "This number does not exist. Please check the spelling.", fehler: "Verification is not possible right now. Please try again later.", name: "Name", dip: "Diploma", zeit: "Time", level: "Level", datum: "Issued on", aufg: "Tasks", ee: "Times tables", ge: "Big times tables", mal: "Multiply", geteilt: "Divide", plus: "Add", minus: "Subtract", profi: "Pro", gold: "Gold", silber: "Silver", bronze: "Bronze", alle: "all {n} correct", hinweis: "Only the details that are printed on the diploma are shown.", ohne: "(no name)" },
+    es: { h: "Comprobar un diploma", lead: "Escribe el número del diploma o escanea el código QR del diploma.", go: "Comprobar", ok: "✓ Este diploma es auténtico.", nein: "Este número no existe. Revisa cómo lo has escrito.", fehler: "Ahora mismo no se puede comprobar. Inténtalo más tarde.", name: "Nombre", dip: "Diploma", zeit: "Tiempo", level: "Nivel", datum: "Emitido el", aufg: "Tareas", ee: "Tablas de multiplicar", ge: "Tablas grandes", mal: "Multiplicar", geteilt: "Dividir", plus: "Sumar", minus: "Restar", profi: "Experto", gold: "Oro", silber: "Plata", bronze: "Bronce", alle: "las {n} correctas", hinweis: "Solo se muestran los datos que figuran en el diploma.", ohne: "(sin nombre)" },
+    zh: { h: "验证证书", lead: "输入证书编号，或扫描证书上的二维码。", go: "验证", ok: "✓ 这份证书是真的。", nein: "这个编号不存在，请检查拼写。", fehler: "现在无法验证，请稍后再试。", name: "名字", dip: "证书", zeit: "用时", level: "等级", datum: "颁发日期", aufg: "题目", ee: "乘法口诀", ge: "大乘法表", mal: "乘法", geteilt: "除法", plus: "加法", minus: "减法", profi: "高手", gold: "金", silber: "银", bronze: "铜", alle: "{n} 题全对", hinweis: "这里只显示证书上印有的信息。", ohne: "（无名字）" },
+    fr: { h: "Vérifier un diplôme", lead: "Saisis le numéro du diplôme ou scanne le QR code du diplôme.", go: "Vérifier", ok: "✓ Ce diplôme est authentique.", nein: "Ce numéro n’existe pas. Vérifie l’orthographe.", fehler: "La vérification n’est pas possible pour le moment. Réessaie plus tard.", name: "Nom", dip: "Diplôme", zeit: "Temps", level: "Niveau", datum: "Délivré le", aufg: "Calculs", ee: "Tables de multiplication", ge: "Grandes tables", mal: "Multiplier", geteilt: "Diviser", plus: "Additionner", minus: "Soustraire", profi: "Pro", gold: "Or", silber: "Argent", bronze: "Bronze", alle: "les {n} justes", hinweis: "Seules les informations imprimées sur le diplôme sont affichées.", ohne: "(sans nom)" },
+    ru: { h: "Проверить диплом", lead: "Введи номер диплома или отсканируй QR-код на дипломе.", go: "Проверить", ok: "✓ Этот диплом настоящий.", nein: "Такого номера нет. Проверь написание.", fehler: "Сейчас проверка невозможна. Попробуй позже.", name: "Имя", dip: "Диплом", zeit: "Время", level: "Уровень", datum: "Выдан", aufg: "Примеры", ee: "Таблица умножения", ge: "Большая таблица умножения", mal: "Умножение", geteilt: "Деление", plus: "Сложение", minus: "Вычитание", profi: "Профи", gold: "Золото", silber: "Серебро", bronze: "Бронза", alle: "все {n} верно", hinweis: "Показываются только данные, напечатанные на дипломе.", ohne: "(без имени)" },
+    ar: { h: "التحقق من شهادة", lead: "أدخل رقم الشهادة أو امسح رمز QR الموجود عليها.", go: "تحقّق", ok: "✓ هذه الشهادة أصلية.", nein: "هذا الرقم غير موجود. تحقّق من الكتابة.", fehler: "التحقق غير ممكن الآن. حاول لاحقًا.", name: "الاسم", dip: "الشهادة", zeit: "الوقت", level: "المستوى", datum: "تاريخ الإصدار", aufg: "المسائل", ee: "جدول الضرب", ge: "جدول الضرب الكبير", mal: "الضرب", geteilt: "القسمة", plus: "الجمع", minus: "الطرح", profi: "محترف", gold: "ذهبي", silber: "فضي", bronze: "برونزي", alle: "كل الـ {n} صحيحة", hinweis: "تُعرض فقط البيانات المطبوعة على الشهادة.", ohne: "(بدون اسم)" },
+    ja: { h: "賞状を確認する", lead: "賞状番号を入力するか、賞状の QR コードを読み取ってください。", go: "確認", ok: "✓ この賞状は本物です。", nein: "この番号はありません。つづりを確認してください。", fehler: "いまは確認できません。あとでもう一度お試しください。", name: "名前", dip: "賞状", zeit: "タイム", level: "レベル", datum: "発行日", aufg: "問題", ee: "九九", ge: "大きな九九", mal: "かけ算", geteilt: "わり算", plus: "たし算", minus: "ひき算", profi: "プロ", gold: "ゴールド", silber: "シルバー", bronze: "ブロンズ", alle: "{n} 問すべて正解", hinweis: "賞状に印刷されている情報だけを表示します。", ohne: "（名前なし）" },
+    pt: { h: "Verificar um diploma", lead: "Introduz o número do diploma ou lê o código QR do diploma.", go: "Verificar", ok: "✓ Este diploma é autêntico.", nein: "Este número não existe. Verifica a escrita.", fehler: "Neste momento não é possível verificar. Tenta mais tarde.", name: "Nome", dip: "Diploma", zeit: "Tempo", level: "Nível", datum: "Emitido em", aufg: "Contas", ee: "Tabuada", ge: "Tabuada grande", mal: "Multiplicar", geteilt: "Dividir", plus: "Somar", minus: "Subtrair", profi: "Profissional", gold: "Ouro", silber: "Prata", bronze: "Bronze", alle: "todas as {n} certas", hinweis: "Só são mostrados os dados impressos no diploma.", ohne: "(sem nome)" },
+    it: { h: "Verifica un diploma", lead: "Inserisci il numero del diploma o scansiona il codice QR sul diploma.", go: "Verifica", ok: "✓ Questo diploma è autentico.", nein: "Questo numero non esiste. Controlla come l’hai scritto.", fehler: "Al momento la verifica non è possibile. Riprova più tardi.", name: "Nome", dip: "Diploma", zeit: "Tempo", level: "Livello", datum: "Rilasciato il", aufg: "Esercizi", ee: "Tabelline", ge: "Tabelline grandi", mal: "Moltiplicare", geteilt: "Dividere", plus: "Addizione", minus: "Sottrazione", profi: "Pro", gold: "Oro", silber: "Argento", bronze: "Bronzo", alle: "tutti i {n} giusti", hinweis: "Vengono mostrati solo i dati stampati sul diploma.", ohne: "(senza nome)" }
+  };
+  var l = "de"; try { l = localStorage.getItem("msMathLang") || (navigator.language || "de").slice(0, 2); } catch(e){}
+  if(!TX[l]) l = "en";
+  document.documentElement.lang = l; if(l === "ar") document.documentElement.dir = "rtl";
+  var T = function(k, v){ var s = TX[l][k]; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  $("h").textContent = T("h"); $("lead").textContent = T("lead"); $("go").textContent = T("go"); $("hinweis").textContent = T("hinweis");
+  document.title = T("h") + " – miStudia Mathe";
+  var cl = null;
+  try { cl = window.supabase.createClient("https://bquxcyjcybpfwujtovng.supabase.co", "sb_publishable_OyNRNaYaf3EqrY9fHoKHrA_mmR1Lby_", { auth: { persistSession: false, autoRefreshToken: false } }); } catch(e){}
+  function zeig(id){
+    id = String(id || "").trim().toUpperCase(); if(!id) return;
+    $("nr").value = id;
+    var erg = $("erg"); erg.textContent = "…";
+    if(!cl){ erg.innerHTML = '<div class="nein">' + esc(T("fehler")) + "</div>"; return; }
+    cl.rpc("get_math_certificate", { p_id: id }).then(function(r){
+      if(r.error) throw r.error;
+      var c = (r.data || [])[0];
+      if(!c){ erg.innerHTML = '<div class="nein">' + esc(T("nein")) + "</div>"; return; }
+      var s = Math.round(c.secs), zeit = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      var dat = c.created_at; try { dat = new Date(c.created_at).toLocaleDateString(l, { day: "numeric", month: "long", year: "numeric" }); } catch(e){}
+      erg.innerHTML = '<div class="ok"><h2>' + esc(T("ok")) + "</h2><dl>" +
+        "<dt>" + esc(T("name")) + '</dt><dd class="name">' + esc(c.name || T("ohne")) + "</dd>" +
+        "<dt>" + esc(T("dip")) + "</dt><dd>" + esc(T(c.app) + " · " + (TX[l][c.mode] || c.mode)) + "</dd>" +
+        "<dt>" + esc(T("aufg")) + "</dt><dd>" + esc(T("alle", { n: c.tasks })) + "</dd>" +
+        "<dt>" + esc(T("zeit")) + "</dt><dd>" + esc(zeit) + "</dd>" +
+        "<dt>" + esc(T("level")) + '</dt><dd class="' + esc(c.level) + '">★ ' + esc(T(c.level) || c.level) + "</dd>" +
+        "<dt>" + esc(T("datum")) + "</dt><dd>" + esc(dat) + "</dd>" +
+        '<dt>Nr.</dt><dd><code>' + esc(c.id) + "</code></dd></dl></div>";
+    }).catch(function(){ erg.innerHTML = '<div class="nein">' + esc(T("fehler")) + "</div>"; });
+  }
+  $("f").addEventListener("submit", function(e){ e.preventDefault(); var v = $("nr").value; try { history.replaceState(null, "", "?id=" + encodeURIComponent(v.trim().toUpperCase())); } catch(x){} zeig(v); });
+  var q = new URLSearchParams(location.search).get("id"); if(q) zeig(q);
+})();
+</script>
+</body>
+</html>
