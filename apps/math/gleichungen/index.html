@@ -86,6 +86,11 @@
   table.weg td.o { text-align: left; color: var(--op); font-weight: 700; font-size: 18px; padding-inline-start: 18px; }
   table.weg tr.end td.l, table.weg tr.end td.r { font-weight: 800; }
   table.weg tr.end td { border-top: 2px solid #c9dcf2; }
+  /* 17.12.2026: farbige Umformungen + Waage je Zeile */
+  .gl-mk { font-weight: 800; border-bottom: 2.5px solid; padding: 0 1px; }
+  table.weg td.w { padding: 0 0 0 12px; } table.weg td.w svg { display: block; }
+  .gl-wschalt { text-align: center; margin: 4px 0; font-size: 15px; } .gl-wschalt label { cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  @media (max-width: 600px) { table.weg td.w svg { width: 120px; height: auto; } }
   .probe { background: #f4f8ff; border-radius: 12px; padding: 8px 12px; margin: 8px auto; max-width: 560px; font-size: 18px; line-height: 1.6; }
   .probe b { color: var(--blue); }
   .bsp { border-top: 1px dashed #c9dcf2; padding-top: 6px; }
@@ -165,8 +170,8 @@
 </div>
 <script src="/learning/task.js?v=20261217a"></script>
 <script src="gen.js?v=20261209i"></script>
-<script src="texte.js?v=20261210a"></script>
-<script src="app.js?v=20261214d"></script>
+<script src="texte.js?v=20261217a"></script>
+<script src="app.js?v=20261217b"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>
