@@ -102,5 +102,5 @@
   }
   if(document.body) bauen(); else document.addEventListener("DOMContentLoaded", bauen);
   // 17.12.2026 (Wunsch Markus): Hinweis, wenn der BROWSER gezoomt ist (dann wirkt auch diese Leiste winzig oder riesig)
-  if(!window.MS_BZT){ var bz = document.createElement("script"); bz.src = "/browser-zoom-tipp.js?v=20261217a"; document.head.appendChild(bz); }
+  if(!window.MS_BZT){ var bz = document.createElement("script"); bz.src = "/browser-zoom-tipp.js?v=20261217b"; document.head.appendChild(bz); }
 })();

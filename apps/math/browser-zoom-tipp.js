@@ -53,7 +53,7 @@
         "html.ms-nacht .ms-bzt,html.wl-night .ms-bzt,html.night .ms-bzt,body.night .ms-bzt{background:#2a2412;color:#fde68a;border-color:#f59e0b}html.ms-nacht .ms-bzt small,html.wl-night .ms-bzt small,body.night .ms-bzt small{color:#f8e7b9}" +
         "@media print{.ms-bzt{display:none!important}}";
       document.head.appendChild(css);
-      box = document.createElement("div"); box.className = "ms-bzt"; box.setAttribute("role", "status"); document.body.appendChild(box);
+      box = document.createElement("div"); box.className = "ms-bzt"; box.setAttribute("role", "status"); document.documentElement.appendChild(box);   // außerhalb von body → Seitenzoom (zoom am body) wirkt nicht mit
     }
     box.dir = l === "ar" ? "rtl" : "ltr";
     var gross = z > 100;
