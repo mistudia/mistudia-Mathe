@@ -162,13 +162,14 @@
     var a = S.a, b = S.b, c = S.c, d = S.d, Q = 220, X0 = 20, Y0 = 10, o = "";
     for(var i = 0; i < b; i++) for(var j = 0; j < d; j++){
       var bl = i < a, ge = j < c, fill = bl && ge ? "#22c55e" : bl ? "#93c5fd" : ge ? "#fde68a" : "#ffffff";
-      o += '<rect x="' + (X0 + Q * i / b).toFixed(2) + '" y="' + (Y0 + Q * j / d).toFixed(2) + '" width="' + (Q / b).toFixed(2) + '" height="' + (Q / d).toFixed(2) + '" fill="' + fill + '" stroke="#475569" stroke-width="0.8"/>';
+      o += '<rect class="bw-zelle" data-bl="' + (bl ? 1 : 0) + '" data-ge="' + (ge ? 1 : 0) + '" data-f="' + fill + '" x="' + (X0 + Q * i / b).toFixed(2) + '" y="' + (Y0 + Q * j / d).toFixed(2) + '" width="' + (Q / b).toFixed(2) + '" height="' + (Q / d).toFixed(2) + '" fill="' + fill + '" stroke="#475569" stroke-width="0.8"/>';
     }
     o += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + Q + '" height="' + Q + '" fill="none" stroke="#1e3a8a" stroke-width="3"/>';
     o += '<line x1="' + (X0 + Q * a / b) + '" y1="' + (Y0 - 6) + '" x2="' + (X0 + Q * a / b) + '" y2="' + (Y0 + Q + 6) + '" stroke="#1d4ed8" stroke-width="2.5"/>';
     o += '<line x1="' + (X0 - 6) + '" y1="' + (Y0 + Q * c / d) + '" x2="' + (X0 + Q + 6) + '" y2="' + (Y0 + Q * c / d) + '" stroke="#b45309" stroke-width="2.5"/>';
     o += txt(X0 + Q + 24, 40, a + "/" + b, "#1d4ed8") + txt(X0 + Q + 24, 90, c + "/" + d, "#b45309") + txt(X0 + Q + 24, 140, (a * c) + "/" + (b * d), "#15803d");
     var h = "<p class=\"br-text\">" + tx("mul1", { a: br(a, b), b: br(c, d) }) + "</p>" + svg(240, o) +
+      '<p><button type="button" class="bw-play" data-play="mul">' + tx("play") + "</button></p>" +
       "<p class=\"br-text\">" + tx("mul2", { n: b * d, z: a * c }) + "</p>" +
       '<div class="bw-f" dir="ltr">' + br(a, b) + " · " + br(c, d) + " = " + br(a + " · " + c, b + " · " + d) + " = " + br(a * c, b * d) + (ggT(a * c, b * d) > 1 ? " = " + gek(a * c, b * d) : "") + "</div>";
     $("bwMul").innerHTML = h;
@@ -214,7 +215,23 @@
       tt.forEach(function(e){ if(+e.dataset.grp === g) tween(300, function(p){ e.style.opacity = String(p); }); });
     }, 300 + g * 700); })(g);
   }
-  sec.addEventListener("click", function(e){ var b = e.target.closest(".bw-play"); if(!b) return; if(b.dataset.play === "add") spieleAdd(); else spieleDiv(); });
+  // 17.12.2026 (Wunsch Markus): Malnehmen – erst wird der blaue Teil gefärbt, dann der gelbe, dann leuchten die grünen Felder auf
+  function spieleMul(){
+    var box = $("bwMul"), Z = box.querySelectorAll(".bw-zelle"), linien = box.querySelectorAll("line"); lauf++;
+    if(ruhig) return;
+    var id = lauf;
+    Z.forEach(function(e){ e.setAttribute("fill", "#ffffff"); }); linien.forEach(function(l){ l.style.opacity = "0"; });
+    setTimeout(function(){ if(id !== lauf) return; linien[0] && (linien[0].style.opacity = "1");
+      Z.forEach(function(e){ if(e.dataset.bl === "1") e.setAttribute("fill", "#93c5fd"); }); }, 300);
+    setTimeout(function(){ if(id !== lauf) return; linien[1] && (linien[1].style.opacity = "1");
+      Z.forEach(function(e){ if(e.dataset.ge === "1" && e.dataset.bl !== "1") e.setAttribute("fill", "#fde68a"); if(e.dataset.ge === "1" && e.dataset.bl === "1") e.setAttribute("fill", "#bef264"); }); }, 1300);
+    setTimeout(function(){ if(id !== lauf) return;
+      var gruen = [].filter.call(Z, function(e){ return e.dataset.bl === "1" && e.dataset.ge === "1"; });
+      gruen.forEach(function(e, i){ setTimeout(function(){ if(id !== lauf) return; e.setAttribute("fill", "#22c55e");
+        tween(500, function(p){ e.setAttribute("stroke-width", String(0.8 + 2.4 * Math.sin(p * Math.PI))); e.setAttribute("stroke", p < 1 ? "#14532d" : "#475569"); }); }, i * 180); });
+    }, 2300);
+  }
+  sec.addEventListener("click", function(e){ var b = e.target.closest(".bw-play"); if(!b) return; if(b.dataset.play === "add") spieleAdd(); else if(b.dataset.play === "mul") spieleMul(); else spieleDiv(); });
   function alles(){
     lauf++;
     $("bwAW").textContent = S.a; $("bwBW").textContent = S.b; $("bwCW").textContent = S.c; $("bwDW").textContent = S.d;
