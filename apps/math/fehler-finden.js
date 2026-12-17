@@ -218,7 +218,7 @@
     var h = "<h2>" + tx("t") + "</h2><p>" + tx("intro") + '</p><p class="ff-aufg">' + tx(A.aufg) + "</p>" + '<div class="ff-zeilen" dir="ltr">';
     A.zeilen.forEach(function(z, i){
       var cls = S.fertig && i === A.falsch ? " ff-ja" : S.getippt.indexOf(i) >= 0 ? " ff-nein" : "";
-      h += '<button type="button" class="ff-z' + cls + '" data-i="' + i + '"' + (S.fertig || i === 0 ? " disabled" : "") + "><span>" + z.h + "</span>" + (z.op ? '<span class="ff-op">' + z.op + "</span>" : "") + "</button>";
+      h += '<button type="button" class="ff-z' + cls + '" data-i="' + i + '"' + (S.fertig || i === 0 ? " disabled" : "") + "><span>" + z.h + "</span>" + '<span class="ff-op">' + (z.op || "") + "</span>" + "</button>";
     });
     h += "</div>";
     if(S.msg) h += '<p class="ff-msg ' + (S.fertig ? "gut" : "schlecht") + '">' + tx(S.msg) + "</p>";
