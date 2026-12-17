@@ -288,6 +288,23 @@
     var zeig = function(){ toast(tx("toastGekoppelt")); if(boxEl){ stand = null; laden(); } };
     if(document.body) setTimeout(zeig, 300); else document.addEventListener("DOMContentLoaded", function(){ setTimeout(zeig, 300); });
   })();
+  // 17.12.2026 (Wunsch Markus): aus VocabBoss gleich angemeldet – #vblogin=SCHLÜSSEL (Einmal-Schlüssel, 2 Minuten gültig).
+  //  Edge Function „math-login“ (VocabBoss-Repo, SQL math_login.sql) löst ihn ein und gibt einen Anmelde-Hash → auth.verifyOtp.
+  (function(){
+    var X = {"de": ["✓ Mit deinem VocabBoss-Konto angemeldet.", "Die automatische Anmeldung hat nicht geklappt (Link abgelaufen?). Gekoppelt ist die Mathe-App trotzdem."], "en": ["✓ Logged in with your VocabBoss account.", "Automatic login didn’t work (link expired?). The math app is still linked."], "es": ["✓ Sesión iniciada con tu cuenta de VocabBoss.", "El inicio de sesión automático no funcionó (¿enlace caducado?). La app de mates sigue vinculada."], "zh": ["✓ 已用你的 VocabBoss 账号登录。", "自动登录没有成功（链接过期了？）。数学应用仍然已关联。"], "fr": ["✓ Connecté avec ton compte VocabBoss.", "La connexion automatique n’a pas marché (lien expiré ?). L’appli de maths reste associée."], "ru": ["✓ Вход выполнен с аккаунтом VocabBoss.", "Автоматический вход не удался (ссылка устарела?). Приложение по математике всё равно связано."], "ar": ["✓ تم تسجيل الدخول بحسابك في VocabBoss.", "لم ينجح تسجيل الدخول التلقائي (انتهت صلاحية الرابط؟). تطبيق الرياضيات ما زال مرتبطًا."], "ja": ["✓ VocabBoss アカウントでログインしました。", "自動ログインできませんでした（リンクの期限切れ？）。算数アプリの連携はそのままです。"], "pt": ["✓ Entraste com a tua conta VocabBoss.", "O login automático não funcionou (link expirado?). O app de matemática continua vinculado."], "it": ["✓ Accesso effettuato con il tuo account VocabBoss.", "L’accesso automatico non è riuscito (link scaduto?). L’app di matematica resta collegata."]};
+    for(var l in X){ if(T[l]){ T[l].vbAn = X[l][0]; T[l].vbAnFehl = X[l][1]; } }
+    var m = /[#&]vblogin=([0-9a-f]{64})/.exec(location.hash); if(!m) return;
+    var tok = m[1];
+    try { history.replaceState(null, "", location.pathname + location.search + location.hash.replace(/[#&]?vblogin=[0-9a-f]{64}/, "").replace(/^#$/, "")); } catch(e){}
+    fetch(URL_ + "/functions/v1/math-login", { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY, Authorization: "Bearer " + KEY }, body: JSON.stringify({ token: tok }) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if(!d || !d.token_hash) throw new Error(d && d.code || "fehler");
+        return client().then(function(c){ return c.auth.verifyOtp({ type: "magiclink", token_hash: d.token_hash }); }); })
+      .then(function(r){ if(!r || r.error || !(r.data && r.data.session)) throw (r && r.error) || new Error("keine Sitzung");
+        ls("msMathDogTag", ""); toast(tx("vbAn")); if(boxEl){ stand = null; laden(); }
+        try { window.dispatchEvent(new CustomEvent("ms-konto-login")); } catch(e){} })
+      .catch(function(){ toast(tx("vbAnFehl")); });
+  })();
   // Rückkehr von Google/Apple: Supabase holt die Sitzung aus der Adresse (code=… bzw. #access_token=…), dann Box neu laden
   (function(){
     var weg = false; try { weg = sessionStorage.getItem("msOAuth") === "1"; } catch(e){}
