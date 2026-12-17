@@ -129,6 +129,9 @@
     }
     var bz = bestzeit();
     var info = hunt ? H.malHuntInfo() : null;
+    // 17.12.2026 (Rückmeldung Markus): der Schalter „Doppelte Zeit“ liegt in dieser Box – vor dem Neuaufbau
+    // herausnehmen, sonst löscht innerHTML ihn mit (Kästchen weg, ließ sich nicht mehr umschalten)
+    var z2alt = box.querySelector(".ee2"); if(z2alt) document.body.appendChild(z2alt);
     box.innerHTML = '<h2 class="ee-h">' + esc(T("h")) + "</h2>" + rowsHtml + '<div class="ee-opt" id="eeOptHost"></div>' +
       '<div class="ee-cards">' +
         '<div class="ee-card"><h3>' + esc(practice() ? T("prac") : T("dip")) + '</h3><p id="eeDipSub"></p>' +
@@ -145,7 +148,7 @@
     var z2 = document.querySelector(".ee2"), host = box.querySelector("#eeOptHost"); if(z2 && host) host.appendChild(z2);
     box.querySelectorAll("[data-r]").forEach(function(b){ b.addEventListener("click", function(){ wahl(b.dataset.r); }); });
     box.querySelector('[data-a="test"]').addEventListener("click", starteTest);
-    var hb = box.querySelector('[data-a="hunt"]'); if(hb) hb.addEventListener("click", function(){ HW().malHuntOpen(); });
+    var hb = box.querySelector('[data-a="hunt"]'); if(hb) hb.addEventListener("click", function(){ if(doppeltOk()) HW().malHuntOpen(); });
     if(hunt) ladeTop(info);
     if(!practice()) ladeDipTop();
     var bb = document.getElementById("eeBackBtn"); if(bb) bb.textContent = "← " + T("back");
@@ -181,7 +184,9 @@
     render();
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch(e){}
   }
+  function doppeltOk(){ return typeof window.MS_EE_DOPPELT_OK !== "function" || window.MS_EE_DOPPELT_OK(); }
   function starteTest(){
+    if(!doppeltOk()){ render(); return; }
     offen = false;
     document.body.classList.remove("ee-start-on");
     neueAufgaben();

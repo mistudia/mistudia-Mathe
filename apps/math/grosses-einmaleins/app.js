@@ -51,22 +51,33 @@
   }
 
   // ---------- Tabelle ----------
-  var wahlZelle = null;
+  // 17.12.2026 (Wunsch Markus): Randzahlen mit markieren; Randzahl antippen = ganze Zeile/Spalte + Reihe
+  var wahlZelle = null, wahlKopf = null;   // wahlKopf = { z: n } oder { s: n }
   function tabelle(){
+    var zr = wahlKopf && wahlKopf.z, sp = wahlKopf && wahlKopf.s, zel = wahlZelle;
+    function kopf(art, n){ var an = (art === "z" && (zr === n || (zel && zel[0] === n))) || (art === "s" && (sp === n || (zel && zel[1] === n)));
+      return '<th><button type="button" class="k' + (an ? " an" : "") + '" data-' + art + '="' + n + '">' + n + "</button></th>"; }
     var h = '<table class="tab"><thead><tr><th>·</th>';
-    for(var c = 11; c <= 20; c++) h += "<th>" + c + "</th>";
+    for(var c = 11; c <= 20; c++) h += kopf("s", c);
     h += "</tr></thead><tbody>";
     for(var r = 11; r <= 20; r++){
-      h += "<tr><th>" + r + "</th>";
+      h += "<tr>" + kopf("z", r);
       for(var c2 = 11; c2 <= 20; c2++){
-        var an = wahlZelle && wahlZelle[0] === r && wahlZelle[1] === c2;
-        h += '<td><button type="button" class="z' + (r === c2 ? " quad" : "") + (an ? " an" : "") + '" data-r="' + r + '" data-c="' + c2 + '">' + (r * c2) + "</button></td>";
+        var an = zel && zel[0] === r && zel[1] === c2;
+        var zl = !an && (zr === r || sp === c2 || (zel && ((zel[0] === r && c2 < zel[1]) || (zel[1] === c2 && r < zel[0]))));
+        h += '<td><button type="button" class="z' + (r === c2 ? " quad" : "") + (an ? " an" : "") + (zl ? " zl" : "") + '" data-r="' + r + '" data-c="' + c2 + '">' + (r * c2) + "</button></td>";
       }
       h += "</tr>";
     }
     $("tabelle").innerHTML = h + "</tbody></table>";
-    $("tabelle").querySelectorAll("button.z").forEach(function(b){ b.addEventListener("click", function(){ wahlZelle = [+b.dataset.r, +b.dataset.c]; tabelle(); }); });
-    $("tabWeg").innerHTML = wahlZelle ? wegHtml(wahlZelle[0], wahlZelle[1]) : "";
+    $("tabelle").querySelectorAll("button.z").forEach(function(b){ b.addEventListener("click", function(){ wahlZelle = [+b.dataset.r, +b.dataset.c]; wahlKopf = null; tabelle(); }); });
+    $("tabelle").querySelectorAll("button.k").forEach(function(b){ b.addEventListener("click", function(){
+      var k = b.dataset.z ? { z: +b.dataset.z } : { s: +b.dataset.s };
+      wahlKopf = (wahlKopf && wahlKopf.z === k.z && wahlKopf.s === k.s) ? null : k; wahlZelle = null; tabelle(); }); });
+    var n = zr || sp, rh = "";
+    if(n){ var tt = []; for(var i = 11; i <= 20; i++) tt.push(n + " · " + i + " = " + (i * n));
+      rh = '<p class="zeile"><b>' + esc(t("tabReihe").replace("{n}", n)) + '</b></p><p class="reihe"><bdi dir="ltr">' + tt.join(" &nbsp;|&nbsp; ") + "</bdi></p>"; }
+    $("tabWeg").innerHTML = zel ? wegHtml(zel[0], zel[1]) : rh;
   }
 
   // ---------- Tricks ----------
@@ -162,7 +173,7 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia – " + t("titel"); $("titel").textContent = t("titel");
     document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = t("tab_" + b.dataset.tab); });
-    $("tabIntro").textContent = t("tabIntro");
+    $("tabIntro").textContent = t("tabIntro") + t("tabKopf");
     tabelle(); tricks(); einstellungen();
     if(auf){ zeige(); if(beantwortet) $("uWeg").innerHTML = wegHtml(auf.a, auf.b, auf.durch ? { d: auf.a, e: auf.b } : null); }
     $("pruefen").textContent = t("pruefen"); $("weiter").textContent = t("weiter");

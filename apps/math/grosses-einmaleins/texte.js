@@ -381,3 +381,14 @@ var GE = {
 "durchHilfe": "Consiglio: quale numero per {b} dà {p}?"
 }
 };
+// 17.12.2026: Randzahlen antippen (ganze Reihe)
+GE["de"].tabReihe = "Die {n}er-Reihe:"; GE["de"].tabKopf = " Tippe auf eine blaue Zahl am Rand, um eine ganze Reihe zu sehen.";
+GE["en"].tabReihe = "The {n} times table:"; GE["en"].tabKopf = " Tap a blue number at the edge to see a whole row.";
+GE["es"].tabReihe = "La tabla del {n}:"; GE["es"].tabKopf = " Toca un número azul del borde para ver toda la fila.";
+GE["zh"].tabReihe = "{n} 的乘法表："; GE["zh"].tabKopf = " 点边上的蓝色数字，可以看到整行。";
+GE["fr"].tabReihe = "La table de {n} :"; GE["fr"].tabKopf = " Touche un nombre bleu sur le bord pour voir toute la ligne.";
+GE["ru"].tabReihe = "Таблица умножения на {n}:"; GE["ru"].tabKopf = " Нажми на синее число с краю, чтобы увидеть весь ряд.";
+GE["ar"].tabReihe = "جدول ضرب {n}:"; GE["ar"].tabKopf = " اضغط على رقم أزرق على الحافة لترى الصف كاملًا.";
+GE["ja"].tabReihe = "{n} の段："; GE["ja"].tabKopf = " 端の青い数字をタップすると、その段全体が見られます。";
+GE["pt"].tabReihe = "A tabuada do {n}:"; GE["pt"].tabKopf = " Toca num número azul na margem para ver a linha toda.";
+GE["it"].tabReihe = "La tabellina del {n}:"; GE["it"].tabKopf = " Tocca un numero blu sul bordo per vedere tutta la riga.";
