@@ -327,7 +327,7 @@ const OPT = seite("Optik – Reflexion, Brechung und Linsengleichung", "α = Ein
 ${kl("Luft (n = 1) → Wasser (n = 1,33), α = 45°")}${zl([["sin β", f("1 · sin 45°", "1,33")], ["", "0,53", "≈"], ["β", "<b>32°</b>", "≈"]])}
 <div class="f" style="font-size:18px">Ins dichtere Medium: zum Lot hin gebrochen.</div></div></div>
 <div class="zwei" style="margin-top:14px">
-<div class="karte"><h3>Totalreflexion</h3><div class="regel">sin α<sub>G</sub> = ${f("n<sub>2</sub>", "n<sub>1</sub>")}</div>${kl("Wasser → Luft")}${zl([["sin α<sub>G</sub>", f("1", "1,33")], ["α<sub>G</sub>", "<b>49°</b>", "≈"]])}<div class="f" style="font-size:18px">Ist α größer als α<sub>G</sub>, wird alles Licht reflektiert (Glasfaser).</div></div>
+<div class="karte"><h3>Totalreflexion</h3><div class="regel">sin α<sub>G&#8203;</sub> = ${f("n<sub>2</sub>", "n<sub>1</sub>")}</div>${kl("Wasser → Luft")}${zl([["sin α<sub>G&#8203;</sub>", f("1", "1,33")], ["α<sub>G&#8203;</sub>", "<b>49°</b>", "≈"]])}<div class="f" style="font-size:18px">Ist α größer als α<sub>G&#8203;</sub>, wird alles Licht reflektiert (Glasfaser).</div></div>
 <div class="karte"><h3>Linsengleichung (Sammellinse)</h3><div class="regel">${f("1", "f")} = ${f("1", "g")} + ${f("1", "b")}</div>${kl("f = 10 cm, g = 30 cm")}${zl([[f("1", "b"), f("1", "10 cm") + " − " + f("1", "30 cm")], ["", f("2", "30 cm")], ["b", "<b>15 cm</b>"]])}</div></div>
 <div class="zwei" style="margin-top:14px">
 <div class="karte"><h3>Abbildungsmaßstab</h3><div class="regel">${f("B", "G")} = ${f("b", "g")}</div>${zl([[f("B", "G"), f("15 cm", "30 cm")], ["", "0,5"]])}<div class="f" style="font-size:18px">Das Bild ist halb so groß und steht auf dem Kopf.</div></div>
@@ -481,7 +481,95 @@ const PFA = seite("Pfadregeln im Baumdiagramm – mit Beispiel", "Urne mit 3 rot
 <div class="karte"><h3>Gegenereignis</h3><div class="f" style="font-size:19px;margin-bottom:4px">mindestens eine blaue Kugel = nicht „rr“:</div>${zl([["P", "1 − " + f("3", "10")], ["", "<b>" + f("7", "10") + "</b>"]])}</div></div>
 <p class="merke">Die Wahrscheinlichkeiten an den Ästen eines Knotens ergeben zusammen 1. Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten beim zweiten Zug.</p>`, "math.mistudia.com/wahrscheinlichkeit");
 
-const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"], ["optik-reflexion-brechung-linsengleichung", OPT, "physik"], ["wellen-wellenlaenge-frequenz-spektrum", WEL, "physik"], ["schall-frequenz-lautstaerke-schallgeschwindigkeit", SCH, "physik"], ["druck-auftrieb-formeln-beispiele", DRU, "physik"], ["waerme-waermemenge-schmelzen-verdampfen", WAE, "physik"], ["impuls-kreisbewegung-formeln", IMP, "physik"], ["magnetismus-feldlinien-elektromagnet-transformator", MAG, "physik"], ["strahlensaetze-formeln-beispiel", STR], ["trigonometrie-sin-cos-tan-soh-cah-toa", TRI], ["flaechen-formeln-umfang-flaecheninhalt", FLA], ["koerper-volumen-oberflaeche-formeln", KOE], ["pfadregeln-baumdiagramm-beispiel", PFA]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
+// ==================== 17.12.2026 (3): Physik Atom, Astronomie, Stromkreis, Induktion, Felder ====================
+const nk = (A, Z, X) => `<span style="display:inline-flex;flex-direction:column;font-size:.55em;line-height:1;vertical-align:middle;text-align:right;margin-right:1px"><span>${A}</span><span>${Z}</span></span>${X}`;
+const atomSvg = (() => { let o = '<svg viewBox="0 0 300 240" width="300" height="240" style="display:block;font-family:Inter,sans-serif">';
+  o += '<ellipse cx="150" cy="120" rx="120" ry="100" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 5"/>';
+  [[140, 112, "#dc2626", "+"], [160, 112, "#64748b", ""], [140, 130, "#64748b", ""], [160, 130, "#dc2626", "+"]].forEach(p => { o += `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${p[2]}"/><text x="${p[0]}" y="${p[1] + 5}" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">${p[3]}</text>`; });
+  [[30, 120], [270, 120]].forEach(p => { o += `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${BL}"/><text x="${p[0]}" y="${p[1] + 5}" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">−</text>`; });
+  return o + `<g font-size="14" font-weight="700"><text x="150" y="168" text-anchor="middle" fill="#1a2233">Kern</text><text x="150" y="232" text-anchor="middle" fill="${BL}">Hülle: Elektronen</text></g></svg>`; })();
+const ATO = seite("Atome und Radioaktivität – Aufbau, Zerfall, Halbwertszeit", "Z = Protonenzahl (Ordnungszahl) · N = Neutronenzahl · A = Massenzahl · T<sub>½</sub> = Halbwertszeit", `<div style="display:grid;grid-template-columns:310px 1fr;gap:16px;align-items:center">
+<div class="karte">${atomSvg}<div class="f" style="font-size:17px"><b style="color:#dc2626">Protonen</b> (+) und <b style="color:#64748b">Neutronen</b> im Kern</div></div>
+<div><div class="karte"><h3>Schreibweise</h3><div class="regel">${nk("A", "Z", "X")} &nbsp; A = Z + N</div>${kl("Kohlenstoff " + nk("12", "6", "C") + ": 6 Protonen, 6 Neutronen. Isotop " + nk("14", "6", "C") + ": 8 Neutronen.")}</div>
+<div class="karte" style="margin-top:12px"><h3>Abschirmung</h3><div class="f" style="font-size:19px;line-height:1.6">α: ein Blatt Papier · β: wenige Millimeter Aluminium · γ: dickes Blei oder Beton</div></div></div></div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Alpha-Zerfall", "A − 4, Z − 2", kl("Der Kern gibt einen Heliumkern ab") + '<div class="f" style="font-size:22px">' + nk("238", "92", "U") + " → " + nk("234", "90", "Th") + " + " + nk("4", "2", "He") + "</div>")}
+${karte("Beta-Zerfall (β⁻)", "A gleich, Z + 1", kl("Ein Neutron wird zum Proton, ein Elektron fliegt weg") + '<div class="f" style="font-size:22px">' + nk("14", "6", "C") + " → " + nk("14", "7", "N") + " + e<sup>−</sup></div>")}
+${karte("Gamma-Strahlung", "A und Z gleich", kl("Der Kern gibt nur Energie ab (elektromagnetische Welle)"))}
+</div>
+<div class="karte" style="margin-top:14px"><h3>Halbwertszeit: nach jeder T<sub>½</sub> ist noch die Hälfte da</h3><div class="regel">N(t) = N<sub>0</sub> · (${f("1", "2")})<sup>t / T½</sup></div>${kl("800 Kerne, T<sub>½</sub> = 5 Tage, nach 15 Tagen:")}${zl([["N", "800 · (" + f("1", "2") + ")<sup>3</sup>"], ["", "<b>100</b>"]])}</div>
+<p class="merke">Welcher einzelne Kern zerfällt, ist Zufall – die Halbwertszeit gilt für sehr viele Kerne. C-14 hat T<sub>½</sub> ≈ 5730 Jahre (Altersbestimmung).</p>`, "physics.mistudia.com/atom");
+
+const kepler = `<svg viewBox="0 0 380 240" width="380" height="240" style="display:block;font-family:Inter,sans-serif">
+<ellipse cx="190" cy="120" rx="170" ry="100" fill="none" stroke="#475569" stroke-width="2.5"/>
+<path d="M327 120 L360 120 A170 100 0 0 0 295.7 41.7 Z" fill="#fde68a" stroke="${OR}" stroke-width="1.5"/>
+<path d="M327 120 L20.0 120.0 A170 100 0 0 1 22.2 104.1 Z" fill="#fde68a" stroke="${OR}" stroke-width="1.5"/>
+<circle cx="327" cy="120" r="14" fill="#f59e0b"/><circle cx="295.7" cy="41.7" r="8" fill="${BL}"/>
+<g font-size="14" font-weight="700" fill="#1a2233"><text x="327" y="150" text-anchor="middle">Sonne</text><text x="215" y="14">schnell (nah)</text><text x="18" y="232">langsam (fern)</text></g></svg>`;
+const AST = seite("Astronomie – Kepler, Lichtjahr, Gravitation, Hubble", "T = Umlaufzeit · a = große Halbachse · c = Lichtgeschwindigkeit · G = Gravitationskonstante", `<div style="display:grid;grid-template-columns:390px 1fr;gap:16px;align-items:center">
+<div class="karte">${kepler}</div>
+<div><div class="karte"><h3>1. Keplersches Gesetz</h3><div class="f" style="font-size:19px">Planeten laufen auf Ellipsen, die Sonne steht in einem Brennpunkt.</div></div>
+<div class="karte" style="margin-top:10px"><h3>2. Keplersches Gesetz (Flächensatz)</h3><div class="f" style="font-size:19px">In gleichen Zeiten überstreicht der Fahrstrahl gleich große Flächen – nah an der Sonne ist der Planet schneller.</div></div></div></div>
+<div class="zwei" style="margin-top:14px">
+${karte("3. Keplersches Gesetz", f("T<sup>2</sup>", "a<sup>3</sup>") + " = konstant", kl("Mars: a = 1,52 AE (Erde: 1 AE, 1 Jahr)") + zl([["T", w("1,52<sup>3</sup>") + " Jahre"], ["", "<b>1,87 Jahre</b>", "≈"]]))}
+${karte("Gravitationsgesetz", "F = G · " + f("m<sub>1</sub> · m<sub>2</sub>", "r<sup>2</sup>"), kl("G = 6,67 · 10<sup>−11</sup> N m²/kg². Doppelter Abstand → ein Viertel der Kraft."))}
+${karte("Lichtlaufzeit", "t = " + f("s", "c"), kl("Sonne → Erde: 150 Millionen km") + zl([["t", f("1,5 · 10<sup>8</sup> km", "300 000 km/s")], ["", "<b>500 s</b>"], ["", "8,3 min", "≈"]]))}
+${karte("Hubble-Gesetz", "v = H<sub>0</sub> · d", kl("H<sub>0</sub> ≈ 70 km/s pro Mpc, Galaxie in 100 Mpc") + zl([["v", "70 · 100 km/s"], ["", "<b>7000 km/s</b>"]]))}
+</div>
+<p class="merke">1 Lichtjahr ist eine Strecke, keine Zeit: der Weg des Lichts in einem Jahr ≈ 9,46 · 10<sup>12</sup> km. Je weiter eine Galaxie weg ist, desto schneller entfernt sie sich – das Universum dehnt sich aus (Urknall).</p>`, "physics.mistudia.com/astronomie");
+
+const schalt = (par) => { const L = (x, y) => `<circle cx="${x}" cy="${y}" r="14" fill="#fef9c3" stroke="#1a2233" stroke-width="2.5"/><path d="M${x - 10} ${y - 10} L${x + 10} ${y + 10} M${x + 10} ${y - 10} L${x - 10} ${y + 10}" stroke="#1a2233" stroke-width="2"/>`;
+  let o = '<svg viewBox="0 0 300 190" width="300" height="190" style="display:block;font-family:Inter,sans-serif"><g stroke="#1a2233" stroke-width="2.5" fill="none">';
+  o += '<path d="M40 40 H260 V160 H160 M140 160 H40 V40"/>';
+  if(par) o += '<path d="M80 40 V100 H220 V40"/>';
+  o += '</g><line x1="140" y1="146" x2="140" y2="174" stroke="#1a2233" stroke-width="3"/><line x1="160" y1="152" x2="160" y2="168" stroke="#1a2233" stroke-width="6"/>';
+  o += par ? L(150, 40) + L(150, 100) : L(110, 40) + L(190, 40);
+  return o + '<text x="150" y="186" font-size="13" text-anchor="middle" fill="#475569">Batterie</text></svg>'; };
+const STK = seite("Stromkreise – Reihen- und Parallelschaltung", "U = Spannung (V) · I = Stromstärke (A) · Ein Strom fließt nur im geschlossenen Stromkreis", `<div class="zwei">
+<div class="karte"><h3>Reihenschaltung</h3>${schalt(false)}<div class="f" style="font-size:19px;line-height:1.6">Stromstärke überall gleich: I = I<sub>1</sub> = I<sub>2</sub><br>Spannung teilt sich: U = U<sub>1</sub> + U<sub>2</sub><br>Eine Lampe kaputt → alle aus</div></div>
+<div class="karte"><h3>Parallelschaltung</h3>${schalt(true)}<div class="f" style="font-size:19px;line-height:1.6">Spannung überall gleich: U = U<sub>1</sub> = U<sub>2</sub><br>Strom teilt sich: I = I<sub>1</sub> + I<sub>2</sub><br>Jede Lampe brennt für sich (wie im Haus)</div></div></div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Beispiel Reihe", "U = U<sub>1</sub> + U<sub>2</sub>", kl("9 V Batterie, zwei gleiche Lampen") + zl([["U<sub>1</sub>", f("9 V", "2")], ["", "<b>4,5 V</b>"]]))}
+${karte("Beispiel Parallel", "I = I<sub>1</sub> + I<sub>2</sub>", kl("Lampen mit 0,2 A und 0,3 A") + zl([["I", "0,2 A + 0,3 A"], ["", "<b>0,5 A</b>"]]))}
+<div class="karte"><h3>Kurzschluss</h3><div class="f" style="font-size:19px;line-height:1.55">Strom fließt ohne Verbraucher direkt zurück → sehr große Stromstärke, Kabel werden heiß. Die Sicherung schaltet ab.</div></div>
+</div>
+<div class="karte" style="margin-top:14px"><h3>Vergleich mit dem Wasserkreislauf</h3><div class="f" style="font-size:20px;line-height:1.6">Batterie = Pumpe · Spannung = Druckunterschied · Stromstärke = Wasser pro Sekunde · Widerstand = enges Rohr · Schalter = Ventil</div></div>
+<p class="merke">Strommesser (A) wird in Reihe geschaltet, Spannungsmesser (V) parallel zum Bauteil. Die Lampe leuchtet nur, wenn der Kreis geschlossen ist.</p>`, "physics.mistudia.com/stromkreis");
+
+const IND = seite("Induktion und Lorentzkraft – Formeln mit Beispielen", "B = magnetische Flussdichte (T) · q = Ladung · v = Geschwindigkeit · N = Windungszahl · Φ = B · A = magnetischer Fluss", `<div class="zwei">
+${karte("Lorentzkraft auf Ladungen", "F = q · v · B", kl("Elektron, v = 10<sup>6</sup> m/s, B = 0,01 T") + zl([["F", "1,6 · 10<sup>−19</sup> C · 10<sup>6</sup> m/s · 0,01 T"], ["", "<b>1,6 · 10<sup>−15</sup> N</b>"]]))}
+${karte("Kraft auf einen Leiter", "F = B · I · l", kl("B = 0,5 T, I = 2 A, l = 0,1 m") + zl([["F", "0,5 T · 2 A · 0,1 m"], ["", "<b>0,1 N</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("Elektron auf der Kreisbahn", "r = " + f("m · v", "q · B"), kl("v = 10<sup>7</sup> m/s, B = 1 mT") + zl([["r", f("9,11 · 10<sup>−31</sup> · 10<sup>7</sup>", "1,6 · 10<sup>−19</sup> · 10<sup>−3</sup>") + " m"], ["", "<b>5,7 cm</b>", "≈"]]))}
+${karte("Schwingkreis (Thomson)", "T = 2π · " + w("L · C"), kl("L = 0,1 H, C = 10 µF") + zl([["T", "2π · " + w("0,1 H · 10<sup>−5</sup> F")], ["", "<b>6,3 ms</b>", "≈"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("Induktionsspannung", "U<sub>ind</sub> = −N · " + f("ΔΦ", "Δt"), kl("N = 100, A = 0,01 m², B ändert sich in 0,5 s um 0,2 T") + zl([["U<sub>ind</sub>", "100 · " + f("0,2 T · 0,01 m<sup>2</sup>", "0,5 s")], ["", "<b>0,4 V</b>"]]) + kl("(Betrag; das Minus ist die Lenzsche Regel)"))}
+<div class="karte"><h3>Drei-Finger-Regel (rechte Hand, technische Stromrichtung)</h3><div class="f" style="font-size:20px;line-height:1.6">Daumen = Ursache (Strom I) · Zeigefinger = Vermittlung (Magnetfeld B) · Mittelfinger = Wirkung (Kraft F). Für Elektronen nimmt man die linke Hand.</div></div>
+</div>
+<p class="merke">Lenzsche Regel: Der Induktionsstrom ist so gerichtet, dass er seiner Ursache entgegenwirkt. Induktion entsteht nur, wenn sich der magnetische Fluss ändert.</p>`, "physics.mistudia.com/induktion");
+
+const feldSvg = (() => { let o = '<svg viewBox="0 0 560 190" width="560" height="190" style="display:block;font-family:Inter,sans-serif"><defs><marker id="fp" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#475569"/></marker></defs>';
+  o += '<rect x="20" y="20" width="10" height="150" fill="#dc2626"/><rect x="230" y="20" width="10" height="150" fill="#2563eb"/><text x="25" y="16" font-size="18" font-weight="800" text-anchor="middle" fill="#dc2626">+</text><text x="235" y="16" font-size="18" font-weight="800" text-anchor="middle" fill="#2563eb">−</text>';
+  for(let y = 35; y <= 155; y += 30) o += `<line x1="34" y1="${y}" x2="224" y2="${y}" stroke="#475569" stroke-width="2" marker-end="url(#fp)"/>`;
+  o += '<text x="130" y="186" font-size="14" text-anchor="middle" fill="#475569">homogenes Feld</text>';
+  o += '<circle cx="420" cy="95" r="18" fill="#dc2626"/><text x="420" y="102" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">+</text>';
+  for(let k = 0; k < 12; k++){ const a = k * Math.PI / 6, x1 = 420 + 24 * Math.cos(a), y1 = 95 + 24 * Math.sin(a), x2 = 420 + 80 * Math.cos(a), y2 = 95 + 80 * Math.sin(a); o += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#475569" stroke-width="2" marker-end="url(#fp)"/>`; }
+  return o + '<text x="420" y="186" font-size="14" text-anchor="middle" fill="#475569">radiales Feld</text></svg>'; })();
+const FEL = seite("Elektrische Felder – Kondensator, Feldstärke, Coulomb", "E = Feldstärke (V/m = N/C) · q, Q = Ladung (C) · U = Spannung · d = Plattenabstand · C = Kapazität (F)", `<div class="karte"><h3>Feldlinien: von + nach −</h3>${feldSvg}</div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
+${karte("Feldstärke", "E = " + f("F", "q"), kl("F = 0,02 N auf q = 4 µC") + zl([["E", f("0,02 N", "4 · 10<sup>−6</sup> C")], ["", "<b>5000 N/C</b>"]]))}
+${karte("Plattenkondensator", "E = " + f("U", "d"), kl("U = 100 V, d = 2 cm") + zl([["E", f("100 V", "0,02 m")], ["", "<b>5000 V/m</b>"]]))}
+${karte("Kapazität", "C = " + f("Q", "U") + " = ε<sub>0</sub> · " + f("A", "d"), kl("A = 0,01 m², d = 1 mm") + zl([["C", "8,85 · 10<sup>−12</sup> · " + f("0,01", "0,001") + " F"], ["", "<b>88,5 pF</b>", "≈"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("Coulomb-Gesetz", "F = " + f("1", "4π ε<sub>0</sub>") + " · " + f("q<sub>1</sub> · q<sub>2</sub>", "r<sup>2</sup>"), kl("1 µC und 2 µC im Abstand 10 cm, 1/(4πε<sub>0</sub>) ≈ 8,99 · 10<sup>9</sup> N m²/C²") + zl([["F", "8,99 · 10<sup>9</sup> · " + f("2 · 10<sup>−12</sup>", "0,01") + " N"], ["", "<b>1,8 N</b>", "≈"]]))}
+${karte("Energie im Kondensator", "W = " + f("1", "2") + " · C · U<sup>2</sup>", kl("C = 100 µF, U = 10 V") + zl([["W", f("1", "2") + " · 10<sup>−4</sup> F · (10 V)<sup>2</sup>"], ["", "<b>5 mJ</b>"]]))}
+</div>
+<p class="merke">Gleiche Ladungen stoßen sich ab, ungleiche ziehen sich an. Im Plattenkondensator ist das Feld überall gleich stark (homogen), um eine Punktladung nimmt es mit 1/r² ab.</p>`, "physics.mistudia.com/felder");
+
+const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"], ["optik-reflexion-brechung-linsengleichung", OPT, "physik"], ["wellen-wellenlaenge-frequenz-spektrum", WEL, "physik"], ["schall-frequenz-lautstaerke-schallgeschwindigkeit", SCH, "physik"], ["druck-auftrieb-formeln-beispiele", DRU, "physik"], ["waerme-waermemenge-schmelzen-verdampfen", WAE, "physik"], ["impuls-kreisbewegung-formeln", IMP, "physik"], ["magnetismus-feldlinien-elektromagnet-transformator", MAG, "physik"], ["strahlensaetze-formeln-beispiel", STR], ["trigonometrie-sin-cos-tan-soh-cah-toa", TRI], ["flaechen-formeln-umfang-flaecheninhalt", FLA], ["koerper-volumen-oberflaeche-formeln", KOE], ["pfadregeln-baumdiagramm-beispiel", PFA], ["atome-radioaktivitaet-zerfall-halbwertszeit", ATO, "physik"], ["astronomie-kepler-lichtjahr-gravitation-hubble", AST, "physik"], ["stromkreis-reihenschaltung-parallelschaltung", STK, "physik"], ["induktion-lorentzkraft-formeln", IND, "physik"], ["elektrische-felder-kondensator-coulomb", FEL, "physik"]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
 // ==================== 17.12.2026 (Wunsch Markus): englische Fassungen für die englische Google-Bildersuche ====================
 // Jedes Bild bekommt eine zweite Datei mit englischem Namen (EN_NAME). Übersetzt werden die Textstücke zwischen den Tags
 // (werkzeuge/formel-bilder-en.json: Deutsch → Englisch); Dezimalkomma wird zum Punkt. Fehlt eine Übersetzung, meldet das Skript das Stück.
@@ -495,10 +583,29 @@ const EN_NAME = {"potenzgesetze-alle-regeln-uebersicht": "laws-of-exponents-all-
   "schall-frequenz-lautstaerke-schallgeschwindigkeit": "sound-frequency-loudness-speed-of-sound", "druck-auftrieb-formeln-beispiele": "pressure-buoyancy-formulas-examples", "waerme-waermemenge-schmelzen-verdampfen": "heat-specific-heat-melting-boiling",
   "impuls-kreisbewegung-formeln": "momentum-circular-motion-formulas", "magnetismus-feldlinien-elektromagnet-transformator": "magnetism-field-lines-electromagnet-transformer", "strahlensaetze-formeln-beispiel": "intercept-theorem-formulas-example",
   "trigonometrie-sin-cos-tan-soh-cah-toa": "trigonometry-sin-cos-tan-soh-cah-toa", "flaechen-formeln-umfang-flaecheninhalt": "area-perimeter-formulas-shapes", "koerper-volumen-oberflaeche-formeln": "volume-surface-area-formulas-solids",
-  "pfadregeln-baumdiagramm-beispiel": "tree-diagram-probability-rules-example"};
+  "pfadregeln-baumdiagramm-beispiel": "tree-diagram-probability-rules-example",
+  "atome-radioaktivitaet-zerfall-halbwertszeit": "atoms-radioactivity-decay-half-life", "astronomie-kepler-lichtjahr-gravitation-hubble": "astronomy-kepler-light-year-gravity-hubble", "stromkreis-reihenschaltung-parallelschaltung": "electric-circuits-series-parallel", "induktion-lorentzkraft-formeln": "induction-lorentz-force-formulas", "elektrische-felder-kondensator-coulomb": "electric-fields-capacitor-coulomb"};
 const ENP = path.join(__dirname, "formel-bilder-en.json"), EN = fs.existsSync(ENP) ? JSON.parse(fs.readFileSync(ENP, "utf8")) : {};
 const fehltEN = new Set();
-function englisch(html){
+// 17.12.2026: in den englischen Bildern die dort üblichen Formelbuchstaben (je Bild; "genau" = nur ganze Textstücke)
+const EN_BUCHST = {
+  "koerper-volumen-oberflaeche-formeln": { re: [[/\bO\b/g, "S"], [/\bG\b/g, "B"]] },
+  "flaechen-formeln-umfang-flaecheninhalt": { re: [[/\bu\b/g, "P"], [/\bg\b/g, "b"]] },
+  "prozentrechnung-formeln-beispiele": { re: [[/\b[GW]\b/g, m => ({ G: "W", W: "P" })[m]]] },
+  "ohmsches-gesetz-formel-dreieck-beispiele": { re: [[/\bU\b/g, "V"]] },
+  "stromkreis-reihenschaltung-parallelschaltung": { re: [[/\bU\b/g, "V"]] },
+  "elektrische-felder-kondensator-coulomb": { re: [[/\bU\b/g, "V"]] },
+  "magnetismus-feldlinien-elektromagnet-transformator": { re: [[/\bU\b/g, "V"]] },
+  "induktion-lorentzkraft-formeln": { re: [[/\bU\b/g, "V"]] },
+  "hebelgesetz-formel-beispiele": { genau: { "Distance": "distance" }, re: [[/\ba(?=[₁₂]| = lever)/g, "d"]] },
+  "dichte-gewichtskraft-federkraft-formeln": { re: [[/\bD\b/g, "k"], [/\bs\b/g, "x"]], genau: { G: "g" } },
+  "druck-auftrieb-formeln-beispiele": { genau: { G: "g" } },
+  "optik-reflexion-brechung-linsengleichung": { genau: { "G&#8203;": "c" }, re: [[/\bg\b/g, "u"], [/\bb\b/g, "v"], [/\b[GB]\b/g, m => ({ G: "O", B: "I" })[m]]] },
+  "waerme-waermemenge-schmelzen-verdampfen": { re: [[/\bq\b/g, "L"]], genau: { s: "f" } },
+  "impuls-kreisbewegung-formeln": { genau: { Z: "c" } }
+};
+function englisch(html, name){
+  const BU = EN_BUCHST[name] || {};
   const i = html.indexOf("<body>");
   const dek = x => x.replace(/&nbsp;/g, "\u00a0").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
   const enk = x => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -507,6 +614,8 @@ function englisch(html){
     let neu = EN[kern] !== undefined ? EN[kern] : kern;
     if(EN[kern] === undefined && /[a-zäöüß]{3,}/i.test(kern) && /[äöüßÄÖÜ]|\b(und|mit|der|die|das|ist|nicht|von|auf|zum|bei|oder|gesucht|Beispiel|Seite|Regel|immer|wird|eine?n?|im|für)\b/.test(kern)) fehltEN.add(kern);
     if(kern !== "1,2") neu = neu.replace(/(\d),(\d)/g, "$1.$2");
+    if(BU.genau && BU.genau[neu] !== undefined) neu = BU.genau[neu];
+    (BU.re || []).forEach(r => { neu = neu.replace(r[0], r[1]); });
     return ">" + enk(t.replace(kern, () => neu)) + "<";
   });
   return html.slice(0, i).replace('lang="de"', 'lang="en"') + body;
@@ -519,7 +628,7 @@ function englisch(html){
     const ziel = process.env.AUS || (unter ? path.join(ZIEL, "..", unter) : ZIEL); fs.mkdirSync(ziel, { recursive: true });
     if(process.env.NUR_EN !== "1") await pg.locator("#b").screenshot({ path: path.join(ziel, name + ".png") });
     if(process.env.DUMP){ const tx = await pg.evaluate(() => { const o = []; const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while((n = w.nextNode())){ const t = n.nodeValue.trim(); if(t) o.push(t); } return o; }); fs.appendFileSync(process.env.DUMP, JSON.stringify([name, tx]) + "\n"); }
-    if(EN_NAME[name] && process.env.EN !== "0"){ await pg.setContent(englisch(html)); await pg.waitForTimeout(300); await pg.locator("#b").screenshot({ path: path.join(ziel, EN_NAME[name] + ".png") }); }
+    if(EN_NAME[name] && process.env.EN !== "0"){ await pg.setContent(englisch(html, name)); await pg.waitForTimeout(300); await pg.locator("#b").screenshot({ path: path.join(ziel, EN_NAME[name] + ".png") }); }
     console.log("ok", name);
   }
   if(fehltEN.size) console.log("Englisch fehlt für:\n" + [...fehltEN].join("\n"));
