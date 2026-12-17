@@ -38,9 +38,98 @@ var FU = (function(){
   function einsetzenWeg(p, x, name){ return zeilen([name + "(" + bt(x) + ") = " + bt(FK.wertB(p, x))]); }
   var BRUECHE = [B(1, 2), B(-1, 2), B(3, 2), B(-3, 2), B(1, 3), B(-2, 3)];
 
+  // ---------- 17.12.2026 (Wunsch Markus): Stufe 2 = Parameter, Stufe 3 = Rückwärts (Funktion aus Angaben bestimmen) ----------
+  function LIN1(){ return GEN.linear1(); }
+  function QUA1(){ return GEN.quadratisch1(); }
+  function zt(v){ return FK.btxt(typeof v === "number" ? B(v) : v); }
+  function plusT(v){ var n = Bz.num(typeof v === "number" ? B(v) : v); return n === 0 ? "" : (n > 0 ? " + " : " " + M + " ") + zt(Math.abs(n) === n ? v : (typeof v === "number" ? -v : Bz.neg(v))); }
+  function pkt(n, x, y){ return FK.punkt(n, zt(x), zt(y)); }
+  function LIN2(){
+    var art = zuf(1, 3);
+    if(art === 1){
+      var a = wahl([-3, -2, -1, 1, 2, 3]), t0 = zuf(-5, 5), xp = wahl([-3, -2, -1, 1, 2, 3]), yp = a * xp + t0, p = poly([t0, a]);
+      return { text: t("aufgPar1", { f: "f(x) = a · x" + plusT(t0), p: pkt("P", xp, yp) }), eingabe: eingabeTxt(p), schritte: [
+        { art: "zahl", q: "qParA", h: "hPar1", praefix: "a =", soll: B(a), weg: function(){ return zeilen([yp + " = a · " + kl(B(xp)) + plusT(t0), "a = (" + yp + plusT(-t0) + ") : " + kl(B(xp)) + " = " + a]); } },
+        { art: "zahlen", q: "qNst", h: "hNstLin", soll: [Bz.div(B(-t0), B(a))], weg: function(){ return lw(p, "f(x)"); } } ] };
+    }
+    if(art === 2){
+      var m = wahl([-3, -2, -1, 1, 2, 3, 4]), x0 = wahl([-4, -3, -2, -1, 1, 2, 3, 4]), tt = -m * x0, p2 = poly([tt, m]);
+      return { text: t("aufgPar2", { f: "f(x) = " + FK.ptxt(poly([0, m])) + " + t", x0: zt(x0) }), eingabe: eingabeTxt(p2), schritte: [
+        { art: "zahl", q: "qParT", h: "hPar2", praefix: "t =", soll: B(tt), weg: function(){ return zeilen(["0 = " + m + " · " + kl(B(x0)) + " + t", "t = " + tt]); } },
+        { art: "poly", q: "qFx", h: "hFx", praefix: "f(x) =", soll: p2, weg: function(){ return zeilen(["f(x) = " + FK.ptxt(p2)]); } } ] };
+    }
+    var mg = wahl([B(2), B(-2), B(3), B(-3), B(1, 2), B(-1, 2), B(1, 3), B(-1, 3), B(4)]), c = zuf(-4, 4), g = FK.trim([B(c), mg]);
+    return { text: t("aufgPar3", { g: FK.ptxt(g) }), eingabe: eingabeTxt(g), schritte: [
+      { art: "zahl", q: "qParallel", h: "hParallel", praefix: "a =", soll: mg, weg: function(){ return zeilen(["m_f = m_g  ⇒  a = " + bt(mg)]); } },
+      { art: "zahl", q: "qSenk", h: "hSenk", praefix: "a =", soll: Bz.div(B(-1), mg), weg: function(){ return zeilen(["a · " + kl(mg) + " = −1  ⇒  a = −1 : " + kl(mg) + " = " + bt(Bz.div(B(-1), mg))]); } } ] };
+  }
+  function LIN3(){
+    var art = zuf(1, 3);
+    if(art <= 2){
+      var mg = art === 1 ? wahl([B(-3), B(-2), B(-1), B(1), B(2), B(3), B(1, 2), B(-1, 2)]) : wahl([B(-2), B(2), B(-1), B(1), B(1, 2), B(-1, 2), B(1, 3), B(-3)]);
+      var g = FK.trim([B(zuf(-4, 4)), mg]), m = art === 1 ? mg : Bz.div(B(-1), mg), x1 = zuf(-3, 3), y1 = zuf(-4, 5);
+      if(m.d > 1) x1 = m.d * wahl([-1, 1, 2]);
+      var tt = Bz.sub(B(y1), Bz.mul(m, B(x1))), p = FK.trim([tt, m]);
+      return { text: t(art === 1 ? "aufgRueck1" : "aufgRueck2", { g: FK.ptxt(g), p: pkt("P", x1, y1) }), eingabe: eingabeTxt(p), schritte: [
+        { art: "zahl", q: "qM", h: art === 1 ? "hParallel" : "hSenk", soll: m, weg: function(){ return zeilen([art === 1 ? "m = m_g = " + bt(m) : "m = −1 : " + kl(mg) + " = " + bt(m)]); } },
+        { art: "zahl", q: "qBb", h: "hRueckT", soll: tt, weg: function(){ return zeilen(["t = " + y1 + " − " + kl(m) + " · " + kl(B(x1)) + " = " + bt(tt)]); } },
+        { art: "poly", q: "qFx", h: "hFx", praefix: "f(x) =", soll: p, weg: function(){ return zeilen(["f(x) = " + FK.ptxt(p)]); } } ] };
+    }
+    var m3 = wahl([-3, -2, -1, 1, 2, 3]), x0 = wahl([-4, -3, -2, -1, 1, 2, 3, 4]), t3 = -m3 * x0, p3 = poly([t3, m3]);
+    return { text: t("aufgRueck3", { x0: zt(x0), t: zt(t3) }), eingabe: eingabeTxt(p3), schritte: [
+      { art: "zahl", q: "qM", h: "hRueck3M", soll: B(m3), weg: function(){ return zeilen(["m = (" + t3 + " − 0) : (0 − " + kl(B(x0)) + ") = " + m3]); } },
+      { art: "poly", q: "qFx", h: "hFx", praefix: "f(x) =", soll: p3, weg: function(){ return zeilen(["f(x) = " + FK.ptxt(p3)]); } } ] };
+  }
+  function QUA2(){
+    var art = zuf(1, 3);
+    if(art === 1){
+      var b = wahl([-6, -4, -2, 2, 4, 6]), c = b * b / 4, p = poly([c, b, 1]);
+      return { text: t("aufgQPar1", { f: "f(x) = x²" + plusT(b) + "x + c" }), eingabe: eingabeTxt(p), schritte: [
+        { art: "zahl", q: "qParC", h: "hQc", praefix: "c =", soll: B(c), weg: function(){ return zeilen(["D = " + kl(B(b)) + "² − 4 · 1 · c = 0", b * b + " − 4c = 0  ⇒  c = " + c]); } },
+        { art: "zahlen", q: "qNst", h: "hNstQ", soll: [B(-b / 2)], weg: function(){ return lw(p, "f(x)"); } } ] };
+    }
+    if(art === 2){
+      var a = wahl([B(-2), B(-1), B(1, 2), B(1), B(2), B(3)]), c2 = zuf(-4, 4), xp = wahl([-3, -2, -1, 1, 2, 3]);
+      if(a.d > 1) xp = wahl([-2, 2]);
+      var yp = Bz.add(Bz.mul(a, B(xp * xp)), B(c2)), p2 = FK.trim([B(c2), B(0), a]);
+      return { text: t("aufgQPar2", { f: "f(x) = a · x²" + plusT(c2), p: FK.punkt("P", zt(xp), bt(yp)) }), eingabe: eingabeTxt(p2), schritte: [
+        { art: "zahl", q: "qParA", h: "hQa", praefix: "a =", soll: a, weg: function(){ return zeilen([bt(yp) + " = a · " + kl(B(xp)) + "²" + plusT(c2), "a = (" + bt(yp) + plusT(-c2) + ") : " + (xp * xp) + " = " + bt(a)]); } },
+        { art: "wahl", q: "qOeff", h: "hOeff", optionen: ["uOben", "uUnten"], soll: Bz.num(a) > 0 ? "uOben" : "uUnten", weg: function(){ return zeilen(["a = " + bt(a) + (Bz.num(a) > 0 ? " > 0" : " < 0")]); } } ] };
+    }
+    var xs = wahl([-4, -3, -2, -1, 1, 2, 3, 4]), c3 = zuf(-5, 5), b3 = -2 * xs, p3 = poly([c3, b3, 1]);
+    return { text: t("aufgQPar3", { f: "f(x) = x² + b · x" + plusT(c3), xs: zt(xs) }), eingabe: eingabeTxt(p3), schritte: [
+      { art: "zahl", q: "qParB", h: "hQb", praefix: "b =", soll: B(b3), weg: function(){ return zeilen(["x_S = −b : (2 · 1) = " + xs + "  ⇒  b = −2 · " + kl(B(xs)) + " = " + b3]); } },
+      { art: "punkt", q: "qS", h: "hS", soll: [B(xs), B(c3 - xs * xs)], weg: function(){ return zeilen(["y_S = f(" + xs + ") = " + (c3 - xs * xs)]); } } ] };
+  }
+  function QUA3(){
+    var art = zuf(1, 3);
+    if(art === 1){
+      var a = wahl([B(-2), B(-1), B(1, 2), B(1), B(2)]), d = zuf(-3, 3), e = zuf(-5, 5), k = wahl([-2, -1, 1, 2]);
+      if(a.d > 1) k = wahl([-2, 2]);
+      var x = d + k, y = Bz.add(Bz.mul(a, B(k * k)), B(e)), p = FK.padd(FK.pmul(poly([a]), FK.pmul(lin(1, d), lin(1, d))), poly([e]));
+      return { text: t("aufgQRueck1", { s: pkt("S", d, e), p: FK.punkt("P", zt(x), bt(y)) }), eingabe: eingabeTxt(p), schritte: [
+        { art: "zahl", q: "qParA", h: "hQRa", praefix: "a =", soll: a, weg: function(){ return zeilen(["f(x) = a(x" + plusT(-d) + ")²" + plusT(e), bt(y) + " = a · (" + x + plusT(-d) + ")²" + plusT(e) + " = a · " + (k * k) + plusT(e), "a = " + bt(a)]); } },
+        { art: "poly", q: "qFx", h: "hQFx", praefix: "f(x) =", soll: p, weg: function(){ return zeilen(["f(x) = " + bt(a) + "(x" + plusT(-d) + ")²" + plusT(e) + " = " + FK.ptxt(p)]); } } ] };
+    }
+    if(art === 2){
+      var x1 = wahl([-4, -3, -2, -1, 1, 2]), x2 = wahl([1, 2, 3, 4, 5].filter(function(v){ return v !== x1; })), a2 = wahl([B(-2), B(-1), B(1), B(2), B(1, 2)]);
+      if(a2.d > 1 && (x1 * x2) % 2) x2 = x2 + 1 === x1 ? x2 + 2 : x2 + 1;
+      var p2 = FK.pmul(poly([a2]), FK.pmul(lin(1, x1), lin(1, x2))), tt = p2[0];
+      return { text: t("aufgQRueck2", { x1: zt(x1), x2: zt(x2), t: bt(tt) }), eingabe: eingabeTxt(p2), schritte: [
+        { art: "zahl", q: "qParA", h: "hQRb", praefix: "a =", soll: a2, weg: function(){ return zeilen(["f(x) = a(x" + plusT(-x1) + ")(x" + plusT(-x2) + ")", "f(0) = a · " + (x1 * x2) + " = " + bt(tt) + "  ⇒  a = " + bt(a2)]); } },
+        { art: "poly", q: "qFx", h: "hQFx", praefix: "f(x) =", soll: p2, weg: function(){ return zeilen(["f(x) = " + FK.ptxt(p2)]); } } ] };
+    }
+    var d3 = zuf(-3, 3), k3 = zuf(0, 3), e3 = Math.random() < 0.75 ? -k3 * k3 : zuf(1, 4), p3 = FK.padd(FK.pmul(lin(1, d3), lin(1, d3)), poly([e3]));
+    var N = e3 > 0 ? [] : k3 === 0 ? [B(d3)] : [B(d3 - k3), B(d3 + k3)];
+    return { text: t("aufgQRueck3", { s: pkt("S", d3, e3) }), eingabe: eingabeTxt(p3), schritte: [
+      { art: "poly", q: "qFx", h: "hQR3", praefix: "f(x) =", soll: p3, weg: function(){ return zeilen(["f(x) = (x" + plusT(-d3) + ")²" + plusT(e3) + " = " + FK.ptxt(p3)]); } },
+      { art: "zahlen", q: "qNst", h: "hNstQ", soll: N, weg: function(){ return lw(p3, "f(x)"); } } ] };
+  }
   // ---------- Aufgaben ----------
   var GEN = {
-    linear: function(){
+    linear: function(level){ return level === 2 ? LIN2() : level === 3 ? LIN3() : LIN1(); },
+    quadratisch: function(level){ return level === 2 ? QUA2() : level === 3 ? QUA3() : QUA1(); },
+    linear1: function(){
       if(Math.random() < 0.6){
         var m = Math.random() < 0.7 ? B(wahl([-3, -2, -1, 1, 2, 3, 4])) : wahl(BRUECHE), b = B(zuf(-6, 6));
         var p = FK.trim([b, m]);
@@ -59,7 +148,7 @@ var FU = (function(){
         { art: "zahl", q: "qBb", h: "h2Pb", soll: b2, weg: function(){ return zeilen(["y₁ = m · x₁ + t  ⇒  t = y₁ − m · x₁", "t = " + y1 + " − " + kl(m2) + " · " + kl(B(x1)) + " = " + bt(b2)]); } },
         { art: "zahlen", q: "qNst", h: "hNstLin", soll: [Bz.div(Bz.neg(b2), m2)], weg: function(){ return lw(p2, "f(x)"); } } ] };
     },
-    quadratisch: function(){
+    quadratisch1: function(){
       var a = wahl([B(1), B(-1), B(2), B(-2), B(1, 2), B(-1, 2)]), p;
       if(Math.random() < 0.75){
         var r1 = zuf(-5, 4), r2 = Math.random() < 0.15 ? r1 : zuf(r1 + 1, 6);
@@ -179,11 +268,11 @@ var FU = (function(){
     if(st.art === "zahl") return FK.btxt(st.soll);
     return FK.ptxt(st.soll);
   }
-  var TASKS = {};
+  var TASKS = {}, STUFEN = { linear: true, quadratisch: true };
   function registriere(typ){   // nur der Typ der eigenen Seite (rational braucht /funktionen/rational.js)
     if(!window.MS_TASK || !THEMA[typ] || TASKS[typ]) return;
-    TASKS[typ] = MS_TASK.register({ id: "math.funktion." + typ, topics: [THEMA[typ]], levels: [1],
-      generate: function(seed){ return MS_TASK.mitSeed(seed, GEN[typ]); },
+    TASKS[typ] = MS_TASK.register({ id: "math.funktion." + typ, topics: [THEMA[typ]], levels: STUFEN[typ] ? [1, 2, 3] : [1],
+      generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return GEN[typ](level || 1); }); },
       check: function(A, ans){
         if(!Array.isArray(ans) || ans.length !== A.schritte.length) return { ok: false, ungueltig: "leer" };
         try { return { ok: A.schritte.every(function(st, i){ var w = ans[i]; return pruefe(st, typeof w === "object" && w ? w : { a: w }); }) }; }
@@ -195,10 +284,14 @@ var FU = (function(){
 
   // ---------- Oberfläche ----------
   function Uebung(box, typ, oeffnen){
-    this.box = box; this.typ = typ; this.oeffnen = oeffnen; this.richtig = 0; this.gesamt = 0; this.neu();
+    this.box = box; this.typ = typ; this.oeffnen = oeffnen; this.richtig = 0; this.gesamt = 0;
+    this.stufe = 1; try { this.stufe = +(localStorage.getItem("msFuStufe:" + typ) || 1) || 1; } catch(e){}
+    this.neu();
   }
   Uebung.prototype.neu = function(){
-    this.aufg = TASKS[this.typ] ? MS_TASK.erzeuge(TASKS[this.typ].id, { anzeige: false }) : GEN[this.typ]();
+    var lv = STUFEN[this.typ] ? this.stufe : 1;
+    this.aufg = TASKS[this.typ] ? MS_TASK.erzeuge(TASKS[this.typ].id, { anzeige: false, level: lv }) : GEN[this.typ](lv);
+    if(this.aufg.__t && this.aufg.__t.level && STUFEN[this.typ]) this.stufe = this.aufg.__t.level;
     this.zust = this.aufg.schritte.map(function(){ return { w: {}, versuche: 0, fertig: false, ok: false, meldung: null, tipp: false, gezeigt: false }; });
     this.render();
   };
@@ -206,6 +299,7 @@ var FU = (function(){
   Uebung.prototype.render = function(){
     var self = this, a = this.aufg, ak = this.aktuell(), h = "";
     h += '<div class="u-kopf"><span>' + t("uPunkte") + ": <b>" + this.richtig + " / " + this.gesamt + '</b></span><button type="button" class="knopf hell" data-u="neu">' + t("uNeu") + "</button></div>";
+    if(STUFEN[this.typ]) h += '<div class="u-stufen" role="group" aria-label="' + esc(t("uStufe")) + '"><span>' + t("uStufe") + ":</span>" + [1, 2, 3].map(function(n){ return '<button type="button" class="knopf hell' + (self.stufe === n ? " u-gewaehlt" : "") + '" data-stufe="' + n + '" aria-pressed="' + (self.stufe === n) + '">' + n + " · " + t("uS" + n) + "</button>"; }).join("") + "</div>";
     h += '<div class="u-aufgabe">' + f(a.text) + "</div>";
     h += '<div class="u-hilfe">' + t("uHilfe") + "</div>";
     a.schritte.forEach(function(st, i){
@@ -217,7 +311,7 @@ var FU = (function(){
       } else if(st.art === "punkt"){
         h += '<div class="u-zeile" dir="ltr"><label>x = <input data-f="x" data-bruch value="' + esc(z.w.x) + '"' + dis + '></label><label>y = <input data-f="y" data-bruch value="' + esc(z.w.y) + '"' + dis + "></label></div>";
       } else {
-        var pre = st.art === "poly" ? (st.praefix || (st.q === "qA1" ? "f′(x) =" : st.q === "qA2" ? "f″(x) =" : "")) : (st.art === "zahlen" ? "x =" : "");
+        var pre = st.art === "poly" ? (st.praefix || (st.q === "qA1" ? "f′(x) =" : st.q === "qA2" ? "f″(x) =" : "")) : (st.art === "zahlen" ? "x =" : (st.praefix || ""));
         h += '<div class="u-zeile" dir="ltr"><label>' + pre + ' <input data-f="a"' + (st.art === "zahl" ? " data-bruch" : "") + ' value="' + esc(z.w.a) + '"' + dis + (st.art === "poly" ? ' class="u-breit"' : "") + "></label>" +   // 09.12.2026: Zahl-Antworten auch als Bruch (bruchfeld.js)
              (st.art === "zahlen" && !z.fertig ? '<button type="button" class="knopf hell" data-u="keine">' + t("keine") + "</button>" : "") + "</div>";
       }
@@ -238,6 +332,7 @@ var FU = (function(){
       inp.addEventListener("input", function(){ self.zust[+inp.closest(".u-schritt").dataset.i].w[inp.dataset.f] = inp.value; });
       inp.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); self.pruefen(+inp.closest(".u-schritt").dataset.i); } });
     });
+    this.box.querySelectorAll("[data-stufe]").forEach(function(b){ b.addEventListener("click", function(){ self.stufe = +b.dataset.stufe; try { localStorage.setItem("msFuStufe:" + self.typ, String(self.stufe)); } catch(e){} self.neu(); }); });
     this.box.querySelectorAll("[data-wahl]").forEach(function(b){ b.addEventListener("click", function(){ var i = +b.closest(".u-schritt").dataset.i; self.zust[i].w.wahl = b.dataset.wahl; self.pruefen(i); }); });
     this.box.querySelectorAll("[data-u]").forEach(function(b){
       b.addEventListener("click", function(){

@@ -167,3 +167,7 @@ h1 { text-align: center; color: var(--blue); margin: 0 0 14px; font-size: 28px; 
 .wt-fit { border-color: #16a34a !important; color: #15803d !important; }
 .wt-fiterg { margin-top: 6px; font-size: 16px; color: #14532d; }
 .wt-fiterg b { display: block; margin-top: 4px; font: 700 18px "Cambria Math", Cambria, "Times New Roman", serif; }
+/* 17.12.2026: Stufen im Übungsmodus (linear, quadratisch) */
+.u-stufen { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 10px; font-weight: 700; }
+.u-stufen .knopf { width: auto; padding: 6px 12px; font-size: 14px; }
+.u-stufen .knopf[aria-pressed="true"] { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
