@@ -118,6 +118,12 @@
   #tWert td.nd { color: #b91c1c; font-size: 13px; }
   #uLoes .fz { font-size: 19px; }
 
+  /* 17.12.2026: Graph mit Polstellen und Lücken */
+  .bt-graph{margin:12px 0}.bt-graph svg{display:block;width:100%;max-width:700px;height:auto;margin:0 auto;font-family:system-ui,sans-serif;border:2px solid #b0b0b8;border-radius:12px;background:#ffffff}
+  .bt-leg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:6px 0 0;font-size:14px;color:#334155}.bt-leg span{display:inline-flex;align-items:center;gap:6px}
+  .bt-leg i{display:inline-block;width:22px;height:4px;border-radius:2px}.bt-leg i.pol{height:0;border-top:3px dashed #dc2626;background:none}.bt-leg i.lu{width:11px;height:11px;border-radius:50%;border:2.5px solid #dc2626;background:#fff}
+  .bt-leg i.pk{width:12px;height:12px;border-radius:50%;background:#16a34a}.bt-leg b.sx{color:#dc2626}
+  body.night .bt-graph svg{background:#0f172a;border-color:#475569}body.night .bt-leg{color:#cbd5e1}body.night .bt-leg i.lu{background:#0f172a}
 </style>
 
 </head>
@@ -139,6 +145,7 @@
         <p id="tD"></p>
         <p id="tHN"></p>
         <p class="formel" id="tZus"></p>
+        <div class="bt-graph" id="tGraph"></div>
         <h2 id="tWertH"></h2>
         <div class="tabwrap"><table class="wt" id="tWert"></table></div>
       </div>
@@ -146,6 +153,7 @@
         <label class="zeileEin"><span id="gTypL"></span> <select id="gTyp"></select></label>
         <div class="reglerReihe"><label class="regler" id="r_ga"><span>a = <b id="v_ga"></b></span><input type="range" id="ga" min="-6" max="6" step="1"></label><label class="regler" id="r_gb"><span>b = <b id="v_gb"></b></span><input type="range" id="gb" min="-6" max="6" step="1"></label><label class="regler" id="r_gc"><span>c = <b id="v_gc"></b></span><input type="range" id="gc" min="-6" max="6" step="1"></label><label class="regler" id="r_gd"><span>d = <b id="v_gd"></b></span><input type="range" id="gd" min="-6" max="6" step="1"></label></div>
         <p class="formel gross" id="gFormel"></p>
+        <div class="bt-graph" id="gGraph"></div>
         <div id="gWeg"></div>
       </div>
     </div>
@@ -174,9 +182,9 @@
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
 <script src="/learning/task.js?v=20261217a"></script>
-<script src="texte.js?v=20261214a"></script>
+<script src="texte.js?v=20261217a"></script>
 <script src="/waage-anim.js?v=20261217a"></script>
-<script src="app.js?v=20261217b"></script>
+<script src="app.js?v=20261217c"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>
 </html>

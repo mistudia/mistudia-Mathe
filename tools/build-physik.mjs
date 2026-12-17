@@ -38,7 +38,7 @@ fs.writeFileSync(path.join(OUT, "CNAME"), "physics.mistudia.com\n");
 // Auf physics.mistudia.com sollen Suchmaschinen die Seiten finden (15.12.2026): „noindex“ der Vorschau entfernen,
 // Sitemap aller Physik-Seiten schreiben. Die Vorschau math.mistudia.com/physik/ behält noindex (kein doppelter Inhalt;
 // canonical zeigt dort schon auf physics.mistudia.com).
-const seiten = [];
+const seiten = [], BILDER = {};
 (function lauf(dir, rel) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     if (e.isDirectory()) { if (!["core", "ui", "learning", "physics-core", "img", "icons", "fonts", "assets", "curriculum"].includes(e.name) || rel) lauf(path.join(dir, e.name), rel + e.name + "/"); continue; }
@@ -47,11 +47,13 @@ const seiten = [];
     if (!/name="robots" content="noindex"/.test(h)) continue;   // nur Physik-Seiten (die tragen in der Quelle noindex)
     h = h.replace(/\s*<meta name="robots" content="noindex">/, "");
     fs.writeFileSync(f, h); seiten.push(rel);
+    // 17.12.2026: Übersichtsbilder der Seite (figure.ph-ueb) in die Sitemap, damit Google Bilder sie findet
+    BILDER[rel] = [...h.matchAll(/<img src="(\/img\/physik\/[^"]+)"/g)].map((m) => m[1]);
   }
 })(OUT, "");
 const heute = new Date().toISOString().slice(0, 10);
-fs.writeFileSync(path.join(OUT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  seiten.sort().map((r) => `  <url><loc>https://physics.mistudia.com/${r}</loc><lastmod>${heute}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
+  seiten.sort().map((r) => `  <url><loc>https://physics.mistudia.com/${r}</loc><lastmod>${heute}</lastmod>${(BILDER[r] || []).map((b) => `<image:image><image:loc>https://physics.mistudia.com${b}</image:loc></image:image>`).join("")}</url>`).join("\n") + "\n</urlset>\n");
 fs.writeFileSync(path.join(OUT, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://physics.mistudia.com/sitemap.xml\n");
 console.log("Physik-Seiten indexierbar: " + seiten.map((r) => "/" + r).join(", "));
 fs.writeFileSync(path.join(OUT, "404.html"), '<!DOCTYPE html><meta charset="utf-8"><title>miStudia Physik</title><meta http-equiv="refresh" content="0; url=/"><a href="/">miStudia Physik</a>\n');

@@ -101,3 +101,16 @@ it: { titel: "Frazioni algebriche ed equazioni fratte", tab_term: "Frazioni alge
  punkte: "{p} su {n} giuste", pruefen: "Controlla", loesung: "Mostra soluzione", weiter: "Esercizio successivo", antwort: "Risposta",
  richtig: "Giusto!", falsch: "Non proprio. La risposta è: {l}", leer: "Inserisci prima una risposta." }
 };
+// 17.12.2026 (Wunsch Markus): Graph mit Polstellen und Definitionslücken
+(function(){ var X = {
+  de: { g_h: "Graph", g_T: "Graph von T(x)", g_pol: "Polstelle (nicht in D)", g_luecke: "Lücke (nicht in D)", g_links: "linke Seite", g_rechts: "rechte Seite", g_loes: "Lösung = Schnittpunkt", g_schein: "Scheinlösung (Polstelle)" },
+  en: { g_h: "Graph", g_T: "Graph of T(x)", g_pol: "Pole (not in the domain)", g_luecke: "Hole (not in the domain)", g_links: "left side", g_rechts: "right side", g_loes: "Solution = intersection", g_schein: "Extraneous solution (pole)" },
+  es: { g_h: "Gráfica", g_T: "Gráfica de T(x)", g_pol: "Polo (fuera del dominio)", g_luecke: "Hueco (fuera del dominio)", g_links: "lado izquierdo", g_rechts: "lado derecho", g_loes: "Solución = punto de corte", g_schein: "Solución falsa (polo)" },
+  zh: { g_h: "图像", g_T: "T(x) 的图像", g_pol: "极点（不在定义域内）", g_luecke: "空洞（不在定义域内）", g_links: "左边", g_rechts: "右边", g_loes: "解 = 交点", g_schein: "增根（极点）" },
+  fr: { g_h: "Courbe", g_T: "Courbe de T(x)", g_pol: "Pôle (hors de D)", g_luecke: "Trou (hors de D)", g_links: "membre de gauche", g_rechts: "membre de droite", g_loes: "Solution = point d’intersection", g_schein: "Solution parasite (pôle)" },
+  ru: { g_h: "График", g_T: "График T(x)", g_pol: "Полюс (не входит в ОДЗ)", g_luecke: "Выколотая точка (не входит в ОДЗ)", g_links: "левая часть", g_rechts: "правая часть", g_loes: "Решение = точка пересечения", g_schein: "Посторонний корень (полюс)" },
+  ar: { g_h: "التمثيل البياني", g_T: "منحنى T(x)", g_pol: "قطب (خارج مجموعة التعريف)", g_luecke: "فجوة (خارج مجموعة التعريف)", g_links: "الطرف الأيسر", g_rechts: "الطرف الأيمن", g_loes: "الحل = نقطة التقاطع", g_schein: "حل دخيل (قطب)" },
+  ja: { g_h: "グラフ", g_T: "T(x) のグラフ", g_pol: "極（定義域に入らない）", g_luecke: "穴（定義域に入らない）", g_links: "左辺", g_rechts: "右辺", g_loes: "解 = 交点", g_schein: "不適な解（極）" },
+  pt: { g_h: "Gráfico", g_T: "Gráfico de T(x)", g_pol: "Polo (fora do domínio)", g_luecke: "Buraco (fora do domínio)", g_links: "lado esquerdo", g_rechts: "lado direito", g_loes: "Solução = ponto de interseção", g_schein: "Solução estranha (polo)" },
+  it: { g_h: "Grafico", g_T: "Grafico di T(x)", g_pol: "Polo (fuori dal dominio)", g_luecke: "Buco (fuori dal dominio)", g_links: "membro sinistro", g_rechts: "membro destro", g_loes: "Soluzione = punto d’intersezione", g_schein: "Soluzione non accettabile (polo)" }
+}; Object.keys(X).forEach(function(l){ if(BT[l]) for(var k in X[l]) BT[l][k] = X[l][k]; }); })();

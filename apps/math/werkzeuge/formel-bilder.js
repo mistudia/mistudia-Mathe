@@ -12,11 +12,13 @@ const { chromium } = require("playwright");
 const fs = require("fs"), path = require("path");
 const ZIEL = path.join(__dirname, "..", "img", "beispiele");
 const LOGO = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", "img", "mistudia-logo-learnbygame.png")).toString("base64");
+// 17.12.2026 (Wunsch Markus): auf jedem Bild miStudia- und VocabBoss-Logo mit Link
+const VB = "data:image/png;base64," + fs.readFileSync(path.join(__dirname, "..", "img", "logo-vocabboss.png")).toString("base64");
 const A = "#2563eb", B = "#d97706", C = "#0d9488";
 const f = (o, u) => `<span class="fr"><span>${o}</span><span>${u}</span></span>`;
 const w = (x, n) => `${n ? `<sup class="wi">${n}</sup>` : ""}<span class="wz"><svg class="rs" viewBox="0 0 10 20" preserveAspectRatio="none"><path d="M0.5 12.5 L3 11 L6 19.3 L9.6 0.6" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="wi2">${x}</span></span>`;
 const k = (t, c) => `<b style="color:${c}">${t}</b>`;
-const zl = Z => `<table class="zl">${Z.map((r, i) => `<tr><td class="l">${i ? "" : r[0]}</td><td class="g">=</td><td class="r">${r[1]}</td></tr>`).join("")}</table>`;
+const zl = Z => `<table class="zl">${Z.map((r, i) => `<tr><td class="l">${i ? "" : r[0]}</td><td class="g">${r[2] || "="}</td><td class="r">${r[1]}</td></tr>`).join("")}</table>`;
 const CSS = `
 *{box-sizing:border-box}body{margin:0;background:#fff;font-family:Inter,system-ui,sans-serif;color:#1a2233}
 #b{width:1100px;padding:34px 44px 26px}
@@ -35,14 +37,18 @@ sup{font-size:.62em}
 .vor{border:2px solid #f5c542;background:#fffbea;border-radius:14px;padding:12px 16px;margin-top:14px}
 .falsch{display:inline-block;background:#b91c1c;color:#fff;border-radius:999px;padding:1px 10px;font-size:16px;font-weight:700;margin-right:8px;vertical-align:middle}
 .merke{border-left:5px solid #1565c0;background:#f4f8ff;border-radius:8px;padding:9px 14px;font-size:18px;margin-top:14px;line-height:1.45}
-.fuss{display:flex;justify-content:space-between;border-top:2px solid #e3eaf5;margin-top:18px;padding-top:10px;font-size:20px;color:#4f5b6e}.fuss b{color:#0f766e}
+.fuss{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:2px solid #e3eaf5;margin-top:18px;padding-top:12px;font-size:17px;color:#4f5b6e;line-height:1.3}.fuss b{color:#0f766e;font-size:21px}
+.fuss .fl,.fuss .fr2{display:flex;align-items:center;gap:12px}.fuss .fr2{text-align:right}.fuss img{height:52px;width:auto}.fuss b.vb,.phys .fuss b.vb{color:#1d4ed8}
+.phys .kopf{border-bottom-color:#6d28d9}.phys .kopf h1{color:#6d28d9}.phys .karte{border-color:#ddd6fe;background:#fcfbff}.phys .karte h3{color:#5b21b6}.phys .regel{background:#f3efff}.phys .merke{border-left-color:#6d28d9;background:#f7f4ff}.phys .fuss b{color:#6d28d9}
 .zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 .gross{font-size:30px}
 `;
 function seite(titel, sub, inhalt, url){
-  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body><div id="b">
+  const phys = /^physics\./.test(url);
+  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>${CSS}</style></head><body><div id="b"${phys ? ' class="phys"' : ""}>
   <div class="kopf"><h1>${titel}</h1><img src="${LOGO}" alt=""></div>${sub ? `<p class="sub">${sub}</p>` : ""}${inhalt}
-  <div class="fuss"><span>Kostenlos üben mit Erklärungen und Aufgaben</span><b>${url}</b></div></div></body></html>`;
+  <div class="fuss"><span class="fl"><img src="${LOGO}" alt=""><span>Kostenlos üben mit Erklärungen und Aufgaben<br><b>${url}</b></span></span>
+  <span class="fr2"><span>Vokabeln lernen mit Spielen<br><b class="vb">vocabboss.com</b></span><img src="${VB}" alt=""></span></div></div></body></html>`;
 }
 const karte = (h, regel, beispiel) => `<div class="karte"><h3>${h}</h3><div class="regel">${regel}</div>${beispiel}</div>`;
 
@@ -172,13 +178,152 @@ ${karte("Grundwert G gesucht", k("G", GW) + " = " + f(k("W", PW) + " · 100", k(
 <div class="karte"><h3>Aufschlag (Plus): 19 % MwSt. auf 50 €</h3>${zl([["Preis", "50 € · (100 % + 19 %)"], ["", "50 € · 1,19"], ["", "<b>59,50 €</b>"]])}</div></div>
 <p class="merke">1 % ist ein Hundertstel: 1 % = ${f("1", "100")} = 0,01. Also 50 % = die Hälfte, 25 % = ein Viertel, 10 % = ein Zehntel.</p>`, "math.mistudia.com/prozent");
 
-const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
+
+// ==================== 17.12.2026: Ableitungsregeln, Logarithmusgesetze, Vorzeichenregeln ====================
+const ABL = seite("Ableitungsregeln – alle Regeln mit Beispielen", "f′(x) = Ableitung von f(x) · u, v = Funktionen von x", `<div class="gitter">
+${karte("Potenzregel", "(x<sup>n</sup>)′ = n · x<sup>n − 1</sup>", zl([["(x<sup>5</sup>)′", "5 · x<sup>5 − 1</sup>"], ["", "5x<sup>4</sup>"]]))}
+${karte("Konstante fällt weg", "(c)′ = 0", zl([["(7)′", "0"]]) + zl([["(x<sup>2</sup> + 7)′", "2x"]]))}
+${karte("Faktorregel: Zahl davor bleibt stehen", "(c · f)′ = c · f′", zl([["(3x<sup>4</sup>)′", "3 · 4x<sup>3</sup>"], ["", "12x<sup>3</sup>"]]))}
+${karte("Summenregel: jeden Summanden einzeln", "(f + g)′ = f′ + g′", zl([["(x<sup>3</sup> + 2x)′", "3x<sup>2</sup> + 2"]]))}
+${karte("Produktregel", "(u · v)′ = u′ · v + u · v′", zl([["(x<sup>2</sup> · sin x)′", "2x · sin x + x<sup>2</sup> · cos x"]]))}
+${karte("Quotientenregel", "(" + f("u", "v") + ")′ = " + f("u′ · v − u · v′", "v<sup>2</sup>"), zl([["(" + f("x", "x + 1") + ")′", f("1 · (x + 1) − x · 1", "(x + 1)<sup>2</sup>")], ["", f("1", "(x + 1)<sup>2</sup>")]]))}
+${karte("Kettenregel: äußere mal innere Ableitung", "(f(g(x)))′ = f′(g(x)) · g′(x)", zl([["((2x + 1)<sup>3</sup>)′", "3(2x + 1)<sup>2</sup> · 2"], ["", "6(2x + 1)<sup>2</sup>"]]))}
+<div class="karte"><h3>Wichtige Ableitungen</h3><div class="f" style="font-size:22px;line-height:1.75">(sin x)′ = cos x &nbsp;&nbsp; (cos x)′ = −sin x<br>(e<sup>x</sup>)′ = e<sup>x</sup> &nbsp;&nbsp; (ln x)′ = ${f("1", "x")}<br>(${w("x")})′ = ${f("1", "2" + w("x"))} &nbsp;&nbsp; (${f("1", "x")})′ = −${f("1", "x<sup>2</sup>")}</div></div>
+</div><p class="merke">Die Ableitung gibt die Steigung der Tangente an. Vorsicht: (u · v)′ ist <b>nicht</b> u′ · v′ – Probe: (x · x)′ = (x<sup>2</sup>)′ = 2x, aber 1 · 1 = 1.</p>`, "math.mistudia.com/differential");
+
+const LOG = seite("Logarithmusgesetze – Regeln mit Beispielen", "log<sub>b</sub> a = die Hochzahl, mit der man b potenzieren muss, um a zu erhalten (a, u, v > 0, b > 0, b ≠ 1)", `<div class="gitter">
+${karte("Definition", "log<sub>b</sub> a = c &nbsp;⇔&nbsp; b<sup>c</sup> = a", zl([["log<sub>2</sub> 8", "3"]]) + '<div class="f" style="font-size:18px">denn 2<sup>3</sup> = 8</div>')}
+${karte("Produkt: Logarithmen addieren", "log(u · v) = log u + log v", zl([["log<sub>2</sub>(4 · 8)", "log<sub>2</sub> 4 + log<sub>2</sub> 8"], ["", "2 + 3"], ["", "5"]]))}
+${karte("Quotient: Logarithmen subtrahieren", "log " + f("u", "v") + " = log u − log v", zl([["log<sub>3</sub> " + f("81", "9"), "log<sub>3</sub> 81 − log<sub>3</sub> 9"], ["", "4 − 2"], ["", "2"]]))}
+${karte("Potenz: Hochzahl nach vorne", "log(u<sup>r</sup>) = r · log u", zl([["lg 1000", "lg 10<sup>3</sup>"], ["", "3 · lg 10"], ["", "3"]]))}
+${karte("Basiswechsel (für den Taschenrechner)", "log<sub>b</sub> a = " + f("ln a", "ln b"), zl([["log<sub>2</sub> 10", f("ln 10", "ln 2")], ["", f("2,303", "0,693"), "≈"], ["", "3,32", "≈"]]))}
+${karte("Besondere Werte", "log<sub>b</sub> 1 = 0 &nbsp;&nbsp; log<sub>b</sub> b = 1", zl([["lg 1", "0"]]) + zl([["ln e", "1"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Exponentialgleichung lösen</h3>${zl([["2<sup>x</sup>", "32"]])}${zl([["x", "log<sub>2</sub> 32"], ["", "<b>5</b>"]])}</div>
+<div class="vor" style="margin-top:0"><div class="f"><span class="falsch">falsch</span>log(u + v) ≠ log u + log v</div><div class="f" style="font-size:19px;margin-top:6px">Für Summen gibt es kein Logarithmusgesetz. Probe: lg(10 + 10) = lg 20 ≈ 1,3, aber lg 10 + lg 10 = 2.</div></div></div>
+<p class="merke">lg = log<sub>10</sub> (Zehnerlogarithmus), ln = log<sub>e</sub> (natürlicher Logarithmus, e ≈ 2,718). Der Logarithmus ist die Umkehrung des Potenzierens.</p>`, "math.mistudia.com/logarithmus");
+
+const PL = "#15803d", MI = "#dc2626";
+const vz = (t, c) => `<b style="color:${c}">${t}</b>`;
+const zstrahl = (() => { let o = '<svg viewBox="0 0 560 120" width="560" height="120" style="font-family:Inter,sans-serif;display:block;margin:4px auto 0">';
+  o += '<defs><marker id="pf" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="pr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker></defs>';
+  o += '<line x1="20" y1="80" x2="545" y2="80" stroke="#1a2233" stroke-width="2.5"/>';
+  for(let z = -8; z <= 4; z++){ const x = 40 + (z + 8) * 40; o += `<line x1="${x}" y1="73" x2="${x}" y2="87" stroke="#1a2233" stroke-width="2"/><text x="${x}" y="108" font-size="17" text-anchor="middle" fill="${z < 0 ? MI : z > 0 ? PL : "#1a2233"}" font-weight="700">${z < 0 ? "−" + (-z) : z}</text>`; }
+  const X = z => 40 + (z + 8) * 40;
+  o += `<path d="M${X(0)} 70 Q ${(X(0) + X(-7)) / 2} 16 ${X(-7)} 66" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#pf)"/><text x="${(X(0) + X(-7)) / 2}" y="30" font-size="17" font-weight="700" fill="#2563eb" text-anchor="middle">−7</text>`;
+  o += `<path d="M${X(-7)} 70 Q ${(X(-7) + X(-4)) / 2} 44 ${X(-4) - 2} 67" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#pr)"/><text x="${(X(-7) + X(-4)) / 2}" y="52" font-size="17" font-weight="700" fill="#d97706" text-anchor="middle">+3</text>`;
+  return o + `<circle cx="${X(-4)}" cy="80" r="7" fill="#d97706"/></svg>`; })();
+const VZR = seite("Vorzeichenregeln – Rechnen mit negativen Zahlen", "Plus · Minus · Mal · Geteilt mit positiven und negativen Zahlen", `<div class="zwei">
+<div class="karte"><h3>Mal und Geteilt: Vorzeichen bestimmen</h3>
+<table class="zl" style="font-size:25px;margin:4px 0 8px">
+<tr><td>${vz("+", PL)} · ${vz("+", PL)}</td><td class="g">=</td><td>${vz("+", PL)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">3 · 4 = 12</td></tr>
+<tr><td>${vz("−", MI)} · ${vz("−", MI)}</td><td class="g">=</td><td>${vz("+", PL)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">(−3) · (−4) = 12</td></tr>
+<tr><td>${vz("+", PL)} · ${vz("−", MI)}</td><td class="g">=</td><td>${vz("−", MI)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">3 · (−4) = −12</td></tr>
+<tr><td>${vz("−", MI)} · ${vz("+", PL)}</td><td class="g">=</td><td>${vz("−", MI)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">(−3) · 4 = −12</td></tr></table>
+<div class="f" style="font-size:19px;line-height:1.5">Gleiche Vorzeichen → <b style="color:${PL}">plus</b>, verschiedene → <b style="color:${MI}">minus</b>. Beim Teilen genauso: (−12) : (−3) = 4, (−12) : 3 = −4.</div></div>
+<div class="karte"><h3>Zwei Zeichen hintereinander</h3>
+<table class="zl" style="font-size:25px;margin:4px 0 8px">
+<tr><td>+ (${vz("+", PL)})</td><td class="g">→</td><td>${vz("+", PL)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">5 + (+3) = 5 + 3 = 8</td></tr>
+<tr><td>− (${vz("−", MI)})</td><td class="g">→</td><td>${vz("+", PL)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">5 − (−3) = 5 + 3 = 8</td></tr>
+<tr><td>+ (${vz("−", MI)})</td><td class="g">→</td><td>${vz("−", MI)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">5 + (−3) = 5 − 3 = 2</td></tr>
+<tr><td>− (${vz("+", PL)})</td><td class="g">→</td><td>${vz("−", MI)}</td><td style="padding-left:26px;color:#4f5b6e;font-size:21px">5 − (+3) = 5 − 3 = 2</td></tr></table>
+<div class="f" style="font-size:19px;line-height:1.5">Minus eine negative Zahl = plus: Schulden wegnehmen macht reicher.</div></div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Plus und Minus am Zahlenstrahl: (−7) + 3 = −4</h3>${zstrahl}</div>
+<div class="karte"><h3>Addieren</h3><div class="f" style="font-size:20px;line-height:1.55">Gleiche Vorzeichen: Beträge addieren, Vorzeichen bleibt<br>${zl([["(−4) + (−3)", "−7"]])}Verschiedene Vorzeichen: Beträge subtrahieren, Vorzeichen der Zahl mit dem größeren Betrag<br>${zl([["(−7) + 3", "−4"]])}</div></div></div>
+<p class="merke">Viele Faktoren: gerade Anzahl Minuszeichen → Ergebnis positiv, ungerade → negativ: (−1) · (−2) · (−3) = −6. Vorsicht: (−2)<sup>2</sup> = 4, aber −2<sup>2</sup> = −4.</p>`, "math.mistudia.com/negativ");
+
+// ==================== 17.12.2026: Physik (physics.mistudia.com) – Ohm, Bewegung, Energie, Hebel, Dichte ====================
+const VI = "#6d28d9", OR = "#d97706", TE = "#0d9488", BL = "#2563eb";
+const OHM = seite("Ohm’sches Gesetz – Formel, Dreieck und Beispiele", "U = Spannung in Volt (V) · R = Widerstand in Ohm (Ω) · I = Stromstärke in Ampere (A)", `<div style="display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:center">
+<svg viewBox="0 0 330 290" width="330" height="290" style="font-family:Inter,sans-serif">
+ <polygon points="165,10 320,280 10,280" fill="#f3efff" stroke="${VI}" stroke-width="4" stroke-linejoin="round"/>
+ <line x1="88" y1="145" x2="242" y2="145" stroke="${VI}" stroke-width="4"/><line x1="165" y1="145" x2="165" y2="280" stroke="${VI}" stroke-width="4"/>
+ <g font-size="58" font-weight="800" text-anchor="middle"><text x="165" y="118" fill="${OR}">U</text><text x="112" y="240" fill="${TE}">R</text><text x="218" y="240" fill="${BL}">I</text></g>
+</svg>
+<div><div class="regel" style="font-size:42px">${k("U", OR)} = ${k("R", TE)} · ${k("I", BL)}</div>
+<p class="f" style="font-size:19px;line-height:1.55;margin:8px 0 0">Dreieck: Die gesuchte Größe zuhalten – was übrig bleibt, ist die Formel.<br>Oben ${k("U", OR)} über dem Strich → durch teilen, unten ${k("R", TE)} und ${k("I", BL)} nebeneinander → malnehmen.</p></div></div>
+<div class="zwei" style="grid-template-columns:1fr 1fr 1fr;margin-top:12px">
+${karte("Spannung U gesucht", k("U", OR) + " = " + k("R", TE) + " · " + k("I", BL), zl([[k("U", OR), k("6 Ω", TE) + " · " + k("2 A", BL)], ["", "<b>12 V</b>"]]))}
+${karte("Widerstand R gesucht", k("R", TE) + " = " + f(k("U", OR), k("I", BL)), zl([[k("R", TE), f(k("9 V", OR), k("0,3 A", BL))], ["", "<b>30 Ω</b>"]]))}
+${karte("Stromstärke I gesucht", k("I", BL) + " = " + f(k("U", OR), k("R", TE)), zl([[k("I", BL), f(k("230 V", OR), k("46 Ω", TE))], ["", "<b>5 A</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Elektrische Leistung P in Watt (W)</h3><div class="regel">P = ${k("U", OR)} · ${k("I", BL)}</div>${zl([["P", k("230 V", OR) + " · " + k("0,5 A", BL)], ["", "<b>115 W</b>"]])}</div>
+<div class="karte"><h3>Schaltungen</h3><div class="f" style="font-size:20px;line-height:1.6">Reihe: R = R<sub>1</sub> + R<sub>2</sub> &nbsp;(10 Ω + 20 Ω = 30 Ω)<br>Parallel: ${f("1", "R")} = ${f("1", "R<sub>1</sub>")} + ${f("1", "R<sub>2</sub>")} &nbsp;(20 Ω ∥ 20 Ω = 10 Ω)</div></div></div>
+<p class="merke">Das Ohm’sche Gesetz gilt, wenn der Widerstand gleich bleibt (z. B. bei einem Metalldraht mit gleicher Temperatur). Einheiten: 1 Ω = 1 V : 1 A, 1 W = 1 V · 1 A.</p>`, "physics.mistudia.com/strom");
+
+const stDiag = (() => { const ax = (x0, t1, t2) => `<line x1="${x0}" y1="150" x2="${x0 + 200}" y2="150" stroke="#1a2233" stroke-width="2.5"/><line x1="${x0}" y1="150" x2="${x0}" y2="20" stroke="#1a2233" stroke-width="2.5"/><text x="${x0 + 204}" y="155" font-size="18" font-weight="700">t</text><text x="${x0 - 6}" y="16" font-size="18" font-weight="700" text-anchor="end">${t1}</text><text x="${x0 + 100}" y="180" font-size="16" text-anchor="middle" fill="#4f5b6e">${t2}</text>`;
+  return `<svg viewBox="0 0 520 190" width="520" height="190" style="font-family:Inter,sans-serif;display:block">${ax(40, "s", "gleichförmig: Gerade")}<line x1="40" y1="150" x2="220" y2="40" stroke="${BL}" stroke-width="4"/>${ax(300, "s", "beschleunigt: Parabel")}<path d="M300 150 Q 420 150 495 35" fill="none" stroke="${OR}" stroke-width="4"/></svg>`; })();
+const BEW = seite("Bewegung – Geschwindigkeit, Weg, Zeit und Beschleunigung", "s = Weg (m, km) · t = Zeit (s, h) · v = Geschwindigkeit (m/s, km/h) · a = Beschleunigung (m/s²)", `<div class="zwei" style="grid-template-columns:1fr 1fr 1fr">
+${karte("Geschwindigkeit", "v = " + f("s", "t"), '<div class="f" style="font-size:18px;margin-bottom:4px">120 km in 2 h</div>' + zl([["v", f("120 km", "2 h")], ["", "<b>60 km/h</b>"]]))}
+${karte("Weg", "s = v · t", '<div class="f" style="font-size:18px;margin-bottom:4px">mit 15 m/s, 20 s lang</div>' + zl([["s", "15 m/s · 20 s"], ["", "<b>300 m</b>"]]))}
+${karte("Zeit", "t = " + f("s", "v"), '<div class="f" style="font-size:18px;margin-bottom:4px">240 km mit 80 km/h</div>' + zl([["t", f("240 km", "80 km/h")], ["", "<b>3 h</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+${karte("Beschleunigung", "a = " + f("Δv", "t"), '<div class="f" style="font-size:18px;margin-bottom:4px">von 0 auf 27 m/s in 9 s</div>' + zl([["a", f("27 m/s", "9 s")], ["", "<b>3 m/s<sup>2</sup></b>"]]))}
+${karte("Weg beim Anfahren (aus dem Stand)", "s = " + f("1", "2") + " · a · t<sup>2</sup>", '<div class="f" style="font-size:18px;margin-bottom:4px">a = 2 m/s², 5 s lang</div>' + zl([["s", f("1", "2") + " · 2 m/s<sup>2</sup> · (5 s)<sup>2</sup>"], ["", "<b>25 m</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px;grid-template-columns:1.25fr 1fr">
+<div class="karte"><h3>Weg-Zeit-Diagramm</h3>${stDiag}</div>
+<div class="karte"><h3>Umrechnen m/s ⇄ km/h</h3><div class="regel">1 m/s = 3,6 km/h</div><div class="f" style="font-size:21px;line-height:1.6">m/s → km/h: <b>· 3,6</b> &nbsp;(10 m/s = 36 km/h)<br>km/h → m/s: <b>: 3,6</b> &nbsp;(72 km/h = 20 m/s)</div></div></div>
+<p class="merke">Das Dreieck hilft auch hier: s oben, v und t unten. Freier Fall: a = g ≈ 9,81 m/s<sup>2</sup>.</p>`, "physics.mistudia.com/bewegung");
+
+const ENE = seite("Energie und Arbeit – Formeln mit Beispielen", "E = Energie, W = Arbeit (Joule J) · P = Leistung (Watt W) · g ≈ 9,81 N/kg", `<div class="gitter">
+${karte("Lageenergie (Höhenenergie)", "E<sub>pot</sub> = m · g · h", zl([["E<sub>pot</sub>", "2 kg · 9,81 N/kg · 3 m"], ["", "<b>59 J</b>", "≈"]]))}
+${karte("Bewegungsenergie", "E<sub>kin</sub> = " + f("1", "2") + " · m · v<sup>2</sup>", zl([["E<sub>kin</sub>", f("1", "2") + " · 60 kg · (5 m/s)<sup>2</sup>"], ["", "<b>750 J</b>"]]))}
+${karte("Arbeit: Kraft mal Weg", "W = F · s", zl([["W", "50 N · 4 m"], ["", "<b>200 J</b>"]]))}
+${karte("Leistung: Arbeit pro Zeit", "P = " + f("W", "t"), zl([["P", f("200 J", "4 s")], ["", "<b>50 W</b>"]]))}
+${karte("Wirkungsgrad", "η = " + f("E<sub>nutz</sub>", "E<sub>zu</sub>"), zl([["η", f("30 J", "120 J")], ["", "0,25 = <b>25 %</b>"]]))}
+${karte("Energieerhaltung (Halfpipe, ohne Reibung)", "m · g · h = " + f("1", "2") + " · m · v<sup>2</sup>", zl([["v", w("2 · g · h")], ["", w("2 · 9,81 · 5") + " m/s"], ["", "<b>9,9 m/s</b>", "≈"]]))}
+</div><p class="merke">Energie geht nicht verloren, sie wird nur umgewandelt (Lage ⇄ Bewegung ⇄ Wärme). Einheiten: 1 J = 1 N · m = 1 W · s, 1 kWh = 3 600 000 J.</p>`, "physics.mistudia.com/energie");
+
+const wippe = `<svg viewBox="0 0 600 210" width="600" height="210" style="font-family:Inter,sans-serif;display:block;margin:0 auto">
+ <polygon points="300,150 270,200 330,200" fill="#e9d5ff" stroke="${VI}" stroke-width="3"/>
+ <rect x="40" y="140" width="520" height="10" rx="4" fill="#94a3b8"/>
+ <rect x="94" y="84" width="52" height="56" rx="6" fill="#fde68a" stroke="${OR}" stroke-width="3"/><text x="120" y="120" font-size="20" font-weight="800" text-anchor="middle" fill="#7c2d12">20 N</text>
+ <rect x="474" y="76" width="52" height="64" rx="6" fill="#ccfbf1" stroke="${TE}" stroke-width="3"/><text x="500" y="116" font-size="20" font-weight="800" text-anchor="middle" fill="#134e4a">? N</text>
+ <line x1="120" y1="172" x2="298" y2="172" stroke="${OR}" stroke-width="3"/><text x="209" y="194" font-size="20" font-weight="800" text-anchor="middle" fill="${OR}">a₁ = 3 m</text>
+ <line x1="302" y1="172" x2="500" y2="172" stroke="${TE}" stroke-width="3"/><text x="430" y="194" font-size="20" font-weight="800" text-anchor="middle" fill="${TE}">a₂ = … </text>
+ <text x="120" y="70" font-size="22" font-weight="800" text-anchor="middle" fill="${OR}">F₁</text><text x="500" y="62" font-size="22" font-weight="800" text-anchor="middle" fill="${TE}">F₂</text>
+</svg>`;
+const HEB = seite("Hebelgesetz – Formel mit Beispielen", "F = Kraft in Newton (N) · a = Hebelarm (Abstand zur Drehachse)", `<div class="karte" style="text-align:center"><div class="regel" style="font-size:40px">${k("F₁", OR)} · ${k("a₁", OR)} = ${k("F₂", TE)} · ${k("a₂", TE)}</div>${wippe}
+<div class="f" style="font-size:20px">Gleichgewicht: Kraft mal Hebelarm ist auf beiden Seiten gleich groß.</div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Beispiel Wippe: F₁ = 20 N, a₁ = 3 m, a₂ = 2 m</h3>${zl([[k("F₂", TE), f(k("20 N", OR) + " · " + k("3 m", OR), k("2 m", TE))], ["", f("60 N · m", "2 m")], ["", "<b>30 N</b>"]])}</div>
+<div class="karte"><h3>Einseitiger Hebel (Schubkarre, Zange)</h3><div class="f" style="font-size:20px;line-height:1.55">Last 600 N bei 0,4 m, Griff bei 1,2 m:</div>${zl([["F", f("600 N · 0,4 m", "1,2 m")], ["", "<b>200 N</b>"]])}</div></div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Flaschenzug</h3><div class="regel">F = ${f("F<sub>G</sub>", "n")}</div><div class="f" style="font-size:19px;line-height:1.5">n = tragende Seilstücke. 600 N mit 4 Seilstücken: F = 150 N – dafür 4-mal so viel Seil ziehen.</div></div>
+<div class="karte"><h3>Goldene Regel der Mechanik</h3><div class="f" style="font-size:21px;line-height:1.55">Was man an <b>Kraft</b> spart, muss man an <b>Weg</b> zusetzen. Die Arbeit W = F · s bleibt gleich.</div></div></div>
+<p class="merke">Langer Hebelarm → wenig Kraft nötig. Darum hat eine Brechstange einen langen Griff und eine Tür die Klinke weit weg vom Scharnier.</p>`, "physics.mistudia.com/hebel");
+
+const DIC = seite("Dichte, Gewichtskraft und Federkraft – Formeln mit Beispielen", "ρ = Dichte · m = Masse · V = Volumen · g = Ortsfaktor · D = Federkonstante · s = Dehnung", `<div class="zwei" style="grid-template-columns:1fr 1fr 1fr">
+${karte("Dichte", "ρ = " + f("m", "V"), '<div class="f" style="font-size:18px;margin-bottom:4px">Würfel: 540 g, 200 cm³</div>' + zl([["ρ", f("540 g", "200 cm<sup>3</sup>")], ["", "<b>2,7 g/cm<sup>3</sup></b>"]]) + '<div class="f" style="font-size:17px">→ Aluminium</div>')}
+${karte("Gewichtskraft", "F<sub>G</sub> = m · g", '<div class="f" style="font-size:18px;margin-bottom:4px">50 kg auf der Erde</div>' + zl([["F<sub>G</sub>", "50 kg · 9,81 N/kg"], ["", "<b>490,5 N</b>"]]) + '<div class="f" style="font-size:17px">auf dem Mond (1,62 N/kg): 81 N</div>')}
+${karte("Federkraft (Hooke)", "F = D · s", '<div class="f" style="font-size:18px;margin-bottom:4px">D = 20 N/m, 15 cm gedehnt</div>' + zl([["F", "20 N/m · 0,15 m"], ["", "<b>3 N</b>"]]))}
+</div>
+<div class="zwei" style="margin-top:14px">
+<div class="karte"><h3>Dichten (g/cm³)</h3><table class="zl" style="font-size:21px">
+<tr><td class="l">Holz</td><td class="g">≈</td><td>0,5 – 0,8</td><td style="padding-left:30px" class="l">Aluminium</td><td class="g">=</td><td>2,7</td></tr>
+<tr><td class="l">Eis</td><td class="g">=</td><td>0,92</td><td style="padding-left:30px" class="l">Eisen</td><td class="g">=</td><td>7,9</td></tr>
+<tr><td class="l">Wasser</td><td class="g">=</td><td>1,0</td><td style="padding-left:30px" class="l">Gold</td><td class="g">=</td><td>19,3</td></tr></table></div>
+<div class="karte"><h3>Schwimmen oder sinken?</h3><div class="f" style="font-size:20px;line-height:1.6">ρ<sub>Körper</sub> &lt; ρ<sub>Wasser</sub> → <b style="color:#15803d">schwimmt</b> (Holz, Eis)<br>ρ<sub>Körper</sub> &gt; ρ<sub>Wasser</sub> → <b style="color:#b91c1c">sinkt</b> (Eisen, Stein)</div></div></div>
+<p class="merke">Umrechnen: 1 g/cm<sup>3</sup> = 1 kg/dm<sup>3</sup> = 1000 kg/m<sup>3</sup>. Masse (kg) ist überall gleich, die Gewichtskraft (N) hängt vom Ort ab.</p>`, "physics.mistudia.com/dichte");
+
+// allgemeines Vorschaubild für alle übrigen Physik-Seiten
+const OGP = seite("miStudia Physik – kostenlos üben", "Erklärungen zum Ausprobieren und Aufgaben mit Lösungsweg · Klasse 5 bis Abitur · in 10 Sprachen", `<div class="gitter" style="grid-template-columns:repeat(4,1fr)">
+${["⚡ Strom und Ohm", "🚗 Bewegung", "🔋 Energie", "⚖️ Hebel", "🧊 Dichte", "💡 Optik", "🌊 Wellen, Schall", "🧲 Magnetismus", "🌡️ Wärme", "⚛️ Atome und Kerne", "🪐 Astronomie", "🎯 Impuls"].map(t => `<div class="karte" style="font-size:22px;font-weight:700;text-align:center;padding:18px 8px;white-space:nowrap">${t}</div>`).join("")}
+</div><p class="merke">Formeln mit Beispielen, Regler zum Ausprobieren und Übungsaufgaben mit Einheiten – direkt im Browser.</p>`, "physics.mistudia.com");
+
+const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
 (async () => {
   const b = await chromium.launch();
   const pg = await b.newPage({ viewport: { width: 1100, height: 1000 }, deviceScaleFactor: 1.5 });
-  for(const [name, html] of BILDER){
+  for(const [name, html, unter] of BILDER){
     await pg.setContent(html); await pg.waitForTimeout(300);
-    await pg.locator("#b").screenshot({ path: path.join(process.env.AUS || ZIEL, name + ".png") });
+    const ziel = process.env.AUS || (unter ? path.join(ZIEL, "..", unter) : ZIEL); fs.mkdirSync(ziel, { recursive: true });
+    await pg.locator("#b").screenshot({ path: path.join(ziel, name + ".png") });
     console.log("ok", name);
   }
   await b.close();

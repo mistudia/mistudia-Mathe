@@ -49,6 +49,7 @@
       w += x === b || x === d ? '<td class="nd">' + t("nd") + "</td>" : "<td>" + qtxt(Q(a * (x - d) + c * (x - b), (x - b) * (x - d))) + "</td>"; }
     $("tWert").innerHTML = k + "</tr>" + w + "</tr>";
     $("tWertH").textContent = t("wert");
+    grTerm();
   }
 
   // ---------- Bruchgleichungen: Formel und Lösungsweg ----------
@@ -97,7 +98,7 @@
         probe.push(t(drin ? "inD" : "nichtD", { x: qtxt(k) })); if(drin) L.push(k); }); }
     else if(L === "alle") probe.push(t("alle"));
     var Ltxt = L === "alle" ? "L = D" : "L = " + menge(L) + (L.length ? "" : " (" + t("keine") + ")");
-    return { waage: W, schritte: [[t("s_D"), Dtxt(ex)], [t("s_hn") + ": " + hn].concat([formel(g)]), [t("s_loes")].concat(Z), [t("s_probe")].concat(probe.length ? probe : ["—"])], L: L, Ltxt: Ltxt };
+    return { waage: W, kand: kand, schritte: [[t("s_D"), Dtxt(ex)], [t("s_hn") + ": " + hn].concat([formel(g)]), [t("s_loes")].concat(Z), [t("s_probe")].concat(probe.length ? probe : ["—"])], L: L, Ltxt: Ltxt };
   }
   function wegHtml(r){
     var wid = window.MS_WANIM && r.waage ? MS_WANIM.neu(r.waage) : null;
@@ -107,7 +108,62 @@
     var g = S.g, sichtbar = { t1: "abcd", t2: "abc", t3: "b", t4: "abc" }[g.typ];
     ["a", "b", "c", "d"].forEach(function(k){ $("r_g" + k).hidden = sichtbar.indexOf(k) < 0; $("v_g" + k).textContent = n(g[k]); });
     $("gFormel").innerHTML = formel(g);
-    $("gWeg").innerHTML = wegHtml(loese(g));
+    var r = loese(g); $("gWeg").innerHTML = wegHtml(r); grGleich(r);
+  }
+
+  // ---------- 17.12.2026 (Wunsch Markus): Graph mit Polstellen (rot gestrichelt) und Definitionslücken (offene Kreise), geht mit den Reglern mit ----------
+  var GX = 8, GY = 8, GW = 640, GH = 400;
+  function px(x){ return (x + GX) / (2 * GX) * GW; } function py(y){ return GH / 2 - y / GY * (GH / 2); }
+  function kurve(f, pole){
+    var d = "", an = false, xs = [];
+    for(var x = -GX; x <= GX + 1e-9; x += 0.01) xs.push(Math.round(x * 1000) / 1000);
+    xs.forEach(function(x){
+      var nahPol = pole.some(function(p){ return Math.abs(x - p) < 0.006; }), y = nahPol ? NaN : f(x);
+      if(!isFinite(y) || Math.abs(y) > GY * 1.6){ an = false; return; }
+      d += (an ? "L" : "M") + px(x).toFixed(1) + " " + py(Math.max(-GY * 1.6, Math.min(GY * 1.6, y))).toFixed(1); an = true;
+    });
+    return d;
+  }
+  function zeichneGraph(el, o){ // o: { kurven: [{f, farbe, name}], pole: [x], luecken: [{x, y}], punkte: [{x, y}], schein: [x] }
+    if(!el) return;
+    var nacht = document.body.classList.contains("night"), gitter = nacht ? "#334155" : "#e2e8f0", achse = nacht ? "#cbd5e1" : "#1a2233", txt = nacht ? "#cbd5e1" : "#475569";
+    var h = '<svg viewBox="-28 -8 ' + (GW + 44) + " " + (GH + 30) + '" role="img" aria-label="' + t("g_h") + '"><defs><clipPath id="' + el.id + 'C"><rect x="0" y="0" width="' + GW + '" height="' + GH + '"/></clipPath></defs>';
+    for(var i = -GX; i <= GX; i++){ h += '<line x1="' + px(i) + '" y1="0" x2="' + px(i) + '" y2="' + GH + '" stroke="' + gitter + '"/>'; }
+    for(var j = -GY; j <= GY; j++){ h += '<line x1="0" y1="' + py(j) + '" x2="' + GW + '" y2="' + py(j) + '" stroke="' + gitter + '"/>'; }
+    h += '<line x1="0" y1="' + py(0) + '" x2="' + GW + '" y2="' + py(0) + '" stroke="' + achse + '" stroke-width="1.6"/><line x1="' + px(0) + '" y1="0" x2="' + px(0) + '" y2="' + GH + '" stroke="' + achse + '" stroke-width="1.6"/>';
+    for(var k = -GX; k <= GX; k += 2) if(k) h += '<text x="' + px(k) + '" y="' + (py(0) + 15) + '" font-size="12" text-anchor="middle" fill="' + txt + '">' + n(k) + "</text>";
+    for(var m = -GY; m <= GY; m += 2) if(m) h += '<text x="' + (px(0) - 6) + '" y="' + (py(m) + 4) + '" font-size="12" text-anchor="end" fill="' + txt + '">' + n(m) + "</text>";
+    (o.pole || []).forEach(function(p){ h += '<line x1="' + px(p) + '" y1="0" x2="' + px(p) + '" y2="' + GH + '" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/><rect x="' + (px(p) + 4) + '" y="' + (GH - 24) + '" width="' + (30 + String(n(p)).length * 7) + '" height="19" rx="4" fill="' + (nacht ? "#0f172a" : "#ffffff") + '" opacity=".9"/><text x="' + (px(p) + 8) + '" y="' + (GH - 10) + '" font-size="13" font-weight="700" fill="#dc2626">x = ' + n(p) + "</text>"; });
+    h += '<g clip-path="url(#' + el.id + 'C)">';
+    (o.kurven || []).forEach(function(c){ h += '<path d="' + kurve(c.f, o.pole || []) + '" fill="none" stroke="' + c.farbe + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'; });
+    h += "</g>";
+    (o.luecken || []).forEach(function(q){ if(Math.abs(q.y) <= GY) h += '<circle cx="' + px(q.x) + '" cy="' + py(q.y) + '" r="6" fill="' + (nacht ? "#0f172a" : "#ffffff") + '" stroke="#dc2626" stroke-width="2.5"/>'; });
+    (o.punkte || []).forEach(function(q){ if(Math.abs(q.y) <= GY && Math.abs(q.x) <= GX) h += '<circle cx="' + px(q.x) + '" cy="' + py(q.y) + '" r="6.5" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>'; });
+    (o.schein || []).forEach(function(x){ if(Math.abs(x) <= GX) h += '<g stroke="#dc2626" stroke-width="3"><line x1="' + (px(x) - 7) + '" y1="' + (py(0) - 7) + '" x2="' + (px(x) + 7) + '" y2="' + (py(0) + 7) + '"/><line x1="' + (px(x) - 7) + '" y1="' + (py(0) + 7) + '" x2="' + (px(x) + 7) + '" y2="' + (py(0) - 7) + '"/></g>'; });
+    h += "</svg>";
+    var leg = (o.kurven || []).map(function(c){ return '<span><i style="background:' + c.farbe + '"></i>' + c.name + "</span>"; });
+    if((o.pole || []).length) leg.push('<span><i class="pol"></i>' + t("g_pol") + "</span>");
+    if((o.luecken || []).length) leg.push('<span><i class="lu"></i>' + t("g_luecke") + "</span>");
+    if((o.punkte || []).length) leg.push('<span><i class="pk"></i>' + t("g_loes") + "</span>");
+    if((o.schein || []).length) leg.push('<span><b class="sx">✕</b>' + t("g_schein") + "</span>");
+    el.innerHTML = h + '<p class="bt-leg">' + leg.join("") + "</p>";
+  }
+  function grTerm(){
+    var a = S.t.a, b = S.t.b, c = S.t.c, d = S.t.d, T = function(x){ return a / (x - b) + c / (x - d); }, pole = [], luecken = [];
+    // gleicher Nenner und Zähler heben sich auf (a + c = 0) → keine Polstelle, nur eine Lücke bei x = b
+    if(b === d && a + c === 0) luecken.push({ x: b, y: 0 });
+    else { pole.push(b); if(d !== b) pole.push(d); }
+    zeichneGraph($("tGraph"), { kurven: [{ f: T, farbe: "#2563eb", name: t("g_T") }], pole: pole, luecken: luecken });
+  }
+  function grGleich(r){
+    var g = S.g, a = g.a, b = g.b, c = g.c, d = g.d, Lf, Rf, pole;
+    if(g.typ === "t1"){ Lf = function(x){ return a / (x - b); }; Rf = function(x){ return c / (x - d); }; pole = b === d ? [b] : [b, d]; }
+    else if(g.typ === "t2"){ Lf = function(x){ return a / (x - b); }; Rf = function(){ return c; }; pole = [b]; }
+    else if(g.typ === "t3"){ Lf = function(x){ return x * x / (x - b); }; Rf = function(x){ return b * b / (x - b); }; pole = [b]; }
+    else { Lf = function(x){ return a * x / (x - b); }; Rf = function(x){ return a * b / (x - b) + c; }; pole = [b]; }
+    var L = r.L === "alle" ? [] : r.L, punkte = L.map(function(q){ var x = q.p / q.q; return { x: x, y: Lf(x) }; });
+    var schein = (r.kand || []).filter(function(k){ return !L.some(function(q){ return q.p === k.p && q.q === k.q; }); }).map(function(k){ return k.p / k.q; });
+    zeichneGraph($("gGraph"), { kurven: [{ f: Lf, farbe: "#2563eb", name: t("g_links") }, { f: Rf, farbe: "#d97706", name: t("g_rechts") }], pole: pole, punkte: punkte, schein: schein });
   }
   function erkl(){ $("p_term").hidden = S.tab !== "term"; $("p_gleich").hidden = S.tab !== "gleich";
     if(S.tab === "term") term(); else gleichung();

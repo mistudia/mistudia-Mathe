@@ -35,7 +35,9 @@ APPS.forEach(function(A){
   h = h.replace(/\n?<!-- SEO -->[\s\S]*?<!-- \/SEO -->/, "");
   const name = A.name.de, desc = A.desc.de + " – " + A.grade.de + ". " + ZUSATZ.de;
   // 09.12.2026: ohne eigenes Bild das allgemeine Vorschaubild (1200×630) – vorher icon-512.png, das musste jedes Mal von Hand zurückgesetzt werden
-  const bild = bilder[0] ? URL0 + "/img/beispiele/" + bilder[0] : URL0 + "/img/og-mathe.png";
+  // 17.12.2026: ohne Alltags-/Graph-Bild das erste Übersichtsbild (extra), erst dann das allgemeine Vorschaubild
+  const eigen = bilder[0] || ((B.extra || [])[0] || {}).f;
+  const bild = eigen ? URL0 + "/img/beispiele/" + eigen : URL0 + "/img/og-mathe.png";
   const kopf = "\n<!-- SEO -->\n" +
     '<meta name="description" content="' + esc(desc) + '">\n' +
     alternativ("/" + k + "/") +
@@ -43,7 +45,7 @@ APPS.forEach(function(A){
     '<meta property="og:title" content="' + esc(name + " – miStudia Mathe") + '">\n' +
     '<meta property="og:description" content="' + esc(desc) + '">\n' +
     '<meta property="og:url" content="' + URL0 + "/" + k + '/">\n' +
-    '<meta property="og:image" content="' + bild + '">\n' + (bilder[0] ? "" : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n') + '<meta name="twitter:card" content="summary_large_image">\n' +
+    '<meta property="og:image" content="' + bild + '">\n' + (eigen ? "" : '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n') + '<meta name="twitter:card" content="summary_large_image">\n' +
     "<script>var MS_SEO = " + JSON.stringify(seoTexte(A)) + ";</script>\n" +
     '<script src="/core/ms-core.js?v=20261214j"></script>\n<script src="/sprache-url.js"></script>\n' +
     "<!-- /SEO -->";
