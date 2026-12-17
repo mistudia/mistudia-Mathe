@@ -229,6 +229,8 @@
       }
       if(isFinite(r)) mk.push({ v: r, text: z(r) });
       d.innerHTML = "<h3>" + bdi(z(a) + " " + opZ(op) + " " + zk(b) + (isFinite(r) ? (Math.abs(r * 100 - Math.round(r * 100)) > 1e-9 ? " ≈ " : " = ") + z(r) : " = –")) + '</h3><p class="regel">' + t(o[1]) + "</p>";
+      // 17.12.2026 (Wunsch Markus): mit „Am Zahlenstrahl zeigen“ auch hier das Bild aus der Variantentabelle (größer)
+      if(VBILD && isFinite(r)) d.insertAdjacentHTML("beforeend", vBild(a, op, b, r).replace('class="vbild"', 'class="vbild vbild-gross"'));
       var sv = document.createElementNS(NS, "svg"); sv.setAttribute("viewBox", "0 0 600 130"); sv.setAttribute("class", "zs"); d.appendChild(sv);
       var ol = document.createElement("ol"); ol.innerHTML = S.map(function(x){ return "<li>" + x + "</li>"; }).join(""); d.appendChild(ol);
       box.appendChild(d);
@@ -462,7 +464,7 @@
   });
   $("varBild").addEventListener("change", function(){
     VBILD = this.checked; try { localStorage.setItem("msNegVarBild", VBILD ? "1" : "0"); } catch(e){}
-    varianten();
+    vier(); varianten();
   });
   $("varLoes").addEventListener("click", function(){ VZEIG = !VZEIG; varianten(); });
   $("varNeu").addEventListener("click", function(){
