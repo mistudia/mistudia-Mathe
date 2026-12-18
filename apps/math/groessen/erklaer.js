@@ -132,8 +132,8 @@
     ".erk-zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.erk-zeile label{display:inline-flex;gap:8px;align-items:center;font-weight:bold;color:#475569}" +
     "#kWert{width:140px;min-height:44px;border-color:#b0b0b8}#kEinh{min-height:44px;padding:6px 10px;border:2px solid #b0b0b8;border-radius:8px;font-size:18px;background:#fff;color:#1f2937}" +
     ".erk-tafel{border-collapse:collapse;margin:6px 0;font:bold 18px Arial,sans-serif}.erk-tafel th{background:#dbeafe;color:#1e3a8a;border:1px solid #94a3b8;padding:4px 6px;font-size:15px}" +
-    ".erk-tafel th.an{background:#f59e0b;color:#fff}.erk-tafel td{border:1px solid #94a3b8;width:26px;height:36px;text-align:center;color:#1f2937;background:#fff}" +
-    ".erk-tafel td.null{color:#94a3b8}.erk-tafel td.grenze{border-right:3px solid #1e40af}" +
+    ".erk-tafel th.an{background:#b45309;color:#fff}.erk-tafel td{border:1px solid #94a3b8;width:26px;height:36px;text-align:center;color:#1f2937;background:#fff}" +
+    ".erk-tafel td.null{color:#64748b}.erk-tafel td.grenze{border-right:3px solid #1e40af}" +
     ".erk-tafel td.kz{width:18px;min-width:18px;border:0;background:transparent;color:#dc2626;font:900 44px Georgia,'Times New Roman',serif;line-height:0;vertical-align:bottom;padding:0 1px 14px;text-align:center}.erk-tafel th.kz{background:transparent;border:0;padding:0}" +
     ".erk-tafel td.an{background:#fef3c7}.erk-fehler{color:#b91c1c;font-weight:bold;margin:4px 0}.erk-fehler:empty{display:none}" +
     ".erk-lesen{font-size:17px;line-height:1.7;margin:6px 0 0}.erk-lesen b{color:#1d4ed8}" +

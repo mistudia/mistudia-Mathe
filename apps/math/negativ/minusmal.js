@@ -26,7 +26,7 @@
   var css = document.createElement("style");
   css.textContent = "#minusmal h3{margin:14px 0 4px;color:#7c3aed;font-size:18px}#minusmal .mmZwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;align-items:center}" +
     "#minusmal svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}#minusmal .mmF{font:700 20px system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;margin:6px 0}#minusmal .mmPlus{color:#7c3aed}" +
-    "#minusmal table{border-collapse:collapse;font:600 18px system-ui,sans-serif;direction:ltr;margin:6px auto}#minusmal td{padding:3px 8px;text-align:right}#minusmal tr.mmNeg td{background:#f3e8ff}#minusmal td.mmD{color:#b8860b;font-size:14px;text-align:left}#minusmal input[type=range]{width:100%}";
+    "#minusmal table{border-collapse:collapse;font:600 18px system-ui,sans-serif;direction:ltr;margin:6px auto}#minusmal td{padding:3px 8px;text-align:right}#minusmal tr.mmNeg td{background:#f3e8ff}#minusmal td.mmD{color:#8a6408;font-size:14px;text-align:left}#minusmal input[type=range]{width:100%}";
   document.head.appendChild(css);
   var karte = document.createElement("div"); karte.className = "karte"; karte.id = "minusmal";
   function bau(){

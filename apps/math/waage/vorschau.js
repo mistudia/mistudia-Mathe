@@ -11,7 +11,7 @@
   var OK = /^\s*(applyOperation|applySingleX|applyMultiply|applyDivide|multiplyByNegativeOne|swapSides|applyXOperation|applyQOperation)\s*\(/;
   var css = document.createElement("style");
   css.textContent = "#wlVorschau{min-height:1.5em;text-align:center;font:600 22px/1.4 system-ui,sans-serif;color:#64748b;opacity:0;transition:opacity .15s;margin:4px 0 2px;pointer-events:none}" +
-    "#wlVorschau.an{opacity:.85}#wlVorschau small{font-size:14px;font-weight:700;margin-inline-end:8px;color:#94a3b8}" +
+    "#wlVorschau.an{opacity:.85}#wlVorschau small{font-size:14px;font-weight:700;margin-inline-end:8px;color:#64748b}" +
     "body.night #wlVorschau,html.ms-nacht #wlVorschau{color:#a5b4cf}body.night #wlVorschau small,html.ms-nacht #wlVorschau small{color:#8796b3}" +
     "@media (max-width:600px){#wlVorschau{font-size:18px}}";
   document.head.appendChild(css);

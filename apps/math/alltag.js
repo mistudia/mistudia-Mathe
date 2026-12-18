@@ -115,7 +115,7 @@ var MS_ALLTAG = (function(){
   var css = document.createElement("style");
   css.textContent =
     ".msa-knopf{display:block;margin:8px auto 10px;font:700 15px system-ui,sans-serif;padding:9px 18px;border-radius:999px;border:2px solid #0d9488;background:#f0fdfa;color:#0f766e;cursor:pointer}" +
-    ".msa-knopf:hover{background:#0d9488;color:#ffffff}" +
+    ".msa-knopf:hover{background:#0f766e;color:#ffffff}" +
     ".msa-ov{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:2147483001;overflow-y:auto;padding:16px 10px;box-sizing:border-box}" +
     ".msa-karte{max-width:680px;margin:0 auto;background:#ffffff;color:#1a2233;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
     ".msa-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}" +

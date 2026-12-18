@@ -171,7 +171,7 @@
     s.appendChild(el("line", { x1: C - R, y1: C, x2: C + R, y2: C, stroke: "#1a2233", "stroke-width": 1.6, "stroke-dasharray": "5 4" }));
     s.appendChild(el("text", { x: C, y: C - 8, "text-anchor": "middle", "class": "bt" }, "d = 1"));
     $("aSvg").innerHTML = ""; $("aSvg").appendChild(s);
-    $("aSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">■ ' + esc(t("a_innen")) + '</span> · <span style="color:#b8860b">■ ' + esc(t("a_aussen")) + "</span></p>");
+    $("aSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">■ ' + esc(t("a_innen")) + '</span> · <span style="color:#8a6408">■ ' + esc(t("a_aussen")) + "</span></p>");
     var h = "<tr><th>" + esc(t("a_tabE")) + "</th><th>" + esc(t("a_tabI")) + "</th><th>" + esc(t("a_tabA")) + "</th></tr>";
     [6, 12, 24, 48, 96].forEach(function(m){ h += '<tr class="' + (m === n ? "an" : "") + '"><td>' + m + "</td><td>" + bdi(z(m * Math.sin(Math.PI / m), 4)) + "</td><td>" + bdi(z(m * Math.tan(Math.PI / m), 4)) + "</td></tr>"; });
     $("aTab").innerHTML = h;
@@ -911,7 +911,7 @@
     s.appendChild(el("text", { x: o + X / 2, y: o - 6, "text-anchor": "middle", "class": "bk-klein" }, "x"));
     s.appendChild(el("text", { x: o + X + Hh / 2, y: o - 6, "text-anchor": "middle", "class": "bk-klein" }, String(h)));
     $("chSvg").innerHTML = ""; $("chSvg").appendChild(s);
-    $("chSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#b8860b">▣ ' + esc(t("ch_fehlt")) + "</span></p>");
+    $("chSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#8a6408">▣ ' + esc(t("ch_fehlt")) + "</span></p>");
     $("chWeg").innerHTML = weg(chWeg(b, c));
   }
   GEN.chwarizmi = function(){ var x = zuf(1, 9), b = 2 * zuf(1, 8), c = x * x + b * x; return { q: t("ch_q", { b: b, c: c }), w: x, tol: 0, l: String(x), weg: chWeg(b, c) }; };
@@ -1116,7 +1116,7 @@
       qVit();
     }
   }
-  function qLeg(){ return '<p class="leg"><span style="color:#7c3aed">■ ' + esc(t("q_kreis")) + '</span> · <span style="color:#b8860b">■ ' + esc(t("q_quadrat")) + "</span></p>"; }
+  function qLeg(){ return '<p class="leg"><span style="color:#7c3aed">■ ' + esc(t("q_kreis")) + '</span> · <span style="color:#8a6408">■ ' + esc(t("q_quadrat")) + "</span></p>"; }
   function qAeg(){
     var d = qm.d, r = d / 2, sq = 8 / 9 * d, AK = Math.PI * r * r, AQ = sq * sq, sk = 250 / d, s = svgNeu(300, 300), C = 150;
     $("qDz").textContent = z(d, 0) + " m";
@@ -1143,7 +1143,7 @@
     schrift(s, (B[0] + Cp[0]) / 2 - 12, (B[1] + Cp[1]) / 2 + 16, "a", "middle", "bt", { fill: "#5b21b6" });
     schrift(s, O[0], O[1] + 20, "c", "middle", "bt");
     $("qSvg").innerHTML = ""; $("qSvg").appendChild(s);
-    $("qSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">■ ' + esc(t("q_dreieck")) + '</span> · <span style="color:#b8860b">■ ' + esc(t("q_moend")) + "</span></p>");
+    $("qSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">■ ' + esc(t("q_dreieck")) + '</span> · <span style="color:#8a6408">■ ' + esc(t("q_moend")) + "</span></p>");
     $("qWeg").innerHTML = weg([{ lbl: t("q_w_dr") }, "A = a · a : 2 = " + a + " · " + a + " : 2 = " + z(D, 2) + " cm²", { lbl: t("q_w_klein") }, "2 · ½ · π · (a : 2)² = π · a² : 4 ≈ " + z(KH, 2) + " cm²", { lbl: t("q_w_gross") }, "½ · π · (c : 2)² = π · 2a² : 8 = π · a² : 4 ≈ " + z(KH, 2) + " cm²", { lbl: t("q_w_m") }, z(KH, 2) + " − (" + z(KH, 2) + " − " + z(D, 2) + ") = " + z(D, 2) + " cm²"]);
   }
   function qVit(){
@@ -1208,7 +1208,7 @@
     s.appendChild(el("line", { x1: P5[0][0], y1: P5[0][1], x2: P5[2][0], y2: P5[2][1], stroke: "#7c3aed", "stroke-width": 5, "stroke-linecap": "round" }));
     s.appendChild(el("line", { x1: P5[2][0], y1: P5[2][1], x2: P5[3][0], y2: P5[3][1], stroke: "#b8860b", "stroke-width": 5, "stroke-linecap": "round" }));
     $("fgPent").innerHTML = ""; $("fgPent").appendChild(s);
-    $("fgPent").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">▬ ' + esc(t("fi_g_diag")) + '</span> : <span style="color:#b8860b">▬ ' + esc(t("fi_g_seite")) + "</span> = φ</p><p class=\"leg\">φ ≈ " + z(1.618, 3) + "</p>");
+    $("fgPent").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">▬ ' + esc(t("fi_g_diag")) + '</span> : <span style="color:#8a6408">▬ ' + esc(t("fi_g_seite")) + "</span> = φ</p><p class=\"leg\">φ ≈ " + z(1.618, 3) + "</p>");
   }
 
   // ===== Euler: Karte wird zum Netz =====
@@ -1237,7 +1237,7 @@
       schrift(s, i === 0 || i === 3 ? p[0] : lx, ly, L[i], i === 0 || i === 3 ? "middle" : "start", "bk-klein");
     });
     $("euNetz").innerHTML = ""; $("euNetz").appendChild(s);
-    $("euNetz").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#b8860b">● ' + esc(t("eu_ungerade")) + '</span> · <span style="color:#7c3aed">● ' + esc(t("eu_gerade")) + "</span></p>");
+    $("euNetz").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#8a6408">● ' + esc(t("eu_ungerade")) + '</span> · <span style="color:#7c3aed">● ' + esc(t("eu_gerade")) + "</span></p>");
     $("euUng").innerHTML = "<b>" + esc(t("eu_ung", { n: ung })) + "</b> " + esc(t(ung === 0 ? "eu_n0" : ung === 2 ? "eu_n2" : "eu_n4"));
   }
 
@@ -1393,7 +1393,7 @@
       schrift(s, (C + M[0]) / 2 + 8, (C + M[1]) / 2, "a", "start", "bt");
     }
     $("lhSvg").innerHTML = ""; $("lhSvg").appendChild(s);
-    $("lhSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#b8860b">■ ' + alt.n + " " + esc(t("lh_eck")) + '</span> · <span style="color:#7c3aed">■ ' + e.n + " " + esc(t("lh_eck")) + "</span></p>");
+    $("lhSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#8a6408">■ ' + alt.n + " " + esc(t("lh_eck")) + '</span> · <span style="color:#7c3aed">■ ' + e.n + " " + esc(t("lh_eck")) + "</span></p>");
     var h = "<tr><th>n</th><th>sₙ</th><th>A₂ₙ = n · sₙ : 2</th><th>" + esc(t("lh_oben")) + "</th></tr>";
     for(var i = 0; i < L.length - 1; i++){ var A2 = L[i].n * L[i].s / 2, A1 = i ? L[i - 1].n * L[i - 1].s / 2 : 0; h += "<tr" + (i === lhI - 1 ? ' class="an"' : "") + "><td>" + L[i].n + "</td><td>" + bdi(z(L[i].s, 6)) + "</td><td>" + bdi(z(A2, 6)) + "</td><td>" + (i ? bdi(z(2 * A2 - A1, 6)) : "–") + "</td></tr>"; }
     $("lhTab").innerHTML = h;
@@ -1591,7 +1591,7 @@
     s.appendChild(el("path", { d: "M" + o + " " + o + "A" + S + " " + S + " 0 0 1 " + (o + S) + " " + (o + S) + "L" + o + " " + (o + S) + "Z", fill: "rgba(124,58,237,0.12)", stroke: "#7c3aed", "stroke-width": 2 }));
     pj.P.forEach(function(p){ s.appendChild(el("circle", { cx: o + p[0] * S, cy: o + S - p[1] * S, r: 1.8, fill: p[2] ? "#7c3aed" : "#b8860b" })); });
     $("pjSvg").innerHTML = ""; $("pjSvg").appendChild(s);
-    $("pjSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">● ' + esc(t("pj_innen")) + '</span> · <span style="color:#b8860b">● ' + esc(t("pj_aussen")) + "</span></p>");
+    $("pjSvg").insertAdjacentHTML("beforeend", '<p class="leg"><span style="color:#7c3aed">● ' + esc(t("pj_innen")) + '</span> · <span style="color:#8a6408">● ' + esc(t("pj_aussen")) + "</span></p>");
     $("pjWeg").innerHTML = pj.n ? weg([{ lbl: t("pj_mc_w1") }, "k : n = π : 4", { lbl: t("pj_mc_w2") }, "π ≈ 4 · k : n", "π ≈ 4 · " + gz(pj.k) + " : " + gz(pj.n), "π ≈ " + z(4 * pj.k / pj.n, 4)]) : "";
     $("pjErg").textContent = pj.n ? t("pj_stellen", { n: piStellen(4 * pj.k / pj.n) }) : t("pj_mc_leer");
   }

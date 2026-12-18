@@ -11,7 +11,7 @@
 // ============================================================
 var MS_F = (function(){
   "use strict";
-  var FARBE = { a: "#1e88e5", b: "#ff7a00", c: "#00b84a", d: "#b14cf0" };
+  var FARBE = { a: "#1565c0", b: "#c2410c", c: "#047857", d: "#8e24aa" };   // 18.12.2026 Kontrast (tests/kontrast-scan.mjs): vorher #1e88e5/#ff7a00/#00b84a/#b14cf0 – auf Weiß 2,6–3,9:1, jetzt alle über 5:1, gleiche Farbtöne
   function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function bruch(z, n){ return '<span class="msf-br"><span>' + z + "</span><span>" + n + "</span></span>"; }
   function wurzel(x){ return '<span class="msf-w"><span class="msf-wz">√</span><span class="msf-wi">' + x + "</span></span>"; }

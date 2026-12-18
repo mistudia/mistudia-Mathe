@@ -137,7 +137,7 @@
     ".fsAbz .fsR{color:#15803d}" +
     ".fsKnopf{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;max-width:560px;margin:0 auto 14px;padding:10px 14px;border-radius:14px;border:2px solid #1565c0;background:#ffffff;color:#1a2233;text-decoration:none;box-shadow:0 3px 10px rgba(21,101,192,.12)}" +
     ".fsKnopf:hover{background:#f3f9ff}.fsKnopf b{color:#1565c0;font-size:16px}.fsKnopfS{color:#4f5b6e;font-size:14px}" +
-    ".fsKnopfI{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#16a34a;color:#ffffff;font-size:14px}";
+    ".fsKnopfI{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:#15803d;color:#ffffff;font-size:14px}";
   document.head.appendChild(css);
 
   // ---------- Zusammenführen (gleiche Regeln wie _math_fs_merge in SQL) ----------

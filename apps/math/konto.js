@@ -105,7 +105,7 @@
     ".msk-box a{color:#1565c0;font-weight:700}.msk-mail{margin-top:10px}.msk-mail summary{cursor:pointer;color:#4f5b6e;font-size:14px}" +
     ".msk-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,520px);display:flex;gap:10px;align-items:center;" +
     "background:#ffffff;color:#1a2233;border:3px solid #16a34a;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 15px/1.35 system-ui,sans-serif;animation:mskIn .25s ease-out}" +
-    ".msk-toast.hinweis{border-color:#1565c0}.msk-toast a{flex:none;background:#16a34a;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:800}" +
+    ".msk-toast.hinweis{border-color:#1565c0}.msk-toast a{flex:none;background:#15803d;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:800}" +
     ".msk-toast.hinweis a{background:#1565c0}.msk-toast button{flex:none;border:0;background:transparent;font-size:18px;color:#4f5b6e;cursor:pointer}" +
     ".msk-oauth{margin-top:10px}.msk-oauth p{margin:0 0 6px}.msk-oauth .msk-row{margin-top:0}" +
     ".msk-o{display:inline-flex;align-items:center;gap:8px;font:600 15px system-ui,sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer}" +

@@ -1248,7 +1248,7 @@ var FA = (function(){
   var css = document.createElement("style");
   css.textContent =
     ".alltag-knopf{display:block;margin:8px auto 10px;font:700 15px system-ui,sans-serif;padding:9px 18px;border-radius:999px;border:2px solid #0d9488;background:#f0fdfa;color:#0f766e;cursor:pointer}" +
-    ".alltag-knopf:hover{background:#0d9488;color:#fff}" +
+    ".alltag-knopf:hover{background:#0f766e;color:#fff}" +
     ".al-liste{display:grid;gap:10px}.al-karte{border:2px solid #c9d6ea;border-radius:12px;padding:10px 12px;background:#fbfdff}" +
     ".al-karte h3{margin:0 0 4px;font-size:17px;color:#0f766e}.al-karte p{margin:4px 0}" +
     ".al-formel{text-align:center;margin:6px 0}.al-formel .f{font:19px 'Cambria Math',Cambria,'Times New Roman',serif}" +
