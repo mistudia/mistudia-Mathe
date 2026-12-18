@@ -164,6 +164,13 @@ const FAELLE = [
   ["logarithmus", { b: "2", x: "1/8" }, ["-3"], "2⁻³"],
   ["wahrscheinlichkeit", { r: "3", b: "7" }, ["3/10", "1/15", "0,53"], "Pfadregel"],
   ["vektoren", { a: "(1|2|3)", b: "(3|-1|0)" }, ["(4|1|3)", "1", "3,74"], "√14"],
+  ["integral", { f: "3x^2", a: "0", b: "2" }, ["x^3 + 5", "8"], "F(2)"],
+  ["exponential", { n0: "500", p: "-20", t: "2" }, ["0,8", "320"], "320"],
+  ["binomial", { n: "4", p: "0,5", k: "2" }, ["0,375", "0,688", "2"], "Bernoulli"],
+  ["matrizen", { a: "1 2; 3 4", b: "0 1; 1 0" }, ["1 3; 4 4", "2 1; 4 3", "-2"], "det A"],
+  ["stellenwert", { z: "2026" }, ["2 000", "mmxxvi", "11111101010"], "MMXXVI"],
+  ["normalverteilung", { mu: "100", s: "15", b: "130" }, ["2", "0,98"], "Φ"],
+  ["kombinatorik", { n: "5", k: "2" }, ["25"], "25"],
 ];
 for (const [slug, felder, antworten, imWeg] of FAELLE) {
   test(`Eigene Aufgabe in /${slug}/: richtig gelöst → Lösungsweg`, async ({ page }) => {
@@ -209,4 +216,38 @@ test("Rechengesetze: Minus vor einer Potenz – −3² + 10 = 1 (nicht 19)", asy
   await expect(page.locator('.ms-eig [data-m="a"]')).toContainText("noch einmal");
   await antw(page, 0).fill("1"); await knopf(page, "pruefen").click();
   await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+});
+
+test("Symmetrie: f(−x) bilden und Symmetrie wählen (Auswahl-Antwort)", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/symmetrie/"); const u = await uebenKnopf(page); if (u) await u.click();
+  await page.locator(".ms-eig-k").click(); await feld(page, "f").fill("2x^3 - x"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("-2x^3 + x"); await antw(page, 1).selectOption("y");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toContainText("noch einmal");
+  await antw(page, 1).selectOption("o"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("Ursprung");
+  expect(f).toEqual([]);
+});
+
+test("Kombinatorik: Art wählen (ohne Reihenfolge, ohne Wiederholung = Lotto)", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/kombinatorik/"); const u = await uebenKnopf(page); if (u) await u.click();
+  await page.locator(".ms-eig-k").click(); await feld(page, "art").selectOption("oo");
+  await feld(page, "n").fill("49"); await feld(page, "k").fill("6"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("13983816"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});
+
+test("Einmaleins: eigene Mal- und Geteilt-Aufgabe im Reiter Üben", async ({ page }) => {
+  const f = await eigen(page, "/einmaleins/", "ueben");
+  await feld(page, "a").fill("7"); await feld(page, "b").fill("8"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("56"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("7 · 5 + 7 · 3");
+  await feld(page, "op").selectOption("durch"); await feld(page, "a").fill("20"); await feld(page, "b").fill("3"); await knopf(page, "ok").click();
+  await expect(page.locator('.ms-eig [data-m="e"]')).toContainText("nicht glatt");
+  await feld(page, "a").fill("54"); await feld(page, "b").fill("9"); await knopf(page, "ok").click();
+  await expect(page.locator('.ms-eig [data-m="e"]')).toContainText("0 bis 20");
+  expect(f).toEqual([]);
 });

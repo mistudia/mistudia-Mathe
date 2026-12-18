@@ -15,6 +15,7 @@
 //             soll = Polynom (FK); ohneKlammer: true → Antwort darf keine Klammer enthalten (ausmultipliziert)
 //   "bruch" – wie "zahl", die Eingabe muss aber ein Bruch a/b sein (außer bei ganzen Zahlen)
 //   Zusätze je Frage: toleranz (Zahl, z. B. 0.005 bei „auf 2 Stellen gerundet“), pruefe(roh) → true/false/null (eigene Regel), fehler (Meldung bei null)
+//   "wahl"  – Auswahlliste (optionen [[wert, text], …]), soll = Wert
 //   "text"  – genaue Antwort (Groß/Klein und Leerzeichen egal); soll = Text oder [Texte]
 // Sprache: window.MS_MATH_LANG; Sprachwechsel über die Kachel (MS_LANG.apply) zeichnet die Karte neu.
 // ============================================================
@@ -111,6 +112,7 @@
       h += '<div class="ms-eig-auf"><b>' + esc(t("deine")) + '</b><div class="ms-eig-aufg">' + A.aufgabe + '</div><p class="ms-eig-hilfe">' + esc(t("hinweis")) + '</p><div class="ms-eig-f">';
       A.fragen.forEach(function(f, i){
         var v = antw[i] != null ? antw[i] : "";
+        if(f.art === "wahl"){ h += "<label>" + (f.label ? txt(f.label) : "") + '<select data-ea="' + i + '"' + (Z.fertig ? " disabled" : "") + '><option value="">–</option>' + txt(f.optionen).map(function(o){ return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></label>"; return; }
         h += "<label>" + (f.label ? txt(f.label) : "") + '<input data-ea="' + i + '" dir="ltr" autocomplete="off" spellcheck="false" class="' + (f.art === "term" || f.art === "menge" ? "breit" : "") + '" inputmode="' + (f.art === "zahl" ? "decimal" : "text") + '" value="' + esc(v) + '"' + (Z.fertig ? " disabled" : "") + "></label>"
           + (f.einheit ? "<span>" + esc(txt(f.einheit)) + "</span>" : "");
       });
@@ -149,6 +151,7 @@
   }
   function sollTxt(f){
     if(f.anzeige) return txt(f.anzeige);
+    if(f.art === "wahl"){ var o = txt(f.optionen).filter(function(x){ return String(x[0]) === String(f.soll); })[0]; return o ? o[1] : f.soll; }
     if(f.art === "zahl") return zahlTxt(f.soll) + (f.einheit ? " " + txt(f.einheit) : "");
     if(f.art === "menge") return f.soll.length ? "{ " + f.soll.map(zahlTxt).join("; ") + " }" : t("keine");
     if(f.art === "term") return window.FK ? FK.ptxt(f.soll) : "";
@@ -167,6 +170,7 @@
       var gl = f.toleranz ? function(u, w){ return Math.abs(u - w) <= f.toleranz + 1e-9; } : gleich;
       return f.soll.length > 0 && vs.every(function(v){ return f.soll.some(function(s){ return gl(v, s); }); }) && f.soll.every(function(s){ return vs.some(function(v){ return gl(v, s); }); });
     }
+    if(f.art === "wahl") return String(roh) === String(f.soll);
     if(f.art === "bruch"){ var vb = liesZahl(roh); if(!isFinite(vb)){ fehl[0] = t("bruch"); return null; } if(String(roh).indexOf("/") < 0 && !Number.isInteger(f.soll)){ fehl[0] = t("bruch"); return null; } return gleich(vb, f.soll); }
     if(f.art === "zahl"){ var v = liesZahl(roh); if(!isFinite(v)){ fehl[0] = t("zahl"); return null; } return f.toleranz ? Math.abs(v - f.soll) <= f.toleranz + 1e-9 : gleich(v, f.soll); }
     if(f.art === "term"){
