@@ -300,3 +300,55 @@ test("Physik: Karte auf Englisch (Sprachwahl der Kachel)", async ({ page }) => {
   await page.locator(".ms-eig-k").click();
   await expect(page.locator(".ms-eig")).toContainText("Voltage U (V)");
 });
+
+test("Physik Druck: p aus F und A (hPa verlangt), Schweredruck, Auftrieb", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/physik/druck/"); await page.locator('[data-tab="ueben"]').click();
+  const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+  await feld(page, "F").fill("600 N"); await feld(page, "A").fill("30"); await knopf(page, "ok").click();
+  // 600 N : 30 cm² = 20 N/cm² = 200 000 Pa = 2000 hPa
+  await antw(page, 0).fill("200000 Pa"); await antw(page, 1).fill("20 N/cm²"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toContainText("verlangten Einheit");
+  await antw(page, 1).fill("2000 hPa"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("h"); await feld(page, "h").fill("10"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("981 hPa"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("a"); await feld(page, "fl").selectOption("o"); await feld(page, "V").fill("2 l"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("17,66 N"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});
+
+test("Physik Energie: Lageenergie, Fall (v unten), Arbeit/Leistung, Wirkungsgrad in %", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/physik/energie/"); await page.locator('[data-tab="ueben"]').click();
+  const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+  await feld(page, "m").fill("60"); await feld(page, "h").fill("3"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("1,77 kJ"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("e"); await feld(page, "h").fill("5 m"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("9,9 m/s"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("w"); await feld(page, "F").fill("200"); await feld(page, "s").fill("5"); await feld(page, "t").fill("4"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("1000 J"); await antw(page, 1).fill("250 W"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("n"); await feld(page, "en").fill("800"); await feld(page, "ez").fill("1 kJ"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("80 %"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});
+
+test("Physik Hebel: Hebelgesetz, Wippe, Flaschenzug", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/physik/hebel/"); await page.locator('[data-tab="ueben"]').click();
+  const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+  await feld(page, "F1").fill("50"); await feld(page, "a1").fill("30"); await feld(page, "a2").fill("20"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("75 N"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("w"); await feld(page, "m1").fill("300"); await feld(page, "a1").fill("40"); await feld(page, "a2").fill("30"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("400 g"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("f"); await feld(page, "m").fill("20"); await feld(page, "n").fill("4"); await feld(page, "h").fill("2"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("49,05 N"); await antw(page, 1).fill("8 m"); await antw(page, 2).fill("392,4 J"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("F_G · h");
+  expect(f).toEqual([]);
+});

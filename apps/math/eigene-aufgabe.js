@@ -62,7 +62,7 @@
     + ".ms-eig-box{margin-top:10px;padding:14px;border:2px solid #9db8f2;border-radius:14px;background:#f5f8ff;color:#1a2233;text-align:start}"
     + ".ms-eig-hilfe{margin:0 0 10px;color:#334155;font-size:15px}.ms-eig-f{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:8px}"
     + ".ms-eig-f label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;color:#1a2233}"
-    + ".ms-eig input,.ms-eig select{font:inherit;font-size:17px;padding:8px 10px;border:2px solid #b0b0b8;border-radius:10px;background:#fff;color:#1a2233;min-width:90px}"
+    + ".ms-eig input,.ms-eig select{font:inherit;font-size:17px;padding:8px 10px;border:2px solid #b0b0b8;border-radius:10px;background:#fff;color:#1a2233;min-width:90px;max-width:100%;box-sizing:border-box}.ms-eig select{text-overflow:ellipsis}.ms-eig label{max-width:100%;min-width:0}"
     + ".ms-eig input.breit{min-width:min(320px,80vw)}.ms-eig input.gut{border-color:#15803d;background:#ecfdf3}.ms-eig input.schlecht{border-color:#b45309;background:#fff7ed}"
     + ".ms-eig-b{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ms-eig-b button{min-height:42px;padding:8px 14px;border-radius:10px;border:2px solid #1a5dc8;background:#1a5dc8;color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer}"
     + ".ms-eig-b button.hell{background:#fff;color:#1a5dc8}.ms-eig-b button:disabled{opacity:.55;cursor:default}"

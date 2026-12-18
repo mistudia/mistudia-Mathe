@@ -14,6 +14,7 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
   test.beforeEach(({}, info) => { test.skip(info.project.name !== "desktop", "Logik – einmal genügt"); });
 
   test("Hinweise: alle Typen liefern Texte ohne Fehler, Knopf zeigt sie in Stufen und zählt sie", async ({ page }) => {
+    test.setTimeout(180000);   // lädt rund 70 Seiten nacheinander – unter voller Testlast reichten 60 s nicht immer
     const f = await vorbereiten(page);
     for (const k of ["gleichungen", "stellenwert", "bruchterme", "wurzelfunktion", "signifikanz", "raum", "sachaufgaben", "abbildungen", "strahlensatz", "daten", "terme", "prozent", "brueche", "dreisatz", "integral", "pythagoras", "vektoren", "physik/bewegung", "physik/strom", "physik/dichte", "physik/druck", "physik/optik", "physik/energie", "physik/waerme", "physik/magnet", "physik/schall", "physik/hebel", "physik/haushalt", "physik/atom", "physik/wellen", "physik/impuls", "physik/felder", "physik/stromkreis", "physik/induktion", "physik/kernenergie", "physik/teilchen", "physik/schwingung", "physik/astronomie", "physik/quanten", "physik/relativ", "wahrscheinlichkeit", "trigonometrie", "kombinatorik", "grosses-einmaleins", "teilbarkeit", "negativ", "flaechen", "koerper", "symmetrie", "winkel", "gleichungssysteme", "schnittpunkte", "dreieck", "binome", "differential", "sinus", "groessen", "einmaleins", "schriftlich", "rechengesetze", "waage", "geschichte", "berufe", "griechisch", "zinsen", "exponential", "logarithmus", "binomial", "normalverteilung"]) {
       await page.goto(`/${k}/`);
