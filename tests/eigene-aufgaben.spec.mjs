@@ -251,3 +251,52 @@ test("Einmaleins: eigene Mal- und Geteilt-Aufgabe im Reiter Üben", async ({ pag
   await expect(page.locator('.ms-eig [data-m="e"]')).toContainText("0 bis 20");
   expect(f).toEqual([]);
 });
+
+// ---------- Physik (Vorschau /physik/): Größen mit Einheit über /physics-core/eigen-groesse.js ----------
+test("Physik Bewegung: v aus s und t, Antwort in jeder Einheit; km/h-Frage verlangt km/h", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/physik/bewegung/"); const u = await uebenKnopf(page); if (u) await u.click();
+  const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+  await feld(page, "s").fill("1,5 km"); await feld(page, "t").fill("2 min"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("12,5"); await antw(page, 1).fill("12,5 m/s"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toContainText("Einheit");
+  await antw(page, 0).fill("12,5 m/s"); await antw(page, 1).fill("45 km/h"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("3,6 km/h");
+  // beschleunigt aus dem Stand: a = 2 m/s², t = 5 s → v = 10 m/s, s = 25 m
+  await feld(page, "art").selectOption("a"); await feld(page, "a").fill("2"); await feld(page, "t").fill("5"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("36 km/h"); await antw(page, 1).fill("25 m"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});
+
+test("Physik Dichte: ρ aus m und V, schwimmt/sinkt als Auswahl", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/physik/dichte/"); const u = await uebenKnopf(page); if (u) await u.click();
+  const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+  await feld(page, "m").fill("540"); await feld(page, "v").fill("200"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("2700 kg/m³"); await antw(page, 1).selectOption("si"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "art").selectOption("m"); await feld(page, "r").fill("0,8 g/cm³"); await feld(page, "v").fill("1 l"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("800 g"); await antw(page, 1).selectOption("sw"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});
+
+test("Physik Strom: I aus U und R mit Leistung; Parallelschaltung", async ({ page }) => {
+  const f = await vorbereiten(page); await page.goto("/physik/strom/"); const u = await uebenKnopf(page); if (u) await u.click();
+  const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+  await feld(page, "U").fill("12 V"); await feld(page, "R").fill("24"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("500 mA"); await antw(page, 1).fill("6 W"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("P = U · I");
+  await feld(page, "art").selectOption("pa"); await feld(page, "U").fill("12"); await feld(page, "R1").fill("40"); await feld(page, "R2").fill("60"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("24 Ω"); await antw(page, 1).fill("0,5 A"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});
+
+test("Physik: Karte auf Englisch (Sprachwahl der Kachel)", async ({ page }) => {
+  await vorbereiten(page); await page.goto("/physik/strom/?lang=en"); await page.locator('[data-tab="ueben"]').click();
+  await expect(page.locator(".ms-eig-k")).toHaveText("✏️ My own exercise");
+  await page.locator(".ms-eig-k").click();
+  await expect(page.locator(".ms-eig")).toContainText("Voltage U (V)");
+});
