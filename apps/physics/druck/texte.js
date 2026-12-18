@@ -172,3 +172,15 @@ window.PDR = {
     ctx: { kiste: "Una cassa è appoggiata sul pavimento e preme con la sua forza peso sulla base.", schnee: "Una persona sta in piedi sulla neve.", stempel: "Un pistone preme su un liquido.",
       taucher: "Un sub è in {f} (senza la pressione dell’aria).", tauchT: "Un manometro in {f} indica una pressione idrostatica (senza pressione dell’aria).", koerper: "Un corpo è completamente immerso in {f}.", koerperV: "Un corpo completamente immerso in {f} riceve una spinta." } }
 };
+
+// 18.12.2026: Verbindung zur Kachel Fliegen (dynamischer Auftrieb)
+Object.assign(window.PDR.de, {"fl_h": "Und am Flügel?", "fl_t": "Ein Flügel erzeugt Auftrieb nicht durch Verdrängung, sondern durch Strömung: dynamischer Auftrieb.", "fl_a": "Zur Kachel Fliegen – Auftrieb an Flügel und Foil ›"});
+Object.assign(window.PDR.en, {"fl_h": "And on a wing?", "fl_t": "A wing does not make lift by displacing fluid but through flow: dynamic lift.", "fl_a": "To the tile Flying – lift on wings and foils ›"});
+Object.assign(window.PDR.es, {"fl_h": "¿Y en un ala?", "fl_t": "Un ala no genera sustentación desplazando fluido, sino mediante la corriente: sustentación dinámica.", "fl_a": "A la ficha Volar – sustentación en alas y foils ›"});
+Object.assign(window.PDR.zh, {"fl_h": "那机翼呢？", "fl_t": "机翼产生升力不是靠排开流体，而是靠流动：动升力。", "fl_a": "前往“飞行——机翼和水翼的升力” ›"});
+Object.assign(window.PDR.fr, {"fl_h": "Et sur une aile ?", "fl_t": "Une aile ne crée pas de portance en déplaçant du fluide, mais grâce à l’écoulement : la portance dynamique.", "fl_a": "Vers la fiche Voler – la portance des ailes et des foils ›"});
+Object.assign(window.PDR.ru, {"fl_h": "А у крыла?", "fl_t": "Крыло создаёт подъёмную силу не вытеснением жидкости, а за счёт потока: это динамическая подъёмная сила.", "fl_a": "К карточке «Полёт – подъёмная сила крыла и фойла» ›"});
+Object.assign(window.PDR.ar, {"fl_h": "وماذا عن الجناح؟", "fl_t": "لا يولّد الجناح الرفع بإزاحة المائع، بل بالتيار: إنه الرفع الديناميكي.", "fl_a": "إلى بطاقة الطيران – قوة الرفع على الأجنحة والفويل ›"});
+Object.assign(window.PDR.ja, {"fl_h": "では翼は？", "fl_t": "翼は流体を押しのけて浮くのではなく、流れによって揚力を生みます（動的な揚力）。", "fl_a": "「飛ぶしくみ――翼とフォイルの揚力」へ ›"});
+Object.assign(window.PDR.pt, {"fl_h": "E numa asa?", "fl_t": "Uma asa não produz sustentação por deslocar fluido, mas através do escoamento: sustentação dinâmica.", "fl_a": "Para o cartão Voar – sustentação em asas e foils ›"});
+Object.assign(window.PDR.it, {"fl_h": "E su un’ala?", "fl_t": "Un’ala non genera portanza spostando fluido, ma grazie al flusso: la portanza dinamica.", "fl_a": "Alla scheda Volare – la portanza su ali e foil ›"});

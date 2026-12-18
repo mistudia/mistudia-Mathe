@@ -163,7 +163,7 @@
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia Physik – " + t("titel");
-    ["titel", "vorschau", "p_h", "p_intro", "s_h", "s_intro", "a_h", "a_intro", "f1", "f2", "f3", "f4", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
+    ["titel", "vorschau", "p_h", "p_intro", "s_h", "s_intro", "a_h", "a_intro", "f1", "f2", "f3", "f4", "zeichen", "lehrplan", "fl_h", "fl_t", "fl_a"].forEach(function(k){ $(k).textContent = t(k); });
     $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zurueck");
     document.querySelector('[data-tab="erkl"]').textContent = t("t_erkl"); document.querySelector('[data-tab="ueben"]').textContent = t("t_ueben");
     $("tF").textContent = t("kraft"); $("tA").textContent = t("flaeche"); $("tFl").textContent = t("fluessigkeit"); $("tH").textContent = t("tiefe");

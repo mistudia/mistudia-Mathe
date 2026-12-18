@@ -140,6 +140,18 @@
   html.ms-nacht svg .fl-see { fill: #1e40af; } html.ms-nacht svg .fl-boden { fill: #404040; } html.ms-nacht svg .fl-rumpf { fill: #e2e8f0; }
   html.ms-nacht svg .fl-person { stroke: #e2e8f0; fill: #e2e8f0; } html.ms-nacht svg .fl-mast { stroke: #cbd5e1; }
   html.ms-nacht .fl-balken i { border-color: #e6edf7; }
+  .fl-xs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .fl-xv { border: 1.5px solid #b0b0b8; border-radius: 12px; padding: 10px 12px; }
+  .fl-xv h3 { margin: 6px 0 4px; font-size: 16px; } .fl-xv p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .fl-xv svg { width: 100%; max-width: 240px; display: block; margin: 0 auto; }
+  svg .fl-x-p { fill: none; stroke: #f59e0b; stroke-width: 6; stroke-linecap: round; } svg .fl-x-a { fill: none; stroke: #0284c7; stroke-width: 2.5; }
+  svg .fl-x-l { fill: none; stroke: #334155; stroke-width: 3; } svg .fl-x-s { stroke: #92400e; stroke-width: 4; } svg .fl-x-k { fill: #a78bfa; }
+  svg .fl-x-w { fill: #f8fafc; stroke: #334155; stroke-width: 2; } svg .fl-x-f { fill: #64748b; stroke: #334155; stroke-width: 2; } svg .fl-x-b { fill: #fff; stroke: #f97316; stroke-width: 3; }
+  svg .fl-x-t { fill: #15803d; font-weight: 700; }
+  .fl-link { border: 2px solid #0284c7; border-radius: 12px; padding: 10px 12px; margin-top: 14px; background: #f0f9ff; }
+  .fl-link h3 { margin: 0 0 4px; font-size: 17px; } .fl-link p { margin: 0 0 6px; } .fl-link a { font-weight: 700; color: #0369a1; }
+  html.ms-nacht .fl-xv { border-color: #4a5c85; } html.ms-nacht .fl-link { background: #0b2540; border-color: #38bdf8; } html.ms-nacht .fl-link a { color: #7dd3fc; }
+  html.ms-nacht svg .fl-x-l { stroke: #cbd5e1; } html.ms-nacht svg .fl-x-w { fill: #1e293b; stroke: #cbd5e1; } html.ms-nacht svg .fl-x-b { fill: #1e293b; } html.ms-nacht svg .fl-x-t { fill: #4ade80; }
   html.ms-nacht .irrtum { background: #451a1a; color: #fecaca; border-color: #f87171; }
 </style>
 </head>
@@ -177,6 +189,17 @@
       <div class="bild breit"><svg id="sBild" viewBox="0 0 600 240" class="kreis" role="img" aria-label=""></svg></div>
       <div id="sWerte" class="rech"></div>
     </div>
+    <div class="karte">
+      <h2 id="x_h"></h2>
+      <p id="x_intro"></p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="flX" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0284c7"/></marker></defs></svg>
+      <div class="fl-xs">
+        <div class="fl-xv"><svg viewBox="0 0 220 120" class="kreis fl-x" role="img" aria-hidden="true"><path d="M20 30 q10 -14 26 -4 q6 10 -2 16" class="fl-x-l"/><path d="M44 44 C80 40 130 46 200 62" class="fl-x-p"/><path d="M50 34 C90 30 140 36 200 50" class="fl-x-a" marker-end="url(#flX)"/><path d="M50 22 C90 18 140 24 200 36" class="fl-x-a" marker-end="url(#flX)"/><text x="150" y="104" class="fl-x-t" font-size="28" text-anchor="middle">↑</text></svg><h3 id="x1_h"></h3><p id="x1"></p></div>
+        <div class="fl-xv"><svg viewBox="0 0 220 120" class="kreis fl-x" role="img" aria-hidden="true"><line x1="150" y1="10" x2="150" y2="108" class="fl-x-s"/><rect x="130" y="104" width="40" height="12" rx="4" class="fl-x-k"/><path d="M120 64 Q146 42 184 64 Z" class="fl-x-w"/><path d="M14 52 h40 v18 h-40z M30 70 v22 h12 v-22" class="fl-x-f"/><path d="M60 56 H112 M60 64 H112 M60 72 H112" class="fl-x-a" marker-end="url(#flX)"/><text x="200" y="50" class="fl-x-t" font-size="28">↑</text></svg><h3 id="x2_h"></h3><p id="x2"></p></div>
+        <div class="fl-xv"><svg viewBox="0 0 220 120" class="kreis fl-x" role="img" aria-hidden="true"><path d="M96 92 h28 v-18 h-28z M104 92 v22 h12 v-22" class="fl-x-f"/><path d="M104 70 V40 M110 70 V36 M116 70 V40" class="fl-x-a" marker-end="url(#flX)"/><circle cx="110" cy="20" r="12" class="fl-x-b"/></svg><h3 id="x3_h"></h3><p id="x3"></p></div>
+      </div>
+      <div class="fl-link"><h3 id="x_link_h"></h3><p id="x_link"></p><a href="../druck/" id="x_link_a"></a></div>
+    </div>
     <div class="merke">
       <h2 id="merkeH"></h2>
       <p id="f1" dir="auto"></p><p id="f2" dir="auto"></p><p id="f3" dir="auto"></p><p id="f4" dir="auto"></p><p id="f5" dir="auto"></p>
@@ -208,8 +231,8 @@
 </div>
 <script src="/learning/task.js?v=20261217c"></script>
 <script src="/physics-core/groessen.js?v=20261216c"></script>
-<script src="texte.js?v=20261217a"></script>
-<script src="app.js?v=20261217a"></script>
+<script src="texte.js?v=20261218a"></script>
+<script src="app.js?v=20261218a"></script>
 <script src="/physics-core/sprachwahl.js?v=20261217b"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>

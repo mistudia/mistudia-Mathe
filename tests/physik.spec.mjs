@@ -614,6 +614,10 @@ test.describe("Physik-Vorschau und Größen", () => {
     await page.locator("#sV0").fill("10"); await expect(page.locator("#sBild")).toHaveAttribute("data-ab", "0");
     await page.locator("#sV0").fill("16"); await expect(page.locator("#sBild")).toHaveAttribute("data-ab", "1");
     await page.click('#sArt [data-a="jet"]'); await expect(page.locator("#sV")).toContainText("284 km/h");
+    // 18.12.2026: Versuche und Verbindung zur Druck-Seite (beide Richtungen)
+    await expect(page.locator("#x2_h")).toContainText("Papierflügel");
+    await expect(page.locator("#x_link_a")).toHaveAttribute("href", "../druck/");
+    await page.goto("/physik/druck/"); await expect(page.locator("#fl_a")).toContainText("Fliegen");
     for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
       await page.goto("/physik/fliegen/?lang=" + l);
       expect(await page.evaluate(() => document.body.innerText.includes("undefined") || document.body.innerText.includes("NaN")), l).toBe(false);

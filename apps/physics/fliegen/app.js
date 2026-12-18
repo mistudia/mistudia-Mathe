@@ -265,7 +265,7 @@
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia Physik – " + t("titel");
-    ["titel", "vorschau", "a_h", "a_intro", "mythos_h", "mythos", "b_h", "b_intro", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
+    ["titel", "vorschau", "a_h", "a_intro", "mythos_h", "mythos", "b_h", "b_intro", "zeichen", "lehrplan", "x_h", "x_intro", "x1_h", "x1", "x2_h", "x2", "x3_h", "x3", "x_link_h", "x_link", "x_link_a"].forEach(function(k){ $(k).textContent = t(k); });
     ["f1", "f2", "f3", "f4", "f5"].forEach(function(k){ $(k).innerHTML = sub(t(k)); });
     $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zurueck");
     document.querySelector('[data-tab="erkl"]').textContent = t("t_erkl"); document.querySelector('[data-tab="ueben"]').textContent = t("t_ueben");

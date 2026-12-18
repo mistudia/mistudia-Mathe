@@ -95,6 +95,10 @@
   html.ms-nacht .karte h2 { color: #c4b5fd; }
   html.ms-nacht .warn { background: #451a1a; color: #fecaca; }
   @media (max-width: 600px) { body { padding: 6px; } .app { padding: 10px; border-radius: 14px; } .tabs button { padding: 8px 12px; font-size: 14px; } }
+  /* 18.12.2026: Verbindung zur Kachel Fliegen */
+  .fl-link { border: 2px solid #0284c7; border-radius: 12px; padding: 10px 12px; margin: 12px 0; background: #f0f9ff; }
+  .fl-link a { font-weight: 700; color: #0369a1; }
+  html.ms-nacht .fl-link { background: #0b2540; border-color: #38bdf8; } html.ms-nacht .fl-link a { color: #7dd3fc; }
 </style>
 </head>
 <body>
@@ -143,6 +147,7 @@
       <p id="f1" dir="auto"></p><p id="f2" dir="auto"></p><p id="f3" dir="auto"></p><p id="f4" dir="auto"></p>
       <p class="muted" id="zeichen"></p>
     </div>
+    <div class="karte fl-link"><h3 id="fl_h" style="margin:0 0 4px"></h3><p id="fl_t" style="margin:0 0 6px"></p><a href="../fliegen/" id="fl_a"></a></div>
     <p class="muted" id="lehrplan"></p>
     <!-- 17.12.2026: Übersichtsbild (auch für Google Bilder); Bildtext wechselt mit der Sprache (/physics-core/sprachwahl.js) -->
   <figure class="ph-ueb" data-en="/img/physik/pressure-buoyancy-formulas-examples.webp" data-t='{&quot;de&quot;: &quot;Druck und Auftrieb – Formeln mit Beispielen&quot;, &quot;en&quot;: &quot;Pressure and buoyancy – formulas with examples&quot;, &quot;es&quot;: &quot;Presión y empuje – fórmulas con ejemplos&quot;, &quot;zh&quot;: &quot;压强与浮力——公式与例题&quot;, &quot;fr&quot;: &quot;Pression et poussée d’Archimède – formules avec exemples&quot;, &quot;ru&quot;: &quot;Давление и выталкивающая сила – формулы с примерами&quot;, &quot;ar&quot;: &quot;الضغط وقوة الطفو – القوانين مع أمثلة&quot;, &quot;ja&quot;: &quot;圧力と浮力 – 公式と例&quot;, &quot;pt&quot;: &quot;Pressão e impulsão – fórmulas com exemplos&quot;, &quot;it&quot;: &quot;Pressione e spinta di Archimede – formule con esempi&quot;}'><a href="/img/physik/druck-auftrieb-formeln-beispiele.webp" target="_blank" rel="noopener"><img src="/img/physik/druck-auftrieb-formeln-beispiele.webp" alt="Druck und Auftrieb – Formeln mit Beispielen" width="1650" height="1737" loading="lazy" decoding="async"></a><figcaption>Druck und Auftrieb – Formeln mit Beispielen</figcaption></figure>
@@ -169,8 +174,8 @@
 </div>
 <script src="/learning/task.js?v=20261217c"></script>
 <script src="/physics-core/groessen.js?v=20261216c"></script>
-<script src="texte.js?v=20261215a"></script>
-<script src="app.js?v=20261215a"></script>
+<script src="texte.js?v=20261218a"></script>
+<script src="app.js?v=20261218a"></script>
 <script src="/physics-core/sprachwahl.js?v=20261217b"></script>
 <script src="/home-button.js?v=20261214b"></script>
 </body>
