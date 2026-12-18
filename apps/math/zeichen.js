@@ -350,7 +350,8 @@
   var css = document.createElement("style");
   css.textContent = ".ms-zeichen{margin:6px 0 10px;padding:7px 11px;border:1.5px solid #b0b0b8;border-radius:10px;background:#f6f8fc;color:#1a2233;font-size:14.5px;line-height:1.55;text-align:start}" +
     ".ms-zeichen .msz-t{margin-inline-end:4px}.ms-zeichen .msz-s{font-weight:800;font-family:'Times New Roman',Cambria,serif;font-size:16px;font-style:italic;white-space:nowrap}" +
-    ".ms-zeichen .msz-e{display:inline}.ms-zeichen .msz-p{color:#7a8496}" +
+    // 18.12.2026 (Wunsch Markus: jede Erklärung eine eigene Zeile): Legende als Liste, ein Zeichen pro Zeile
+    ".ms-zeichen .msz-t{display:block;margin:0 0 3px}.ms-zeichen .msz-e{display:block;padding-inline-start:12px;position:relative}.ms-zeichen .msz-e::before{content:\"\";position:absolute;inset-inline-start:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:#7a8496}.ms-zeichen .msz-p{display:none}" +
     ".night .ms-zeichen,body.night .ms-zeichen{background:#1f2636;color:#e8ecf4;border-color:#5b6478}";
   document.head.appendChild(css);
 

@@ -655,7 +655,8 @@ test.describe("Physik-Vorschau und Größen", () => {
     await page.click("#lsUmB"); await expect(page.locator("#svgLs")).toHaveAttribute("data-up", "1");
     await page.click('[data-tab="vgl"]');
     await expect(page.locator("table.vgl tbody tr")).toHaveCount(8);
-    await expect(page.locator("table.vgl")).toContainText("B = F : (I · l)");
+    await expect(page.locator("table.vgl")).toContainText("B = F");   // 18.12.2026: F : (I · l) steht jetzt als Bruch mit Bruchstrich
+    await expect(page.locator("table.vgl .msf-br").first()).toBeVisible();
     await page.click('[data-tab="hand"]');
     await expect(page.locator("#h3Text")).toContainText("Mittelfinger");
     for (const l of ["en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"]) {
