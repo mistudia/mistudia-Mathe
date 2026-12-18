@@ -282,8 +282,96 @@
     var r = st === 8 && typ ? stufe8(typ) : F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
     return r;
   }
+  // ---------- 18.12.2026 (Wunsch Markus): eigene Gleichung (linear oder quadratisch) → Aufgabe mit Lösungsweg ----------
+  // Einlesen über /funktionen/kern.js (FK, exakte Brüche, Klammern, ^2). Ablauf wie in den Stufen: Klammern auflösen /
+  // zusammenfassen → mit dem Hauptnenner malnehmen → x-Terme nach links, Zahlen nach rechts → teilen bzw. p-q-Formel.
+  // Fehler als { code }: "fk" (Kern fehlt) | "eq" (kein/zu viele =) | "x" (kein x) | "parse" | "grad" (> x²) | "alle" | "keine"
+  function eigen(text){
+    var K = window.FK; if(!K) throw { code: "fk" };
+    var roh = String(text || "").replace(/[−–—]/g, "-").replace(/,/g, ".").replace(/[:÷]/g, "/").replace(/[·×∙⋅]/g, "*").replace(/X/g, "x").replace(/²/g, "^2").trim();
+    if(!roh || roh.length > 80) throw { code: "parse" };
+    var sd = roh.split("="); if(sd.length !== 2 || !sd[0].trim() || !sd[1].trim()) throw { code: "eq" };
+    if(roh.indexOf("x") < 0) throw { code: "x" };
+    var P, Q, D, g;
+    try { P = K.parse(sd[0]); Q = K.parse(sd[1]); } catch(e){ throw { code: e && e.code === "errExp" ? "grad" : "parse" }; }
+    if(K.grad(P) > 2 || K.grad(Q) > 2) throw { code: "grad" };
+    D = K.padd(P, K.pneg(Q)); g = K.grad(D);
+    if(g < 0) throw { code: "alle" };
+    if(g === 0) throw { code: "keine" };
+    // Anzeige der eingegebenen Gleichung (Leerzeichen um + und −, · und :, x²); HTML-sicher
+    function zeig(t){ return t.replace(/\s+/g, "").replace(/([0-9x)])([+\-])/g, "$1 $2 ").replace(/\*/g, " · ").replace(/\//g, " : ").replace(/\^2/g, "²").replace(/-/g, M).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    // Polynom (Koeffizienten als Brüche { n, d }, Grad ≤ 2) als HTML wie qs(), Brüche als gl-fr
+    function polyH(p){
+      var tl = [];
+      for(var k = p.length - 1; k >= 0; k--){ var c = p[k]; if(!c || c.n === 0) continue;
+        var an = Math.abs(c.n), zh = c.d === 1 ? String(an) : fr(String(an), String(c.d));
+        tl.push({ neg: c.n < 0, s: k === 0 ? zh : (an === 1 && c.d === 1 ? "" : zh) + (k === 2 ? "x²" : "x") }); }
+      if(!tl.length) return "0";
+      return tl.map(function(x, i){ return i === 0 ? (x.neg ? M : "") + x.s : (x.neg ? " " + M + " " : " + ") + x.s; }).join("");
+    }
+    // Term auf beiden Seiten abziehen: „| − 2x“, „| + 3x²“ bei einem Glied, sonst „| − (x² + 4)“
+    function wegOp(h){ return / [+−] /.test(h) ? "| " + M + " (" + h + ")" : h.charAt(0) === M ? "| + " + h.slice(1) : "| " + M + " " + h; }
+    var ohneLeer = function(h){ return String(h).replace(/\s+/g, ""); };
+    var Z = [], L0 = zeig(sd[0]), R0 = zeig(sd[1]);
+    Z.push(z(L0, R0));
+    var Lc = polyH(P), Rc = polyH(Q);
+    if(ohneLeer(Lc) !== ohneLeer(L0) || ohneLeer(Rc) !== ohneLeer(R0)){ Z[0].op = roh.indexOf("(") >= 0 ? "#kl" : "#zf"; Z.push(z(Lc, Rc)); }
+    // Hauptnenner: mit k malnehmen → ganze Zahlen
+    var k = 1; P.concat(Q).forEach(function(c){ k = k / ggT(k, c.d) * c.d; });
+    if(k > 10000) throw { code: "parse" };
+    function I(p, i){ var c = p[i]; return c ? c.n * (k / c.d) : 0; }
+    var a2 = I(P, 2), a = I(P, 1), b = I(P, 0), c2 = I(Q, 2), c = I(Q, 1), d = I(Q, 0);
+    if(k > 1){ Z[Z.length - 1].op = "| · " + k; Z.push(z(qs(a2, a, b), qs(c2, c, d))); }
+    if(g === 1){
+      // x² hebt sich weg (z. B. x² + x = x² + 3)
+      if(a2 !== 0){ Z[Z.length - 1].op = a2 > 0 ? "| " + M + " " + (a2 === 1 ? "" : a2) + "x²" : "| + " + (a2 === -1 ? "" : -a2) + "x²"; Z.push(z(lin(a, b), lin(c, d))); }
+      var x = (d - b) / (a - c);
+      if(a === 0){ Z[Z.length - 1].op = "#tausch"; Z.push(z(lin(c, d), lin(0, b))); var t1 = a; a = c; c = t1; t1 = b; b = d; d = t1; }   // x nur rechts → Seiten tauschen
+      if(c !== 0){ Z[Z.length - 1].op = c > 0 ? "| " + M + " " + (c === 1 ? "" : c) + "x" : "| + " + (c === -1 ? "" : -c) + "x"; a = a - c; c = 0; Z.push(z(lin(a, b), n(d))); }
+      if(b !== 0){ Z[Z.length - 1].op = plusOp(b); Z.push(z(lin(a, 0), n(d) + (b >= 0 ? " " + M + " " + b : " + " + Math.abs(b)))); d = d - b; b = 0; Z.push(z(lin(a, 0), n(d))); }
+      teilen(Z, a, d);
+      return { eigen: true, stufe: Number.isInteger(Math.round(x * 1e9) / 1e9) ? 3 : 7, x: x, Z: Z, wl: w(I(P, 1), I(P, 0)), wr: w(I(Q, 1), I(Q, 0)), bruch: !Number.isInteger(Math.round(x * 1e9) / 1e9) };
+    }
+    // quadratisch: A·x² + B·x + C = 0
+    var A = a2 - c2, Bq = a - c, C = b - d, L;
+    if(Bq === 0){                                                       // kein x-Glied: A·x² + b = d → Wurzel ziehen (ohne Umweg über „= 0“)
+      var r, rest = d - b;
+      if(c2 !== 0 || c !== 0){ Z[Z.length - 1].op = wegOp(qs(c2, c, 0)); Z.push(z(qs(A, 0, b), n(d))); }
+      if(b !== 0){ Z[Z.length - 1].op = plusOp(b); Z.push(z(qs(A, 0, 0), n(rest))); }
+      if(A !== 1){ Z[Z.length - 1].op = A === -1 ? "| · (" + M + "1)" : "| : " + np(A); Z.push(z("x²", Number.isInteger(rest / A) ? n(rest / A) : bruch(rest, A))); }
+      r = rest / A;
+      if(r < 0){ Z.push(z("L", "{ }  (" + t("keine") + ")")); L = []; }
+      else if(r === 0){ Z.push(z("x", "0")); L = [0]; }
+      else {
+        var wr = Math.sqrt(r); Z[Z.length - 1].op = "#wz";
+        if(Math.abs(wr * 1000 - Math.round(wr * 1000)) < 1e-9){ Z.push(z("x", "±" + wz(n(r)))); Z.push(z("x₁", n(-wr))); Z.push(z("x₂", n(wr))); }
+        else { Z.push(z("x₁", M + wz(n(r)))); Z.push(z("x₂", wz(n(r)))); }
+        L = [-wr, wr];
+      }
+      L = L.slice().sort(function(u, v){ return u - v; });
+      return { eigen: true, stufe: 8, quad: true, x: L, loes: L, Z: Z, wl: qw(a2, a, b), wr: qw(c2, c, d) };
+    }
+    if(c2 !== 0 || c !== 0 || d !== 0){
+      Z[Z.length - 1].op = (c2 === 0 && c === 0) ? plusOp(d) : wegOp(qs(c2, c, d));
+      Z.push(z(qs(A, Bq, C), "0"));
+    }
+    if(C === 0){                                                 // A·x² + B·x = 0 → x ausklammern
+      Z[Z.length - 1].op = "#aus"; Z.push(z("x · (" + qs(0, A, Bq) + ")", "0", "#nul"));
+      Z.push(z("x₁", "0")); Z.push(z(qs(0, A, Bq), "0", plusOp(Bq))); Z.push(z(qs(0, A, 0), n(-Bq)));
+      var x2 = -Bq / A;
+      if(A !== 1){ Z[Z.length - 1].op = A === -1 ? "| · (" + M + "1)" : "| : " + np(A); Z.push(z("x₂", Number.isInteger(x2) ? n(x2) : bruch(-Bq, A))); }
+      else Z[Z.length - 1].L = "x₂";
+      L = [0, x2];
+    } else {                                                            // p-q-Formel
+      if(A !== 1){ Z[Z.length - 1].op = "| : " + np(A); Z.push(z(polyH([K.B(C, A), K.B(Bq, A), K.B(1)]), "0")); }
+      L = pqWeg(Z, Bq / A, C / A);
+    }
+    L = L.slice().sort(function(u, v){ return u - v; });
+    return { eigen: true, stufe: 8, quad: true, x: L, loes: L, Z: Z, wl: qw(a2, a, b), wr: qw(c2, c, d) };
+  }
   window.MS_GL = {
     neu: neu, t: t,
+    eigen: function(txt){ var r = eigen(txt); r.zeilen = r.Z; delete r.Z; return r; },
     op: function(o){ return o === "#kl" ? t("kl") : o === "#zf" ? t("zf") : o === "#tausch" ? "⇄ " + t("ta") : o === "#pq" ? t("pq") : o === "#aus" ? t("aus") : o === "#nul" ? t("nul") : o === "#wz" ? t("wz") : o; },
     // Bausteine für Textaufgaben (gleichungen/app.js, Stufe 6)
     loese: loese, zeile: z, lin: lin, n: n, w: w, bruch: bruch,

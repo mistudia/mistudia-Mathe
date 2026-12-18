@@ -275,7 +275,7 @@
     } else {
       $("gleichung").hidden = false;
       $("gleichung").innerHTML = bdi(z.L + " = " + z.R);
-      $("auftrag").innerHTML = t("aufgabe") + (A.stufe === 7 ? ' <span class="muted">' + t("bruchTipp") + "</span>" : A.quad ? ' <span class="muted">' + t("quadTipp") + "</span>" : "");
+      $("auftrag").innerHTML = (A.eigen ? t("eigAuf") : t("aufgabe")) + (A.stufe === 7 ? ' <span class="muted">' + t("bruchTipp") + "</span>" : A.quad ? ' <span class="muted">' + t("quadTipp") + "</span>" : "");
     }
     // Stufe 8: zwei Felder x₁, x₂ und „keine Lösung“
     $("xLbl").textContent = A.quad ? "x₁ =" : "x ="; $("x2Lbl").hidden = !A.quad; $("antwort2").hidden = !A.quad; $("keineBtn").hidden = !A.quad;
@@ -344,6 +344,20 @@
     loesungZeigen();
   });
   $("weiter").addEventListener("click", neueAufgabe);
+  // ---------- 18.12.2026 (Wunsch Markus): eigene Gleichung eintippen → wie eine Übungsaufgabe lösen, prüfen, Lösungsweg ----------
+  function eigAuf(offen){ $("eigBox").hidden = !offen; $("eigBtn").setAttribute("aria-expanded", offen ? "true" : "false"); if(offen) try { $("eigIn").focus({ preventScroll: true }); } catch(e){} }
+  function eigUebernehmen(){
+    var m = $("eigMeld"), roh = $("eigIn").value, neu;
+    try { neu = MS_GL.eigen(roh); }
+    catch(e){ m.className = "meldung schlecht"; m.textContent = t("e_" + ((e && e.code) || "parse")); return; }
+    m.className = "meldung"; m.textContent = "";
+    A = neu; beantwortet = false; zweiterV = false;
+    zeige();
+    $("antwort").value = ""; $("antwort2").value = ""; try { $("antwort").focus({ preventScroll: true }); } catch(e){}
+  }
+  $("eigBtn").addEventListener("click", function(){ eigAuf($("eigBox").hidden); });
+  $("eigOk").addEventListener("click", eigUebernehmen);
+  $("eigIn").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); eigUebernehmen(); } });
 
   // ---------- Reiter ----------
   function zeigeTab(k){
@@ -371,6 +385,7 @@
     $("pruefen").textContent = t("pruefen"); $("weiter").textContent = t("weiter"); $("loesBtn").textContent = t("loes");
     $("waageBtn").textContent = t("waageLoes"); $("wegH").textContent = t("weg");
     $("antwort").placeholder = t("zahl"); $("antwort2").placeholder = t("zahl"); $("keineBtn").textContent = t("keineL");
+    $("eigBtn").textContent = t("eigBtn"); $("eigIn").placeholder = t("eigPh"); $("eigOk").textContent = t("eigOk"); $("eigHilfe").textContent = t("eigHilfe"); $("eigMeld").textContent = "";
     $("textLinkU").textContent = t("textLink"); $("glPruef").textContent = t("glPr"); $("glZeig").textContent = t("glZg"); $("glIn").placeholder = t("glPh");
     if(!BSP.length) neueBeispiele(); else beispiele();
     stufenKnoepfe();

@@ -284,6 +284,7 @@
   $("loesBtn").addEventListener("click", function(){ if(!fertig && A) ende(false, true); });
   $("weiterBtn").addEventListener("click", neueAufgabe);
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(false); } });
+  window.MS_BT = { formel: formel, loese: loese, wegHtml: wegHtml };   // 18.12.2026: für „Eigene Aufgabe“ (bruchterme/eigen.js)
   window.MS_LANG = { apply: function(l){ if(BT[l]){ lang = l; alles(); } } };
   window.MS_BT_TEST = { loese: loese, lies: lies };
   alles();

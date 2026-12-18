@@ -60,11 +60,13 @@
     z.setAttribute("inputmode", "text"); n.setAttribute("inputmode", "numeric");
     w.appendChild(z); w.appendChild(s); w.appendChild(n);
     inp.parentNode.insertBefore(w, inp.nextSibling);
+    var eigenK = null;
     function spiegeln(){
       var k = inp.className.replace(/\bmsb-orig\b/g, "").trim();
       z.className = k; n.className = k;
       z.disabled = n.disabled = inp.disabled; z.readOnly = n.readOnly = inp.readOnly;
       w.hidden = inp.hidden || inp.style.display === "none";
+      if(eigenK) eigenK.hidden = inp.hidden || inp.style.display === "none";   // 18.12.2026: Knopf eines versteckten Feldes (z. B. x₂) mit ausblenden
       ["background", "color", "borderColor", "fontWeight"].forEach(function(k){ z.style[k] = inp.style[k]; n.style[k] = inp.style[k]; });   // Rückmeldefarben der Kachel
       z.placeholder = tx(1); n.placeholder = tx(2);
       z.setAttribute("aria-label", tx(1)); n.setAttribute("aria-label", tx(2));
@@ -99,7 +101,7 @@
     // Knopf: einer im Element mit data-bruch-knopf (falls vorhanden), sonst einer direkt hinter dem Feld
     var ziel = document.querySelector("[data-bruch-knopf]");
     if(ziel){ if(!ziel._msbK){ ziel._msbK = true; ziel.appendChild(knopf()); } }
-    else w.parentNode.insertBefore(knopf(), w.nextSibling);
+    else { eigenK = knopf(); w.parentNode.insertBefore(eigenK, w.nextSibling); spiegeln(); }
   }
   function knopf(){
     var b = document.createElement("button"); b.type = "button"; b.className = "msb-k";

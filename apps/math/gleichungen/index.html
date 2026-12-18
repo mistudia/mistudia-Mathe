@@ -117,6 +117,9 @@
   /* 10.12.2026: Gleichung aufstellen (Stufe 6) */
   .aufstZ { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; margin: 8px 0; }
   #glIn { width: min(340px, 90%); font-size: 21px; padding: 9px 12px; border: 2px solid #b0b0b8; border-radius: 12px; text-align: center; color: #1e293b; background: #fff; }
+  .eigZeile { display: flex; justify-content: center; margin: 6px 0 2px; }
+  #eigIn { width: min(420px, 92%); font-size: 20px; padding: 9px 12px; border: 2px solid #b0b0b8; border-radius: 12px; text-align: center; color: #1e293b; background: #fff; }
+  body.night #eigIn { background: #1e293b; color: #f1f5f9; border-color: #6b7080; }
   #glIn.gut { border-color: #15803d; background: #ecfdf3; } #glIn.schlecht { border-color: #b45309; background: #fff7ed; }
   body.night #glIn { background: #1e293b; color: #f1f5f9; border-color: #6b7080; } body.night #glIn.gut { border-color: #86efac; background: #12301f; } body.night #glIn.schlecht { border-color: #fcd34d; background: #2a1f0a; }
 </style>
@@ -149,6 +152,9 @@
   <section id="s_ueben" hidden>
     <div class="karte">
       <div class="reihe2"><label id="tStufe"></label><div class="wahl" id="stufen"></div></div>
+      <!-- 18.12.2026: eigene Gleichung eintippen, lösen, prüfen -->
+      <div class="eigZeile"><button type="button" class="knopf hell" id="eigBtn" aria-expanded="false" aria-controls="eigBox"></button></div>
+      <div id="eigBox" hidden><p class="zeile muted" id="eigHilfe"></p><div class="aufstZ" dir="ltr"><input id="eigIn" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80"><button type="button" class="knopf" id="eigOk"></button></div><p class="meldung" id="eigMeld" aria-live="polite"></p></div>
       <span class="punkte" id="punkte"></span>
       <p class="zeile" id="auftrag"></p>
       <div class="gleichung" id="gleichung"></div>
@@ -172,11 +178,12 @@
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
 <script src="/learning/task.js?v=20261217c"></script>
-<script src="gen.js?v=20261209i"></script>
-<script src="texte.js?v=20261217b"></script>
-<script src="app.js?v=20261217c"></script>
+<script src="/funktionen/kern.js"></script>
+<script src="gen.js?v=20261218e"></script>
+<script src="texte.js?v=20261218e"></script>
+<script src="app.js?v=20261218e"></script>
 <script src="/jubel.js"></script>
-<script src="/home-button.js?v=20261214b"></script>
+<script src="/home-button.js?v=20261218a"></script>
 <script src="/fehler-finden.js?v=20261217e"></script>
 </body>
 </html>

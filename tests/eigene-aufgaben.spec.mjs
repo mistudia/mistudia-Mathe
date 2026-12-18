@@ -1,0 +1,173 @@
+// tests/eigene-aufgaben.spec.mjs – 18.12.2026 (Wunsch Markus): eigene Aufgaben eingeben, selbst lösen, prüfen lassen
+import { test, expect } from "@playwright/test";
+import { vorbereiten } from "./helpers.mjs";
+
+test.describe("Gleichungen: eigene Gleichung", () => {
+  test("lineare Gleichung mit Klammer: richtig gelöst → Lösungsweg und Probe", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/gleichungen/#ueben");
+    await page.locator("#eigBtn").click();
+    await expect(page.locator("#eigBox")).toBeVisible();
+    await page.locator("#eigIn").fill("3(x - 2) + 4 = 2x + 10");
+    await page.locator("#eigOk").click();
+    await expect(page.locator("#auftrag")).toContainText("Deine eigene Gleichung");
+    await expect(page.locator("#gleichung")).toContainText("3(x − 2) + 4 = 2x + 10");
+    await page.locator("#antwort").fill("12");
+    await page.locator("#pruefen").click();
+    await expect(page.locator("#meldung")).toHaveClass(/gut/);
+    await expect(page.locator("#weg")).toContainText("Klammer auflösen");
+    await expect(page.locator("#weg")).toContainText(/x\s*=\s*12/);
+    await expect(page.locator("#probe")).toContainText("stimmt");
+    expect(f).toEqual([]);
+  });
+
+  test("Bruch-Lösung und quadratische Gleichung; falsche Antwort → zweiter Versuch", async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto("/gleichungen/#ueben");
+    await page.locator("#eigBtn").click();
+    await page.locator("#eigIn").fill("2x = 5");
+    await page.locator("#eigIn").press("Enter");
+    await page.locator("#antwort").fill("5/2");
+    await page.locator("#pruefen").click();
+    await expect(page.locator("#meldung")).toHaveClass(/gut/);
+    // quadratisch: zwei Lösungen in beliebiger Reihenfolge
+    await page.locator("#eigIn").fill("x^2 - 5x + 6 = 0");
+    await page.locator("#eigOk").click();
+    await expect(page.locator("#antwort2")).toBeVisible();
+    await page.locator("#antwort").fill("3"); await page.locator("#antwort2").fill("1");
+    await page.locator("#pruefen").click();
+    await expect(page.locator("#loesung")).toBeHidden();   // zweiter Versuch: noch kein Lösungsweg
+    await expect(page.locator("#meldung")).toContainText("noch einmal");
+    await page.locator("#antwort2").fill("2");
+    await page.locator("#pruefen").click();
+    await expect(page.locator("#meldung")).toHaveClass(/gut/);
+    await expect(page.locator("#weg")).toContainText("p-q-Formel");
+    expect(f).toEqual([]);
+  });
+
+  test("ungültige Eingaben: verständliche Meldungen, Aufgabe bleibt", async ({ page }) => {
+    await vorbereiten(page);
+    await page.goto("/gleichungen/#ueben");
+    await page.locator("#eigBtn").click();
+    const vorher = await page.locator("#gleichung").textContent();
+    const fall = async (txt, re) => { await page.locator("#eigIn").fill(txt); await page.locator("#eigOk").click(); await expect(page.locator("#eigMeld")).toContainText(re); };
+    await fall("2x + 3", /genau ein =/);
+    await fall("x + 1 = x + 2", /keine Lösung/);
+    await fall("2(x + 1) = 2x + 2", /jedes x/);
+    await fall("x^3 = 8", /bis x²/);
+    await fall("2x + = 5", /verstehe ich nicht/);
+    expect(await page.locator("#gleichung").textContent()).toBe(vorher);
+  });
+
+  test("Englisch: Texte übersetzt", async ({ page }) => {
+    await vorbereiten(page);
+    await page.goto("/gleichungen/?lang=en#ueben");
+    await expect(page.locator("#eigBtn")).toHaveText("✏️ My own equation");
+    await page.locator("#eigBtn").click();
+    await page.locator("#eigIn").fill("x + 1 = x");
+    await page.locator("#eigOk").click();
+    await expect(page.locator("#eigMeld")).toContainText("no solution");
+  });
+});
+
+// ---------- gemeinsamer Baustein /eigene-aufgabe.js ----------
+async function eigen(page, url, tab){
+  const f = await vorbereiten(page);
+  await page.goto(url);
+  if(tab) await page.evaluate((t) => document.querySelector(`[data-tab="${t}"]`).click(), tab);
+  const k = page.locator(".ms-eig-k").first();
+  await k.scrollIntoViewIfNeeded(); await k.click();
+  return f;
+}
+const feld = (page, k) => page.locator(`.ms-eig [data-ek="${k}"]`);
+const antw = (page, i) => page.locator(`.ms-eig [data-ea="${i}"]`);
+const knopf = (page, a) => page.locator(`.ms-eig [data-act="${a}"]`);
+
+test("Bruchterme: eigene Bruchgleichung lösen, Lösungsweg mit D und Probe", async ({ page }) => {
+  const f = await eigen(page, "/bruchterme/", "ueben");
+  await feld(page, "typ").selectOption("t1");
+  await feld(page, "a").fill("2"); await feld(page, "b").fill("1"); await feld(page, "c").fill("3"); await feld(page, "d").fill("-2");
+  await knopf(page, "ok").click();
+  await expect(page.locator(".ms-eig-aufg")).toContainText("=");
+  // 2(x+2) = 3(x−1) → 2x + 4 = 3x − 3 → x = 7
+  await antw(page, 0).fill("7");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("D = ℝ");
+  // ungültig: c = 0 bei Art 2
+  await feld(page, "typ").selectOption("t2"); await feld(page, "c").fill("0"); await knopf(page, "ok").click();
+  await expect(page.locator('.ms-eig [data-m="e"]')).toContainText("c darf");
+  expect(f).toEqual([]);
+});
+
+test("Differentialrechnung: eigene Funktion ableiten, f′(x₀), falsche Antwort → zweiter Versuch", async ({ page }) => {
+  const f = await eigen(page, "/differential/", "ueben");
+  await feld(page, "f").fill("x^3 - 2x^2 + 5"); await feld(page, "x0").fill("2");
+  await knopf(page, "ok").click();
+  await antw(page, 0).fill("3x^2 - 4x"); await antw(page, 1).fill("5");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toContainText("noch einmal");   // f′(2) = 4
+  await antw(page, 1).fill("4");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("Potenzregel");
+  // Schreibweise egal: −4x + 3x^2 zählt auch
+  await feld(page, "x0").fill(""); await knopf(page, "ok").click();
+  await antw(page, 0).fill("-4x + 3x^2"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});
+
+test("Prozente: 3/8 → Dezimalzahl und Prozent; 0,4 → Bruch muss ein Bruch sein", async ({ page }) => {
+  const f = await eigen(page, "/prozent/");
+  await feld(page, "z").fill("3/8"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("0,375"); await antw(page, 1).fill("37,5");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await feld(page, "z").fill("0,4"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("40"); await antw(page, 1).fill("0,4");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toContainText("als Bruch");
+  await antw(page, 1).fill("4/10");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await expect(page.locator(".ms-eig-weg")).toContainText("2/5");
+  expect(f).toEqual([]);
+});
+
+test("Eigene Aufgabe: Sprachwechsel übersetzt die Karte (Differentialrechnung, Englisch)", async ({ page }) => {
+  await vorbereiten(page);
+  await page.goto("/differential/?lang=en");
+  await page.evaluate(() => document.querySelector('[data-tab="ueben"]').click());
+  await expect(page.locator(".ms-eig-k")).toHaveText("✏️ My own exercise");
+});
+
+// ---------- Rechner-Bereiche: je eine eigene Aufgabe richtig lösen ----------
+import { uebenKnopf } from "./helpers.mjs";
+const FAELLE = [
+  ["terme", { term: "(2x + 3)(x - 4)" }, ["2x^2 - 5x - 12"], "2x² − 5x − 12"],
+  ["gleichungssysteme", { a1: "2", b1: "3", c1: "12", a2: "1", b2: "-1", c2: "1" }, ["3", "2"], "L = { (3 | 2) }"],
+  ["schnittpunkte", { f: "x^2 - 3", g: "2x" }, ["-1; 3"], "(3 | 6)"],
+  ["teilbarkeit", { n: "360" }, ["2^3 · 3^2 · 5", "24"], "360 = 2 · 2 · 2 · 3 · 3 · 5"],
+  ["pythagoras", { a: "3", b: "4" }, ["5"], "c = √25 = 5"],
+  ["zinsen", { k: "1000", p: "2", n: "3" }, ["20", "1061,21"], "1061,21"],
+  ["daten", { z: "2; 3; 3; 1; 4; 2" }, ["2,5", "2,5", "3"], "Median"],
+  ["linear", { f: "2x - 3" }, ["1,5", "-3"], "x₀ = 3 : 2 = 1,5"],
+  ["quadratisch", { f: "x^2 - 4x + 3" }, ["3; 1", "2", "-1"], "S(2 | −1)"],
+];
+for (const [slug, felder, antworten, imWeg] of FAELLE) {
+  test(`Eigene Aufgabe in /${slug}/: richtig gelöst → Lösungsweg`, async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto(`/${slug}/`);
+    const u = await uebenKnopf(page); if (u) await u.click();
+    const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+    for (const [key, v] of Object.entries(felder)) await feld(page, key).fill(v);
+    await knopf(page, "ok").click();
+    await expect(page.locator(".ms-eig-aufg")).toBeVisible();
+    for (let i = 0; i < antworten.length; i++) await antw(page, i).fill(antworten[i]);
+    await knopf(page, "pruefen").click();
+    await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+    await expect(page.locator(".ms-eig-weg")).toContainText(imWeg);
+    expect(f).toEqual([]);
+  });
+}

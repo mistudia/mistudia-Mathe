@@ -11,7 +11,7 @@
   var ordner = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
   var KON = {
     brueche: { nach: "#titel", ueben: "header > .toolbar, #eigenePanel, main", vor: "main", dazu: ".br-karte" },
-    prozent: { nach: ".sprache-box", ueben: ".app > .info, .level-box, .kopf, #aufgaben, .buttons, #ergebnis", vor: ".level-box", dazu: ".pr-karte" },
+    prozent: { nach: ".sprache-box", ueben: ".app > .info, .level-box, .kopf, #aufgaben, .buttons, #ergebnis, #prEigen", vor: ".level-box", dazu: ".pr-karte" },
     binome: { nach: "header .sprachleiste", ueben: "header > .toolbar, main", vor: "main", dazu: "#fmKarte" },
     graphen: { nach: "#titel", ueben: "#intro, #gTabs, #s_ablesen, #s_zeichnen", vor: "#gTabs", dazu: ".karte.so" },
     winkel: { nach: "#titel", ueben: ".app > .tabs, #s_sch, #s_mess, #s_art, #s_par", vor: ".app > .tabs" },

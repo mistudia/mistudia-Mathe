@@ -89,3 +89,11 @@ Runde 11: home-button.js – Prüfen-Knöpfe ohne Eingabe zeigen eine rote Hinwe
 `apps/math/curriculum/by.json` die Seiten `/klasse/` und `/klasse/<schulart>-<stufe>/` (nur in `dist/`, nicht im Repo)
 und trägt sie in `dist/sitemap.xml` ein. Getestet in `tests/klassen.spec.mjs` (nur gegen `dist/`).
 `npm run lehrplan` zeigt die Abdeckung der Lernbereiche durch Kacheln.
+
+**Eigene Aufgaben (18.12.2026):** `/eigene-aufgabe.js` (MS_EIGEN) – einheitlicher Knopf „✏️ Eigene Aufgabe“: eigene Aufgabe
+eingeben → selbst lösen → prüfen (2 Versuche, Antwortarten zahl/bruch/menge/term/text, Toleranz, eigene Prüfregel) →
+Lösungsweg; 10 Sprachen, Nachtmodus, Sprachwechsel über MS_LANG.apply. Je Kachel eine Datei `eigen.js` mit Feldern und
+`erstelle(werte)`: bruchterme, differential, prozent, terme, gleichungssysteme, schnittpunkte, teilbarkeit, pythagoras,
+zinsen, daten; linear und quadratisch über `funktionen/eigen-fkt.js`. Gleichungen: „✏️ Eigene Gleichung“ im Reiter Üben
+(`MS_GL.eigen(text)` in gleichungen/gen.js, lineare und quadratische Gleichungen über FK, Lösungsweg wie in den Stufen).
+Schon vorher mit eigener Aufgabe: schriftlich, brueche, dreisatz, waage, binome. Tests: `tests/eigene-aufgaben.spec.mjs`.
