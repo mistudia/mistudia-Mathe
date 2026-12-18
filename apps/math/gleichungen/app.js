@@ -44,7 +44,7 @@
   //  Farbe je Umformung: Plus/Minus orange, Mal/Geteilt lila, Klammer blau. Markiert wird, was verschwindet (in der Zeile mit der
   //  Umformung) und was auf der anderen Seite dazukommt (in der nächsten Zeile).
   var WAAGE_AN = (function(){ try { return localStorage.getItem("msGlWaage") !== "0"; } catch(e){ return true; } })();
-  function opFarbe(op){ return /^\| [+−]/.test(op) ? "#ea580c" : /^\| [·:]/.test(op) ? "#7c3aed" : op === "#kl" ? "#0284c7" : "#475569"; }
+  function opFarbe(op){ return /^\| [+−]/.test(op) ? "#c2410c" : /^\| [·:]/.test(op) ? "#7c3aed" : op === "#kl" ? "#0369a1" : "#475569"; }   // 18.12.2026 Kontrast
   function mark(txt, c){ return '<span class="gl-mk" style="color:' + c + ";border-bottom-color:" + c + '">' + txt + "</span>"; }
   function markEnde(h, teil, c){ return h.slice(-teil.length) === teil ? h.slice(0, -teil.length) + " " + mark(teil.trim(), c) : null; }
   function markAnfang(h, teil, c){ return h.indexOf(teil) === 0 && /^[ x]/.test(h.slice(teil.length) || " ") ? mark(teil, c) + h.slice(teil.length) : null; }

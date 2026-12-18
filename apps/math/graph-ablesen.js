@@ -389,7 +389,7 @@ var MS_ABL = (function(){
     ".msabl-h{margin:0 0 6px;font-size:14px;color:#4f5b6e;line-height:1.4}" +
     ".msabl-scroll{max-height:240px;overflow:auto;border:1px solid #b0b0b8;border-radius:10px}" +
     ".msabl-wt table{width:100%;border-collapse:collapse;font-size:16px;color:#1a2233;margin:0}" +
-    ".msabl-wt th{position:sticky;top:0;background:#e3eefc;color:#1a2233;font:italic 700 17px 'Cambria Math',Cambria,'Times New Roman',serif;padding:5px 8px;border:0;border-bottom:1px solid #b0b0b8;white-space:nowrap}" +
+    ".msabl-wt th{position:sticky;top:0;background:#f3f6fb;color:#1a2233;font:italic 700 17px 'Cambria Math',Cambria,'Times New Roman',serif;padding:5px 8px;border:0;border-bottom:1px solid #b0b0b8;white-space:nowrap}" +
     ".msabl-wt td{padding:3px 8px;border:0;border-bottom:1px solid #e2e8f0;text-align:center}" +
     ".msabl-wt td input{width:100%;min-width:64px;max-width:130px;font:17px system-ui,sans-serif;padding:5px 8px;border:2px solid #b0b0b8;border-radius:8px;text-align:center;color:#1a2233;background:#ffffff;box-sizing:border-box;margin:0}" +
     ".msabl-wt td input:focus{outline:none;border-color:#1565c0}" +

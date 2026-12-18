@@ -20,7 +20,7 @@
   function wahl(L){ return L[Math.floor(Math.random() * L.length)]; }
   function minus(v){ return v < 0 ? "−" + (-v) : String(v); }
   var TEILER = [2, 3, 4, 5, 6, 7, 8, 9];
-  var FARBE = { 2: "#d97706", 3: "#0284c7", 4: "#b45309", 5: "#059669", 6: "#7c3aed", 7: "#be123c", 8: "#92400e", 9: "#0369a1", 10: "#047857", 11: "#be123c", 25: "#4d7c0f" };
+  var FARBE = { 2: "#a16207", 3: "#075985", 4: "#b45309", 5: "#166534",   /* 18.12.2026 Kontrast: 2, 3, 5 dunkler, alle Farben verschieden */ 6: "#7c3aed", 7: "#be123c", 8: "#92400e", 9: "#0369a1", 10: "#047857", 11: "#be123c", 25: "#4d7c0f" };
 
   // ---------- Regeln anwenden ----------
   function teilbarText(a, d){ return t(a % d === 0 ? "istT" : "nichtT", { a: bdi(minus(a)), d: d }); }

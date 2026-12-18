@@ -26,7 +26,8 @@ async function arbeite(){
     await p.addInitScript((n) => { try { localStorage.setItem("msNacht", n ? "1" : "0"); } catch (e) {} }, nacht);
     try {
       await p.goto("http://localhost:8790" + pfad); await p.waitForTimeout(500);
-      const f = await kontrastFehler(p, 60);
+      // reine Emoji-/Symbol-Texte (z. B. Flaggen 🇩🇪 auf den Sprachknöpfen) sind Bilder, keine Schrift → nicht werten
+      const f = (await kontrastFehler(p, 60)).filter(x => /[\p{L}\p{N}]/u.test(x.text));
       if (f.length) res[pfad + (nacht ? " (Nacht)" : " (Tag)")] = f.map(x => `${x.k} | ${x.sel.slice(0, 70)} | „${x.text}“ | ${x.farbe} auf ${x.hinten}`);
     } catch (e) { res[pfad] = ["Fehler: " + e.message.slice(0, 80)]; }
     await p.close();

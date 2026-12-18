@@ -26,7 +26,7 @@
   function T(k, v){ var s = (TX[lang] || TX.de)[k]; if(v && typeof s === "string") for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
   function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function z(v, d){ var s = String(Math.round(v * Math.pow(10, d == null ? 1 : d)) / Math.pow(10, d == null ? 1 : d)); return ["en", "zh", "ja", "ar"].indexOf(lang) < 0 ? s.replace(".", ",") : s; }
-  var NS = "http://www.w3.org/2000/svg", TMAX = 10, CT = "#e67700", CL = "#7c3aed";
+  var NS = "http://www.w3.org/2000/svg", TMAX = 10, CT = "#b45309", CL = "#7c3aed";
   function el(n, a, t){ var e = document.createElementNS(NS, n); for(var k in a) e.setAttribute(k, a[k]); if(t != null) e.textContent = t; return e; }
   var css = document.createElement("style");
   css.textContent = ".msb{border:2px solid #b0b0b8;border-radius:14px;padding:14px 16px;margin:16px 0;background:#fff;color:#1a2233}.msb h2,.msb h3{color:#1565c0}.msb h2{font-size:20px;margin:0 0 6px}.msb h3{font-size:17px;margin:12px 0 4px}" +

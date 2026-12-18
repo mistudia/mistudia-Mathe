@@ -34,7 +34,7 @@
   function z(v, d){ if(d == null) d = 1; var s = (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace(/0+$/, "").replace(/\.$/, ""); if(s === "-0") s = "0"; return (komma() ? s.replace(".", ",") : s).replace("-", "−"); }
   function zk(v){ return z(v, 5); } // Koeffizienten
   function wahl(L){ return L[Math.floor(Math.random() * L.length)]; }
-  var FARBE = ["#16a34a", "#2563eb", "#dc2626"], NAME = ["a", "b", "c"];
+  var FARBE = ["#15803d", "#2563eb", "#dc2626"], NAME = ["a", "b", "c"];
 
   var schlaege = [], zust = {};
   function neu(){

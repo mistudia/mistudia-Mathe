@@ -2,7 +2,7 @@
 var FS = (function(){
   "use strict";
   var t = FK.t;
-  var FARBE = { f: "#1a2b6b", a1: "#16a34a", a2: "#ea580c", N: "#334155", H: "#e11d48", T: "#059669", W: "#7c3aed", S: "#7c3aed", Y: "#0284c7", V: "#e11d48", P: "#c2410c", ach: "#8aa6e6" };
+  var FARBE = { f: "#1a2b6b", a1: "#15803d", a2: "#b45309", N: "#334155", H: "#e11d48", T: "#047857",   /* 18.12.2026 Kontrast */ W: "#7c3aed", S: "#7c3aed", Y: "#0284c7", V: "#e11d48", P: "#c2410c", ach: "#8aa6e6" };
   // Karten-Überschrift → passender Lexikon-Eintrag (i-Knopf)
   var KARTE = { dom: "defb", rng: "wertb", sym: "sym", inf: "unendl", ySchn: "achsab", nst: "nst", abl: "abl", ext: "extrem", wp: "wende", mon: "mono", kr: "wende",
                 scheitel: "scheitel", diskr: "diskr", asym: "asym", luecken: "defl", anPol: "pol", form: "parabel", m: "steigung", b: "achsab" };

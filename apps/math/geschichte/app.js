@@ -73,7 +73,7 @@
   }
 
   // ---------- Reiter: Zeitleiste ----------
-  var REG = { af: "#a16207", me: "#b45309", eg: "#ca8a04", cn: "#dc2626", gr: "#2563eb", "in": "#ea580c", am: "#059669", ar: "#0d9488", eu: "#7c3aed" };
+  var REG = { af: "#a16207", me: "#b45309", eg: "#846200", cn: "#dc2626", gr: "#2563eb", "in": "#c2410c", am: "#047857", ar: "#0f766e", eu: "#7c3aed" };   // 18.12.2026 Kontrast: eg/in/am/ar dunkler (Schrift und weiße Etiketten über 4,5:1)
   var ZL = [
     { r: "af" }, { r: "me", l: [["winkel"]] }, { r: "eg", l: [["flaechen"]] }, { r: "me", l: [["pythagoras"]] }, { r: "eg", l: [["brueche"]] },
     { r: "cn", l: [["negativ"], ["gleichungssysteme"]] }, { r: "gr", l: [["beruehmt/#thales", 1], ["pythagoras"]] }, { r: "gr", l: [["beruehmt/#euklid", 1]] },

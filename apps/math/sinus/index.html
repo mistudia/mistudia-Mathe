@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/home-button.css?v=20261214f">
 <style>
   :root {
-    --ca: #f0a500; --cb: #00a651; --cc: #00a3e0; --cd: #e91ee0; --cf: #e06666; --cp: #6f2da8; --rest: #8aa6e6;
+    --ca: #a16207; --cb: #047857; --cc: #0369a1; --cd: #a21caf; --cf: #e06666; --cp: #6f2da8; --rest: #8aa6e6;
     --blue: #1565c0; --text: #1a2233; --muted: #4f5b6e; --line: #b0b0b8;
   }
   * { box-sizing: border-box; }
@@ -282,7 +282,7 @@ function piBruch(v){
   return null;
 }
 function xTxt(v){ var pb = piModus ? piBruch(v) : null; return pb != null ? pb : zahl(v); }
-var BSP = { f:{a:1,b:1,c:0,d:0,col:"#e06666"}, g:{a:0.5,b:1,c:0,d:0,col:"#f2c94c"}, h:{a:1,b:2,c:0,d:0,col:"#3f9a8c"}, i:{a:1,b:1,c:1,d:0,col:"#00a3e0"}, j:{a:1,b:1,c:0,d:0.5,col:"#e91ee0"} };
+var BSP = { f:{a:1,b:1,c:0,d:0,col:"#e06666"}, g:{a:0.5,b:1,c:0,d:0,col:"#f2c94c"}, h:{a:1,b:2,c:0,d:0,col:"#3f9a8c"}, i:{a:1,b:1,c:1,d:0,col:"#0369a1"}, j:{a:1,b:1,c:0,d:0.5,col:"#a21caf"} };
 var modus = "regler", alleZeigen = false, aktivBsp = null;
 
 // Koordinaten
@@ -386,12 +386,12 @@ function zeichne(){
       var q = BSP[k]; schild(svg, lx, sy(q.a * Math.sin(q.b * (-Math.PI + 0.15) + q.c) + q.d), k, q.col, "start");
     });
     schild(svg, sx(0.75), sy(1.05 + 0.5), "a = 0,5".replace(",", zahl(0.5).indexOf(",") >= 0 ? "," : "."), "#c48a00");
-    schild(svg, sx(Math.PI / 2), sy(-0.15), "b = 2", "#00a651");
-    pfeil(svg, sx(0) + 4, sy(-0.05), sx(Math.PI) - 4, sy(-0.05), "#00a651", true);
-    svg.appendChild(el("line", { x1: sx(-1), y1: sy(0), x2: sx(-1), y2: H - MB, stroke: "#00a3e0", "stroke-width": 2.5, "stroke-dasharray": "3 4" }));
-    schild(svg, sx(-1), sy(VY0 + 0.35), "x = −1", "#00a3e0");
-    schild(svg, sx(-1.05), sy(0.55), "c = 1", "#00a3e0", "end");
-    schild(svg, sx(0.2), sy(0.95), "d = " + zahl(0.5), "#e91ee0", "start");
+    schild(svg, sx(Math.PI / 2), sy(-0.15), "b = 2", "#047857");
+    pfeil(svg, sx(0) + 4, sy(-0.05), sx(Math.PI) - 4, sy(-0.05), "#047857", true);
+    svg.appendChild(el("line", { x1: sx(-1), y1: sy(0), x2: sx(-1), y2: H - MB, stroke: "#0369a1", "stroke-width": 2.5, "stroke-dasharray": "3 4" }));
+    schild(svg, sx(-1), sy(VY0 + 0.35), "x = −1", "#0369a1");
+    schild(svg, sx(-1.05), sy(0.55), "c = 1", "#0369a1", "end");
+    schild(svg, sx(0.2), sy(0.95), "d = " + zahl(0.5), "#a21caf", "start");
   } else if(modus === "ueben" && UE.ziel){
     // Übungsmodus: orange Zielkurve, beim Nachbauen zusätzlich die eigene Kurve
     svg.appendChild(kurve(UE.ziel, "#f97316", 5, "14 8"));
@@ -411,7 +411,7 @@ function zeichne(){
     while(x0 < VX0 + 0.05) x0 += p;
     while(x0 > VX0 + p) x0 -= p;
     if(Math.abs(q.c) > 1e-9){
-      svg.appendChild(el("line", { x1: sx(-q.c / q.b), y1: MT, x2: sx(-q.c / q.b), y2: H - MB, stroke: "#00a3e0", "stroke-width": 2.5, "stroke-dasharray": "3 4" }));
+      svg.appendChild(el("line", { x1: sx(-q.c / q.b), y1: MT, x2: sx(-q.c / q.b), y2: H - MB, stroke: "#0369a1", "stroke-width": 2.5, "stroke-dasharray": "3 4" }));
       schild(svg, sx(-q.c / q.b), H - MB - 12, "x = " + xTxt(-q.c / q.b), "#0083b8");
     }
     var py = sy(q.d - Math.abs(q.a) - 0.25 * (YM > 2 ? 1 : 0.6));
@@ -425,7 +425,7 @@ function zeichne(){
       while(xm < VX0 + 0.3) xm += p;
       while(xm - p > VX0 + 0.3) xm -= p;
       if(xm < VX1 - 0.3){
-        pfeil(svg, sx(xm), sy(q.d), sx(xm), sy(q.d + q.a) + (q.a > 0 ? 3 : -3), "#f0a500");
+        pfeil(svg, sx(xm), sy(q.d), sx(xm), sy(q.d + q.a) + (q.a > 0 ? 3 : -3), "#a16207");
         schild(svg, sx(xm) + 10, sy(q.d + q.a / 2), "a = " + zahl(q.a), "#c48a00", "start");
       }
     }
