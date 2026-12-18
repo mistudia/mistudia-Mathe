@@ -185,7 +185,7 @@
   var kb = $("kategorieBox"); kb.parentNode.insertBefore(st, kb.nextSibling);
   st.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b) return; stufe = +b.dataset.s; try { localStorage.setItem("msGroessenStufe", String(stufe)); } catch(x){} texte(); neuGewollt = true; neueAufgaben(); });
   // Teile den Reitern zuordnen (später eingefügte Teile wie der Alltag-Knopf landen bei ihren Nachbarn)
-  var UEBEN = ["infoText", "kategorieBox", "rechnerBox"], tab = "ueben";
+  var UEBEN = ["infoText", "kategorieBox", "rechnerBox", "grEigen"], tab = "ueben";
   try { tab = localStorage.getItem("msGroessenTab") || (location.hash === "#erkl" ? "erkl" : "ueben"); } catch(e){}
   function zeigeTab(k){
     tab = k; try { localStorage.setItem("msGroessenTab", k); } catch(e){}

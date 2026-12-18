@@ -88,18 +88,20 @@
     zeichne(Z);
     return { oeffnen: function(){ Z.offen = true; zeichne(Z); }, Z: Z };
   }
-  function zeichne(Z){
+  function zeichne(Z, ohneLesen){
     var c = Z.cfg, w = Z.wrap, id = w.id;
-    // Eingaben merken, damit ein Sprachwechsel nichts löscht
-    w.querySelectorAll("[data-ek]").forEach(function(e){ Z.werte[e.dataset.ek] = e.value; });
+    // Eingaben merken, damit ein Sprachwechsel nichts löscht (nicht nach einer Auswahl-Änderung: dort sind die Werte schon neu)
+    if(!ohneLesen) w.querySelectorAll("[data-ek]").forEach(function(e){ Z.werte[e.dataset.ek] = e.value; });
     var antw = {}; w.querySelectorAll("[data-ea]").forEach(function(e){ antw[e.dataset.ea] = e.value; });
     var h = '<button type="button" class="ms-eig-k" aria-expanded="' + Z.offen + '" aria-controls="' + id + 'B">' + esc(t("knopf")) + "</button>";
     h += '<div class="ms-eig-box" id="' + id + 'B"' + (Z.offen ? "" : " hidden") + ">";
     h += '<p class="ms-eig-hilfe">' + esc(txt(c.hilfe)) + "</p><div class=\"ms-eig-f\">";
+    c.felder.forEach(function(f){ if(Z.werte[f.k] == null && f.wert != null) Z.werte[f.k] = f.wert; });
     c.felder.forEach(function(f){
-      var v = Z.werte[f.k] != null ? Z.werte[f.k] : (f.wert != null ? f.wert : "");
-      h += "<label>" + esc(txt(f.label));
-      if(f.optionen) h += '<select data-ek="' + f.k + '">' + txt(f.optionen).map(function(o){ return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
+      var v = Z.werte[f.k] != null ? Z.werte[f.k] : "";
+      if(typeof f.sichtbar === "function" && !f.sichtbar(Z.werte)) return;   // Feld je nach Auswahl ausblenden
+      h += "<label>" + esc(typeof f.label === "function" ? f.label(Z.werte) : f.label);
+      if(f.optionen) h += '<select data-ek="' + f.k + '">' + (typeof f.optionen === "function" ? f.optionen(Z.werte) : f.optionen).map(function(o){ return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
       else h += '<input data-ek="' + f.k + '" class="' + (f.breit ? "breit" : "") + '" dir="ltr" autocomplete="off" spellcheck="false" inputmode="' + (f.zahl ? "decimal" : "text") + '" placeholder="' + esc(txt(f.ph)) + '" value="' + esc(v) + '">';
       h += "</label>";
     });
@@ -124,6 +126,8 @@
     w.querySelector(".ms-eig-k").onclick = function(){ Z.offen = !Z.offen; zeichne(Z); if(Z.offen){ var e = w.querySelector("[data-ek]"); if(e) try { e.focus(); } catch(x){} } };
     w.querySelector('[data-act="ok"]').onclick = function(){ uebernehmen(Z); };
     w.querySelectorAll("[data-ek]").forEach(function(e){ e.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); uebernehmen(Z); } }); });
+    // Auswahl geändert → Felder und Beschriftungen neu (z. B. Figur: Kreis → nur r)
+    w.querySelectorAll("select[data-ek]").forEach(function(e){ e.addEventListener("change", function(){ w.querySelectorAll("[data-ek]").forEach(function(x){ Z.werte[x.dataset.ek] = x.value; }); if(typeof Z.cfg.geaendert === "function") try { Z.cfg.geaendert(e.dataset.ek, Z.werte); } catch(x){} zeichne(Z, true); var s2 = Z.wrap.querySelector('select[data-ek="' + e.dataset.ek + '"]'); if(s2) try { s2.focus(); } catch(x){} }); });
     var b;
     if((b = w.querySelector('[data-act="pruefen"]'))) b.onclick = function(){ pruefen(Z, false); };
     if((b = w.querySelector('[data-act="keine"]'))) b.onclick = function(){ pruefen(Z, true); };
@@ -132,7 +136,7 @@
   }
   function uebernehmen(Z){
     var w = Z.wrap, werte = {}, leer = false, m = w.querySelector('[data-m="e"]');
-    w.querySelectorAll("[data-ek]").forEach(function(e){ werte[e.dataset.ek] = e.value; Z.werte[e.dataset.ek] = e.value; var fd = Z.cfg.felder.filter(function(f){ return f.k === e.dataset.ek; })[0]; if(!String(e.value).trim() && !(fd && fd.optional)) leer = true; });
+    w.querySelectorAll("[data-ek]").forEach(function(e){ werte[e.dataset.ek] = e.value; Z.werte[e.dataset.ek] = e.value; var fd = Z.cfg.felder.filter(function(f){ return f.k === e.dataset.ek; })[0]; if(!String(e.value).trim() && !(fd && (fd.optional || (typeof fd.optional === "function" && fd.optional(Z.werte))))) leer = true; });
     if(leer){ m.className = "ms-eig-m schlecht"; m.textContent = t("leer"); return; }
     var los = function(){
       var A;
@@ -207,5 +211,9 @@
       if(window.MutationObserver) new MutationObserver(sync).observe(u, { attributes: true, attributeFilter: ["hidden", "style"] }); }
     haken(); return einbauen(o, cfg);
   }
-  window.MS_EIGEN = { texte: texte, ueben: ueben, bdi: function(s){ return '<bdi dir="ltr">' + s + "</bdi>"; }, einbauen: function(ort, cfg){ haken(); return einbauen(ort, cfg); }, neuBeschriften: neuBeschriften, liesZahl: liesZahl, zahlTxt: zahlTxt, t: t, fkBereit: fkBereit };
+  // Karte direkt hinter ein Element setzen (ältere Kacheln ohne #s_ueben); id → für die Reiter-Umschaltung der Kachel
+  function nach(el, id, cfg){ if(!el) return null; var o = document.createElement("div"); o.className = "karte ms-eig-ort"; if(id) o.id = id; el.parentNode.insertBefore(o, el.nextSibling); haken(); return einbauen(o, cfg); }
+  // ältere Kacheln wechseln die Sprache über eine globale Funktion (setLang, spracheWaehlen …) → Karte mitübersetzen
+  function globaleSprache(name){ var alt = window[name]; if(typeof alt !== "function" || alt.__eig) return; var neu = function(l){ var r = alt.apply(this, arguments); if(TX[l]) window.MS_MATH_LANG = l; neuBeschriften(); return r; }; neu.__eig = true; window[name] = neu; }
+  window.MS_EIGEN = { nach: nach, globaleSprache: globaleSprache, texte: texte, ueben: ueben, bdi: function(s){ return '<bdi dir="ltr">' + s + "</bdi>"; }, einbauen: function(ort, cfg){ haken(); return einbauen(ort, cfg); }, neuBeschriften: neuBeschriften, liesZahl: liesZahl, zahlTxt: zahlTxt, t: t, fkBereit: fkBereit };
 })();

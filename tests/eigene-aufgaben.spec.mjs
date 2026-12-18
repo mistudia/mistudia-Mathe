@@ -131,7 +131,7 @@ test("Prozente: 3/8 → Dezimalzahl und Prozent; 0,4 → Bruch muss ein Bruch se
   await antw(page, 1).fill("4/10");
   await knopf(page, "pruefen").click();
   await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
-  await expect(page.locator(".ms-eig-weg")).toContainText("2/5");
+  await expect(page.locator(".ms-eig-weg")).toContainText(/2\s*\/?\s*5 \(gekürzt\)/);
   expect(f).toEqual([]);
 });
 
@@ -145,7 +145,7 @@ test("Eigene Aufgabe: Sprachwechsel übersetzt die Karte (Differentialrechnung, 
 // ---------- Rechner-Bereiche: je eine eigene Aufgabe richtig lösen ----------
 import { uebenKnopf } from "./helpers.mjs";
 const FAELLE = [
-  ["terme", { term: "(2x + 3)(x - 4)" }, ["2x^2 - 5x - 12"], "2x² − 5x − 12"],
+  ["terme", { term: "(2x + 3)(x - 4)" }, ["2x^2 - 5x - 12"], "2x · (−4) + 3 · x"],
   ["gleichungssysteme", { a1: "2", b1: "3", c1: "12", a2: "1", b2: "-1", c2: "1" }, ["3", "2"], "L = { (3 | 2) }"],
   ["schnittpunkte", { f: "x^2 - 3", g: "2x" }, ["-1; 3"], "(3 | 6)"],
   ["teilbarkeit", { n: "360" }, ["2^3 · 3^2 · 5", "24"], "360 = 2 · 2 · 2 · 3 · 3 · 5"],
@@ -154,6 +154,11 @@ const FAELLE = [
   ["daten", { z: "2; 3; 3; 1; 4; 2" }, ["2,5", "2,5", "3"], "Median"],
   ["linear", { f: "2x - 3" }, ["1,5", "-3"], "x₀ = 3 : 2 = 1,5"],
   ["quadratisch", { f: "x^2 - 4x + 3" }, ["3; 1", "2", "-1"], "S(2 | −1)"],
+  ["potenzen", { a: "1/2", n: "-3" }, ["8"], "Kehrwert"],
+  ["flaechen", { a: "4", b: "2,5" }, ["10", "13"], "A = a · b = 4 · 2,5 = 10"],
+  ["koerper", { a: "2", b: "3", c: "4" }, ["24", "52"], "2 · (6 + 8 + 12) = 52"],
+  ["trigonometrie", { a: "3", c: "5" }, ["4", "36,87", "53,13"], "36,87"],
+  ["groessen", { x: "3,5" }, ["3500"], "1 km = 1000 m"],
 ];
 for (const [slug, felder, antworten, imWeg] of FAELLE) {
   test(`Eigene Aufgabe in /${slug}/: richtig gelöst → Lösungsweg`, async ({ page }) => {
@@ -171,3 +176,23 @@ for (const [slug, felder, antworten, imWeg] of FAELLE) {
     expect(f).toEqual([]);
   });
 }
+
+test("Eigene Aufgabe: Auswahl ändert die Felder (Flächen: Kreis → nur r; Größen: Fläche → m², cm²)", async ({ page }) => {
+  const f = await vorbereiten(page);
+  await page.goto("/flaechen/"); const u = await uebenKnopf(page); if (u) await u.click();
+  await page.locator(".ms-eig-k").click();
+  await feld(page, "fig").selectOption("kreis");
+  await expect(feld(page, "r")).toBeVisible(); await expect(feld(page, "a")).toHaveCount(0);
+  await feld(page, "r").fill("2"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("12,57"); await antw(page, 1).fill("12,57");
+  await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await page.goto("/groessen/"); const u2 = await uebenKnopf(page); if (u2) await u2.click();
+  await page.locator(".ms-eig-k").click();
+  await feld(page, "kat").selectOption("flaeche");
+  await expect(feld(page, "von")).toHaveValue("m²"); await expect(feld(page, "nach")).toHaveValue("cm²");
+  await feld(page, "x").fill("2"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("20000"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  expect(f).toEqual([]);
+});

@@ -94,6 +94,6 @@ und trägt sie in `dist/sitemap.xml` ein. Getestet in `tests/klassen.spec.mjs` (
 eingeben → selbst lösen → prüfen (2 Versuche, Antwortarten zahl/bruch/menge/term/text, Toleranz, eigene Prüfregel) →
 Lösungsweg; 10 Sprachen, Nachtmodus, Sprachwechsel über MS_LANG.apply. Je Kachel eine Datei `eigen.js` mit Feldern und
 `erstelle(werte)`: bruchterme, differential, prozent, terme, gleichungssysteme, schnittpunkte, teilbarkeit, pythagoras,
-zinsen, daten; linear und quadratisch über `funktionen/eigen-fkt.js`. Gleichungen: „✏️ Eigene Gleichung“ im Reiter Üben
+zinsen, daten, potenzen, flaechen, koerper, trigonometrie, groessen (`groessen/eigen-aufgabe.js`, Reiter-Umschaltung über `grEigen` in aufbau.js); linear und quadratisch über `funktionen/eigen-fkt.js`. Terme: Lösungsweg Glied für Glied (jedes Produkt einzeln, Klammer^n als n Klammern, Zwischen-Zusammenfassen bei 3+ Klammern). Felder können über `sichtbar(werte)`, Beschriftungen und Auswahllisten über Funktionen von den Werten abhängen; `geaendert(k, werte)` passt Werte bei Auswahl-Änderung an. Gleichungen: „✏️ Eigene Gleichung“ im Reiter Üben
 (`MS_GL.eigen(text)` in gleichungen/gen.js, lineare und quadratische Gleichungen über FK, Lösungsweg wie in den Stufen).
 Schon vorher mit eigener Aufgabe: schriftlich, brueche, dreisatz, waage, binome. Tests: `tests/eigene-aufgaben.spec.mjs`.
