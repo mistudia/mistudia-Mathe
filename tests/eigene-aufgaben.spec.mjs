@@ -159,6 +159,11 @@ const FAELLE = [
   ["koerper", { a: "2", b: "3", c: "4" }, ["24", "52"], "2 · (6 + 8 + 12) = 52"],
   ["trigonometrie", { a: "3", c: "5" }, ["4", "36,87", "53,13"], "36,87"],
   ["groessen", { x: "3,5" }, ["3500"], "1 km = 1000 m"],
+  ["rechengesetze", { r: "2 + 3 · (4 − 1)^2" }, ["29"], "Potenz vor Punkt"],
+  ["negativ", { a: "-7", b: "-3" }, ["-4"], "das Gegenteil dazurechnen"],
+  ["logarithmus", { b: "2", x: "1/8" }, ["-3"], "2⁻³"],
+  ["wahrscheinlichkeit", { r: "3", b: "7" }, ["3/10", "1/15", "0,53"], "Pfadregel"],
+  ["vektoren", { a: "(1|2|3)", b: "(3|-1|0)" }, ["(4|1|3)", "1", "3,74"], "√14"],
 ];
 for (const [slug, felder, antworten, imWeg] of FAELLE) {
   test(`Eigene Aufgabe in /${slug}/: richtig gelöst → Lösungsweg`, async ({ page }) => {
@@ -195,4 +200,13 @@ test("Eigene Aufgabe: Auswahl ändert die Felder (Flächen: Kreis → nur r; Gr�
   await antw(page, 0).fill("20000"); await knopf(page, "pruefen").click();
   await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
   expect(f).toEqual([]);
+});
+
+test("Rechengesetze: Minus vor einer Potenz – −3² + 10 = 1 (nicht 19)", async ({ page }) => {
+  await vorbereiten(page); await page.goto("/rechengesetze/"); const u = await uebenKnopf(page); if (u) await u.click();
+  await page.locator(".ms-eig-k").click(); await feld(page, "r").fill("-3^2 + 10"); await knopf(page, "ok").click();
+  await antw(page, 0).fill("19"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toContainText("noch einmal");
+  await antw(page, 0).fill("1"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
 });
