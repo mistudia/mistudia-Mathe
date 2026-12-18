@@ -118,12 +118,16 @@
       var h = hist(); h.push({ v: o.variant, m: o.mode, s: o.score, d: Date.now() });
       try { localStorage.setItem(HKEY, JSON.stringify(h.slice(-200))); } catch(e){}
       if(!window.MS_KONTO) return null;
+      // 18.12.2026 (Meldung Markus: neuer Eintrag stand doppelt in der globalen Liste): nach erfolgreichem Senden auch für
+      // nachtragen() vermerken – sonst schickte nachtragen() beim anschließenden Laden der Liste dieselbe Runde ein zweites Mal.
+      var merke = function(kc){ return function(r){ if(r && !r.error) try { var key = "mhSent:mal:" + o.variant + ":" + o.mode + ":" + (kc || "s");
+        if(o.score > +(localStorage.getItem(key) || 0)) localStorage.setItem(key, String(o.score)); } catch(e){} return r; }; };
       // 17.12.2026: auch nur gekoppelt (Code aus VocabBoss) – SQL vocabboss/math_bestenliste_code.sql
       if(!sitzung()){ var kc = koppelCode(); if(!kc) return null;
-        return MS_KONTO.client().then(function(cl){ return cl.rpc("submit_matrix_hunt_code", { p_code: kc, p_variant: o.variant, p_mode: o.mode, p_score: o.score, p_correct: o.correct }); }); }
+        return MS_KONTO.client().then(function(cl){ return cl.rpc("submit_matrix_hunt_code", { p_code: kc, p_variant: o.variant, p_mode: o.mode, p_score: o.score, p_correct: o.correct }); }).then(merke(kc)); }
       return MS_KONTO.client().then(function(cl){
         return nameOf(cl).then(function(n){ return cl.rpc("submit_matrix_hunt", { p_app: "mal", p_variant: o.variant, p_mode: o.mode, p_grp: "", p_name: n, p_score: o.score, p_correct: o.correct }); });
-      });
+      }).then(merke(""));
     },
     top: function(scope, o){
       if(scope === "me"){
