@@ -104,13 +104,14 @@
   (document.head || document.documentElement).appendChild(css);
   // ---------- 18.12.2026 (Wunsch Markus): Merke-/Hinweis-Kästen übersichtlich – jeder Satz (jede Regel) eine eigene Zeile,
   // „Einsetzen:“-Anfang fett, „→ Ergebnis“ farbig. Nur reine Text-Kästen mit mindestens zwei Sätzen; abschalten: data-nomz.
-  var MZ = ".merke, .hinweis, .info, .tipp, .kasten";
+  var MZ = ".merke, .hinweis, .info, .tipp, .kasten, [data-zl]";   // data-zl: Erklär-Absatz ausdrücklich Satz für Satz (18.12.2026)
   var ABK = /(?:\bz\. ?B|\bu\. ?a|\bd\. ?h|\bbzw|\busw|\bvgl|\bca|\bNr|\bggf|\bevtl|\bsog|\bp\. ?ej|\be\. ?g|\bi\. ?e|\betc)$/;   // einzelne Buchstaben (D., x.) beenden in Mathe oft einen Satz → keine Abkürzung
   function saetze(t){
     var out = [], d = 0, last = 0;
     for(var i = 0; i < t.length; i++){
       var c = t.charAt(i);
       if(c === "(" || c === "[" || c === "{") d++; else if((c === ")" || c === "]" || c === "}") && d) d--;
+      else if(!d && (c === ";" || c === "；") && /\s/.test(t.charAt(i + 1) || " ") && i > 8){ out.push(t.slice(last, i).trim()); last = i + 1; }
       else if(!d && (c === "." || c === "!" || c === "?" || c === "。" || c === "！" || c === "？")){
         var n = t.charAt(i + 1), n2 = t.charAt(i + 2);
         var cjk = c === "。" || c === "！" || c === "？";
@@ -124,6 +125,12 @@
   function satzHtml(x){
     var m = x.match(/^([^:：=→()\d]{2,40}?)\s*([:：])\s+([\s\S]+)$/), lab = "", r = x;
     if(m){ lab = '<b class="mzLab">' + esc(m[1] + m[2]) + "</b> "; r = m[3]; }
+    // „Daumen = Ursache (…), Zeigefinger = Feld (…), Mittelfinger = Kraft (…)“ → je eine Unterzeile
+    var mm = !lab && r.match(/^([^=]{3,120}?):\s+([^,=()]{1,24}\s=\s[\s\S]+)$/);
+    if(mm && mm[2].split(/,\s+(?=[^,=()]{1,24}\s=\s)/).length >= 2){ lab = esc(mm[1] + ":") + " "; r = mm[2]; }
+    var Z = r.replace(/[.。]$/, "").split(/,\s+(?=[^,=()]{1,24}\s=\s)/);
+    if(Z.length >= 2 && Z.every(function(z){ return / = /.test(z); }) && r.indexOf("→") < 0)
+      return lab + '<ul class="mzU">' + Z.map(function(z){ var q = z.indexOf(" = "); return '<li><b class="mzLab">' + esc(z.slice(0, q)) + "</b> = " + esc(z.slice(q + 3)) + "</li>"; }).join("") + "</ul>";
     var k = r.indexOf(" → ");
     if(k > 0 && r.indexOf("→", k + 3) < 0 && r.indexOf("(") < 0) r = esc(r.slice(0, k)) + ' <span class="mzPf">→</span> <span class="mzErg">' + esc(r.slice(k + 3)) + "</span>";
     else r = esc(r);
