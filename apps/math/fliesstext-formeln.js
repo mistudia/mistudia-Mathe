@@ -102,8 +102,72 @@
   var css = document.createElement("style");
   css.textContent = ".fzB{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;row-gap:.25em;column-gap:.35em;margin:6px 0;margin-inline-start:1.2em}.fzL{text-align:right;white-space:nowrap}.fzR{text-align:left}[dir=rtl] .fzB{justify-content:end}.fzP .fzT{display:inline}";
   (document.head || document.documentElement).appendChild(css);
+  // ---------- 18.12.2026 (Wunsch Markus): Merke-/Hinweis-Kästen übersichtlich – jeder Satz (jede Regel) eine eigene Zeile,
+  // „Einsetzen:“-Anfang fett, „→ Ergebnis“ farbig. Nur reine Text-Kästen mit mindestens zwei Sätzen; abschalten: data-nomz.
+  var MZ = ".merke, .hinweis, .info, .tipp, .kasten";
+  var ABK = /(?:\bz\. ?B|\bu\. ?a|\bd\. ?h|\bbzw|\busw|\bvgl|\bca|\bNr|\bggf|\bevtl|\bsog|\bp\. ?ej|\be\. ?g|\bi\. ?e|\betc)$/;   // einzelne Buchstaben (D., x.) beenden in Mathe oft einen Satz → keine Abkürzung
+  function saetze(t){
+    var out = [], d = 0, last = 0;
+    for(var i = 0; i < t.length; i++){
+      var c = t.charAt(i);
+      if(c === "(" || c === "[" || c === "{") d++; else if((c === ")" || c === "]" || c === "}") && d) d--;
+      else if(!d && (c === "." || c === "!" || c === "?" || c === "。" || c === "！" || c === "？")){
+        var n = t.charAt(i + 1), n2 = t.charAt(i + 2);
+        var cjk = c === "。" || c === "！" || c === "？";
+        if(cjk || (n === " " && /[A-ZÄÖÜÁÉÍÓÚÑ¿¡„"«А-ЯЁ\u0600-\u06FF]/.test(n2) && !(c === "." && (ABK.test(t.slice(Math.max(0, i - 6), i)) || /\d$/.test(t.slice(0, i)))))){
+          out.push(t.slice(last, i + 1).trim()); last = i + 1;
+        }
+      }
+    }
+    out.push(t.slice(last).trim()); return out.filter(Boolean);
+  }
+  function satzHtml(x){
+    var m = x.match(/^([^:：=→()\d]{2,40}?)\s*([:：])\s+([\s\S]+)$/), lab = "", r = x;
+    if(m){ lab = '<b class="mzLab">' + esc(m[1] + m[2]) + "</b> "; r = m[3]; }
+    var k = r.indexOf(" → ");
+    if(k > 0 && r.indexOf("→", k + 3) < 0 && r.indexOf("(") < 0) r = esc(r.slice(0, k)) + ' <span class="mzPf">→</span> <span class="mzErg">' + esc(r.slice(k + 3)) + "</span>";
+    else r = esc(r);
+    return lab + r;
+  }
+  function kasten(e){
+    if(e.children.length || e.dataset.mz === e.textContent || e.closest("[data-nomz], svg, button, label, select")) return;
+    var t = e.textContent, S = saetze(t.replace(/\s+/g, " ").trim());
+    e.dataset.mz = t;
+    if(S.length < 2) return;
+    var titel = "";
+    var m = S[0].match(/^(Merke|Tipp|Hinweis|Note|Remember|Tip|Recuerda|Nota|Consejo|À retenir|Astuce|Запомни|Совет|تذكر|نصيحة|記憶|ポイント|覚えよう|Lembre|Dica|Ricorda|Suggerimento|记住|提示)\s*[:：]\s*([\s\S]*)$/i);
+    if(m){ titel = '<p class="mzT">' + esc(m[1]) + "</p>"; S[0] = m[2]; }
+    e.innerHTML = titel + '<ul class="mzL">' + S.filter(Boolean).map(function(x){ return "<li>" + satzHtml(x) + "</li>"; }).join("") + "</ul>";
+    e.dataset.mz = e.textContent;
+  }
+  var css2 = document.createElement("style");
+  css2.textContent = ".mzT{margin:0 0 4px;font-weight:800}.mzL{margin:0;padding:0;list-style:none;display:grid;gap:6px}.mzL>li{position:relative;padding-inline-start:16px;line-height:1.5}" +
+    ".mzL>li::before{content:\"\";position:absolute;inset-inline-start:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55}" +
+    ".mzGl{margin:2px 0 0;margin-inline-start:1.2em;gap:2px}.mzGl>li::before{display:none}.mzGl>li{padding-inline-start:0}.mzLab{font-weight:800}.mzSym{font-family:'Times New Roman',Cambria,serif;font-style:italic;font-weight:800}.mzPf{color:#c2410c;font-weight:800}.mzErg{color:#0e6a33;font-weight:700}" +
+    ".night .mzPf,body.night .mzPf,html.night .mzPf{color:#fdba74}.night .mzErg,body.night .mzErg,html.night .mzErg{color:#86efac}";
+  (document.head || document.documentElement).appendChild(css2);
+  // „Zeichen: s = Weg, v = Geschwindigkeit …“ bzw. „… · …“ in einer Zeile → ein Zeichen pro Zeile
+  var ZT = /^\s*(Zeichen|Bezeichnungen|Symbole|Symbols|Signs|Notation|Signos|Símbolos|Notación|符号|Signes|Notations|Обозначения|Символы|الرموز|記号|Sinais|Símbolos|Simboli|Segni)\s*[:：]\s*/i;
+  function legende(e){
+    if(e.children.length || e.dataset.mz === e.textContent || e.closest("[data-nomz], svg, button, label, select, .ms-zeichen")) return;
+    var t = e.textContent, m = t.match(ZT); e.dataset.mz = t; if(!m) return;
+    var rest = t.slice(m[0].length), L = rest.split(/\s+·\s+|,\s+(?=[^\s,()]{1,8}(?:,\s?[^\s,()]{1,8})*\s=\s)/).map(function(x){ return x.trim(); }).filter(Boolean);
+    if(L.length < 2) return;
+    e.innerHTML = '<p class="mzT">' + esc(m[1] + ":") + '</p><ul class="mzL">' + L.map(function(x){ var k = x.indexOf(" = "); return "<li>" + (k > 0 && k < 14 ? '<b class="mzSym" dir="ltr">' + esc(x.slice(0, k)) + "</b> = " + esc(x.slice(k + 3)) : esc(x)) + "</li>"; }).join("") + "</ul>";
+    e.dataset.mz = e.textContent; e.setAttribute("data-nofz", "");
+  }
+  // „Umrechnen: 1 m/s = 3,6 km/h · 1 km = 1000 m · 1 h = 60 min“ – mehrere Gleichungen, mit „ · “ aneinandergereiht → je eine Zeile
+  function gleichungsListe(e){
+    if(e.children.length || e.dataset.mz === e.textContent || e.closest("[data-nomz], svg, button, label, select, ol.weg, .rechnung, .loesung")) return;
+    var t = e.textContent; e.dataset.mz = t;
+    var m = t.match(/^([^=·:]{2,40}):\s+([\s\S]+)$/); if(!m) return;
+    var L = m[2].split(/\s+·\s+/).map(function(x){ return x.trim(); });
+    if(L.length < 2 || !L.every(function(x){ return / = /.test(x) && !/[.!?]\s/.test(x); })) return;
+    e.innerHTML = '<span class="fzT">' + esc(m[1] + ":") + '</span><ul class="mzL mzGl" dir="ltr">' + L.map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+    e.dataset.mz = e.textContent; e.setAttribute("data-nofz", "");
+  }
   var geplant = false;
-  function lauf(){ geplant = false; try { document.querySelectorAll(ZIEL).forEach(element); } catch(x){} }
+  function lauf(){ geplant = false; try { document.querySelectorAll("p, div, small, dd, li").forEach(function(e){ if(e.children.length) return; var t = e.textContent || ""; if(ZT.test(t)) legende(e); else if(t.indexOf(" · ") > 0 && t.indexOf(" = ") > 0) gleichungsListe(e); }); document.querySelectorAll(MZ).forEach(kasten); document.querySelectorAll(ZIEL).forEach(element); } catch(x){} }
   function planen(){ if(!geplant){ geplant = true; (window.requestAnimationFrame || setTimeout)(lauf); } }
   function start(){ new MutationObserver(planen).observe(document.body, { childList: true, subtree: true, characterData: true }); planen(); }
   if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
