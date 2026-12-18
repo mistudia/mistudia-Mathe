@@ -29,3 +29,32 @@ for (const art of ["konto", "code"]) {
     expect(f).toEqual([]);
   });
 }
+
+for (const art of ["konto", "code"]) {
+  test(`Einmaleins-Diplom: gesendete Bestzeit wird nicht beim Laden der Liste nochmal geschickt (${art})`, async ({ page }, info) => {
+    test.skip(info.project.name !== "desktop", "nur einmal nötig");
+    const f = await vorbereiten(page);
+    await page.addInitScript((art) => {
+      window.__rpc = [];
+      const cl = { auth: { getUser: async () => ({ data: { user: { id: "u1", email: "t@x.de" } } }) },
+        rpc: async (fn, a) => { window.__rpc.push(fn + ":" + (a.p_secs ?? "")); return fn.startsWith("get_") ? { data: [], error: null } : { data: true, error: null }; },
+        from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { username: "Test" }, error: null }) }) }) }) };
+      window.MS_KONTO = { verbindung: () => art === "konto" ? { sitzung: true } : { sitzung: false, code: "ABC123" }, client: async () => cl };
+    }, art);
+    await page.goto("/einmaleins/");
+    await page.waitForFunction(() => window.msEEDipTest);
+    const r = await page.evaluate(async () => {
+      window.__rpc.length = 0;
+      // neues Diplom: Bestzeit 95 s auf dem Gerät (wie nach zeigeDiplom), dann senden
+      const o = JSON.parse(localStorage.getItem("msFS") || "{}"); o.zt = o.zt || {};
+      const modus = Object.keys(o.zt)[0] ? Object.keys(o.zt)[0].slice(3) : "mal";
+      o.zt["ee-" + modus] = 95; localStorage.setItem("msFS", JSON.stringify(o));
+      await msEEDipTest.senden(95, modus);
+      await msEEDipTest.nachtragen();   // wie ladeDipTop() danach
+      await msEEDipTest.nachtragen();
+      return window.__rpc.filter(x => x.startsWith("submit_"));
+    });
+    expect(r.length).toBe(1);
+    expect(f).toEqual([]);
+  });
+}

@@ -84,7 +84,14 @@
     return K().client().then(function(cl){
       if(angemeldet()) return dipName(cl).then(function(n){ return cl.rpc("submit_math_diploma", { p_app: DAPP, p_mode: modus_, p_name: n, p_secs: Math.round(secs) }); });
       return cl.rpc("submit_math_diploma_code", { p_code: code, p_app: DAPP, p_mode: modus_, p_secs: Math.round(secs) });
-    }).then(function(r){ return !!(r && !r.error); }, function(){ return false; });
+    }).then(function(r){
+      var ok = !!(r && !r.error);
+      // 18.12.2026: gesendete Zeit vermerken, damit dipNachtragen() sie beim Laden der Liste nicht noch einmal schickt
+      // (in der Datenbank entstand dadurch kein Doppel – eine Zeile je Person und Modus –, aber ein unnötiger Aufruf)
+      if(ok) try { var key = "msEEDipSent:" + DAPP + "-" + modus_ + ":" + (angemeldet() ? "s" : code), alt = +localStorage.getItem(key) || 0;
+        if(!alt || Math.round(secs) < alt) localStorage.setItem(key, String(Math.round(secs))); } catch(e){}
+      return ok;
+    }, function(){ return false; });
   }
   // Bestzeit von diesem Gerät einmal nachtragen (z. B. Diplom von vor der Anmeldung/Kopplung)
   function dipNachtragen(){
@@ -94,6 +101,7 @@
     if(alt && alt <= bz) return Promise.resolve(false);
     return dipSenden(bz).then(function(ok){ if(ok) try { localStorage.setItem(key, String(bz)); } catch(e){} return ok; });
   }
+  window.msEEDipTest = { senden: dipSenden, nachtragen: dipNachtragen };   // 18.12.2026: nur für tests/bestenliste.spec.mjs
   function ladeDipTop(){
     var ol = document.getElementById("eeDipTop"); if(!ol) return;
     var put = function(h){ if(document.getElementById("eeDipTop") === ol) ol.innerHTML = h; };
