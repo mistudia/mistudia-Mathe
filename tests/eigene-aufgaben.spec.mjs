@@ -442,3 +442,61 @@ for (const [kachel, art, felder, antworten, wegText] of PHYS) {
     expect(f).toEqual([]);
   });
 }
+
+// ---------- 19.12.2026: Meine Aufgaben und Link teilen ----------
+async function eigenU(page, url){
+  const f = await vorbereiten(page); await page.goto(url);
+  const u = await uebenKnopf(page); if(u) await u.click();
+  const k = page.locator(".ms-eig-k").first(); await k.scrollIntoViewIfNeeded(); await k.click();
+  return f;
+}
+test("Meine Aufgaben: merken mit Ergebnis, aus der Liste wiederholen, entfernen", async ({ page }) => {
+  const f = await eigenU(page, "/pythagoras/");
+  await feld(page, "a").fill("3"); await feld(page, "b").fill("4"); await knopf(page, "ok").click();
+  await knopf(page, "merk").click();
+  await expect(knopf(page, "merk")).toHaveText("★ Gemerkt");
+  await antw(page, 0).fill("5"); await knopf(page, "pruefen").click();
+  await expect(page.locator(".ms-eig-meine summary")).toHaveText("📚 Meine Aufgaben (1)");
+  await page.locator(".ms-eig-meine summary").click();
+  await expect(page.locator(".ms-eig-meine li")).toContainText("zuletzt richtig");
+  // zweite Aufgabe, falsch beantwortet
+  await feld(page, "a").fill("6"); await feld(page, "b").fill("8"); await knopf(page, "ok").click(); await knopf(page, "merk").click();
+  await knopf(page, "loes").click();
+  await expect(page.locator(".ms-eig-meine li")).toHaveCount(2);
+  await expect(page.locator(".ms-eig-meine li").first()).toContainText("zuletzt falsch");
+  // nach dem Neuladen noch da; „Üben“ lädt die erste Aufgabe wieder
+  await page.reload(); { const u = await uebenKnopf(page); if(u) await u.click(); } const k = page.locator(".ms-eig-k").first(); await k.scrollIntoViewIfNeeded(); await k.click();
+  await page.locator(".ms-eig-meine summary").click();
+  await page.locator(".ms-eig-meine li").nth(1).locator("[data-mu]").click();
+  await expect(feld(page, "a")).toHaveValue("3");
+  await antw(page, 0).fill("5"); await knopf(page, "pruefen").click();
+  await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  await page.locator(".ms-eig-meine li").first().locator("[data-mx]").click();
+  await expect(page.locator(".ms-eig-meine li")).toHaveCount(1);
+  expect(f).toEqual([]);
+});
+
+test("Link teilen: Link öffnet dieselbe Aufgabe (Mathe mit Reiter, Physik mit Auswahl)", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  const f = await eigenU(page, "/zinsen/");
+  await feld(page, "k").fill("1000"); await feld(page, "p").fill("2"); await feld(page, "n").fill("3"); await knopf(page, "ok").click();
+  await knopf(page, "teilen").click();
+  const link = await page.locator(".ms-eig-link").inputValue();
+  expect(link).toContain("tab=ueben"); expect(link).toContain("eigen=");
+  const p2 = await context.newPage(); await vorbereiten(p2); await p2.goto(link);
+  await expect(p2.locator(".ms-eig-aufg")).toBeVisible();
+  await expect(p2.locator('.ms-eig [data-ek="k"]')).toHaveValue("1000");
+  await expect(p2.locator('.ms-eig [data-m="e"]')).toContainText("Aufgabe aus einem Link");
+  await p2.locator('.ms-eig [data-ea="0"]').fill("20"); await p2.locator('.ms-eig [data-ea="1"]').fill("1061,21"); await p2.locator('.ms-eig [data-act="pruefen"]').click();
+  await expect(p2.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+  // Physik: Art „Parallelschaltung“ steckt mit im Link
+  const p3 = await context.newPage(); await vorbereiten(p3); await p3.goto("/physik/strom/");
+  await p3.locator('[data-tab="ueben"]').click(); await p3.locator(".ms-eig-k").click();
+  await p3.locator('.ms-eig [data-ek="art"]').selectOption("pa"); await p3.locator('.ms-eig [data-ek="U"]').fill("12"); await p3.locator('.ms-eig [data-ek="R1"]').fill("40"); await p3.locator('.ms-eig [data-ek="R2"]').fill("60");
+  await p3.locator('.ms-eig [data-act="ok"]').click(); await p3.locator('.ms-eig [data-act="teilen"]').click();
+  const link3 = await p3.locator(".ms-eig-link").inputValue();
+  const p4 = await context.newPage(); await vorbereiten(p4); await p4.goto(link3);
+  await expect(p4.locator('.ms-eig [data-ek="art"]')).toHaveValue("pa");
+  await expect(p4.locator(".ms-eig-aufg")).toContainText("R₂");
+  expect(f).toEqual([]);
+});

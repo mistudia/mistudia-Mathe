@@ -33,6 +33,20 @@
     pt: { bruch: "Digite como fração, ex. 3/4.", knopf: "✏️ Meu próprio exercício", ok: "Usar", pruefen: "Verificar", loes: "Mostrar solução", neu: "Outro exercício próprio", richtig: "Correto!", falsch: "Não exatamente. O certo é: {l}", noch: "Ainda não – tente mais uma vez.", keine: "sem solução", weg: "Resolução:", deine: "Seu exercício:", leer: "Preencha todos os campos.", zahl: "Digite um número (ex. 12, −3,5 ou 3/4).", term: "Digite um termo com x, ex. 3x^2 − 2x + 1.", klammer: "Escreva sem parênteses (desenvolvido).", hinweis: "Resolva você mesmo e digite o resultado." },
     it: { bruch: "Scrivilo come frazione, es. 3/4.", knopf: "✏️ Il mio esercizio", ok: "Usa", pruefen: "Verifica", loes: "Mostra la soluzione", neu: "Un altro esercizio mio", richtig: "Giusto!", falsch: "Non proprio. La risposta giusta è: {l}", noch: "Non ancora giusto – riprova ancora una volta.", keine: "nessuna soluzione", weg: "Soluzione:", deine: "Il tuo esercizio:", leer: "Compila tutti i campi.", zahl: "Scrivi un numero (es. 12, −3,5 o 3/4).", term: "Scrivi un’espressione con x, es. 3x^2 − 2x + 1.", klammer: "Scrivila senza parentesi (svolta).", hinweis: "Risolvilo da solo e scrivi il risultato." }
   };
+  // 19.12.2026: „Meine Aufgaben“ und Link teilen
+  var TXM = {
+    de: { merk: "☆ Merken", gemerkt: "★ Gemerkt", teilen: "🔗 Link teilen", kopiert: "Link kopiert – du kannst ihn z. B. an deine Klasse schicken.", linkL: "Link zu dieser Aufgabe:", meine: "📚 Meine Aufgaben ({n})", ueben: "Üben", weg: "Entfernen", aus: "Aufgabe aus einem Link – viel Erfolg!", rOk: "zuletzt richtig", rNein: "zuletzt falsch", rNie: "noch nicht geprüft" },
+    en: { merk: "☆ Save", gemerkt: "★ Saved", teilen: "🔗 Share link", kopiert: "Link copied – you can send it to your class, for example.", linkL: "Link to this exercise:", meine: "📚 My exercises ({n})", ueben: "Practise", weg: "Remove", aus: "Exercise from a link – good luck!", rOk: "last time right", rNein: "last time wrong", rNie: "not checked yet" },
+    es: { merk: "☆ Guardar", gemerkt: "★ Guardado", teilen: "🔗 Compartir enlace", kopiert: "Enlace copiado: puedes enviarlo, por ejemplo, a tu clase.", linkL: "Enlace a este ejercicio:", meine: "📚 Mis ejercicios ({n})", ueben: "Practicar", weg: "Quitar", aus: "Ejercicio de un enlace – ¡suerte!", rOk: "la última vez bien", rNein: "la última vez mal", rNie: "aún sin comprobar" },
+    zh: { merk: "☆ 收藏", gemerkt: "★ 已收藏", teilen: "🔗 分享链接", kopiert: "链接已复制——例如可以发给你的班级。", linkL: "本题链接：", meine: "📚 我的题目（{n}）", ueben: "练习", weg: "删除", aus: "来自链接的题目——祝你成功！", rOk: "上次正确", rNein: "上次错误", rNie: "还没检查" },
+    fr: { merk: "☆ Enregistrer", gemerkt: "★ Enregistré", teilen: "🔗 Partager le lien", kopiert: "Lien copié – tu peux l’envoyer à ta classe, par exemple.", linkL: "Lien vers cet exercice :", meine: "📚 Mes exercices ({n})", ueben: "S’entraîner", weg: "Retirer", aus: "Exercice reçu par lien – bonne chance !", rOk: "juste la dernière fois", rNein: "faux la dernière fois", rNie: "pas encore vérifié" },
+    ru: { merk: "☆ Сохранить", gemerkt: "★ Сохранено", teilen: "🔗 Поделиться ссылкой", kopiert: "Ссылка скопирована – её можно отправить, например, классу.", linkL: "Ссылка на это задание:", meine: "📚 Мои задания ({n})", ueben: "Решать", weg: "Удалить", aus: "Задание по ссылке – удачи!", rOk: "в прошлый раз верно", rNein: "в прошлый раз неверно", rNie: "ещё не проверено" },
+    ar: { merk: "☆ حفظ", gemerkt: "★ محفوظ", teilen: "🔗 مشاركة الرابط", kopiert: "تم نسخ الرابط – يمكنك إرساله إلى صفك مثلًا.", linkL: "رابط هذا التمرين:", meine: "📚 تماريني ({n})", ueben: "تمرّن", weg: "إزالة", aus: "تمرين من رابط – بالتوفيق!", rOk: "صحيح في المرة الأخيرة", rNein: "خطأ في المرة الأخيرة", rNie: "لم يُفحص بعد" },
+    ja: { merk: "☆ 保存", gemerkt: "★ 保存済み", teilen: "🔗 リンクを共有", kopiert: "リンクをコピーしました。たとえばクラスに送れます。", linkL: "この問題へのリンク：", meine: "📚 わたしの問題（{n}）", ueben: "練習", weg: "削除", aus: "リンクからの問題です。がんばって！", rOk: "前回は正解", rNein: "前回はまちがい", rNie: "まだ確認していない" },
+    pt: { merk: "☆ Salvar", gemerkt: "★ Salvo", teilen: "🔗 Compartilhar link", kopiert: "Link copiado – você pode enviá-lo à sua turma, por exemplo.", linkL: "Link para este exercício:", meine: "📚 Meus exercícios ({n})", ueben: "Praticar", weg: "Remover", aus: "Exercício de um link – boa sorte!", rOk: "da última vez certo", rNein: "da última vez errado", rNie: "ainda não verificado" },
+    it: { merk: "☆ Salva", gemerkt: "★ Salvato", teilen: "🔗 Condividi link", kopiert: "Link copiato – puoi mandarlo alla tua classe, per esempio.", linkL: "Link a questo esercizio:", meine: "📚 I miei esercizi ({n})", ueben: "Esercitati", weg: "Rimuovi", aus: "Esercizio da un link – buona fortuna!", rOk: "l’ultima volta giusto", rNein: "l’ultima volta sbagliato", rNie: "non ancora verificato" }
+  };
+  Object.keys(TXM).forEach(function(l){ if(TX[l]) Object.keys(TXM[l]).forEach(function(k){ if(TX[l][k] == null || ["weg"].indexOf(k) < 0) TX[l]["m_" + k] = TXM[l][k]; }); });
   function sprache(){ var l = window.MS_MATH_LANG; if(!l) try { l = localStorage.getItem("msMathLang"); } catch(e){} return TX[l] ? l : "de"; }
   function t(k, v){ var s = (TX[sprache()] || TX.de)[k] || TX.de[k] || k; if(v) for(var x in v) s = String(s).split("{" + x + "}").join(v[x]); return s; }
   function txt(x){ return typeof x === "function" ? x() : (x == null ? "" : x); }
@@ -75,6 +89,11 @@
     + "body.night .ms-eig-f label,html.ms-night .ms-eig-f label{color:#e8eefc}body.night .ms-eig input,body.night .ms-eig select,html.ms-night .ms-eig input,html.ms-night .ms-eig select{background:#1e293b;color:#f1f5f9;border-color:#6b7080}"
     + "body.night .ms-eig-b button,html.ms-night .ms-eig-b button{background:#2563eb;border-color:#2563eb;color:#fff}body.night .ms-eig-b button.hell,html.ms-night .ms-eig-b button.hell{background:#16213a;color:#9cc3ff;border-color:#9cc3ff}"
     + "body.night .ms-eig-m.gut,html.ms-night .ms-eig-m.gut{color:#86efac}body.night .ms-eig-m.schlecht,html.ms-night .ms-eig-m.schlecht{color:#fdba74}"
+    + ".ms-eig-teil{margin-top:4px}.ms-eig-link{width:100%;max-width:520px;box-sizing:border-box;margin-top:4px;font-size:14px}"
+    + ".ms-eig-meine{margin-top:12px;padding:8px 12px;border:1.5px solid #b0b0b8;border-radius:12px;background:#fff;color:#1a2233}.ms-eig-meine summary{cursor:pointer;font-weight:700;min-height:32px;display:list-item}"
+    + ".ms-eig-meine ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}.ms-eig-meine li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid #e3e7ef}"
+    + ".ms-eig-mt{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}.ms-eig-meine small{color:#4a5568}.ms-eig-mk{display:flex;gap:6px}.ms-eig-mk button{min-height:38px;padding:6px 12px;border-radius:10px;border:2px solid #1a5dc8;background:#fff;color:#1a5dc8;font:700 14px inherit;font-family:inherit;cursor:pointer}"
+    + "body.night .ms-eig-meine,html.ms-night .ms-eig-meine{background:#0f172a;border-color:#4a5c85;color:#e8eefc}body.night .ms-eig-meine small,html.ms-night .ms-eig-meine small{color:#c8d4ee}body.night .ms-eig-meine li,html.ms-night .ms-eig-meine li{border-color:#2a3a5c}body.night .ms-eig-mk button,html.ms-night .ms-eig-mk button{background:#16213a;color:#9cc3ff;border-color:#9cc3ff}"
     + "body.night .ms-eig-weg,html.ms-night .ms-eig-weg{background:#0f172a;border-color:#4a5c85;color:#e8eefc}body.night .ms-eig-auf,html.ms-night .ms-eig-auf{border-color:#4a5c85}"
     + "body.night .ms-eig input.gut,html.ms-night .ms-eig input.gut{border-color:#86efac;background:#12301f}body.night .ms-eig input.schlecht,html.ms-night .ms-eig input.schlecht{border-color:#fdba74;background:#3a2410}";
   var alle = [];
@@ -121,10 +140,12 @@
         + (keineMgl ? '<button type="button" class="hell" data-act="keine"' + (Z.fertig ? " disabled" : "") + ">" + esc(t("keine")) + "</button>" : "")
         + '<button type="button" class="hell" data-act="loes"' + (Z.fertig ? " disabled" : "") + ">" + esc(t("loes")) + "</button></div>"
         + '<p class="ms-eig-m ' + Z.mKl + '" data-m="a" aria-live="polite">' + Z.meld + "</p>"
+        + '<div class="ms-eig-b ms-eig-teil"><button type="button" class="hell" data-act="merk" aria-pressed="' + (mFinde(Z) ? "true" : "false") + '">' + esc(t(mFinde(Z) ? "m_gemerkt" : "m_merk")) + '</button><button type="button" class="hell" data-act="teilen">' + esc(t("m_teilen")) + '</button></div><p class="ms-eig-m" data-m="l" aria-live="polite"></p>'
         + (Z.fertig ? '<div class="ms-eig-weg"><h4>' + esc(t("weg")) + "</h4>" + A.weg + "</div>" : "") + "</div>";
     }
-    h += "</div>";
+    h += mListeHtml(Z) + "</div>";
     w.innerHTML = h;
+    mBinden(Z);
     w.querySelector(".ms-eig-k").onclick = function(){ Z.offen = !Z.offen; zeichne(Z); if(Z.offen){ var e = w.querySelector("[data-ek]"); if(e) try { e.focus(); } catch(x){} } };
     w.querySelector('[data-act="ok"]').onclick = function(){ uebernehmen(Z); };
     w.querySelectorAll("[data-ek]").forEach(function(e){ e.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); uebernehmen(Z); } }); });
@@ -133,7 +154,7 @@
     var b;
     if((b = w.querySelector('[data-act="pruefen"]'))) b.onclick = function(){ pruefen(Z, false); };
     if((b = w.querySelector('[data-act="keine"]'))) b.onclick = function(){ pruefen(Z, true); };
-    if((b = w.querySelector('[data-act="loes"]'))) b.onclick = function(){ Z.fertig = true; Z.mKl = "schlecht"; Z.meld = esc(t("falsch", { l: soll(Z.A) })).replace(/&amp;(#?\w+;)/g, "&$1"); zeichne(Z); };
+    if((b = w.querySelector('[data-act="loes"]'))) b.onclick = function(){ mErgebnis(Z, false); Z.fertig = true; Z.mKl = "schlecht"; Z.meld = esc(t("falsch", { l: soll(Z.A) })).replace(/&amp;(#?\w+;)/g, "&$1"); zeichne(Z); };
     w.querySelectorAll("[data-ea]").forEach(function(e){ e.addEventListener("keydown", function(ev){ if(ev.key === "Enter"){ ev.preventDefault(); pruefen(Z, false); } }); });
   }
   function uebernehmen(Z){
@@ -196,10 +217,67 @@
     if(leer){ m.className = "ms-eig-m schlecht"; m.textContent = t("leer"); return; }
     if(ok === null){ m.className = "ms-eig-m schlecht"; m.textContent = fehl[0] || t("zahl"); return; }
     if(!ok && Z.versuch === 0){ Z.versuch = 1; m.className = "ms-eig-m schlecht"; m.textContent = t("noch"); if(window.MS_FS && MS_FS.falsch) try { MS_FS.falsch(); } catch(x){} return; }
-    Z.fertig = true; Z.mKl = ok ? "gut" : "schlecht";
+    Z.fertig = true; Z.mKl = ok ? "gut" : "schlecht"; mErgebnis(Z, ok);
     Z.meld = ok ? esc(t("richtig")) : esc(t("falsch", { l: soll(Z.A) }));
     zeichne(Z);
   }
+  // ---------- 19.12.2026: Meine Aufgaben (localStorage „msMeineAufgaben“) und Link teilen (?tab=ueben&eigen=…) ----------
+  var MK = "msMeineAufgaben";
+  function mLaden(){ try { var a = JSON.parse(localStorage.getItem(MK) || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; } }
+  function mSpeichern(a){ try { localStorage.setItem(MK, JSON.stringify(a.slice(-200))); } catch(e){} }
+  function mSchl(Z){ var w = {}; Z.cfg.felder.forEach(function(f){ if(Z.werte[f.k] != null && String(Z.werte[f.k]) !== "") w[f.k] = String(Z.werte[f.k]); }); return w; }
+  function mGleich(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
+  function mHier(Z){ var p = location.pathname, id = Z.wrap.id; return mLaden().filter(function(e){ return e.p === p && e.i === id; }); }
+  function mFinde(Z){ var w = mSchl(Z); return mHier(Z).filter(function(e){ return mGleich(e.w, w); })[0]; }
+  function nurText(h){ var d = document.createElement("div"); d.innerHTML = String(h).replace(/<\/bdi>(\s|&nbsp;)*<bdi/g, "</bdi>, <bdi"); return (d.textContent || "").replace(/\s+/g, " ").trim().slice(0, 140); }
+  function mMerken(Z){
+    var a = mLaden(), w = mSchl(Z), p = location.pathname, id = Z.wrap.id, i = a.findIndex(function(e){ return e.p === p && e.i === id && mGleich(e.w, w); });
+    if(i >= 0) a.splice(i, 1); else a.push({ p: p, i: id, w: w, a: nurText(Z.A.aufgabe), t: Date.now(), r: Z.fertig ? (Z.mKl === "gut" ? 1 : 0) : null });
+    mSpeichern(a); zeichne(Z, true);
+  }
+  function mErgebnis(Z, ok){ var a = mLaden(), w = mSchl(Z), p = location.pathname, id = Z.wrap.id, e = a.filter(function(x){ return x.p === p && x.i === id && mGleich(x.w, w); })[0]; if(e){ e.r = ok ? 1 : 0; e.t = Date.now(); mSpeichern(a); } }
+  function b64(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function unb64(s){ s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
+  function mLink(Z){
+    var u = new URL(location.href); u.hash = ""; u.search = "";
+    var l = window.MS_MATH_LANG; if(l && l !== "de") u.searchParams.set("lang", l);
+    u.searchParams.set("tab", "ueben"); u.searchParams.set("eigen", b64(JSON.stringify({ i: Z.wrap.id, w: mSchl(Z) })));
+    return u.toString();
+  }
+  function mTeilen(Z){
+    var link = mLink(Z), m = Z.wrap.querySelector('[data-m="l"]');
+    var zeig = function(kop){ if(!m) return; m.innerHTML = (kop ? esc(t("m_kopiert")) + "<br>" : "") + esc(t("m_linkL")) + ' <input class="breit ms-eig-link" readonly dir="ltr" value="' + esc(link) + '">'; var i = m.querySelector("input"); if(i) i.onclick = function(){ i.select(); }; };
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function(){ zeig(true); }, function(){ zeig(false); }); else zeig(false);
+  }
+  function mListeHtml(Z){
+    var L = mHier(Z); if(!L.length) return "";
+    return '<details class="ms-eig-meine"' + (Z.listeOffen ? " open" : "") + "><summary>" + esc(t("m_meine", { n: L.length })) + '</summary><ul>' + L.slice().reverse().map(function(e, k){
+      return '<li><span class="ms-eig-mt" dir="auto">' + esc(e.a) + '</span><small>' + esc(e.r === 1 ? "✓ " + t("m_rOk") : e.r === 0 ? "✗ " + t("m_rNein") : t("m_rNie")) + '</small><span class="ms-eig-mk"><button type="button" class="hell" data-mu="' + esc(JSON.stringify(e.w)) + '">' + esc(t("m_ueben")) + '</button><button type="button" class="hell" data-mx="' + esc(JSON.stringify(e.w)) + '" aria-label="' + esc(t("m_weg")) + '">✕</button></span></li>';
+    }).join("") + "</ul></details>";
+  }
+  function mBinden(Z){
+    var w = Z.wrap, b;
+    var d = w.querySelector(".ms-eig-meine"); if(d) d.addEventListener("toggle", function(){ Z.listeOffen = d.open; });
+    w.querySelectorAll("[data-mu]").forEach(function(x){ x.onclick = function(){ var ww = JSON.parse(x.dataset.mu); Z.werte = {}; Object.keys(ww).forEach(function(k){ Z.werte[k] = ww[k]; }); zeichne(Z, true); uebernehmen(Z); }; });
+    w.querySelectorAll("[data-mx]").forEach(function(x){ x.onclick = function(){ var ww = JSON.parse(x.dataset.mx), p = location.pathname, id = w.id; mSpeichern(mLaden().filter(function(e){ return !(e.p === p && e.i === id && mGleich(e.w, ww)); })); zeichne(Z, true); }; });
+    if((b = w.querySelector('[data-act="merk"]'))) b.onclick = function(){ mMerken(Z); };
+    if((b = w.querySelector('[data-act="teilen"]'))) b.onclick = function(){ mTeilen(Z); };
+  }
+  // Aufgabe aus einem Link öffnen (nach dem Aufbau aller Karten)
+  function mAusLink(){
+    var q; try { q = new URLSearchParams(location.search).get("eigen"); } catch(e){ return; }
+    if(!q) return;
+    var o; try { o = JSON.parse(unb64(q)); } catch(e){ return; }
+    if(!o || typeof o.w !== "object") return;
+    var Z = alle.filter(function(z){ return z.wrap.id === o.i; })[0] || (alle.length === 1 ? alle[0] : null); if(!Z) return;
+    var tab = document.querySelector('[data-tab="ueben"]:not([aria-selected="true"])'); if(tab) try { tab.click(); } catch(e){}
+    Z.offen = true; Z.werte = {}; Object.keys(o.w).forEach(function(k){ Z.werte[k] = String(o.w[k]); });
+    zeichne(Z, true); uebernehmen(Z);
+    var m = Z.wrap.querySelector('[data-m="e"]'); if(m && Z.A){ m.className = "ms-eig-m"; m.textContent = t("m_aus"); }
+    setTimeout(function(){ try { Z.wrap.scrollIntoView({ block: "start", behavior: "smooth" }); } catch(e){} }, 200);
+  }
+  if(document.readyState === "complete") setTimeout(mAusLink, 700); else window.addEventListener("load", function(){ setTimeout(mAusLink, 700); });
+
   function neuBeschriften(){ alle.forEach(function(Z){ if(Z.A && Z.cfg.erstelle && Z.werte){ try { var A = Z.cfg.erstelle(Z.werte); Z.A = A; } catch(e){} } zeichne(Z); }); }
   // Sprachwechsel der Kachel mitnehmen (MS_LANG.apply wird von der Kachel gesetzt)
   function haken(){ var L = window.MS_LANG; if(L && L.apply && !L.__eig){ var o = L.apply; L.apply = function(l){ if(TX[l]) window.MS_MATH_LANG = l; var r = o.apply(this, arguments); try { neuBeschriften(); } catch(e){} return r; }; L.__eig = true; } }
