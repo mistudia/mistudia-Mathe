@@ -158,6 +158,7 @@
   <div id="stufen"></div>
   <p class="lp-link"><a id="mkLink" class="mk" href="/klasse/" hidden></a> <a id="whLink" class="wh" href="/wiederholen/" hidden></a> <a id="lpLink" href="/klasse/"></a></p>
   <div id="konto"></div>
+  <div id="klaBox" hidden></div>
   <!-- Businessplan: Verknüpfung zu VocabBoss (Sprachen) -->
   <a id="vbPromo" class="vb-promo" href="https://vocabboss.com/" target="_blank" rel="noopener"><span class="vb-promo-ico" aria-hidden="true">🐘</span><span><b id="vbPromoT">Vokabeln lernen?</b><small id="vbPromoS">VocabBoss: Schulbuch-Vokabeln abfotografieren und gegen die Klasse spielen</small></span></a>
   <div id="msVsFuss" style="text-align:center"></div>
@@ -169,6 +170,7 @@
 </main>
 <script src="/fortschritt.js"></script>
 <script src="/konto.js?v=20261217a"></script>
+<script src="/klassen-aufgaben.js?v=20261219a"></script>
 <script src="/seitenzoom.js" defer></script>
 <script src="/bereichslink.js" defer></script>
 <script src="/vorschlag.js?v=20261209h" defer></script>
@@ -427,6 +429,8 @@ function render(){
   window.MS_MATH_LANG = lang;
   if(window.MS_CORE && MS_CORE.nachtKnopf){ var nk = document.querySelector(".ms-nacht-btn"); if(nk) nk.remove(); MS_CORE.nachtKnopf(true); }
   if(window.MS_KONTO) MS_KONTO.box(document.getElementById("konto"));
+  // 19.12.2026: Aufgaben von der Klasse (/klassen-aufgaben.js) – erscheint nur, wenn es welche gibt
+  var kb = document.getElementById("klaBox"); if(kb && kb.__neu) kb.__neu(); else if(kb && window.MS_KLA && !kb.__start){ kb.__start = 1; MS_KLA.startBox(kb); }
   document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"); });
   // Link zur Physik-Seite (15.12.2026), Sprache wird mitgegeben
   var PH = {"de": "Physik", "en": "Physics", "es": "Física", "zh": "物理", "fr": "Physique", "ru": "Физика", "ar": "الفيزياء", "ja": "物理", "pt": "Física", "it": "Fisica"};

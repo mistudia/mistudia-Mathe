@@ -140,7 +140,7 @@
         + (keineMgl ? '<button type="button" class="hell" data-act="keine"' + (Z.fertig ? " disabled" : "") + ">" + esc(t("keine")) + "</button>" : "")
         + '<button type="button" class="hell" data-act="loes"' + (Z.fertig ? " disabled" : "") + ">" + esc(t("loes")) + "</button></div>"
         + '<p class="ms-eig-m ' + Z.mKl + '" data-m="a" aria-live="polite">' + Z.meld + "</p>"
-        + '<div class="ms-eig-b ms-eig-teil"><button type="button" class="hell" data-act="merk" aria-pressed="' + (mFinde(Z) ? "true" : "false") + '">' + esc(t(mFinde(Z) ? "m_gemerkt" : "m_merk")) + '</button><button type="button" class="hell" data-act="teilen">' + esc(t("m_teilen")) + '</button></div><p class="ms-eig-m" data-m="l" aria-live="polite"></p>'
+        + '<div class="ms-eig-b ms-eig-teil"><button type="button" class="hell" data-act="merk" aria-pressed="' + (mFinde(Z) ? "true" : "false") + '">' + esc(t(mFinde(Z) ? "m_gemerkt" : "m_merk")) + '</button><button type="button" class="hell" data-act="teilen">' + esc(t("m_teilen")) + "</button>" + (KL.lehrer.length ? '<button type="button" class="hell" data-act="klasse">' + esc(window.MS_KLA.t("geben")) + "</button>" : "") + '</div><p class="ms-eig-m" data-m="l" aria-live="polite"></p>'
         + (Z.fertig ? '<div class="ms-eig-weg"><h4>' + esc(t("weg")) + "</h4>" + A.weg + "</div>" : "") + "</div>";
     }
     h += mListeHtml(Z) + "</div>";
@@ -235,7 +235,38 @@
     if(i >= 0) a.splice(i, 1); else a.push({ p: p, i: id, w: w, a: nurText(Z.A.aufgabe), t: Date.now(), r: Z.fertig ? (Z.mKl === "gut" ? 1 : 0) : null });
     mSpeichern(a); zeichne(Z, true);
   }
-  function mErgebnis(Z, ok){ var a = mLaden(), w = mSchl(Z), p = location.pathname, id = Z.wrap.id, e = a.filter(function(x){ return x.p === p && x.i === id && mGleich(x.w, w); })[0]; if(e){ e.r = ok ? 1 : 0; e.t = Date.now(); mSpeichern(a); } }
+  // ---------- 19.12.2026: Klassen-Aufgaben (/klassen-aufgaben.js): an Klasse geben (Lehrkraft), Aufgaben von der Klasse (Schüler) ----------
+  var KL = { lehrer: [], meine: [] };
+  function klHier(Z){ return KL.meine.filter(function(e){ var p; try { p = new URL(e.url).pathname; } catch(x){ return false; } return p === location.pathname && e.wid === Z.wrap.id; }); }
+  function klStart(){
+    var go = function(){ if(!window.MS_KLA) return;
+      MS_KLA.lehrer().then(function(L){ KL.lehrer = L || []; if(KL.lehrer.length) alle.forEach(function(Z){ zeichne(Z); }); });
+      MS_KLA.meine().then(function(L){ KL.meine = L || []; if(KL.meine.length){ alle.forEach(function(Z){ if(Z.klaId){ var e = KL.meine.filter(function(x){ return x.id === Z.klaId; })[0]; if(e){ Z.kla = e; var m = Z.wrap.querySelector('[data-m="e"]'); zeichne(Z); m = Z.wrap.querySelector('[data-m="e"]'); if(m && Z.A && !Z.fertig){ m.className = "ms-eig-m"; m.textContent = MS_KLA.t("aus", { k: e.class_name }); } return; } } zeichne(Z); }); } }); };
+    if(window.MS_KLA) return go();
+    var sc = document.createElement("script"); sc.src = "/klassen-aufgaben.js?v=20261219a"; sc.onload = go; document.head.appendChild(sc);
+  }
+  function klGeben(Z){
+    var m = Z.wrap.querySelector('[data-m="l"]'); if(!m || !window.MS_KLA) return;
+    m.className = "ms-eig-m"; m.innerHTML = '<span class="ms-eig-b" style="align-items:center;margin:0"><label>' + esc(MS_KLA.t("klasse")) + ' <select data-kl>' + KL.lehrer.map(function(c){ return '<option value="' + esc(c.code) + '">' + esc(c.name) + "</option>"; }).join("") + '</select></label><button type="button" data-kl-ok>' + esc(MS_KLA.t("ok")) + "</button></span>";
+    m.querySelector("[data-kl-ok]").onclick = function(){
+      var sel = m.querySelector("[data-kl]"), c = KL.lehrer.filter(function(x){ return x.code === sel.value; })[0];
+      this.disabled = true;
+      MS_KLA.geben(sel.value, { wid: Z.wrap.id, vals: mSchl(Z), label: nurText(Z.A.aufgabe) })
+        .then(function(){ m.className = "ms-eig-m gut"; m.textContent = MS_KLA.t("fertig", { k: c ? c.name : sel.value }); }, function(){ m.className = "ms-eig-m schlecht"; m.textContent = MS_KLA.t("fehler"); });
+    };
+  }
+  function klListeHtml(Z){
+    var L = klHier(Z); if(!L.length || !window.MS_KLA) return "";
+    return '<details class="ms-eig-meine ms-eig-kla"' + (Z.klaOffen ? " open" : "") + "><summary>" + esc(MS_KLA.t("liste", { n: L.length })) + "</summary><ul>" + L.map(function(e){
+      return '<li><span class="ms-eig-mt" dir="auto">' + esc(e.label) + "<br><small>" + esc(MS_KLA.t("von", { k: e.class_name })) + "</small></span><small>" + esc(MS_KLA.status(e)) + '</small><span class="ms-eig-mk"><button type="button" class="hell" data-ku="' + esc(e.id) + '">' + esc(MS_KLA.t("ueben")) + "</button></span></li>";
+    }).join("") + "</ul></details>";
+  }
+  function klMelde(Z, ok){
+    if(!Z.kla || !window.MS_KLA || !mGleich(mSchl(Z), Z.kla.vals || {})) return;
+    var e = Z.kla; e.tries = (e.tries || 0) + 1; if(ok) e.solved = true; e.last_ok = !!ok;
+    MS_KLA.melde(e.id, ok);
+  }
+  function mErgebnis(Z, ok){ klMelde(Z, ok); var a = mLaden(), w = mSchl(Z), p = location.pathname, id = Z.wrap.id, e = a.filter(function(x){ return x.p === p && x.i === id && mGleich(x.w, w); })[0]; if(e){ e.r = ok ? 1 : 0; e.t = Date.now(); mSpeichern(a); } }
   function b64(s){ return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function unb64(s){ s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while(s.length % 4) s += "="; return decodeURIComponent(escape(atob(s))); }
   function mLink(Z){
@@ -250,10 +281,10 @@
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function(){ zeig(true); }, function(){ zeig(false); }); else zeig(false);
   }
   function mListeHtml(Z){
-    var L = mHier(Z); if(!L.length) return "";
+    var L = mHier(Z); if(!L.length) return klListeHtml(Z);
     return '<details class="ms-eig-meine"' + (Z.listeOffen ? " open" : "") + "><summary>" + esc(t("m_meine", { n: L.length })) + '</summary><ul>' + L.slice().reverse().map(function(e, k){
       return '<li><span class="ms-eig-mt" dir="auto">' + esc(e.a) + '</span><small>' + esc(e.r === 1 ? "✓ " + t("m_rOk") : e.r === 0 ? "✗ " + t("m_rNein") : t("m_rNie")) + '</small><span class="ms-eig-mk"><button type="button" class="hell" data-mu="' + esc(JSON.stringify(e.w)) + '">' + esc(t("m_ueben")) + '</button><button type="button" class="hell" data-mx="' + esc(JSON.stringify(e.w)) + '" aria-label="' + esc(t("m_weg")) + '">✕</button></span></li>';
-    }).join("") + "</ul></details>";
+    }).join("") + "</ul></details>" + klListeHtml(Z);
   }
   function mBinden(Z){
     var w = Z.wrap, b;
@@ -262,6 +293,11 @@
     w.querySelectorAll("[data-mx]").forEach(function(x){ x.onclick = function(){ var ww = JSON.parse(x.dataset.mx), p = location.pathname, id = w.id; mSpeichern(mLaden().filter(function(e){ return !(e.p === p && e.i === id && mGleich(e.w, ww)); })); zeichne(Z, true); }; });
     if((b = w.querySelector('[data-act="merk"]'))) b.onclick = function(){ mMerken(Z); };
     if((b = w.querySelector('[data-act="teilen"]'))) b.onclick = function(){ mTeilen(Z); };
+    if((b = w.querySelector('[data-act="klasse"]'))) b.onclick = function(){ klGeben(Z); };
+    var dk = w.querySelector(".ms-eig-kla"); if(dk) dk.addEventListener("toggle", function(){ Z.klaOffen = dk.open; });
+    w.querySelectorAll("[data-ku]").forEach(function(x){ x.onclick = function(){ var e = KL.meine.filter(function(y){ return y.id === x.dataset.ku; })[0]; if(!e) return;
+      Z.kla = e; Z.werte = {}; Object.keys(e.vals || {}).forEach(function(k){ Z.werte[k] = String(e.vals[k]); }); zeichne(Z, true); uebernehmen(Z);
+      var m = Z.wrap.querySelector('[data-m="e"]'); if(m && Z.A){ m.className = "ms-eig-m"; m.textContent = MS_KLA.t("aus", { k: e.class_name }); } }; });
   }
   // Aufgabe aus einem Link öffnen (nach dem Aufbau aller Karten)
   function mAusLink(){
@@ -270,13 +306,16 @@
     var o; try { o = JSON.parse(unb64(q)); } catch(e){ return; }
     if(!o || typeof o.w !== "object") return;
     var Z = alle.filter(function(z){ return z.wrap.id === o.i; })[0] || (alle.length === 1 ? alle[0] : null); if(!Z) return;
+    var kla = null; try { kla = new URLSearchParams(location.search).get("kla"); } catch(e){}
+    if(kla && /^[0-9a-f-]{36}$/i.test(kla)){ Z.klaId = kla; Z.kla = KL.meine.filter(function(e){ return e.id === kla; })[0] || { id: kla, vals: o.w, class_name: "" }; }
     var tab = document.querySelector('[data-tab="ueben"]:not([aria-selected="true"])'); if(tab) try { tab.click(); } catch(e){}
     Z.offen = true; Z.werte = {}; Object.keys(o.w).forEach(function(k){ Z.werte[k] = String(o.w[k]); });
     zeichne(Z, true); uebernehmen(Z);
-    var m = Z.wrap.querySelector('[data-m="e"]'); if(m && Z.A){ m.className = "ms-eig-m"; m.textContent = t("m_aus"); }
+    var m = Z.wrap.querySelector('[data-m="e"]'); if(m && Z.A){ m.className = "ms-eig-m"; m.textContent = Z.kla && Z.kla.class_name && window.MS_KLA ? MS_KLA.t("aus", { k: Z.kla.class_name }) : t("m_aus"); }
     setTimeout(function(){ try { Z.wrap.scrollIntoView({ block: "start", behavior: "smooth" }); } catch(e){} }, 200);
   }
   if(document.readyState === "complete") setTimeout(mAusLink, 700); else window.addEventListener("load", function(){ setTimeout(mAusLink, 700); });
+  if(document.readyState === "complete") setTimeout(klStart, 400); else window.addEventListener("load", function(){ setTimeout(klStart, 400); });
 
   function neuBeschriften(){ alle.forEach(function(Z){ if(Z.A && Z.cfg.erstelle && Z.werte){ try { var A = Z.cfg.erstelle(Z.werte); Z.A = A; } catch(e){} } zeichne(Z); }); }
   // Sprachwechsel der Kachel mitnehmen (MS_LANG.apply wird von der Kachel gesetzt)
