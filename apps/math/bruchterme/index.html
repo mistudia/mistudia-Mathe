@@ -123,6 +123,18 @@
   .bt-leg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:6px 0 0;font-size:14px;color:#334155}.bt-leg span{display:inline-flex;align-items:center;gap:6px}
   .bt-leg i{display:inline-block;width:22px;height:4px;border-radius:2px}.bt-leg i.pol{height:0;border-top:3px dashed #dc2626;background:none}.bt-leg i.lu{width:11px;height:11px;border-radius:50%;border:2.5px solid #dc2626;background:#fff}
   .bt-leg i.pk{width:12px;height:12px;border-radius:50%;background:#16a34a}.bt-leg b.sx{color:#dc2626}
+  /* 19.12.2026: Stufenwahl, Stufen-Marke, Vorschau der Term-Eingabe */
+  .wahl { display: inline-flex; background: #e3eefc; border-radius: 12px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+  .wahl button { font: 700 14px system-ui, sans-serif; padding: 7px 11px; border: 0; border-radius: 9px; background: transparent; color: #1d4ed8; cursor: pointer; }
+  .wahl button[aria-pressed="true"] { background: #1d4ed8; color: #ffffff; }
+  .reihe2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+  .reihe2 label { font-weight: 700; }
+  .lvMarke { display: inline-block; font-size: 12px; font-weight: 700; color: #1e3a8a; background: #dbeafe; border-radius: 999px; padding: 2px 10px; margin-inline-start: 8px; }
+  .vorschau { min-height: 1.4em; margin: 6px 0 0; font-size: 18px; color: #1a2233; }
+  .vorschau .vs-l { font-size: 13px; color: #475569; }
+  .meldung.fast { color: #92400e; }
+  body.night .wahl { background: #1e293b; } body.night .wahl button { color: #93c5fd; } body.night .wahl button[aria-pressed="true"] { background: #2563eb; color: #ffffff; }
+  body.night .lvMarke { background: #1e3a8a; color: #dbeafe; } body.night .vorschau { color: #e2e8f0; } body.night .vorschau .vs-l { color: #cbd5e1; } body.night .meldung.fast { color: #fcd34d; }
   body.night .bt-graph svg{background:#0f172a;border-color:#475569}body.night .bt-leg{color:#cbd5e1}body.night .bt-leg i.lu{background:#0f172a}
 </style>
 
@@ -163,7 +175,9 @@
 
   <section id="s_ueben" hidden>
     <div class="karte">
+      <div class="reihe2"><label id="tStufe"></label><div class="wahl" id="stufen"></div></div>
       <span class="stand" id="stand"></span>
+      <span class="lvMarke" id="lvMarke"></span>
       <p class="auftrag" id="auftrag"></p>
       <p class="formel gross" id="uFormel"></p>
       <div class="antwortzeile">
@@ -172,6 +186,7 @@
         <button type="button" class="knopf hell" id="keineBtn"></button>
         <button type="button" class="knopf hell" id="loesBtn"></button>
       </div>
+      <p class="vorschau" id="vorschau" aria-live="polite"></p>
       <p class="muted klein" id="tipp"></p>
 
       <p class="meldung" id="meldung"></p>
@@ -182,9 +197,9 @@
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
 <script src="/learning/task.js?v=20261217c"></script>
-<script src="texte.js?v=20261217a"></script>
+<script src="texte.js?v=20261219a"></script>
 <script src="/waage-anim.js?v=20261217a"></script>
-<script src="app.js?v=20261218a"></script>
+<script src="app.js?v=20261219a"></script>
 <script src="/eigene-aufgabe.js?v=20261219b"></script>
 <script src="eigen.js?v=20261218a"></script>
 <script src="/home-button.js?v=20261219a"></script>
