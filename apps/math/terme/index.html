@@ -70,6 +70,8 @@
   .wahl { display: inline-flex; background: #e3eefc; border-radius: 12px; padding: 3px; gap: 3px; flex-wrap: wrap; }
   .wahl button { font: 700 15px system-ui, sans-serif; padding: 7px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--blue); cursor: pointer; }
   .wahl button[aria-pressed="true"] { background: var(--blue); color: #ffffff; }
+  .reihe2 { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; } .reihe2 label { font-weight: 700; }
+  body.night .wahl { background: #1e293b; } body.night .wahl button { color: #93c5fd; } body.night .wahl button[aria-pressed="true"] { background: #2563eb; color: #ffffff; }
   select { font: 18px system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--line); border-radius: 10px; color: var(--text); background: #ffffff; max-width: 100%; }
   .zwei { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
   @media (max-width: 760px) { .zwei { grid-template-columns: 1fr; } }
@@ -225,6 +227,7 @@
 
   <section id="s_ueben" hidden>
     <div class="karte">
+      <div class="reihe2"><label id="tStufe"></label><div class="wahl" id="stufen"></div></div>
       <span class="punkte" id="punkte"></span>
       <p class="auftrag" id="auftrag"></p>
       <p class="ergebnisZ" id="uTerm" style="color:var(--text)"></p>
@@ -239,9 +242,10 @@
 </div>
 <script src="/grundlagen.js?v=20261217d"></script>
 <script src="/learning/task.js?v=20261217c"></script>
-<script src="texte.js"></script>
+<script src="texte.js?v=20261219a"></script>
 <script src="gleichung.js"></script>
-<script src="app.js?v=20261214d"></script>
+<script src="/stufen-aufstieg.js?v=20261219a"></script>
+<script src="app.js?v=20261219a"></script>
 <script src="/eigene-aufgabe.js?v=20261219b"></script>
 <script src="eigen.js?v=20261218a"></script>
 <script src="/alltag.js"></script>

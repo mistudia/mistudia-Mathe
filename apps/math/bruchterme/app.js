@@ -190,7 +190,7 @@
   // Stufe 3 wie serlo (quadratische Terme kürzen, Nenner (x − m)², Division, Gleichung → quadratische Gleichung mit Scheinlösung).
   // Term-Antworten werden als Bruchterm eingegeben und exakt geprüft (gleichwertig, ein Bruch, vollständig gekürzt).
   var A = null, richtig = 0, anzahl = 0, fertig = false, stufe = 1;
-  try { var sv = +localStorage.getItem("msBtStufe"); if(sv >= 0 && sv <= 3) stufe = sv; } catch(e){}
+  try { var sv = localStorage.getItem("msBtStufe"); if(sv !== null && +sv >= 0 && +sv <= 3) stufe = +sv; } catch(e){}
   var STUFEN = { 1: ["D", "wert", "kuerzen1", "kuerzen1", "erw", "t2", "t3"], 2: ["D2", "kuerzen2", "kuerzen2", "add2", "add2", "mult2", "t1", "t4"], 3: ["kuerzen3", "kuerzen3", "sub3", "sub3", "div3", "t5", "t5", "D3"] };
   var TERMTYP = { kuerzen1: "a_kuerz", kuerzen2: "a_kuerz", kuerzen3: "a_kuerz", add2: "a_zus", sub3: "a_zus", mult2: "a_mult", div3: "a_mult", erw: "a_erw" };
 
@@ -394,7 +394,10 @@
     }
     A.html = html; A.N = N; A.D = D; A.weg = W;
   }
-  function neueAufgabe(){ fertig = false; var lv = stufe || zuf(1, 3); A = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv); zeigeAufgabe(); }
+  // 19.12.2026: nach 5 richtigen in Folge die nächste Stufe anbieten (/stufen-aufstieg.js)
+  var AUF = window.MS_AUFSTIEG ? MS_AUFSTIEG.neu({ nach: "meldung", reihe: [1, 2, 3], stufe: function(){ return stufe; }, name: function(s){ return t("st" + s); },
+    setze: function(s){ stufe = s; try { localStorage.setItem("msBtStufe", String(s)); } catch(e){} stufenKnoepfe(); neueAufgabe(); } }) : null;
+  function neueAufgabe(){ if(AUF) AUF.weg(); fertig = false; var lv = stufe || zuf(1, 3); A = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv); zeigeAufgabe(); }
 
   // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Startwert-Zufall, reine Prüfung, Ergebnis-Ereignis ----------
   var TASK = window.MS_TASK ? MS_TASK.register({
@@ -421,7 +424,7 @@
   function stufenKnoepfe(){
     $("tStufe").textContent = t("stufe");
     $("stufen").innerHTML = [1, 2, 3, 0].map(function(s){ return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === stufe) + '">' + t("st" + s) + "</button>"; }).join("");
-    $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; try { localStorage.setItem("msBtStufe", String(stufe)); } catch(e){} stufenKnoepfe(); neueAufgabe(); }); });
+    $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; try { localStorage.setItem("msBtStufe", String(stufe)); } catch(e){} if(AUF) AUF.zuruecksetzen(); stufenKnoepfe(); neueAufgabe(); }); });
   }
   function zeigeAufgabe(){
     if(!A) return;
@@ -441,7 +444,7 @@
     var s = $("eingabe").value; if(!s.trim()){ v.innerHTML = ""; return; }
     try { v.innerHTML = '<span class="vs-l">' + t("vorschau") + '</span> <span dir="ltr" class="formel">' + vorschau(parseT(s)) + "</span>"; } catch(e){ v.innerHTML = '<span class="vs-l">' + t("termFehler") + "</span>"; }
   }
-  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++;
+  function ende(ok, gezeigt){ if(TASK && A && A.__t) MS_TASK.melde(A, ok, { shown: !!gezeigt }); fertig = true; anzahl++; if(ok) richtig++; if(AUF) AUF.melde(ok);
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.textContent = ok ? t("richtig") : t("falsch", { l: A.term ? sollTxt() : soll() }); $("vorschau").innerHTML = ""; zeigeAufgabe(); }
   function sollTxt(){ return pg(A.D) === 0 && A.D[0] === 1 ? ptx(A.N) : "(" + ptx(A.N) + ") / (" + (A.Df ? fakTx(A.Df) : ptx(A.D)) + ")"; }
   function lies(s){
@@ -501,7 +504,7 @@
   $("eingabe").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(fertig) neueAufgabe(); else pruefe(false); } });
   window.MS_BT = { formel: formel, loese: loese, wegHtml: wegHtml };   // 18.12.2026: für „Eigene Aufgabe“ (bruchterme/eigen.js)
   window.MS_LANG = { apply: function(l){ if(BT[l]){ lang = l; alles(); } } };
-  window.MS_BT_TEST = { loese: loese, lies: lies, erzeugeA: erzeugeA, checkA: checkA, parseT: parseT, rat: rat };
+  window.MS_BT_TEST = { loese: loese, lies: lies, erzeugeA: erzeugeA, checkA: checkA, parseT: parseT, rat: rat, aktuell: function(){ return A; } };
   alles();
   var m = /(?:^|[?&])tab=(term|gleich|ueben)\b/.exec(location.search); if(m) zeigeTab(m[1]);
 })();

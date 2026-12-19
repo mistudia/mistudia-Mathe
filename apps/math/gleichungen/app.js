@@ -226,11 +226,14 @@
 
   // ---------- Üben ----------
   var stufe = 1, A = null, punkte = 0, anzahl = 0, serie = 0, beantwortet = false, zweiterV = false;
+  // 19.12.2026: nach 5 richtigen in Folge die nächste Stufe anbieten (/stufen-aufstieg.js)
+  var AUF = window.MS_AUFSTIEG ? MS_AUFSTIEG.neu({ nach: "meldung", reihe: [1, 2, 3, 4, 5, 6, 7, 8], stufe: function(){ return stufe; },
+    name: function(s){ return s <= 5 ? MS_GL.stufen()[s][1] : MS_GL.t("s" + s); }, setze: function(s){ stufe = s; stufenKnoepfe(); neueAufgabe(); } }) : null;
   function stufenKnoepfe(){
     $("stufen").innerHTML = MS_GL.stufen().slice(1).concat([[6, MS_GL.t("s6")], [7, MS_GL.t("s7")], [8, MS_GL.t("s8")], MS_GL.stufen()[0]]).map(function(s){
       return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (s[0] === stufe ? "true" : "false") + '">' + s[1] + "</button>";
     }).join("");
-    $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; stufenKnoepfe(); neueAufgabe(); }); });
+    $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; if(AUF) AUF.zuruecksetzen(); stufenKnoepfe(); neueAufgabe(); }); });
   }
   // ---------- Aufgaben-Engine (Phase 2, /learning/task.js): Stufen 1–5 und 7 linear, 8 quadratisch (6 = Textaufgaben, noch ohne) ----------
   function lesZahl(s){ s = String(s == null ? "" : s).replace(/\s/g, "").replace(/^x[₁₂12]?=/i, "").replace(/[−–]/g, "-").replace(",", ".").replace(/[÷:]/g, "/");
@@ -259,6 +262,7 @@
     hints: function(A){ var Z = A.zeilen || [], L = []; if(Z[0] && Z[0].op) L.push(MS_GL.op(Z[0].op)); if(Z[1]) L.push('<bdi dir="ltr">' + Z[1].L + " = " + Z[1].R + "</bdi>"); return L; }
   }) : null;
   function neueAufgabe(){
+    if(AUF) AUF.weg();
     var st = stufe === 0 ? Math.floor(Math.random() * 7) + 1 : stufe;   // „Gemischt“ = Stufen 1–7
     A = st === 6 ? textAufgabe() : TASK ? MS_TASK.erzeuge(st === 8 ? TASK_Q.id : TASK.id, { level: st }) : MS_GL.neu(st); beantwortet = false; zweiterV = false;
     zeige();
@@ -307,8 +311,8 @@
     beantwortet = true; anzahl++; if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung");
     if(ok){ punkte++; serie++; m.className = "meldung gut"; m.innerHTML = t("richtig") + " " + bdi("x = " + loesTxt(A)) + (serie >= 5 && serie % 5 === 0 ? " " + t("serie", { n: serie }) : "");
-      if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); }
-    else { serie = 0; m.className = "meldung schlecht"; m.innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); }
+      if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); if(AUF) AUF.melde(true); }
+    else { serie = 0; if(AUF) AUF.melde(false); m.className = "meldung schlecht"; m.innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); }
     loesungZeigen();
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
     $("weiter").focus();
@@ -326,8 +330,8 @@
     beantwortet = true; anzahl++; if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
     var m = $("meldung");
     if(ok){ punkte++; serie++; m.className = "meldung gut"; m.innerHTML = t("richtig") + " " + bdi(mengeTxt(A)) + (serie >= 5 && serie % 5 === 0 ? " " + t("serie", { n: serie }) : "");
-      if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); }
-    else { serie = 0; m.className = "meldung schlecht"; m.innerHTML = t("falsch", { l: bdi(mengeTxt(A)) }); }
+      if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); if(AUF) AUF.melde(true); }
+    else { serie = 0; if(AUF) AUF.melde(false); m.className = "meldung schlecht"; m.innerHTML = t("falsch", { l: bdi(mengeTxt(A)) }); }
     loesungZeigen();
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
     $("weiter").focus();
@@ -340,7 +344,7 @@
   $("glIn").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); glPruefen(); } });
   $("antwort").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(); } });   // preventDefault: sonst löst dasselbe Enter gleich „Weiter“ aus
   $("loesBtn").addEventListener("click", function(){
-    if(!beantwortet){ beantwortet = true; anzahl++; serie = 0; if(TASK && A.__t) MS_TASK.melde(A, false, { shown: true }); $("meldung").className = "meldung schlecht"; $("meldung").innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl }); }
+    if(!beantwortet){ beantwortet = true; anzahl++; serie = 0; if(AUF) AUF.melde(false); if(TASK && A.__t) MS_TASK.melde(A, false, { shown: true }); $("meldung").className = "meldung schlecht"; $("meldung").innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl }); }
     loesungZeigen();
   });
   $("weiter").addEventListener("click", neueAufgabe);

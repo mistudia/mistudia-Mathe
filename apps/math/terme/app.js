@@ -294,13 +294,30 @@
   function vz(c, erst){ return erst ? (c < 0 ? "−" : "") : (c < 0 ? " − " : " + "); }
   function glied(c, v, erst){ var a = Math.abs(c); return vz(c, erst) + (v ? (a === 1 ? "" : a) + v : a); }
   function nz(a, b){ var x; do { x = zuf(a, b); } while(!x); return x; }
+  // 19.12.2026 (Wunsch Markus): Stufen wie bei Bruchterme/Gleichungen – 1 zusammenfassen, Produkte, Plus-/Minusklammern;
+  // 2 Zahl vor der Klammer, Ausklammern einer Zahl, (x + a)(x + b); 3 (ax + b)(cx + d), Variable vor der Klammer,
+  // binomische Formeln (ax ± by)², Ausklammern mit Variable. Nach 5 richtigen in Folge: nächste Stufe anbieten.
+  var stummAuf = false;   // beim Neuzeichnen nach Sprachwechsel nicht erneut zählen
+  var stufe = 1; try { var sv0 = localStorage.getItem("msTermeStufe"); if(sv0 !== null && +sv0 >= 0 && +sv0 <= 3) stufe = +sv0; } catch(e){}
+  var STUFEN = { 1: ["zus", "zus", "prod", "pm", "pm"], 2: ["klammer", "klammer", "aus1", "binom1", "binom1"], 3: ["binom", "klammerx", "klammerx", "quadrat", "quadrat", "aus2"] };
+  var AUF = window.MS_AUFSTIEG ? MS_AUFSTIEG.neu({ nach: "meldung", reihe: [1, 2, 3], stufe: function(){ return stufe; }, name: function(s){ return t("st" + s); },
+    setze: function(s){ setzeStufe(s); } }) : null;
+  function setzeStufe(s){ stufe = s; try { localStorage.setItem("msTermeStufe", String(s)); } catch(e){} stufenKnoepfe(); neueAufgabe(); }
+  function stufenKnoepfe(){
+    var el = $("stufen"); if(!el) return; $("tStufe").textContent = t("stufe");
+    el.innerHTML = [1, 2, 3, 0].map(function(s){ return '<button type="button" data-s="' + s + '" aria-pressed="' + (s === stufe) + '">' + t("st" + s) + "</button>"; }).join("");
+    el.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ if(AUF) AUF.zuruecksetzen(); setzeStufe(+b.dataset.s); }); });
+  }
   function neueAufgabe(){
-    beantwortet = false; zweiterV = false; letzte = null;
-    auf = TASK ? MS_TASK.erzeuge(TASK.id) : erzeugeA();
+    beantwortet = false; zweiterV = false; letzte = null; if(AUF) AUF.weg();
+    var lv = stufe || zuf(1, 3);
+    auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv);
     zeige();
   }
-  function erzeugeA(){
-    var typ = wahl(["zus", "zus", "prod", "klammer", "klammer", "pm", "pm", "binom", "aus", "aus"]), txt = "", V = wahl([["a", "b"], ["x", "y"], ["m", "n"]]);
+  function erzeugeA(lv){
+    var typ = wahl(STUFEN[lv] || STUFEN[1]), txt = "", V = wahl([["a", "b"], ["x", "y"], ["m", "n"]]);
+    if(typ === "aus1" || typ === "aus2"){ var mv = typ === "aus2"; typ = "aus"; }
+    var bEins = typ === "binom1"; if(bEins) typ = "binom";
     if(typ === "zus"){
       var n = zuf(4, 6), L = [];
       for(var i = 0; i < n; i++){ var art = wahl([V[0], V[0], V[1], V[1], ""]); L.push(glied(nz(-9, 9), art, i === 0)); }
@@ -316,10 +333,19 @@
       txt = glied(s0, V[0], true) + " + (" + glied(u1, V[0], true) + glied(u2, "", false) + ") − (" + glied(w1, V[0], true) + glied(w2, "", false) + ")";
       if(Math.random() < 0.5) txt = glied(nz(1, 9), "", true) + " − (" + glied(u1, V[0], true) + glied(u2, "", false) + ") + (" + glied(w1, V[0], true) + glied(w2, "", false) + ")";
     } else if(typ === "binom"){
-      var b1 = zuf(1, 3), c1 = nz(-7, 7), b2 = zuf(1, 3), c2 = nz(-7, 7);
+      var b1 = bEins ? 1 : zuf(1, 3), c1 = nz(-7, 7), b2 = bEins ? 1 : zuf(1, 3), c2 = nz(-7, 7);
+      if(!bEins && b1 === 1 && b2 === 1) b1 = zuf(2, 3);
       txt = "(" + glied(b1, V[0], true) + glied(c1, "", false) + ")(" + glied(b2, V[0], true) + glied(c2, "", false) + ")";
+    } else if(typ === "klammerx"){   // 3x(2x − 5) − 2(x² − 4x)  bzw.  a(a + 2b) + b(3a − b)
+      var e1 = zuf(1, 5), f1 = nz(-6, 6), e2 = nz(-4, 4), f2 = nz(-6, 6), g1 = zuf(1, 4);
+      if(Math.random() < 0.5) txt = glied(e1, V[0], true) + "(" + glied(zuf(1, 4), V[0], true) + glied(f1, "", false) + ")" + (e2 < 0 ? " − " : " + ") + (Math.abs(e2) === 1 ? "" : Math.abs(e2)) + "(" + V[0] + "²" + glied(f2, V[0], false) + ")";
+      else txt = (g1 === 1 ? "" : g1) + V[0] + "(" + glied(zuf(1, 3), V[0], true) + glied(f1, V[1], false) + ")" + (e2 < 0 ? " − " : " + ") + (Math.abs(e2) === 1 ? "" : Math.abs(e2)) + V[1] + "(" + glied(zuf(1, 4), V[0], true) + glied(f2, V[1], false) + ")";
+    } else if(typ === "quadrat"){   // binomische Formeln: (3a − 2b)², (x + 5)², (2m + 3)(2m − 3)
+      var h1 = zuf(1, 4), h2 = nz(-6, 6), w = zuf(0, 2), zw = Math.random() < 0.5 ? V[1] : "";
+      if(w < 2) txt = "(" + glied(h1, V[0], true) + glied(h2, zw, false) + ")²";
+      else txt = "(" + glied(h1, V[0], true) + glied(Math.abs(h2), zw, false) + ")(" + glied(h1, V[0], true) + glied(-Math.abs(h2), zw, false) + ")";
     } else {
-      var g = wahl([2, 3, 4, 5, 6, 7, 8]), mitV = Math.random() < 0.5, r1 = zuf(1, 6), r2 = nz(-9, 9);
+      var g = wahl([2, 3, 4, 5, 6, 7, 8]), mitV = mv === undefined ? Math.random() < 0.5 : mv, r1 = zuf(1, 6), r2 = nz(-9, 9);
       while(ggt(r1, r2) !== 1) r2 = nz(-9, 9);
       txt = mitV ? glied(g * r1, V[0] + "²", true) + glied(g * r2, V[0], false) : glied(g * r1, V[0], true) + glied(g * r2, "", false);
     }
@@ -328,7 +354,7 @@
   }
   function zeige(){
     var A = auf, Z = $("antwortzeile");
-    $("auftrag").textContent = t(A.typ === "aus" ? "u_aus" : A.typ === "binom" ? "u_binom" : "u_einfach");
+    $("auftrag").textContent = t(A.typ === "aus" ? "u_aus" : A.typ === "binom" || A.typ === "klammerx" || A.typ === "quadrat" ? "u_binom" : "u_einfach");
     $("uTerm").innerHTML = bdi(esc(A.txt) + " =");
     $("meldung").textContent = ""; $("meldung").className = "meldung"; sicht($("uLauf"), false); Z.innerHTML = "";
     var inp = document.createElement("input"); inp.className = "term eingabeT"; inp.id = "uAntwort"; inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "off"); inp.setAttribute("spellcheck", "false");
@@ -380,6 +406,7 @@
     if(C.ungueltig){ $("meldung").className = "meldung schlecht"; $("meldung").textContent = fehlerText(C.fehler); return; }
     var ok = C.ok, gleich = C.gleich, hinweis = C.hinweis;
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); if(hinweis) $("meldung").innerHTML += " " + hinweis; return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++;
+    if(AUF && !stummAuf) AUF.melde(ok && !zweiterV);
     if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
     var loes = loesA(A);
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht");
@@ -401,8 +428,8 @@
   // ---------- Reiter & Texte ----------
   var tab = "einfach", TABS = ["grund", "gleich", "einfach", "mult", "klammer", "ueben"];
   // Aufgaben-Engine (14.12.2026): gleicher Startwert = gleiche Aufgabe; Runde/Wiederholen über ?aufgabe=math.terme:1:<startwert>
-  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.terme", topics: ["terme"], levels: [1], hinweisAnker: "#weiter",
-    generate: function(seed){ return MS_TASK.mitSeed(seed, erzeugeA); },
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.terme", topics: ["terme"], levels: [1, 2, 3], hinweisAnker: "#weiter",
+    generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level || 1); }); },
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return loesA(A); },
     hints: function(A){
@@ -435,7 +462,8 @@
       beispiele($("bsp3"), $("term3"), ["12x + 18", "8a − 20b + 4", "12x² + 18x", "6a²b − 9ab²", "15xy − 10x + 5"], klammer);
     }
     if(tab === "einfach") vereinfachen(); else if(tab === "mult") ausmult(); else if(tab === "klammer") klammer();
-    if(!nurRechnen && auf){ var war = beantwortet, e = letzte, gut = $("meldung").classList.contains("gut"); zeige(); if(war){ beantwortet = false; anzahl--; if(gut) punkte--; $("uAntwort").value = e; pruefe(e); } }
+    if(!nurRechnen) stufenKnoepfe();
+    if(!nurRechnen && auf){ stummAuf = true; var war = beantwortet, e = letzte, gut = $("meldung").classList.contains("gut"); zeige(); if(war){ beantwortet = false; anzahl--; if(gut) punkte--; $("uAntwort").value = e; pruefe(e); }  stummAuf = false; }
   }
   window.MS_LANG = { apply: function(l){ if(TT[l]){ lang = l; alles(); if(window.MS_TGL) MS_TGL.sprache(l); } } };
   // Testzugang für automatische Prüfungen

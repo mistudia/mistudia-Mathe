@@ -221,3 +221,16 @@ it: {
   h_nichtGanz: "Equivalente, ma non è stato raccolto il massimo fattore comune ({f}).", h_weiter: "Equivalente, ma non ancora del tutto semplificato.", h_falsch: "Purtroppo no.", loesung: "Soluzione: {l}"
 }
 };
+// 19.12.2026: Stufen im Üben
+(function(){ var X = {
+de: { stufe: "Schwierigkeit:", st1: "Stufe 1 · Zusammenfassen", st2: "Stufe 2 · Klammern", st3: "Stufe 3 · Binome", st0: "Gemischt" },
+en: { stufe: "Difficulty:", st1: "Level 1 · Collect terms", st2: "Level 2 · Brackets", st3: "Level 3 · Binomials", st0: "Mixed" },
+es: { stufe: "Dificultad:", st1: "Nivel 1 · Reducir", st2: "Nivel 2 · Paréntesis", st3: "Nivel 3 · Binomios", st0: "Mezclado" },
+zh: { stufe: "难度：", st1: "第 1 级 · 合并同类项", st2: "第 2 级 · 括号", st3: "第 3 级 · 二项式", st0: "混合" },
+fr: { stufe: "Difficulté :", st1: "Niveau 1 · Réduire", st2: "Niveau 2 · Parenthèses", st3: "Niveau 3 · Identités", st0: "Mélangé" },
+ru: { stufe: "Сложность:", st1: "Уровень 1 · Подобные", st2: "Уровень 2 · Скобки", st3: "Уровень 3 · Формулы", st0: "Вперемешку" },
+ar: { stufe: "الصعوبة:", st1: "المستوى 1 · التجميع", st2: "المستوى 2 · الأقواس", st3: "المستوى 3 · المتطابقات", st0: "مختلط" },
+ja: { stufe: "難しさ：", st1: "レベル1・同類項", st2: "レベル2・かっこ", st3: "レベル3・展開公式", st0: "ミックス" },
+pt: { stufe: "Dificuldade:", st1: "Nível 1 · Reduzir", st2: "Nível 2 · Parênteses", st3: "Nível 3 · Produtos notáveis", st0: "Misturado" },
+it: { stufe: "Difficoltà:", st1: "Livello 1 · Ridurre", st2: "Livello 2 · Parentesi", st3: "Livello 3 · Prodotti notevoli", st0: "Misto" }
+}; for(var l in X) if(TT[l]) for(var k in X[l]) TT[l][k] = X[l][k]; })();
