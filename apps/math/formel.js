@@ -230,7 +230,7 @@ var MS_F = (function(){
   var BR_NIE = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SELECT: 1, TITLE: 1, NOSCRIPT: 1, CODE: 1, KBD: 1, PRE: 1 };
   var EINH = /^(?:m|s|h|km|kg|g|mg|t|l|ml|cl|cm|mm|dm|min|€|ct|kWh|Wh|W|V|A|N|Pa|Hz|°C|Std|Stück|Tag|d|a|ha|L|mi|ft|in|lb|oz|gal|nm|µm|μm|µs|ms|kN|mN|J|kJ|MJ|eV|keV|MeV|GeV|kV|mV|MV|kW|MW|mA|kPa|hPa|MPa|bar|C|nC|µC|K|mol|kHz|MHz|GHz|T|mT|µT|Ω|kΩ|As|Vs|Vm|Am|Nm|N·m|T·m|kg·m|c|Mpc|pc|Lj|AE|u)[²³]?$/;   // 18.12.2026: Physik-Einheiten ergänzt (N/kg, kV/m, MeV/c² … bleiben mit Schrägstrich)
   var FN = "(?:sin|cos|tan|log|ln|lg)(?:\\s?(?:[0-9]+(?:[.,][0-9]+)?°?|[A-Za-zα-ωΑ-Ω][′]*)|\\([^()]*\\))";
-  var OPD = "(?:" + FN + "|[A-Za-z]{1,2}′*\\((?:[^()]|\\([^()]*\\))*\\)|\\((?:[^()]|\\([^()]*\\))*\\)|[−-]?[0-9]*(?:[.,][0-9]+)?(?:[a-zα-ωπ][²³⁴-⁹ⁿ]*){1,4}(?![a-zA-Z])|[−-]?[0-9]+(?:[.,][0-9]+)?(?:[a-zA-Zπα-ω]{1,2}(?![a-zA-Z]))?|[a-zA-Zα-ωΑ-Ωπ][a-zA-Z₀-₉ₙₖα-ω]{0,2}′*)[²³⁰¹⁴-⁹ⁿ]*";
+  var OPD = "(?:" + FN + "|[A-Za-z]{1,2}′*\\((?:[^()]|\\([^()]*\\))*\\)|\\((?:[^()]|\\([^()]*\\))*\\)|[−-]?[0-9]*(?:[.,][0-9]+)?(?:[a-zα-ωπ][²³⁴-⁹ⁿ]*){1,4}(?![a-zA-Z])|[−-]?[0-9]+(?:[.,][0-9]+)?(?:[a-zA-Zπα-ω]{1,2}(?![a-zA-Z]))?|[a-zA-Zα-ωΑ-Ωπ][a-zA-Z₀-₉ₙₖᵢₑα-ω]{0,2}′*)[²³⁰¹⁴-⁹ⁿ]*";
   var BR_RE = new RegExp("(^|[\\s(=≈<>+−·:,;⇒→\\[{|])(" + OPD + ")(\\s?)\\/(\\s?)(" + OPD + ")(?=$|[\\s)=≈<>+−·:,;.!?⇒→\\]}|%])", "g");
   var BR_VOR_FN = /(?:^|[^a-zA-Z])(?:sin|cos|tan|log|ln|lg)\s?$/;
   function brAusgenommen(n){

@@ -9,8 +9,9 @@
   "use strict";
   if(window.MS_FZ) return;
   function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  // 19.12.2026: „¹“ (U+00B9 liegt außerhalb von ⁰-⁹) und tiefgestellte ᵢ ₑ ergänzt – vorher brach „10⁻¹⁹“ bzw. „Rᵢ“ ab.
   var RE = (function(){
-    var opd = "[\\(\\[]*[−-]?(?:√\\(?)?(?:[a-zA-Z]{1,2}[₀-₉]?′*\\([^()\\s]{1,8}\\)|[0-9][0-9,./]*[a-zA-Z]?|[a-zA-Zπφθαβ](?:[₀-₉ₙₖₚ]+|′)?)[²³⁰-⁹ⁿˣʸᵗ⁻⁺]*…?[\\)\\]]*[²³]?";
+    var opd = "[\\(\\[]*[−-]?(?:√\\(?)?(?:[a-zA-Z]{1,2}[₀-₉]?′*\\([^()\\s]{1,8}\\)|[0-9][0-9,./]*[a-zA-Z]?|[a-zA-Zπφθαβ](?:[₀-₉ₙₖₚᵢₑ]+|′)?)[¹²³⁰-⁹ⁿˣʸᵗ⁻⁺]*…?[\\)\\]]*[²³]?";
     var num = "[0-9][0-9,./]*";
     return new RegExp("(?<![A-Za-zÀ-ÿА-яЁё0-9])" + opd + "(?:\\s+[=≈<>+−·:/×]\\s+" + opd + "|\\s+" + num + "(?![A-Za-zÀ-ÿА-яЁё]))*(?![A-Za-zÀ-ÿА-яЁё0-9])", "g");
   })();

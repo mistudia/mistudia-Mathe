@@ -148,8 +148,8 @@
 })();
 // ---------- Gleichungen im Fließtext: ein „=“ pro Zeile (/fliesstext-formeln.js) ----------
 (function(){
-  if(window.MS_FZ || document.querySelector('script[src="/fliesstext-formeln.js"]')) return;
-  var s = document.createElement("script"); s.src = "/fliesstext-formeln.js"; document.head.appendChild(s);
+  if(window.MS_FZ || document.querySelector('script[src^="/fliesstext-formeln.js"]')) return;
+  var s = document.createElement("script"); s.src = "/fliesstext-formeln.js?v=20261219a"; document.head.appendChild(s);
 })();
 // ---------- Erklär-Blase für griechische Buchstaben (/griechisch-tipp.js) ----------
 (function(){
@@ -158,8 +158,8 @@
 })();
 // ---------- Rechenwege Zeile für Zeile, Brüche, Wurzeln (/formel.js) ----------
 (function(){
-  if(window.MS_F || document.querySelector('script[src="/formel.js"]')) return;
-  var s = document.createElement("script"); s.src = "/formel.js"; document.head.appendChild(s);
+  if(window.MS_F || document.querySelector('script[src^="/formel.js"]')) return;
+  var s = document.createElement("script"); s.src = "/formel.js?v=20261219a"; document.head.appendChild(s);
 })();
 
 // ---------- Beispielbilder unten auf der Kachel (für Google Bilder): /beispiel-bilder.js + /beispiel-galerie.js ----------

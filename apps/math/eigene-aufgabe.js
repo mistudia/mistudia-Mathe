@@ -42,7 +42,7 @@
   function zahlTxt(v){ if(!isFinite(v)) return String(v); var r = Math.round(v * 1e6) / 1e6; if(Object.is(r, -0)) r = 0; var s = String(Math.abs(r)); if(komma()) s = s.replace(".", ","); return (r < 0 ? "−" : "") + s; }
   // Zahl einlesen: 12 | -3,5 | 3/4 | −1 1/2 nicht; Prozentzeichen wird entfernt (Anzeige-Einheit)
   function liesZahl(s){
-    s = String(s == null ? "" : s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/%$/, "").replace(/^[a-zA-Z₀-₉]+=/, "");
+    s = String(s == null ? "" : s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/^\+/, "").replace(/%$/, "").replace(/^[a-zA-Z₀-₉]+=/, "");
     var m = /^(-?)(\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/.exec(s);
     if(m){ var q = Number(m[3].replace(",", ".")); if(!q) return NaN; return (m[1] ? -1 : 1) * Number(m[2].replace(",", ".")) / q; }
     if(!/^-?\d+(?:[.,]\d+)?$|^-?[.,]\d+$/.test(s)) return NaN;

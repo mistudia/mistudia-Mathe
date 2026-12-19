@@ -181,7 +181,9 @@ for (const [slug, felder, antworten, imWeg] of FAELLE) {
     for (const [key, v] of Object.entries(felder)) await feld(page, key).fill(v);
     await knopf(page, "ok").click();
     await expect(page.locator(".ms-eig-aufg")).toBeVisible();
-    for (let i = 0; i < antworten.length; i++) await antw(page, i).fill(antworten[i]);
+    for (let i = 0; i < antworten.length; i++) {
+      if (antworten[i].startsWith("@")) await antw(page, i).selectOption(antworten[i].slice(1)); else await antw(page, i).fill(antworten[i]);
+    }
     await knopf(page, "pruefen").click();
     await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
     await expect(page.locator(".ms-eig-weg")).toContainText(imWeg);
@@ -352,3 +354,91 @@ test("Physik Hebel: Hebelgesetz, Wippe, Flaschenzug", async ({ page }) => {
   await expect(page.locator(".ms-eig-weg")).toContainText("F_G · h");
   expect(f).toEqual([]);
 });
+
+// ---------- Physik, Rahmen MS_PH_EIGEN.kachel (19.12.2026): je Kachel und Art Eingaben → Antworten → „gut“ ----------
+const PHYS = [
+  // [Kachel, Art (oder null), { Feld: Wert }, [Antworten], Text im Lösungsweg]
+  ["waerme", "Q", { st: "wasser", m: "2", dT: "30" }, ["251,4 kJ"], "251,4 kJ"],
+  ["waerme", "dT", { st: "kupfer", Q: "3850 J", m: "0,5" }, ["20 K"], "3850 J"],
+  ["waerme", "mi", { m1: "2", T1: "80", m2: "3", T2: "20" }, ["44 °C"], "44 °C"],
+  ["waerme", "sm", { m: "0,5" }, ["167 kJ"], "334 kJ/kg"],
+  ["optik", "li", { f: "10", g: "30", G: "4" }, ["15 cm", "2 cm"], "15 cm"],
+  ["optik", "br", { st: "glas", al: "30" }, ["19,47°"], "sin β"],
+  ["optik", "gr", { st: "wasser" }, ["48,75°"], "48,8°"],
+  ["optik", "d", { f: "25 cm" }, ["4 dpt"], "4 dpt"],
+  ["wellen", "f", { la: "600" }, ["500 THz"], "f = c : λ"],
+  ["wellen", "l", { fr: "100 MHz" }, ["3 m"], "λ = c : f"],
+  ["wellen", "c", { lw: "2", fr: "5" }, ["10 m/s"], "c = λ · f"],
+  ["wellen", "gi", { la: "500", N: "600", k: "1" }, ["17,46°"], "sin α"],
+  ["schall", "ge", { t: "3" }, ["1029 m"], "343 m/s"],
+  ["schall", "ec", { t: "0,4" }, ["68,6 m"], "68,6 m"],
+  ["schall", "la", { f: "440" }, ["0,78 m"], "λ ="],
+  ["schall", "pe", { f: "440" }, ["2,27 ms"], "2,2727 ms"],
+  ["schwingung", "fp", { l: "1", o: "erde" }, ["2,006 s", "0,4985 Hz"], "2π"],
+  ["schwingung", "fl", { T: "2", o: "mond" }, ["16,4 cm"], "l ="],
+  ["schwingung", "fe", { m: "200 g", D: "50" }, ["0,3974 s", "2,516 Hz"], "2π"],
+  ["schwingung", "fd", { F: "2", s: "4" }, ["50 N/m"], "50 N/m"],
+  ["stromkreis", "st", { U: "9", R1: "100", R2: "200" }, ["3 V", "6 V"], "U₁ + U₂"],
+  ["stromkreis", "pa", { U: "12", R1: "40", R2: "60" }, ["0,3 A", "200 mA", "0,5 A"], "I₁ + I₂"],
+  ["stromkreis", "ri", { U0: "4,5", Ri: "0,2", R: "10" }, ["0,441 A", "4,41 V"], "0,44118 A"],
+  ["haushalt", "E", { P: "2 kW", h: "3", d: "30", pr: "35" }, ["180 kWh", "63 €"], "180 kWh"],
+  ["haushalt", "I", { P: "2300" }, ["10 A"], "230 V"],
+  ["haushalt", "sb", { P: "5", pr: "40" }, ["43,8 kWh", "17,52 €"], "8760 h"],
+  ["magnet", "th", { N: "200", I: "2" }, ["400 A"], "400 A"],
+  ["magnet", "vg", { N1: "200", I1: "2", N2: "100", I2: "1" }, ["@e1", "4"], "N₂ · I₂"],
+  ["magnetfeld", "le", { I: "5", r: "2" }, ["50 µT"], "2π"],
+  ["magnetfeld", "sp", { N: "500", I: "2", l: "20" }, ["6,28 mT"], "6,2832 mT"],
+  ["magnetfeld", "kr", { B: "50", I: "5", l: "20" }, ["0,05 N"], "50 mN"],
+  ["induktion", "lo", { v: "2000", B: "5" }, ["1,6e-15 N"], "10⁻¹⁵ N"],
+  ["induktion", "ra", { v: "2000", B: "5" }, ["2,27 mm"], "2,2743 mm"],
+  ["induktion", "ui", { B: "50", l: "20", vl: "3" }, ["30 mV"], "30 mV"],
+  ["induktion", "tr", { U1: "230", N1: "1000", N2: "50" }, ["11,5 V"], "11,5 V"],
+  ["impuls", "p", { m: "2", v: "3" }, ["6 Ns"], "6 kg·m/s"],
+  ["impuls", "un", { m1: "2", v1: "3", m2: "1", v2: "-1" }, ["1,67 m/s"], "1,6667 m/s"],
+  ["impuls", "kr", { m: "0,2", r: "0,5", T: "2" }, ["1,571 m/s", "0,987 N"], "2π"],
+  ["impuls", "ks", { m: "0,5", dv: "10", dt: "0,1" }, ["50 N"], "50 N"],
+  ["felder", "pk", { U: "200", d: "2", q: "3" }, ["10000 V/m", "30 µN"], "30 µN"],
+  ["felder", "co", { q1: "2", q2: "-3", r: "5" }, ["21,6 µN", "@an"], "21,57"],
+  ["felder", "be", { Ub: "100" }, ["100 eV", "5931 km/s"], "5931 km/s"],
+  ["fliegen", "fa", { me: "luft", v: "60", A: "20", al: "5" }, ["0,75", "32,4 kN"], "0,75"],
+  ["fliegen", "mv", { me: "luft", m: "1000", A: "20", al: "5" }, ["33 m/s"], "33,015 m/s"],
+  ["astronomie", "kp", { a: "5,2" }, ["11,86 a"], "11,858"],
+  ["astronomie", "ka", { T: "12" }, ["5,24 AE"], "5,2415"],
+  ["astronomie", "li", { s: "384400" }, ["1,28 s"], "1,2822 s"],
+  ["atom", "kz", { Z: "6", A: "14" }, ["8", "6"], "N = A − Z"],
+  ["atom", "io", { Z: "11", E: "10" }, ["+1"], "+1 e"],
+  ["atom", "zf", { Z: "92", A: "238", ar: "al" }, ["90", "234"], "234"],
+  ["atom", "hw", { A0: "1000", T: "8", t: "24" }, ["125 Bq"], "125 Bq"],
+  ["kernenergie", "md", { dm: "0,0304" }, ["28,3 MeV"], "931,49"],
+  ["kernenergie", "bj", { EB: "28,3", A: "4" }, ["7,075 MeV"], "7,075 MeV"],
+  ["kernenergie", "em", { m: "1" }, ["89,9 TJ"], "kWh"],
+  ["quanten", "ph", { la: "450" }, ["2,76 eV", "666 THz"], "2,7552 eV"],
+  ["quanten", "fo", { la: "450", me: "caesium" }, ["@j", "0,615 eV"], "0,6152 eV"],
+  ["quanten", "fo", { la: "450", me: "zink" }, ["@n"], "W"],
+  ["quanten", "db", { v: "2000" }, ["0,364 nm"], "0,36369 nm"],
+  ["relativ", "zd", { b: "0,8", t0: "10" }, ["1,667", "16,67 s"], "1,6667"],
+  ["relativ", "lk", { b: "0,6", L0: "100" }, ["80 m"], "80 m"],
+  ["relativ", "my", { b: "0,99" }, ["653 m", "4,63 km"], "4,6286 km"],
+  ["teilchen", null, { q: "uud" }, ["+1", "1", "@ba"], "bekannt als p"],
+  ["teilchen", null, { q: "u~d" }, ["1", "0", "@me"], "π⁺"],
+  ["teilchen", null, { q: "~u~u~d" }, ["-1", "-1", "@ab"], "bekannt als p̄"],
+];
+for (const [kachel, art, felder, antworten, wegText] of PHYS) {
+  test(`Physik ${kachel}: eigene Aufgabe „${art}“ ${Object.values(felder).join(" ")}`, async ({ page }) => {
+    const f = await vorbereiten(page); await page.goto(`/physik/${kachel}/`); await page.locator('[data-tab="ueben"]').click();
+    const k = page.locator(".ms-eig-k"); await k.scrollIntoViewIfNeeded(); await k.click();
+    if (art) await feld(page, "art").selectOption(art);
+    for (const [name, wert] of Object.entries(felder)) {
+      const el = feld(page, name);
+      if (await el.evaluate(e => e.tagName === "SELECT")) await el.selectOption(wert); else await el.fill(wert);
+    }
+    await knopf(page, "ok").click();
+    for (let i = 0; i < antworten.length; i++) {
+      if (antworten[i].startsWith("@")) await antw(page, i).selectOption(antworten[i].slice(1)); else await antw(page, i).fill(antworten[i]);
+    }
+    await knopf(page, "pruefen").click();
+    await expect(page.locator('.ms-eig [data-m="a"]')).toHaveClass(/gut/);
+    await expect(page.locator(".ms-eig-weg")).toContainText(wegText);
+    expect(f).toEqual([]);
+  });
+}
