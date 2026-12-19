@@ -112,6 +112,7 @@
   }
   var CSS = ".msw-box{max-width:820px;margin:8px auto 12px;border:2px solid #b0b0b8;border-radius:14px;background:#fffbeb;color:#1f2937;text-align:start;font-size:15.5px}" +
     ".msw-box summary{cursor:pointer;padding:9px 14px;font-weight:700;color:#7c2d12;display:flex;align-items:center;gap:8px;list-style:none}.msw-box summary::-webkit-details-marker{display:none}" +
+    ".msw-box summary svg{width:18px!important;height:18px!important;flex:none;display:inline-block}" +   /* 19.12.2026: Seiten mit svg{width:100%} (z. B. /sinus/) */
     ".msw-box summary::after{content:'▸';margin-inline-start:auto;transition:transform .2s}.msw-box[open] summary::after{transform:rotate(90deg)}" +
     ".msw-box ul{margin:0 14px 12px;padding-inline-start:18px;line-height:1.55}.msw-box li{margin:4px 0}.msw-her{color:#92400e}.msw-hin{margin:0 14px 6px;color:#4b5563;font-size:14.5px}" +
     "body.night .msw-box,html.night .msw-box,.night .msw-box,body.dark .msw-box{background:#2a2316;color:#f3f4f6;border-color:#6b7280}.night .msw-box summary,body.dark .msw-box summary{color:#fdba74}.night .msw-her,body.dark .msw-her{color:#fcd34d}.night .msw-hin,body.dark .msw-hin{color:#d1d5db}";

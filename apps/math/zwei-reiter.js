@@ -16,7 +16,11 @@
     // Gruppe 1 (Klassen 5–7)
     // (einmaleins, grosses-einmaleins bewusst nicht: „Diplom & Jagd“ ist Üben, nicht Erklärung – eigener Umbau)
     klasse57: ["daten", "dreisatz", "flaechen", "koerper", "negativ", "rechengesetze", "stellenwert", "symmetrie", "teilbarkeit", "terme",
-      "abbildungen", "raum", "sachaufgaben", "kombinatorik", "strahlensatz", "potenzen", "pythagoras", "zinsen"]
+      "abbildungen", "raum", "sachaufgaben", "kombinatorik", "strahlensatz", "potenzen", "pythagoras", "zinsen"],
+    // Gruppe 2 (Funktionen)
+    funktionen: ["exponential", "logarithmus", "wurzelfunktion", "trigonometrie", "bruchterme", "sinus"],
+    // Gruppe 3 (Oberstufe)
+    oberstufe: ["differential", "integral", "binomial", "normalverteilung", "signifikanz", "vektoren", "matrizen", "wahrscheinlichkeit"]
   };
   var AN = {}; Object.keys(GRUPPEN).forEach(function(g){ GRUPPEN[g].forEach(function(k){ AN[k] = g; }); });
   var ordner = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
@@ -26,7 +30,7 @@
   function css(){
     if(document.getElementById("zrCss")) return;
     var s = document.createElement("style"); s.id = "zrCss";
-    s.textContent = ".zr-alt{display:none!important}" +
+    s.textContent = ".zr-alt{display:none!important}.zr-h.zr-doppelt{display:none}" +
       ".zr-h{margin:26px 0 10px;padding:0 0 6px;font-size:1.25em;line-height:1.3;border-bottom:2px solid #C9D8F2;color:#12408A}" +
       ".zr-h:first-of-type{margin-top:8px}" +
       ".zr-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 12px}" +
@@ -68,7 +72,7 @@
     }
     function texte(){
       bE.textContent = ERKL[sprache()]; bU.textContent = ueb.textContent.trim();
-      themen.forEach(function(t, i){ var tx = t.textContent.replace(/\s+/g, " ").trim(); if(H[i]) H[i].textContent = tx; if(chips) chips.children[i].textContent = tx; });
+      themen.forEach(function(t, i){ var tx = t.textContent.replace(/\s+/g, " ").trim(); if(H[i]){ H[i].textContent = tx; H[i].classList.toggle("zr-doppelt", tx === bE.textContent); } if(chips) chips.children[i].textContent = tx; });   // Thema „Erklärung“ unter dem Reiter „Erklärung“: Überschrift weglassen
     }
     var modus = ueb === aktivOrig(orig) ? "ueben" : "erkl", leise = false, erzwungen = [];
     function stand(){

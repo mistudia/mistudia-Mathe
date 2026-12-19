@@ -144,7 +144,7 @@
 // ---------- 10.12.2026: „Woher kommt das Wort?“ – Fachbegriffe mit Herkunft (/woher.js) ----------
 (function(){
   if(window.MS_WOHER || document.querySelector('script[src^="/woher.js"]')) return;
-  var s = document.createElement("script"); s.src = "/woher.js?v=20261210b"; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = "/woher.js?v=20261219a"; document.head.appendChild(s);
 })();
 // ---------- Gleichungen im Fließtext: ein „=“ pro Zeile (/fliesstext-formeln.js) ----------
 (function(){
@@ -154,7 +154,7 @@
 // ---------- Genau zwei Reiter „Erklärung | Üben“ (/zwei-reiter.js, 19.12.2026) – aktiv nur auf freigeschalteten Kacheln ----------
 (function(){
   if(window.MS_ZR || document.querySelector('script[src^="/zwei-reiter.js"]')) return;
-  var s = document.createElement("script"); s.src = "/zwei-reiter.js?v=20261219a"; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = "/zwei-reiter.js?v=20261219b"; document.head.appendChild(s);
 })();
 // ---------- Erklär-Blase für griechische Buchstaben (/griechisch-tipp.js) ----------
 (function(){

@@ -55,7 +55,7 @@ test("Physik-Startseite: Kasten zum Koppeln mit VocabBoss", async ({ page }) => 
 
 test("Waage abspielen (Bruchterme): Pause hält an, Schritt vor, Tempo wird gemerkt", async ({ page }) => {
   const f = await vorbereiten(page); await page.goto("/bruchterme/");
-  await page.click("[data-tab=gleich]");
+  await page.locator(".zr-chips button", { hasText: "Bruchgleichungen" }).click();   // 19.12.2026: Thema als Chip in „Erklärung“
   await page.locator(".ms-wanim-knopf").first().click();
   const pause = page.locator('.ms-wanim-b[data-w="pause"]');
   await expect(pause).toContainText("Pause");
