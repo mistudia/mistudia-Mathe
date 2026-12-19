@@ -1,6 +1,6 @@
 // ============================================================
 // gleichungen/app.js – Gleichungen lösen (miStudia Mathe)
-// Reiter „So geht’s“: Regeln, Reihenfolge, je Stufe ein Beispiel mit Lösungsweg (+ Waage-Link).
+// Reiter „Erklärung“ (bis 19.12.2026 „So geht’s“): Regeln, Reihenfolge, je Stufe ein Beispiel mit Lösungsweg (+ Waage-Link).
 // Reiter „Üben“: Stufe 1–5 oder gemischt, x eintippen, zweiter Versuch, Lösungsweg (eine Gleichung
 // pro Zeile, Umformung hinter |) und Probe; „Auf der Waage lösen“ öffnet /waage/ mit derselben Gleichung.
 // Aufruf mit ?stufe=N (z. B. Rücksprung von der Waage) öffnet „Üben“ mit dieser Stufe.
@@ -257,7 +257,7 @@
   function txF(s, p){ for(var k in p) s = s.split("{" + k + "}").join('<bdi dir="ltr">' + n(p[k]) + "</bdi>"); return s; }
   function txT(A, i){ return txF(((GLT[lang].tx || GLT.de.tx)[A.id] || GLT.de.tx[A.id])[i], A.p); }
 
-  // ---------- So geht’s ----------
+  // ---------- Erklärung (früher „So geht’s“) ----------
   var BSP = [];
   // 🆕 09.12.2026 (Wunsch Markus): zusätzlich je ein Beispiel für jede Methode der Stufe 8 (Wurzel ziehen, x ausklammern, p-q-Formel);
   // „Auf der Waage ansehen“ öffnet die Waage mit genau dieser Methode (?m=…)

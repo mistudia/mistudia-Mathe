@@ -166,6 +166,7 @@
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   // 19.12.2026 (serlo-Vergleich): Stufe 2 „Prozent vertieft“ – Prozentpunkte, relative Änderung, Kette, ursprünglicher Preis, mehrere Jahre
   var uStufe = 1; try { var us0 = localStorage.getItem("msZinsStufe"); if(us0 !== null && /^[012]$/.test(us0)) uStufe = +us0; } catch(e){}
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe(); if(v && v.type === "math.zinsen" && (v.level === 1 || v.level === 2)) uStufe = v.level; })();   // Runde/Wiederholen: Stufe der Vorgabe markieren (19.12.2026)
   function setzeUStufe(s){ uStufe = +s; try { localStorage.setItem("msZinsStufe", String(uStufe)); } catch(e){} stufenWahl(); neueAufgabe(); }
   function stufenWahl(){ var b = $("uStufe"); if(!b) return; $("tUSt").textContent = t("uSt"); wahlKnoepfe(b, [["1", "st1"], ["2", "st2"], ["0", "st0"]], String(uStufe), setzeUStufe); }
   function neueAufgabe(){

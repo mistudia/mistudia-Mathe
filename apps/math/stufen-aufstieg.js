@@ -7,6 +7,7 @@
 //     setze: function(s){ stufe = s; … neueAufgabe(); } });
 //   AUF.melde(ok)  nach jeder gewerteten Antwort;  AUF.weg()  beim Wechsel zur nächsten Aufgabe (Kasten ausblenden).
 // Nur ein Angebot: „Bleiben“ fragt erst nach weiteren 5 richtigen in Folge wieder. Texte in 10 Sprachen.
+// Ohne eigenen Einbau (19.12.2026): Tabelle K unten nach Ordnername – nur die Script-Zeile in die Kachel setzen, der Rest läuft über „task:result“.
 (function(){
   "use strict";
   var TX = {
@@ -39,9 +40,9 @@
     function weg(){ if(box && box.parentNode) box.parentNode.removeChild(box); box = null; }
     function naechste(){ var s = o.stufe(), i = o.reihe.indexOf(s); return s && i >= 0 && i < o.reihe.length - 1 ? o.reihe[i + 1] : null; }
     function zeige(nx){
-      weg(); var el = typeof o.nach === "string" ? document.getElementById(o.nach) : o.nach; if(!el || !el.parentNode) return;
+      weg(); var el = typeof o.nach === "function" ? o.nach() : typeof o.nach === "string" ? (document.getElementById(o.nach) || finde(o.nach)) : o.nach; if(!el || !el.parentNode) return;
       var nm = o.name ? o.name(nx) : String(nx);
-      box = document.createElement("div"); box.className = "ms-auf"; box.setAttribute("role", "status"); box.setAttribute("data-nofz", "");
+      box = document.createElement("div"); box.className = "ms-auf"; box.setAttribute("role", "status"); box.setAttribute("data-nofz", ""); box.setAttribute("data-nobr", "");   // „Klasse 3/4“ bleibt Text (formel.js)
       box.innerHTML = "<p></p><div class=\"ms-auf-r\"><button type=\"button\" class=\"ms-auf-ja\"></button><button type=\"button\" class=\"ms-auf-nein\"></button></div>";
       box.querySelector("p").textContent = t("frage", nm);
       box.querySelector(".ms-auf-ja").textContent = t("ja", nm); box.querySelector(".ms-auf-nein").textContent = t("nein", nm);
@@ -54,5 +55,50 @@
       weg: weg, zuruecksetzen: function(){ serie = 0; weg(); }, serie: function(){ return serie; }
     };
   }
-  window.MS_AUFSTIEG = { neu: neu };
+  function finde(sel){ try { return document.querySelector(sel); } catch(e){ return null; } }
+
+  // ---------- auto (19.12.2026): Kacheln ohne eigenen Einbau ----------
+  // Hört auf „task:result“ der Aufgaben-Engine (nur beim freien Üben, nicht in Runden mit ?aufgabe=) und blendet das
+  // Angebot bei jeder neuen Aufgabe wieder aus. Die Stufe wird über das vorhandene Bedienelement der Seite gesetzt.
+  // K: typ, reihe, knopf(n) = Auswahl für Stufe n (Knopf oder <select>), nach = Stelle für den Kasten, gemischt = Auswahl, die „gemischt“ anzeigt,
+  //    danach = Knopf, der nach dem Wechsel eine neue Aufgabe holt
+  var K = {
+    prozent: { typ: "math.prozent", reihe: [1, 2, 3], knopf: function(n){ return 'button.level[data-level="' + ["", "leicht", "mittel", "schwer"][n] + '"]'; }, nach: "ergebnis" },
+    groessen: { typ: "math.groessen", reihe: [1, 2, 3], knopf: function(n){ return 'button[data-s="' + n + '"][aria-pressed]'; }, nach: "ergebnis" },
+    matrizen: { typ: "math.matrizen", reihe: [1, 2, 3], knopf: function(n){ return 'button.chip[data-st="' + n + '"]'; }, nach: "meldung" },
+    potenzen: { typ: "math.potenzen", reihe: [1, 2, 3], knopf: function(n){ return 'button.chip[data-st="' + n + '"]'; }, nach: "meldung" },
+    sachaufgaben: { typ: "math.sachaufgaben", reihe: [1, 2], knopf: function(){ return "select#stufe"; }, nach: "meldung" },
+    binome: { typ: "math.binome", reihe: [1, 2, 3], knopf: function(n){ return ["", "#btnLeicht", "#btnMittel", "#btnSchwer"][n]; }, nach: "ergebnis" },
+    schriftlich: { typ: "math.schriftlich", reihe: [1, 2, 3], knopf: function(n){ return 'button.stufe[data-stufe="' + ["", "leicht", "mittel", "schwer"][n] + '"]'; }, nach: "ergebnis" },
+    waage: { typ: "math.waage", reihe: [1, 2, 3, 4, 5, 6, 7, 8], knopf: function(){ return "select#glStufe"; }, danach: "#glNeu", nach: function(){ var s = document.getElementById("glStufe"); return s && s.parentNode; } },
+    linear: { typ: "math.funktion.linear", reihe: [1, 2, 3, 4], knopf: function(n){ return 'button[data-stufe="' + n + '"]'; }, nach: ".u-stufen" },
+    quadratisch: { typ: "math.funktion.quadratisch", reihe: [1, 2, 3], knopf: function(n){ return 'button[data-stufe="' + n + '"]'; }, nach: ".u-stufen" },
+    zinsen: { typ: "math.zinsen", reihe: [1, 2], knopf: function(n){ return '#uStufe button[data-k="' + n + '"]'; }, nach: "meldung", gemischt: '#uStufe button[data-k="0"][aria-pressed="true"]' }
+  };
+  function auto(c){
+    var stufe = null;
+    function el(n){ return finde(c.knopf(n)); }
+    function name(n){ var e = el(n); if(!e) return String(n); if(e.tagName === "SELECT"){ var o = e.querySelector('option[value="' + n + '"]'); e = o || e; }
+      return (e.textContent || "").replace(/\s+/g, " ").trim().replace(/^[^\p{L}\p{N}]+/u, "") || String(n); }
+    var A = neu({ nach: c.nach, reihe: c.reihe, stufe: function(){ return stufe; }, name: name,
+      setze: function(n){ var e = el(n); if(!e) return; if(e.tagName === "SELECT"){ e.value = String(n); e.dispatchEvent(new Event("change", { bubbles: true })); } else e.click();
+        var d = c.danach && finde(c.danach); if(d) d.click(); } });   // danach: Knopf „Neue Aufgabe“, wo die Auswahl allein keine holt
+    document.addEventListener("task:result", function(ev){
+      var e = ev.detail || {}; if(e.type !== c.typ) return;
+      if(/[?&]aufgabe=/.test(location.search) || (c.gemischt && finde(c.gemischt))){ A.zuruecksetzen(); stufe = null; return; }
+      if(e.level !== stufe){ A.zuruecksetzen(); stufe = e.level; }
+      A.melde(e.ok && !e.shown && (e.tries || 1) === 1);
+    });
+    function haken(){   // neue Aufgabe → Angebot weg
+      if(!window.MS_TASK || MS_TASK.__aufstiegHaken) return !!window.MS_TASK;
+      var er = MS_TASK.erzeuge; MS_TASK.erzeuge = function(id){ var r = er.apply(this, arguments); try { document.dispatchEvent(new CustomEvent("task:neu", { detail: { type: id } })); } catch(x){} return r; };
+      MS_TASK.__aufstiegHaken = true; return true;
+    }
+    if(!haken()) window.addEventListener("load", haken);
+    document.addEventListener("task:neu", function(ev){ if(ev.detail && ev.detail.type === c.typ) A.weg(); });
+    return A;
+  }
+  var ordner = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
+  window.MS_AUFSTIEG = { neu: neu, auto: auto, K: K };
+  if(K[ordner]) window.MS_AUFSTIEG.aktiv = auto(K[ordner]);
 })();

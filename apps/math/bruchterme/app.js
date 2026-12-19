@@ -191,6 +191,7 @@
   // Term-Antworten werden als Bruchterm eingegeben und exakt geprüft (gleichwertig, ein Bruch, vollständig gekürzt).
   var A = null, richtig = 0, anzahl = 0, fertig = false, stufe = 1;
   try { var sv = localStorage.getItem("msBtStufe"); if(sv !== null && +sv >= 0 && +sv <= 3) stufe = +sv; } catch(e){}
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe(); if(v && v.type === "math.bruchterme" && v.level >= 1 && v.level <= 3) stufe = v.level; })();   // Runde/Wiederholen: Stufe der Vorgabe markieren (19.12.2026)
   var STUFEN = { 1: ["D", "wert", "kuerzen1", "kuerzen1", "erw", "t2", "t3"], 2: ["D2", "kuerzen2", "kuerzen2", "add2", "add2", "mult2", "t1", "t4"], 3: ["kuerzen3", "kuerzen3", "sub3", "sub3", "div3", "t5", "t5", "D3"] };
   var TERMTYP = { kuerzen1: "a_kuerz", kuerzen2: "a_kuerz", kuerzen3: "a_kuerz", add2: "a_zus", sub3: "a_zus", mult2: "a_mult", div3: "a_mult", erw: "a_erw" };
 

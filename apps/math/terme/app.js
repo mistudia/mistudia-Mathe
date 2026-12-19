@@ -299,6 +299,7 @@
   // binomische Formeln (ax ± by)², Ausklammern mit Variable. Nach 5 richtigen in Folge: nächste Stufe anbieten.
   var stummAuf = false;   // beim Neuzeichnen nach Sprachwechsel nicht erneut zählen
   var stufe = 1; try { var sv0 = localStorage.getItem("msTermeStufe"); if(sv0 !== null && +sv0 >= 0 && +sv0 <= 3) stufe = +sv0; } catch(e){}
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe(); if(v && v.type === "math.terme" && v.level >= 1 && v.level <= 3) stufe = v.level; })();   // Runde/Wiederholen: Stufe der Vorgabe markieren (19.12.2026)
   var STUFEN = { 1: ["zus", "zus", "prod", "pm", "pm"], 2: ["klammer", "klammer", "aus1", "binom1", "binom1"], 3: ["binom", "klammerx", "klammerx", "quadrat", "quadrat", "aus2"] };
   var AUF = window.MS_AUFSTIEG ? MS_AUFSTIEG.neu({ nach: "meldung", reihe: [1, 2, 3], stufe: function(){ return stufe; }, name: function(s){ return t("st" + s); },
     setze: function(s){ setzeStufe(s); } }) : null;

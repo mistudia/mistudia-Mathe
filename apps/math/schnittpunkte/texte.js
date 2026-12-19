@@ -1,7 +1,7 @@
 // Texte für „Schnittpunkte“ (schnittpunkte/app.js) in 9 Sprachen.
 var SN = {
 de: {
-  titel: "Schnittpunkte von Graphen", tab_rechnen: "Rechnen", tab_ueben: "Üben",
+  titel: "Schnittpunkte von Graphen", tab_rechnen: "Erklärung", tab_ueben: "Üben",
   art_gg: "Gerade und Gerade", art_pg: "Parabel und Gerade", art_pp: "Parabel und Parabel",
   rechnen: "Berechnen", fehler: "Das verstehe ich nicht – Beispiel: x^2 − 2x − 3", fehlerGrad: "Bitte nur Geraden und Parabeln (höchstens x²).",
   s_gleich: "Gleichsetzen:", s_seite: "Alles auf eine Seite bringen:", s_loesen: "Gleichung lösen:", s_y: "y-Wert: x in g(x) einsetzen:", s_erg: "Ergebnis:",
@@ -12,7 +12,7 @@ de: {
   richtig: "Richtig!", nochmal: "Noch nicht richtig – versuch es noch einmal.", falsch: "Leider nicht. Die Lösung:", eingabeFehlt: "Bitte alle Felder ausfüllen."
 },
 en: {
-  titel: "Intersection points of graphs", tab_rechnen: "Calculate", tab_ueben: "Practice",
+  titel: "Intersection points of graphs", tab_rechnen: "Explanation", tab_ueben: "Practice",
   art_gg: "Line and line", art_pg: "Parabola and line", art_pp: "Parabola and parabola",
   rechnen: "Calculate", fehler: "I don’t understand that – example: x^2 − 2x − 3", fehlerGrad: "Only lines and parabolas please (at most x²).",
   s_gleich: "Set equal:", s_seite: "Bring everything to one side:", s_loesen: "Solve the equation:", s_y: "y-value: substitute x into g(x):", s_erg: "Result:",
@@ -23,7 +23,7 @@ en: {
   richtig: "Correct!", nochmal: "Not quite – try once more.", falsch: "Not quite. The solution:", eingabeFehlt: "Please fill in all fields."
 },
 es: {
-  titel: "Puntos de intersección de gráficas", tab_rechnen: "Calcular", tab_ueben: "Practicar",
+  titel: "Puntos de intersección de gráficas", tab_rechnen: "Explicación", tab_ueben: "Practicar",
   art_gg: "Recta y recta", art_pg: "Parábola y recta", art_pp: "Parábola y parábola",
   rechnen: "Calcular", fehler: "No lo entiendo – ejemplo: x^2 − 2x − 3", fehlerGrad: "Solo rectas y parábolas (como mucho x²).",
   s_gleich: "Igualar:", s_seite: "Pasar todo a un lado:", s_loesen: "Resolver la ecuación:", s_y: "Valor de y: sustituir x en g(x):", s_erg: "Resultado:",
@@ -34,7 +34,7 @@ es: {
   richtig: "¡Correcto!", nochmal: "Todavía no – inténtalo otra vez.", falsch: "No. La solución:", eingabeFehlt: "Rellena todos los campos."
 },
 zh: {
-  titel: "图像的交点", tab_rechnen: "计算", tab_ueben: "练习",
+  titel: "图像的交点", tab_rechnen: "讲解", tab_ueben: "练习",
   art_gg: "直线与直线", art_pg: "抛物线与直线", art_pp: "抛物线与抛物线",
   rechnen: "计算", fehler: "看不懂——例如：x^2 − 2x − 3", fehlerGrad: "只能输入直线和抛物线（最高 x²）。",
   s_gleich: "令两式相等：", s_seite: "移到一边：", s_loesen: "解方程：", s_y: "求 y：把 x 代入 g(x)：", s_erg: "结果：",
@@ -45,7 +45,7 @@ zh: {
   richtig: "对了！", nochmal: "还不对——再试一次。", falsch: "不对。答案：", eingabeFehlt: "请填写所有空格。"
 },
 fr: {
-  titel: "Points d’intersection de courbes", tab_rechnen: "Calculer", tab_ueben: "S’entraîner",
+  titel: "Points d’intersection de courbes", tab_rechnen: "Explication", tab_ueben: "S’entraîner",
   art_gg: "Droite et droite", art_pg: "Parabole et droite", art_pp: "Parabole et parabole",
   rechnen: "Calculer", fehler: "Je ne comprends pas – exemple : x^2 − 2x − 3", fehlerGrad: "Seulement des droites et des paraboles (au plus x²).",
   s_gleich: "Égaler :", s_seite: "Tout passer d’un côté :", s_loesen: "Résoudre l’équation :", s_y: "Valeur de y : remplacer x dans g(x) :", s_erg: "Résultat :",
@@ -56,7 +56,7 @@ fr: {
   richtig: "Juste !", nochmal: "Pas encore – essaie encore une fois.", falsch: "Non. La solution :", eingabeFehlt: "Remplis tous les champs."
 },
 ru: {
-  titel: "Точки пересечения графиков", tab_rechnen: "Вычислить", tab_ueben: "Упражнения",
+  titel: "Точки пересечения графиков", tab_rechnen: "Объяснение", tab_ueben: "Упражнения",
   art_gg: "Прямая и прямая", art_pg: "Парабола и прямая", art_pp: "Парабола и парабола",
   rechnen: "Вычислить", fehler: "Не понимаю – пример: x^2 − 2x − 3", fehlerGrad: "Только прямые и параболы (не выше x²).",
   s_gleich: "Приравниваем:", s_seite: "Переносим всё в одну сторону:", s_loesen: "Решаем уравнение:", s_y: "Значение y: подставляем x в g(x):", s_erg: "Ответ:",
@@ -67,7 +67,7 @@ ru: {
   richtig: "Верно!", nochmal: "Пока неверно – попробуй ещё раз.", falsch: "Неверно. Решение:", eingabeFehlt: "Заполни все поля."
 },
 ar: {
-  titel: "نقاط تقاطع المنحنيات", tab_rechnen: "حساب", tab_ueben: "تمرين",
+  titel: "نقاط تقاطع المنحنيات", tab_rechnen: "شرح", tab_ueben: "تمرين",
   art_gg: "مستقيم ومستقيم", art_pg: "قطع مكافئ ومستقيم", art_pp: "قطع مكافئ وقطع مكافئ",
   rechnen: "احسب", fehler: "لم أفهم – مثال: x^2 − 2x − 3", fehlerGrad: "مستقيمات وقطوع مكافئة فقط (حتى x²).",
   s_gleich: "المساواة:", s_seite: "نقل كل الحدود إلى طرف واحد:", s_loesen: "حل المعادلة:", s_y: "قيمة y: نعوض x في g(x):", s_erg: "النتيجة:",
@@ -78,7 +78,7 @@ ar: {
   richtig: "صحيح!", nochmal: "ليس بعد – حاول مرة أخرى.", falsch: "خطأ. الحل:", eingabeFehlt: "املأ كل الحقول."
 },
 ja: {
-  titel: "グラフの交点", tab_rechnen: "計算", tab_ueben: "練習",
+  titel: "グラフの交点", tab_rechnen: "説明", tab_ueben: "練習",
   art_gg: "直線と直線", art_pg: "放物線と直線", art_pp: "放物線と放物線",
   rechnen: "計算する", fehler: "読めません――例：x^2 − 2x − 3", fehlerGrad: "直線と放物線だけ（x² まで）にしてください。",
   s_gleich: "等しいとおく：", s_seite: "左辺にまとめる：", s_loesen: "方程式を解く：", s_y: "y の値：x を g(x) に代入：", s_erg: "答え：",
@@ -89,7 +89,7 @@ ja: {
   richtig: "正解！", nochmal: "まだちがうよ――もう一度。", falsch: "ざんねん。答え：", eingabeFehlt: "すべてのらんを入力してね。"
 },
 pt: {
-  titel: "Pontos de interseção de gráficos", tab_rechnen: "Calcular", tab_ueben: "Praticar",
+  titel: "Pontos de interseção de gráficos", tab_rechnen: "Explicação", tab_ueben: "Praticar",
   art_gg: "Reta e reta", art_pg: "Parábola e reta", art_pp: "Parábola e parábola",
   rechnen: "Calcular", fehler: "Não entendi – exemplo: x^2 − 2x − 3", fehlerGrad: "Só retas e parábolas (no máximo x²).",
   s_gleich: "Igualar:", s_seite: "Passar tudo para um lado:", s_loesen: "Resolver a equação:", s_y: "Valor de y: substituir x em g(x):", s_erg: "Resultado:",
@@ -100,7 +100,7 @@ pt: {
   richtig: "Certo!", nochmal: "Ainda não – tente mais uma vez.", falsch: "Não. A solução:", eingabeFehlt: "Preencha todos os campos."
 },
 it: {
-  titel: "Punti d’intersezione di grafici", tab_rechnen: "Calcolare", tab_ueben: "Allena",
+  titel: "Punti d’intersezione di grafici", tab_rechnen: "Spiegazione", tab_ueben: "Allena",
   art_gg: "Retta e retta", art_pg: "Parabola e retta", art_pp: "Parabola e parabola",
   rechnen: "Calcolare", fehler: "Non capisco – esempio: x^2 − 2x − 3", fehlerGrad: "Solo rette e parabole (al massimo x²).",
   s_gleich: "Uguagliare:", s_seite: "Portare tutto da una parte:", s_loesen: "Risolvere l’equazione:", s_y: "Valore y: sostituire x in g(x):", s_erg: "Risultato:",

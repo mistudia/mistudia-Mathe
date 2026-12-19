@@ -257,7 +257,7 @@ it: {
 (function(){
 var U = {
 de: {
-  mErk:"Untersuchen", mUeb:"Üben",
+  mErk:"Erklärung", mUeb:"Üben",
   aufg2P:"Eine Gerade geht durch {p1} und {p2}.",
   qM:"Wie groß ist die Steigung m?", qB:"Wie groß ist der y-Achsenabschnitt t?", qBb:"Berechne den y-Achsenabschnitt t.", qNst:"Bestimme alle Nullstellen.",
   qOeff:"Ist die Parabel nach oben oder nach unten geöffnet?", uOben:"nach oben", uUnten:"nach unten", qS:"Bestimme den Scheitelpunkt S.", qD:"Berechne die Diskriminante D = b² − 4ac.", qY:"Wo schneidet der Graph die y-Achse? Gib f(0) an.",
@@ -277,7 +277,7 @@ de: {
   uLeer:"Bitte zuerst etwas eingeben.", uLesen:"Das kann ich nicht lesen. Beispiel: 3/2 oder -4", uRichtig:"Richtig!", uFalsch:"Noch nicht richtig – versuch es noch einmal."
 },
 en: {
-  mErk:"Explore", mUeb:"Practice",
+  mErk:"Explanation", mUeb:"Practice",
   aufg2P:"A line passes through {p1} and {p2}.",
   qM:"What is the slope m?", qB:"What is the y-intercept t?", qBb:"Calculate the y-intercept t.", qNst:"Find all zeros.",
   qOeff:"Does the parabola open upwards or downwards?", uOben:"upwards", uUnten:"downwards", qS:"Find the vertex S.", qD:"Calculate the discriminant D = b² − 4ac.", qY:"Where does the graph cross the y-axis? Give f(0).",
@@ -297,7 +297,7 @@ en: {
   uLeer:"Please type something first.", uLesen:"I can’t read that. Example: 3/2 or -4", uRichtig:"Correct!", uFalsch:"Not quite – try again."
 },
 es: {
-  mErk:"Analizar", mUeb:"Practicar",
+  mErk:"Explicación", mUeb:"Practicar",
   aufg2P:"Una recta pasa por {p1} y {p2}.",
   qM:"¿Cuál es la pendiente m?", qB:"¿Cuál es la ordenada en el origen t?", qBb:"Calcula la ordenada en el origen t.", qNst:"Halla todos los ceros.",
   qOeff:"¿La parábola se abre hacia arriba o hacia abajo?", uOben:"hacia arriba", uUnten:"hacia abajo", qS:"Halla el vértice S.", qD:"Calcula el discriminante D = b² − 4ac.", qY:"¿Dónde corta la gráfica al eje y? Indica f(0).",
@@ -317,7 +317,7 @@ es: {
   uLeer:"Escribe algo primero.", uLesen:"No lo entiendo. Ejemplo: 3/2 o -4", uRichtig:"¡Correcto!", uFalsch:"Todavía no – inténtalo otra vez."
 },
 zh: {
-  mErk:"探究", mUeb:"练习",
+  mErk:"讲解", mUeb:"练习",
   aufg2P:"一条直线经过 {p1} 和 {p2}。",
   qM:"斜率 m 是多少？", qB:"y 轴截距 t 是多少？", qBb:"求 y 轴截距 t。", qNst:"求所有零点。",
   qOeff:"抛物线开口向上还是向下？", uOben:"向上", uUnten:"向下", qS:"求顶点 S。", qD:"求判别式 D = b² − 4ac。", qY:"图像与 y 轴交于哪里？写出 f(0)。",
@@ -337,7 +337,7 @@ zh: {
   uLeer:"请先输入内容。", uLesen:"无法识别。例如：3/2 或 -4", uRichtig:"正确！", uFalsch:"还不对——再试一次。"
 },
 fr: {
-  mErk:"Étudier", mUeb:"S’entraîner",
+  mErk:"Explication", mUeb:"S’entraîner",
   aufg2P:"Une droite passe par {p1} et {p2}.",
   qM:"Quelle est la pente m ?", qB:"Quelle est l’ordonnée à l’origine t ?", qBb:"Calcule l’ordonnée à l’origine t.", qNst:"Trouve tous les zéros.",
   qOeff:"La parabole est-elle tournée vers le haut ou vers le bas ?", uOben:"vers le haut", uUnten:"vers le bas", qS:"Trouve le sommet S.", qD:"Calcule le discriminant Δ = b² − 4ac.", qY:"Où le graphe coupe-t-il l’axe des y ? Donne f(0).",
@@ -357,7 +357,7 @@ fr: {
   uLeer:"Écris d’abord quelque chose.", uLesen:"Je ne peux pas lire cela. Exemple : 3/2 ou -4", uRichtig:"Juste !", uFalsch:"Pas encore – essaie encore une fois."
 },
 ru: {
-  mErk:"Исследовать", mUeb:"Тренировка",
+  mErk:"Объяснение", mUeb:"Тренировка",
   aufg2P:"Прямая проходит через {p1} и {p2}.",
   qM:"Чему равен угловой коэффициент m?", qB:"Чему равен отрезок t на оси y?", qBb:"Вычисли отрезок t на оси y.", qNst:"Найди все нули.",
   qOeff:"Ветви параболы направлены вверх или вниз?", uOben:"вверх", uUnten:"вниз", qS:"Найди вершину S.", qD:"Вычисли дискриминант D = b² − 4ac.", qY:"Где график пересекает ось y? Укажи f(0).",
@@ -377,7 +377,7 @@ ru: {
   uLeer:"Сначала введи что-нибудь.", uLesen:"Не могу прочитать. Пример: 3/2 или -4", uRichtig:"Верно!", uFalsch:"Пока неверно — попробуй ещё раз."
 },
 ar: {
-  mErk:"استكشاف", mUeb:"تمرين",
+  mErk:"شرح", mUeb:"تمرين",
   aufg2P:"يمر مستقيم بالنقطتين {p1} و {p2}.",
   qM:"ما قيمة الميل m؟", qB:"ما قيمة المقطع الصادي t؟", qBb:"احسب المقطع الصادي t.", qNst:"أوجد جميع الأصفار.",
   qOeff:"هل القطع المكافئ مفتوح إلى الأعلى أم إلى الأسفل؟", uOben:"إلى الأعلى", uUnten:"إلى الأسفل", qS:"أوجد الرأس S.", qD:"احسب المميز D = b² − 4ac.", qY:"أين يقطع المنحنى محور y؟ اكتب f(0).",
@@ -397,7 +397,7 @@ ar: {
   uLeer:"اكتب شيئًا أولًا.", uLesen:"لا أستطيع قراءة ذلك. مثال: 3/2 أو ‎-4", uRichtig:"صحيح!", uFalsch:"ليس بعد – حاول مرة أخرى."
 },
 ja: {
-  mErk:"調べる", mUeb:"練習",
+  mErk:"説明", mUeb:"練習",
   aufg2P:"直線が {p1} と {p2} を通ります。",
   qM:"傾き m はいくつ？", qB:"y 切片 t はいくつ？", qBb:"y 切片 t を求めよう。", qNst:"零点をすべて求めよう。",
   qOeff:"放物線は上に開く？下に開く？", uOben:"上に開く", uUnten:"下に開く", qS:"頂点 S を求めよう。", qD:"判別式 D = b² − 4ac を計算しよう。", qY:"グラフは y 軸のどこで交わる？ f(0) を答えよう。",
@@ -417,7 +417,7 @@ ja: {
   uLeer:"まず入力してください。", uLesen:"読み取れません。例：3/2 や -4", uRichtig:"正解！", uFalsch:"まだ違います。もう一度やってみよう。"
 },
 pt: {
-  mErk:"Estudar", mUeb:"Praticar",
+  mErk:"Explicação", mUeb:"Praticar",
   aufg2P:"Uma reta passa por {p1} e {p2}.",
   qM:"Qual é a inclinação m?", qB:"Qual é o coeficiente linear t?", qBb:"Calcule o coeficiente linear t.", qNst:"Encontre todos os zeros.",
   qOeff:"A parábola é voltada para cima ou para baixo?", uOben:"para cima", uUnten:"para baixo", qS:"Encontre o vértice S.", qD:"Calcule o discriminante Δ = b² − 4ac.", qY:"Onde o gráfico corta o eixo y? Indique f(0).",
@@ -437,7 +437,7 @@ pt: {
   uLeer:"Digite algo primeiro.", uLesen:"Não consigo ler isso. Exemplo: 3/2 ou -4", uRichtig:"Certo!", uFalsch:"Ainda não – tente de novo."
 },
 it: {
-  mErk:"Analizza", mUeb:"Allena",
+  mErk:"Spiegazione", mUeb:"Allena",
   aufg2P:"Una retta passa per {p1} e {p2}.",
   qM:"Quanto vale la pendenza m?", qB:"Quanto vale l’intercetta sull’asse y t?", qBb:"Calcola l’intercetta sull’asse y t.", qNst:"Determina tutti gli zeri.",
   qOeff:"La parabola è rivolta verso l’alto o verso il basso?", uOben:"verso l’alto", uUnten:"verso il basso", qS:"Determina il vertice S.", qD:"Calcola la discriminante D = b² − 4ac.", qY:"Dove il grafico interseca l’asse y? Indica f(0).",
