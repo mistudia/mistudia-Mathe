@@ -21,7 +21,7 @@
 //   endHtml()      zusätzlicher Block im Rundenende (Fehler-Matrix)
 //   weakCount()    Zahl schwacher Felder (0 = kein Knopf)
 //   onCorrect(n)   richtige Antworten melden (Spiele-Freischaltung / Tagesziel)
-//   board          { scopes: ["grp","global","me"], grpLabel(), submit(o) → Promise, top(scope, o) → Promise<[{name, score, me}]> } (optional)
+//   board          { scopes: ["grp","global","me"], grpLabel(), submit(o) → Promise, top(scope, o) → Promise<[{name, score, me}]>, note(el) } (optional)
 //   night()        true = Nachtmodus
 //   say(text, cell) richtige Lösung vorlesen (01.12.: nach jeder Antwort, abschaltbar über den Lautsprecher-Knopf);
 //                  cell.sayQ = Aufgabe, die beim Erscheinen vorgelesen wird; cell.say = vorgelesene Lösung (sonst answer)
@@ -531,8 +531,10 @@ Object.assign(TX.it, {"spkOn": "La lettura ad alta voce è attiva – tocca per 
   function loadBoard(scope){
     curScope = scope;
     var box = document.getElementById("mhBoard"); if(!box) return;
-    box.innerHTML = boardTabs() + '<div class="mh-lb" id="mhLb"><p class="mh-note">' + esc(t("load")) + "</p></div>";
+    box.innerHTML = boardTabs() + '<div class="mh-lb" id="mhLb"><p class="mh-note">' + esc(t("load")) + "</p></div>" + (cfg.board.note ? '<div class="mh-bnote" style="margin-top:10px"></div>' : "");
     var lb = document.getElementById("mhLb");
+    // 19.12.2026: optionaler Hinweis unter der Liste (Mathe-App: „So kommst du in die Bestenliste“ – Kopplung mit VocabBoss)
+    if(cfg.board.note) try { cfg.board.note(box.querySelector(".mh-bnote")); } catch(e){}
     Promise.resolve().then(function(){ return cfg.board.top(scope, { mode: boardMode(), variant: cfg.variant().key }); }).then(function(rows){
       if(!lb.isConnected) return;
       if(rows === "login"){ lb.innerHTML = '<p class="mh-note">' + esc(t("login")) + "</p>"; return; }

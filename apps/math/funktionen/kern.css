@@ -78,6 +78,7 @@ h1 { text-align: center; color: var(--blue); margin: 0 0 14px; font-size: 28px; 
 .u-zeile label { display: inline-flex; align-items: center; gap: 6px; font: italic 20px "Cambria Math", Cambria, "Times New Roman", serif; color: var(--text); }
 .u-zeile input { font: 19px "Cambria Math", Cambria, "Times New Roman", serif; width: 130px; max-width: 100%; padding: 7px 10px; border: 2px solid var(--line); border-radius: 10px; background: #ffffff; color: var(--text); }
 .u-zeile input.u-breit { width: min(300px, 70vw); }
+.u-zeile .u-einh { font: 18px system-ui, sans-serif; font-style: normal; color: var(--text); }
 .u-zeile input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(21,101,192,0.18); }
 .u-zeile input:disabled { background: #f3f5f9; color: var(--text); }
 .u-wahl { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }

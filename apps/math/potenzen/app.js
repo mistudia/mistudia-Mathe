@@ -288,13 +288,14 @@
       reg("w_g1", "√a · √b = √(a · b)", ["√2 · √8", "√(2 · 8)", "√16", "4"]) +
       reg("w_g2", "√a : √b = √(a : b)", ["√50 : √2", "√(50 : 2)", "√25", "5"]) +
       reg("w_g3", "√(a<sup>2</sup>) = |a|", ["√((−3)<sup>2</sup>)", "√9", "3"]) +
-      reg("w_g4", 'ⁿ√a = a<sup class="pe" data-nobr>1/n</sup>', ["√9", '9<sup class="pe" data-nobr>1/2</sup>', "3"]) + "</div>" +
+      reg("w_g4", 'ⁿ√a = a<sup class="pe" data-nobr>1/n</sup>', ["√9", '9<sup class="pe" data-nobr>1/2</sup>', "3"]) +
+      reg("w_g5", bruchHtml("a", "√b") + " = " + bruchHtml("a · √b", "b"), [bruchHtml(6, "√3"), bruchHtml("6 · √3", "√3 · √3"), bruchHtml("6 · √3", 3), "2 · √3"]) + "</div>" +
       '<div class="fkarte"><p class="zeile">' + esc(t("w_aT")) + '</p><p class="fz"><span class="fl f">' + esc(t("g_falsch")) + '</span> <bdi dir="ltr" class="durch">√(9 + 16) = √9 + √16</bdi></p><div class="zwei">' +
       kette(["√(9 + 16)", "√25", "<b>5</b>"]) + kette(["√9 + √16", "3 + 4", "<b>7</b>"]) + '</div></div><p class="merke">' + esc(t("w_neg")) + "</p>";
   }
 
   // ---------- Üben ----------
-  var TYPEN = ["wert", "gesetz", "wurzel", "teil", "zehn", "mix"];
+  var TYPEN = ["wert", "gesetz", "wurzel", "teil", "nenner", "zehn", "mix"];   // 19.12.2026: „nenner“ = Nenner rational machen
   var typ = TYPEN.indexOf(EIN.typ) >= 0 ? EIN.typ : "wert", stufe = [1, 2, 3].indexOf(EIN.stufe) >= 0 ? EIN.stufe : 1;
   var auf = null, beantwortet = false, zweiterV = false, punkte = 0, anzahl = 0, serie = 0;
   var KASTEN = '<span class="kasten">□</span>';
@@ -376,6 +377,32 @@
     return { typ: "teil", frage: esc(t("q_teil")) + '<br><bdi dir="ltr" class="tgross">√' + a + " = " + KASTEN + " · √" + m + "</bdi>", e: F(k),
       weg: kette(["√" + a, { h: "√(" + k * k + " · " + m + ")", n: esc(t("l_qz", { a: a, q: k * k })) }, "√" + k * k + " · √" + m, "<b>" + k + " · √" + m + "</b>"]) };
   }
+  // 19.12.2026 (serlo-Lücke): Nenner rational machen – Stufe 1: k/√m (k Vielfaches von m), 2: k/√m bzw. k/(c·√m) mit Bruch-Ergebnis,
+  //  3: k/(√m ± n) mit dem Gegenstück erweitern (3. binomische Formel). Antwort = Zahl im Kästchen (auch als Bruch, z. B. 1/2).
+  function genNenner(){
+    var m, k, frage, e, L, rest;
+    if(stufe <= 2){
+      m = wahl([2, 3, 5, 6, 7, 10]); var c = stufe === 2 && rnd() < 0.4 ? wahl([2, 3]) : 1;
+      k = stufe === 1 ? m * zuf(1, 5) : (function(){ var v; do { v = zuf(1, 12); } while(v % (c * m) === 0); return v; })();
+      var nen = (c > 1 ? c + " · " : "") + "√" + m;
+      e = Fr(k, c * m);
+      frage = bruchHtml(k, nen);
+      L = [frage, { h: bruchHtml(k + " · √" + m, nen + " · √" + m), n: esc(t("l_erw", { w: "√" + m })) }, bruchHtml(k + " · √" + m, c * m)];
+      L.push({ h: "<b>" + zahlKurz(e) + " · √" + m + "</b>", n: e.d === 1 || e.n !== k ? esc(t("l_kz")) : "" });
+      rest = "√" + m;
+    } else {
+      var n, dd;
+      do { m = wahl([2, 3, 5, 6, 7, 10, 11]); n = zuf(1, 3); dd = m - n * n; } while(dd === 0);
+      k = zuf(1, 6); var minus = rnd() < 0.6, nenT = "√" + m + (minus ? " − " : " + ") + n, gegen = "√" + m + (minus ? " + " : " − ") + n;
+      e = Fr(k, dd);   // (√m − n)(√m + n) = m − n² bei beiden Vorzeichen
+      frage = bruchHtml(k, nenT);
+      L = [frage, { h: bruchHtml(k + " · (" + gegen + ")", "(" + nenT + ") · (" + gegen + ")"), n: esc(t("l_erw", { w: "(" + gegen + ")" })) },
+        { h: bruchHtml(k + " · (" + gegen + ")", m + " − " + n * n), n: esc(t("l_bin")) }, bruchHtml(k + " · (" + gegen + ")", String(dd).replace("-", "−")),
+        "<b>" + zahlKurz(e) + " · (" + gegen + ")</b>"];
+      rest = "(" + gegen + ")";
+    }
+    return { typ: "nenner", frage: esc(t("q_nenner")) + '<br><bdi dir="ltr" class="tgross">' + frage + " = " + KASTEN + " · " + rest + "</bdi>", e: e, weg: kette(L) };
+  }
   function zehnBau(ziffern, ex){ // Zahl ziffern[0],ziffern[1..] · 10^ex → Fr
     var e = ex - (ziffern.length - 1), z = parseInt(ziffern, 10);
     return e >= 0 ? Fr(z * Math.pow(10, e)) : Fr(z, Math.pow(10, -e));
@@ -397,8 +424,8 @@
     var sd = seed === undefined ? Math.floor(Math.random() * 2147483647) : seed, A;
     rnd = seeded(sd);
     try {
-      var tp = typ === "mix" ? wahl(["wert", "gesetz", "wurzel", "teil", "zehn"]) : typ;
-      A = tp === "wert" ? genWert() : tp === "gesetz" ? genGesetz() : tp === "wurzel" ? genWurzel() : tp === "teil" ? genTeil() : genZehn();
+      var tp = typ === "mix" ? wahl(["wert", "gesetz", "wurzel", "teil", "nenner", "zehn"]) : typ;
+      A = tp === "wert" ? genWert() : tp === "gesetz" ? genGesetz() : tp === "wurzel" ? genWurzel() : tp === "teil" ? genTeil() : tp === "nenner" ? genNenner() : genZehn();
     } finally { rnd = Math.random; }
     A.seed = sd; A.typ0 = typ; A.stufe0 = stufe; typ = altT; stufe = altS;
     return A;
@@ -416,7 +443,7 @@
     // Hinweise aus den Erklär-Texten der Seite (15.12.2026, Handy-Rundgang: hier fehlte der Hinweis-Knopf)
     hints: function(A){
       var H = A.typ === "wert" ? ["p_wasT", A.stufe0 === 3 ? "p_negE" : A.stufe0 === 2 ? "p_vzT" : null] : A.typ === "gesetz" ? ["g1", "g2", "g3", A.stufe0 === 3 ? "g4" : null]
-        : A.typ === "wurzel" ? ["w_wasT", A.stufe0 >= 2 ? "w_nT" : null] : A.typ === "teil" ? ["w_teil", "w_g1"] : ["p_zehnT", "z_merk"];
+        : A.typ === "wurzel" ? ["w_wasT", A.stufe0 >= 2 ? "w_nT" : null] : A.typ === "teil" ? ["w_teil", "w_g1"] : A.typ === "nenner" ? ["w_nenner"] : ["p_zehnT", "z_merk"];
       H = H.filter(Boolean); if(A.typ === "gesetz") H = [H.slice(0, 2).map(t).join(" · ")].concat(H.slice(2).map(t)); else H = H.map(t);
       return H.map(esc);
     }

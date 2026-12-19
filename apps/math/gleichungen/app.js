@@ -145,17 +145,16 @@
     var Z = WEGE[id], tb = document.querySelector('table.weg[data-weg="' + id + '"]'); if(!Z || !tb) return;
     var box = tb.parentNode.querySelector('.gl-wanim[data-weg="' + id + '"]');
     if(!box){ box = document.createElement("div"); box.className = "gl-wanim"; box.dataset.weg = id; tb.parentNode.insertBefore(box, tb); }
-    var lauf = ++ANIM, ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, zeilen = tb.querySelectorAll("tr");
+    var ruhig = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, zeilen = tb.querySelectorAll("tr");
     var idx = Z.map(function(z, i){ return seiteLin(z.L) && seiteLin(z.R) ? i : -1; }).filter(function(i){ return i >= 0; });
-    function zeig(i){ box.innerHTML = waageSvg({ L: Z[i].L, R: Z[i].R, op: "" }); zeilen.forEach(function(r, k){ r.classList.toggle("an", k === i); }); }
-    function tween(ms, fn, fertig){ var t0 = null; function f(ts){ if(lauf !== ANIM) return; if(t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / ms); fn(p); if(p < 1) requestAnimationFrame(f); else if(fertig) fertig(); } requestAnimationFrame(f); }
-    function schritt(n){
-      if(lauf !== ANIM) return;
-      if(n >= idx.length){ setTimeout(function(){ if(lauf === ANIM) zeilen.forEach(function(r){ r.classList.remove("an"); }); }, 1200); return; }
-      var i = idx[n], z = Z[i]; zeig(i);
+    function markiere(i){ zeilen.forEach(function(r, k){ r.classList.toggle("an", k === i); }); }
+    // 19.12.2026 (Rückmeldung Markus: zu schnell, keine Pause): Abspieler aus /waage-anim.js – Pause, Schritt vor/zurück, Tempo
+    if(!window.MS_WANIM || !MS_WANIM.player) return;
+    MS_WANIM.player({ box: box, n: idx.length, ende: function(){ markiere(-1); }, zeige: function(n, U){
+      var i = idx[n], z = Z[i]; U.bild.innerHTML = waageSvg({ L: z.L, R: z.R, op: "" }); markiere(i);
       var m = /^\| ([+−·:]) (.+)$/.exec(z.op || "");
-      if(!m || ruhig || n === idx.length - 1){ setTimeout(function(){ schritt(n + 1); }, ruhig ? 900 : 1100); return; }
-      var sv = box.querySelector("svg"), c = opFarbe(z.op), NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g");
+      if(!m || ruhig || n === idx.length - 1){ U.warte(ruhig ? 1800 : 2200, U.weiter); return; }
+      var sv = U.bild.querySelector("svg"), c = opFarbe(z.op), NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g");
       var plusMinus = m[1] === "+" || m[1] === "−", v = m[2].replace(/<[^>]+>/g, ""), xTerm = /x$/.test(v), k = xTerm ? (parseFloat(v.replace("x", "")) || 1) : parseFloat(v.replace("−", "-"));
       var neg = m[1] === "−", h = "";
       [48, 152].forEach(function(cx){
@@ -169,12 +168,13 @@
           if(Math.abs(k) > 3) h += '<text x="' + (x0 + anz * 14 + 2) + '" y="26" font-size="11" font-weight="700" fill="' + c + '">×' + Math.abs(k) + "</text>";
         } else h += '<text x="' + cx + '" y="26" font-size="16" font-weight="800" text-anchor="middle" fill="' + c + '">' + m[1] + " " + v + "</text>";
       });
-      g.innerHTML = h; sv.appendChild(g);
-      // fallen bzw. einblenden, kurz stehen lassen, dann der nächste Stand
-      tween(650, function(p){ var e = 1 - Math.pow(1 - p, 3); g.setAttribute("transform", "translate(0 " + (plusMinus ? (-30 * (1 - e)).toFixed(1) : 0) + ")"); g.setAttribute("opacity", String(Math.min(1, p * 1.6))); },
-        function(){ setTimeout(function(){ tween(300, function(p){ g.setAttribute("opacity", String(1 - p)); sv.querySelectorAll("rect,circle,line,text").forEach(function(e){ if(!g.contains(e)) e.setAttribute("opacity", String(1 - p * 0.6)); }); }, function(){ schritt(n + 1); }); }, 450); });
-    }
-    schritt(0);
+      g.innerHTML = h; sv.appendChild(g); g.setAttribute("opacity", "0");
+      // Stand zeigen, fallen bzw. einblenden, stehen lassen, dann der nächste Stand
+      U.warte(900, function(){
+        U.tween(1000, function(p){ var e = 1 - Math.pow(1 - p, 3); g.setAttribute("transform", "translate(0 " + (plusMinus ? (-30 * (1 - e)).toFixed(1) : 0) + ")"); g.setAttribute("opacity", String(Math.min(1, p * 1.6))); },
+          function(){ U.warte(1300, function(){ U.tween(500, function(p){ g.setAttribute("opacity", String(1 - p)); sv.querySelectorAll("rect,circle,line,text").forEach(function(e){ if(!g.contains(e)) e.setAttribute("opacity", String(1 - p * 0.6)); }); }, U.weiter); }); });
+      });
+    } });
   }
   document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".glWaageSpiel"); if(b) animSpielen(b.dataset.weg); });
   function wegHTML(Z){

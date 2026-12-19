@@ -114,6 +114,8 @@
   }
   var board = {
     scopes: ["global", "me"],
+    // 19.12.2026: ohne Kopplung Hinweis „So kommst du in die Bestenliste“ unter der Liste (konto.js)
+    note: function(el){ if(el && window.MS_KONTO && MS_KONTO.hinweis) MS_KONTO.hinweis(el); },
     submit: function(o){
       var h = hist(); h.push({ v: o.variant, m: o.mode, s: o.score, d: Date.now() });
       try { localStorage.setItem(HKEY, JSON.stringify(h.slice(-200))); } catch(e){}

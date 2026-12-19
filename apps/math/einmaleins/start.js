@@ -116,13 +116,12 @@
       if(r.error) throw r.error;
       var list = r.data || [];
       var h = list.length ? list.slice(0, 6).map(function(x){ return '<li class="' + (x.is_me ? "me" : "") + '"><span>' + x.rank + '.</span><span class="n">' + esc(x.name) + (x.is_me ? " (" + esc(T("you")) + ")" : "") + "</span><b>" + fmt(x.secs) + "</b></li>"; }).join("") : '<li class="ee-top-x">' + esc(T("topEmpty")) + "</li>";
-      if(!angemeldet() && !code) h += '<li class="ee-top-x">' + esc(T("dipLogin")) + "</li>";
       put(h);
     }).catch(function(){ put('<li class="ee-top-x">' + esc(T("dipLogin")) + "</li>"); });
   }
   var origDiplom = zeigeDiplom;
   zeigeDiplom = function(){
-    if(!practice()){ var sek = 0; try { sek = GESAMTZEIT - timerSekunden; } catch(e){} var r_ = origDiplom.apply(this, arguments); dipSenden(sek); return r_; }
+    if(!practice()){ var sek = 0; try { sek = GESAMTZEIT - timerSekunden; } catch(e){} var r_ = origDiplom.apply(this, arguments); dipSenden(sek); try { if(K() && K().nichtInListe) K().nichtInListe(); } catch(e){} return r_; }
     var msg = document.getElementById("ergebnisMsg");
     if(msg){ msg.textContent = T("pracDone"); msg.className = "gut"; }
   };
@@ -169,7 +168,7 @@
         (hunt ? '<div class="ee-card ee-hunt"><h3>' + esc(T("hunt")) + "</h3><p>" + esc(T("huntSub")) + '</p><p class="ee-best">' + esc(info.rec ? T("rec", { n: info.rec }) : "") + "</p>" +
           '<button type="button" class="ee-go ee-go-h" data-a="hunt"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> ' + esc(T("huntGo")) + "</button>" +
           '<div class="ee-top"><b>' + esc(T("top")) + ' · <span class="ee-top-v">' + esc(info.variant.label) + '</span></b><ol id="eeTop"><li class="ee-top-x">…</li></ol></div></div>' : "") +
-      "</div>";
+      "</div>" + (practice() && !hunt ? "" : '<div id="eeKoppel" class="ee-koppel" hidden></div>');
     // Text der Diplom-Karte = aktuelle Anleitung
     var an = document.getElementById("anleitung"), ds = box.querySelector("#eeDipSub"); if(an && ds) ds.textContent = an.textContent;
     // „Doppelte Zeit“ (zeit2.js) hier anzeigen
@@ -179,20 +178,31 @@
     var hb = box.querySelector('[data-a="hunt"]'); if(hb) hb.addEventListener("click", function(){ if(doppeltOk()) HW().malHuntOpen(); });
     if(hunt) ladeTop(info);
     if(!practice()) ladeDipTop();
+    koppelHinweis();
     var bb = document.getElementById("eeBackBtn"); if(bb) bb.textContent = "← " + T("back");
   }
+  // 19.12.2026 (Wunsch Markus): klar sagen, dass man für die Bestenliste mit VocabBoss koppeln muss – mit Knopf „Code in VocabBoss holen“
+  // (konto.js: MS_KONTO.hinweis; verschwindet, sobald gekoppelt oder angemeldet)
+  function koppelHinweis(){
+    var el = document.getElementById("eeKoppel"); if(!el) return;
+    var k = K();
+    if(!k || !k.hinweis){ if((koppelHinweis.n = (koppelHinweis.n || 0) + 1) <= 12) setTimeout(koppelHinweis, 500); return; }
+    k.hinweis(el);
+  }
+  try { (HW().addEventListener ? HW() : window).addEventListener("ms-konto-verbunden", function(){ if(offen) render(); }); } catch(e){}
+  if(HW() !== window) window.addEventListener("ms-konto-verbunden", function(){ if(offen) render(); });
   function ladeTop(info){
     var ol = document.getElementById("eeTop"); if(!ol) return;
     var put = function(h){ if(document.getElementById("eeTop") === ol) ol.innerHTML = h; };
-    var r; try { r = info.top(); } catch(e){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); return; }
+    var r; try { r = info.top(); } catch(e){ put('<li class="ee-top-x">' + esc(T("dipLogin")) + "</li>"); return; }
     Promise.resolve(r).then(function(list){
       // 09.12.2026 (Rückmeldung Markus: Bestenliste anfangs nicht zu sehen): konto.js lädt erst nach der Startseite –
       // dann kam sofort „bitte anmelden“. Jetzt bis zu 6 s auf das Konto-Modul warten und die Liste dann laden.
       if(list === "login" && !HW().MS_KONTO && (ladeTop.n = (ladeTop.n || 0) + 1) <= 12){ setTimeout(function(){ if(document.getElementById("eeTop") === ol) ladeTop(info); }, 500); return; }
-      if(list === "login" || !list){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); return; }
+      if(list === "login" || !list){ put('<li class="ee-top-x">' + esc(T("dipLogin")) + "</li>"); return; }
       if(!list.length){ put('<li class="ee-top-x">' + esc(T("topEmpty")) + "</li>"); return; }
       put(list.slice(0, 5).map(function(x, i){ return '<li class="' + (x.me ? "me" : "") + '"><span>' + (x.rank || i + 1) + ".</span><span class=\"n\">" + esc(x.name) + (x.me ? " (" + esc(T("you")) + ")" : "") + "</span><b>" + esc(x.score) + "</b></li>"; }).join(""));
-    }, function(){ put('<li class="ee-top-x">' + esc(T("topLogin")) + "</li>"); });
+    }, function(){ put('<li class="ee-top-x">' + esc(T("dipLogin")) + "</li>"); });
   }
   function wahl(v){
     if(v === "all") sel = null;
@@ -231,7 +241,7 @@
   css.textContent =
     "body.ee-start-on .statusZeile,body.ee-start-on .progressBar,body.ee-start-on .fragenZeitZeile,body.ee-start-on #aufgabeBereich,body.ee-start-on .toolbar-aktionen," +
     "body.ee-start-on #pauseHinweis,body.ee-start-on #anleitung,body.ee-start-on #mhMalEntry,body.ee-start-on #ergebnisMsg,body.ee-start-on #wiederholungBereich,body.ee-start-on #diplomAussenBereich{display:none!important}" +
-    "#mhMalEntry{display:none!important}.ee-start{display:none}body.ee-start-on .ee-start{display:block}" +
+    "#mhMalEntry{display:none!important}.ee-start{display:none}body.ee-start-on .ee-start{display:block}.ee-koppel{margin-top:14px}.ee-koppel .msk-box{max-width:none}" +
     ".ee-start{max-width:820px;margin:10px auto 18px;padding:0 10px;box-sizing:border-box;font-family:system-ui,sans-serif;color:#1a2233}" +
     ".ee-h{text-align:center;margin:4px 0 12px;font-size:24px}" +
     ".ee-rows{text-align:center;margin:0 0 10px}.ee-rows-h{font-weight:800;margin-bottom:6px}" +

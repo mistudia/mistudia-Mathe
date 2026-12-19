@@ -54,7 +54,7 @@
   };
 
   // VocabBoss-Konto: richtige Aufgaben → Dogdex-Karte (konto.js)
-  var kj = document.createElement("script"); kj.src = "/konto.js"; kj.defer = true; document.head.appendChild(kj);
+  var kj = document.createElement("script"); kj.src = "/konto.js?v=20261219a"; kj.defer = true; document.head.appendChild(kj);
   // 🆕 09.12.2026: Bruch-Eingabe (Zähler über Nenner) für Felder mit data-bruch
   if(!window.msBruch){ var bj = document.createElement("script"); bj.src = "/bruchfeld.js?v=20261218a"; document.head.appendChild(bj); }
   // Übungs-Statistik (richtig/falsch je Kachel, Serien, Bestzeiten)

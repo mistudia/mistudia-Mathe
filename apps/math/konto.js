@@ -68,6 +68,52 @@
   function fmtCode(c){ return c.slice(0, 4) + "-" + c.slice(4); }
   function meinCode(){ return normCode(ls(CODE)); }
   function codeWeg(){ try { localStorage.removeItem(CODE); } catch(e){} ls("msMathDogTag", ""); }
+  // 19.12.2026 (Wunsch Markus): Kopplung klarer machen – Knopf „Code in VocabBoss holen“ öffnet dort gleich „Mathe-App koppeln“
+  // (vocabboss.com/?open=mathLinkBtn&zurueck=<diese Seite>, mathBonus.js) und führt mit dem Code hierher zurück (?vb=…).
+  // Gilt auch für die Physik-App (eigene Domain, eigener Speicher – dort muss extra gekoppelt werden).
+  var PHYSIK = /^physics\./.test(location.hostname) || window.MS_FACH === "physics";
+  var NX = {"de": {"appM": "Mathe-App", "appP": "Physik-App", "kTitel": "🔗 Mit deinem VocabBoss-Konto koppeln", "kInfoM": "Kostenlos – auch als Gast ohne E-Mail. Gekoppelt kommst du in die Bestenlisten (z. B. beim 1×1), dein Fortschritt wird gespeichert und für jeden Tag mit einer richtigen Aufgabe gibt es in VocabBoss eine Dogdex-Karte.", "kInfoP": "Kostenlos – auch als Gast ohne E-Mail. Gekoppelt wird dein Fortschritt gespeichert und für jeden Tag mit einer richtigen Aufgabe gibt es in VocabBoss eine Dogdex-Karte.", "s1": "① Code in VocabBoss holen", "s2": "② Code hier eintragen und auf „Koppeln“ tippen:", "wo": "Der Knopf öffnet VocabBoss gleich beim Code. Ohne Knopf findest du ihn dort unter Profil → Mehr → „Mathe-App koppeln“.", "bTitel": "🏆 So kommst du in die Bestenliste", "bInfo": "In die weltweite Bestenliste kommen nur Ergebnisse aus einer {app}, die mit einem VocabBoss-Konto gekoppelt ist (kostenlos, auch als Gast ohne E-Mail). Deine beste Zeit und dein Rekord von diesem Gerät werden danach automatisch nachgetragen.", "dipNicht": "Nicht in der Bestenliste: Die {app} ist noch nicht mit VocabBoss gekoppelt.", "dipLink": "Code holen"}, "en": {"appM": "math app", "appP": "physics app", "kTitel": "🔗 Link your VocabBoss account", "kInfoM": "Free – also as a guest without email. Once linked, you get onto the leaderboards (e.g. times tables), your progress is saved and every day with a correct task earns you a Dogdex card in VocabBoss.", "kInfoP": "Free – also as a guest without email. Once linked, your progress is saved and every day with a correct task earns you a Dogdex card in VocabBoss.", "s1": "① Get the code in VocabBoss", "s2": "② Enter the code here and tap “Link”:", "wo": "The button opens VocabBoss right at the code. Otherwise you find it there under Profile → More → “Link math app”.", "bTitel": "🏆 How to get onto the leaderboard", "bInfo": "Only results from a {app} linked to a VocabBoss account appear on the global leaderboard (free, also as a guest without email). Your best time and record from this device are then added automatically.", "dipNicht": "Not on the leaderboard: the {app} is not linked with VocabBoss yet.", "dipLink": "Get code"}, "es": {"appM": "app de mates", "appP": "app de física", "kTitel": "🔗 Vincular con tu cuenta de VocabBoss", "kInfoM": "Gratis, también como invitado sin correo. Al vincularla entras en las clasificaciones (p. ej. en las tablas de multiplicar), se guarda tu progreso y por cada día con un ejercicio correcto recibes una carta Dogdex en VocabBoss.", "kInfoP": "Gratis, también como invitado sin correo. Al vincularla se guarda tu progreso y por cada día con un ejercicio correcto recibes una carta Dogdex en VocabBoss.", "s1": "① Obtener el código en VocabBoss", "s2": "② Escribe aquí el código y pulsa «Vincular»:", "wo": "El botón abre VocabBoss directamente en el código. Si no, lo encuentras allí en Perfil → Más → «Vincular app de mates».", "bTitel": "🏆 Cómo entrar en la clasificación", "bInfo": "En la clasificación mundial solo aparecen resultados de una {app} vinculada a una cuenta de VocabBoss (gratis, también como invitado sin correo). Después se añaden automáticamente tu mejor tiempo y tu récord de este dispositivo.", "dipNicht": "No está en la clasificación: la {app} todavía no está vinculada con VocabBoss.", "dipLink": "Obtener código"}, "zh": {"appM": "数学应用", "appP": "物理应用", "kTitel": "🔗 关联你的 VocabBoss 账号", "kInfoM": "免费——不用邮箱、以游客身份也可以。关联后可以进入排行榜（例如乘法表），学习进度会被保存，每天只要做对一道题，就能在 VocabBoss 得到一张 Dogdex 卡片。", "kInfoP": "免费——不用邮箱、以游客身份也可以。关联后学习进度会被保存，每天只要做对一道题，就能在 VocabBoss 得到一张 Dogdex 卡片。", "s1": "① 在 VocabBoss 获取代码", "s2": "② 在这里输入代码并点击“关联”：", "wo": "这个按钮会直接打开 VocabBoss 的代码页面。也可以在 VocabBoss 的 我的 → 更多 → “关联数学应用” 里找到。", "bTitel": "🏆 怎样进入排行榜", "bInfo": "只有与 VocabBoss 账号关联的{app}的成绩才会进入全球排行榜（免费，不用邮箱、以游客身份也可以）。关联后，这台设备上的最佳用时和纪录会自动补上。", "dipNicht": "没有进入排行榜：{app}还没有与 VocabBoss 关联。", "dipLink": "获取代码"}, "fr": {"appM": "appli de maths", "appP": "appli de physique", "kTitel": "🔗 Associer ton compte VocabBoss", "kInfoM": "Gratuit – aussi en invité sans e-mail. Une fois associée, tu entres dans les classements (p. ex. tables de multiplication), ta progression est enregistrée et chaque jour avec un exercice réussi te rapporte une carte Dogdex dans VocabBoss.", "kInfoP": "Gratuit – aussi en invité sans e-mail. Une fois associée, ta progression est enregistrée et chaque jour avec un exercice réussi te rapporte une carte Dogdex dans VocabBoss.", "s1": "① Obtenir le code dans VocabBoss", "s2": "② Saisis le code ici et touche « Associer » :", "wo": "Le bouton ouvre VocabBoss directement sur le code. Sinon, tu le trouves sous Profil → Plus → « Associer l’appli de maths ».", "bTitel": "🏆 Comment entrer dans le classement", "bInfo": "Seuls les résultats d’une {app} associée à un compte VocabBoss apparaissent dans le classement mondial (gratuit, aussi en invité sans e-mail). Ton meilleur temps et ton record sur cet appareil sont ensuite ajoutés automatiquement.", "dipNicht": "Pas dans le classement : l’{app} n’est pas encore associée à VocabBoss.", "dipLink": "Obtenir le code"}, "ru": {"appM": "приложение по математике", "appP": "приложение по физике", "kTitel": "🔗 Связать с аккаунтом VocabBoss", "kInfoM": "Бесплатно – и как гость без почты. После связывания ты попадаешь в таблицы рекордов (например, таблица умножения), прогресс сохраняется, а за каждый день с правильной задачей ты получаешь карточку Dogdex в VocabBoss.", "kInfoP": "Бесплатно – и как гость без почты. После связывания прогресс сохраняется, а за каждый день с правильной задачей ты получаешь карточку Dogdex в VocabBoss.", "s1": "① Получить код в VocabBoss", "s2": "② Введи код здесь и нажми «Связать»:", "wo": "Кнопка открывает VocabBoss сразу на коде. Иначе код находится там: Профиль → Ещё → «Связать с математикой».", "bTitel": "🏆 Как попасть в таблицу рекордов", "bInfo": "В мировую таблицу рекордов попадают только результаты, если {app} связано с аккаунтом VocabBoss (бесплатно, и как гость без почты). Потом лучшее время и рекорд с этого устройства добавятся автоматически.", "dipNicht": "Не в таблице рекордов: {app} ещё не связано с VocabBoss.", "dipLink": "Получить код"}, "ar": {"appM": "تطبيق الرياضيات", "appP": "تطبيق الفيزياء", "kTitel": "🔗 الربط بحسابك في VocabBoss", "kInfoM": "مجانًا – حتى كضيف بدون بريد إلكتروني. بعد الربط تدخل قوائم المتصدرين (مثل جدول الضرب) ويُحفظ تقدّمك، وعن كل يوم فيه مسألة صحيحة تحصل على بطاقة Dogdex في VocabBoss.", "kInfoP": "مجانًا – حتى كضيف بدون بريد إلكتروني. بعد الربط يُحفظ تقدّمك، وعن كل يوم فيه مسألة صحيحة تحصل على بطاقة Dogdex في VocabBoss.", "s1": "① احصل على الرمز في VocabBoss", "s2": "② أدخل الرمز هنا واضغط «ربط»:", "wo": "يفتح الزر VocabBoss مباشرة عند الرمز. أو تجده هناك في حسابي ← المزيد ← «ربط تطبيق الرياضيات».", "bTitel": "🏆 كيف تدخل قائمة المتصدرين", "bInfo": "لا تظهر في قائمة المتصدرين العالمية إلا نتائج {app} المرتبط بحساب VocabBoss (مجانًا، حتى كضيف بدون بريد). بعد ذلك يُضاف أفضل وقت ورقمك القياسي من هذا الجهاز تلقائيًا.", "dipNicht": "ليست في قائمة المتصدرين: {app} غير مرتبط بـ VocabBoss بعد.", "dipLink": "احصل على الرمز"}, "ja": {"appM": "算数アプリ", "appP": "物理アプリ", "kTitel": "🔗 VocabBoss アカウントと連携", "kInfoM": "無料――メールなしのゲストでも OK。連携するとランキング（九九など）に入れて、進み具合が保存され、正解した日ごとに VocabBoss で Dogdex カードがもらえます。", "kInfoP": "無料――メールなしのゲストでも OK。連携すると進み具合が保存され、正解した日ごとに VocabBoss で Dogdex カードがもらえます。", "s1": "① VocabBoss でコードをもらう", "s2": "② ここにコードを入れて「連携する」をタップ：", "wo": "ボタンを押すと VocabBoss のコードの画面がすぐ開きます。ボタンを使わないときは、プロフィール → その他 → 「算数アプリと連携」にあります。", "bTitel": "🏆 ランキングに入るには", "bInfo": "世界ランキングにのるのは、VocabBoss アカウントと連携した{app}の結果だけです（無料、メールなしのゲストでも OK）。連携すると、この端末のベストタイムと記録が自動で登録されます。", "dipNicht": "ランキングにはのりません：{app}がまだ VocabBoss と連携していません。", "dipLink": "コードをもらう"}, "pt": {"appM": "app de matemática", "appP": "app de física", "kTitel": "🔗 Vincular à sua conta VocabBoss", "kInfoM": "Grátis – também como convidado sem e-mail. Com o vínculo você entra nos rankings (por exemplo, na tabuada), seu progresso fica salvo e cada dia com uma tarefa certa vale uma carta Dogdex no VocabBoss.", "kInfoP": "Grátis – também como convidado sem e-mail. Com o vínculo seu progresso fica salvo e cada dia com uma tarefa certa vale uma carta Dogdex no VocabBoss.", "s1": "① Pegar o código no VocabBoss", "s2": "② Digite o código aqui e toque em “Vincular”:", "wo": "O botão abre o VocabBoss direto no código. Sem o botão, ele fica em Perfil → Mais → “Vincular app de matemática”.", "bTitel": "🏆 Como entrar no ranking", "bInfo": "No ranking mundial só entram resultados de um {app} vinculado a uma conta VocabBoss (grátis, também como convidado sem e-mail). Depois, seu melhor tempo e seu recorde deste aparelho são adicionados automaticamente.", "dipNicht": "Fora do ranking: o {app} ainda não está vinculado ao VocabBoss.", "dipLink": "Pegar código"}, "it": {"appM": "app di matematica", "appP": "app di fisica", "kTitel": "🔗 Collega il tuo account VocabBoss", "kInfoM": "Gratis – anche come ospite senza email. Una volta collegata entri nelle classifiche (ad es. tabelline), i tuoi progressi vengono salvati e per ogni giorno con un esercizio giusto ricevi una carta Dogdex in VocabBoss.", "kInfoP": "Gratis – anche come ospite senza email. Una volta collegata i tuoi progressi vengono salvati e per ogni giorno con un esercizio giusto ricevi una carta Dogdex in VocabBoss.", "s1": "① Prendi il codice in VocabBoss", "s2": "② Inserisci qui il codice e tocca «Collega»:", "wo": "Il pulsante apre VocabBoss direttamente sul codice. Altrimenti lo trovi lì in Profilo → Altro → «Link math app».", "bTitel": "🏆 Come entrare in classifica", "bInfo": "Nella classifica mondiale entrano solo i risultati di un’{app} collegata a un account VocabBoss (gratis, anche come ospite senza email). Poi il tuo miglior tempo e il tuo record su questo dispositivo vengono aggiunti automaticamente.", "dipNicht": "Non in classifica: l’{app} non è ancora collegata a VocabBoss.", "dipLink": "Prendi il codice"}};
+  function nx(k){ var o = NX[lang()] || NX.de, s = o[k] || NX.de[k]; return s.split("{app}").join(o[PHYSIK ? "appP" : "appM"]); }
+  function holUrl(){ var z; try { var u = new URL(location.href); u.searchParams.delete("vb"); u.hash = ""; z = u.href; } catch(e){ z = location.origin + "/"; }
+    return VB + "/?open=mathLinkBtn&ui=" + lang() + "&zurueck=" + encodeURIComponent(z); }
+  function verbunden(){ return hatSitzung() || !!meinCode(); }
+  function gemeldet(){ hwAlle(); try { window.dispatchEvent(new CustomEvent("ms-konto-verbunden")); } catch(e){} }
+  // Code prüfen und speichern → Promise<"" | Fehlertext>
+  function koppleCode(roh){
+    var c = normCode(roh); if(!c) return Promise.resolve(tx("codeFalsch"));
+    return client().then(function(cl){ return cl.rpc("math_code_days", { p_code: c }); })
+      .then(function(r){ if(r.error) return tx("fehlerNetz"); if(!r.data) return tx("codeFalsch");
+        ls(CODE, c); ls("msMathDogTag", ""); stand = r.data; if(stand.today) ls("msMathDogTag", heute()); return ""; },
+        function(){ return tx("fehlerNetz"); });
+  }
+  // Hinweis „So kommst du in die Bestenliste“ (z. B. 1×1) – leer, sobald gekoppelt oder angemeldet
+  var hwEls = [];
+  function hwAlle(){ hwEls = hwEls.filter(function(e){ return e.isConnected; }); hwEls.forEach(function(e){ hinweis(e); }); }
+  function hinweis(el){
+    if(!el) return;
+    if(hwEls.indexOf(el) < 0) hwEls.push(el);
+    if(verbunden()){ el.innerHTML = ""; el.hidden = true; return; }
+    el.hidden = false;
+    var d = el.ownerDocument;   // z. B. großes 1×1 im iframe: Stil dort auch einhängen
+    if(d && d !== document && !d.getElementById("mskCss")){ var c2 = d.createElement("style"); c2.id = "mskCss"; c2.textContent = css.textContent; d.head.appendChild(c2); }
+    var fehl = el.__fehl || "", wert = el.__wert || "";
+    el.innerHTML = '<div class="msk-box msk-hw" role="note"><h2>' + esc(nx("bTitel")) + "</h2><p>" + esc(nx("bInfo")) + "</p>" + schritte(fehl, wert) + "</div>";
+    bindeSchritte(el, function(f, w){ el.__fehl = f; el.__wert = w; hinweis(el); }, function(){ el.__fehl = ""; el.__wert = ""; toast(tx("toastGekoppelt")); gemeldet(); });
+  }
+  function schritte(fehl, wert){
+    return '<div class="msk-row"><a class="msk-btn msk-hol" style="text-decoration:none" target="_blank" rel="noopener" href="' + esc(holUrl()) + '">' + esc(nx("s1")) + " ↗</a></div>" +
+      '<p class="msk-s2">' + esc(nx("s2")) + '</p><form class="msk-form" data-code autocomplete="off"><input name="code" required autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="' + esc(tx("code")) + '" value="' + esc(wert) + '" style="text-transform:uppercase;letter-spacing:1px" aria-label="' + esc(tx("code")) + '">' +
+      '<button class="msk-btn" type="submit">' + esc(tx("koppeln")) + "</button></form>" + (fehl ? '<p class="msk-err">' + esc(fehl) + "</p>" : "") +
+      '<p class="msk-klein">' + esc(nx("wo")) + "</p>";
+  }
+  function bindeSchritte(root, beiFehler, beiOk){
+    var fc = root.querySelector("form[data-code]"); if(!fc) return;
+    fc.addEventListener("submit", function(e){
+      e.preventDefault();
+      var b = fc.querySelector("button"), w = fc.code.value.trim(); b.disabled = true;
+      koppleCode(w).then(function(f){ b.disabled = false; if(f) beiFehler(f, w); else beiOk(); });
+    });
+  }
   // Android-App (Google Play, TWA): Chrome meldet beim Start den Referrer
   // „android-app://<paket>“. Wir merken uns das für die Sitzung (sessionStorage,
   // nicht localStorage – Chrome und App teilen sich den Speicher der Seite).
@@ -102,7 +148,7 @@
     ".msk-form{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.msk-form input{flex:1 1 160px;min-width:0;font:16px system-ui,sans-serif;padding:9px 11px;border:2px solid #b0b0b8;border-radius:10px;color:#1a2233;background:#ffffff}" +
     ".msk-btn{font:700 15px system-ui,sans-serif;padding:9px 16px;border-radius:10px;border:0;background:#1565c0;color:#ffffff;cursor:pointer}.msk-btn.zwei{background:#e3eefc;color:#1565c0}" +
     ".msk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.msk-ok{color:#15803d!important;font-weight:700}.msk-err{color:#b91c1c!important;font-weight:700}" +
-    ".msk-box a{color:#1565c0;font-weight:700}.msk-mail{margin-top:10px}.msk-mail summary{cursor:pointer;color:#4f5b6e;font-size:14px}" +
+    ".msk-box a{color:#1565c0;font-weight:700}.msk-box a.msk-btn{color:#ffffff}.msk-box a.msk-btn.zwei{color:#1565c0}.msk-mail{margin-top:10px}.msk-mail summary{cursor:pointer;color:#4f5b6e;font-size:14px}" +
     ".msk-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,520px);display:flex;gap:10px;align-items:center;" +
     "background:#ffffff;color:#1a2233;border:3px solid #16a34a;border-radius:14px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 15px/1.35 system-ui,sans-serif;animation:mskIn .25s ease-out}" +
     ".msk-toast.hinweis{border-color:#1565c0}.msk-toast a{flex:none;background:#15803d;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:800}" +
@@ -111,6 +157,17 @@
     ".msk-o{display:inline-flex;align-items:center;gap:8px;font:600 15px system-ui,sans-serif;padding:9px 14px;border-radius:10px;cursor:pointer}" +
     ".msk-o.google{background:#ffffff;color:#1f1f1f;border:1.5px solid #8e918f}.msk-o.apple{background:#000000;color:#ffffff;border:1.5px solid #000000}" +
     "body.night .msk-o.google{background:#131314;color:#e3e3e3}body.night .msk-o.apple{background:#ffffff;color:#000000;border-color:#ffffff}" +
+    ".msk-klein{font-size:13px!important;color:#5a6476!important}.msk-s2{margin-top:10px!important;font-weight:600;color:#1a2233!important}.msk-hw{border-color:#d97706;background:#fffbeb}.msk-hw h2{color:#92400e}" +
+    // Nachtmodus (Mathe: body.night / html.ms-night, 1×1-Seite: body.nacht)
+    "body.night .msk-box,body.nacht .msk-box,html.ms-night .msk-box{background:#1e2433;color:#e8ecf4;border-color:#5a6478}" +
+    "body.night .msk-box h2,body.nacht .msk-box h2,html.ms-night .msk-box h2{color:#8fc1ff}body.night .msk-box p,body.nacht .msk-box p,html.ms-night .msk-box p{color:#c9d1e0}" +
+    "body.night .msk-box a:not(.msk-btn),body.nacht .msk-box a:not(.msk-btn),html.ms-night .msk-box a:not(.msk-btn){color:#8fc1ff}" +
+    "body.night .msk-form input,body.nacht .msk-form input,html.ms-night .msk-form input{background:#141821;color:#e8ecf4;border-color:#7a8498}" +
+    "body.night .msk-btn.zwei,body.nacht .msk-btn.zwei,html.ms-night .msk-btn.zwei{background:#2b3a55;color:#cfe3ff}" +
+    "body.night .msk-s2,body.nacht .msk-s2,html.ms-night .msk-s2{color:#e8ecf4!important}body.night .msk-klein,body.nacht .msk-klein,html.ms-night .msk-klein{color:#aab4c6!important}" +
+    "body.night .msk-hw,body.nacht .msk-hw,html.ms-night .msk-hw{background:#2b2416;border-color:#a87a20}body.night .msk-hw h2,body.nacht .msk-hw h2,html.ms-night .msk-hw h2{color:#f5c56b}" +
+    "body.night .msk-err,body.nacht .msk-err,html.ms-night .msk-err{color:#ff9a9a!important}body.night .msk-ok,body.nacht .msk-ok,html.ms-night .msk-ok{color:#86efac!important}" +
+    "body.night .msk-toast,body.nacht .msk-toast,html.ms-night .msk-toast{background:#1e2433;color:#e8ecf4}" +
     "@keyframes mskIn{from{opacity:0;transform:translate(-50%,12px)}}";
   document.head.appendChild(css);
 
@@ -184,7 +241,7 @@
   var boxEl = null, meldung = "", stand = null, letzteMail = "", codeMeldung = "", letzterCode = "";
   function zeichne(){
     if(!boxEl) return;
-    var h = "<h2>" + esc(tx("titel")) + "</h2>";
+    var h = "<h2>" + esc(verbunden() ? tx("titel") : nx("kTitel")) + "</h2>";
     var code = meinCode();
     if(!hatSitzung() && code){
       h += "<p>" + esc(tx("gekoppelt", { c: fmtCode(code) })) + "</p>";
@@ -194,10 +251,7 @@
       }
       h += '<div class="msk-row"><a class="msk-btn" style="text-decoration:none" href="' + VB + '" target="_blank" rel="noopener">' + esc(tx("oeffnen")) + '</a><button class="msk-btn zwei" type="button" data-entk>' + esc(tx("entkoppeln")) + "</button></div>";
     } else if(!hatSitzung()){
-      h += "<p>" + esc(tx("info")) + "</p>" +
-        '<form class="msk-form" data-code autocomplete="off"><input name="code" required autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="' + esc(tx("code")) + '" value="' + esc(letzterCode) + '" style="text-transform:uppercase;letter-spacing:1px">' +
-        '<button class="msk-btn" type="submit">' + esc(tx("koppeln")) + "</button></form>" +
-        (codeMeldung ? '<p class="msk-err">' + esc(codeMeldung) + "</p>" : "") +
+      h += "<p>" + esc(nx(PHYSIK ? "kInfoP" : "kInfoM")) + "</p>" + schritte(codeMeldung, letzterCode) +
         (IST_APP || !oAn().length ? "" : '<div class="msk-oauth"><p>' + esc(tx("oOder")) + '</p><div class="msk-row">' +
           oAn().map(function(p){ return '<button type="button" class="msk-o ' + p + '" data-oauth="' + p + '">' + OICON[p] + esc(tx(p === "google" ? "oG" : "oA")) + "</button>"; }).join("") + "</div></div>") +
         (IST_APP ? "" : '<details class="msk-mail"' + (meldung ? " open" : "") + "><summary>" + esc(tx("oderMail")) + "</summary>" +
@@ -216,21 +270,7 @@
       h += '<div class="msk-row"><a class="msk-btn" style="text-decoration:none" href="' + VB + '" target="_blank" rel="noopener">' + esc(tx("oeffnen")) + '</a><button class="msk-btn zwei" type="button" data-aus>' + esc(tx("logout")) + "</button></div>";
     }
     boxEl.innerHTML = h;
-    var fc = boxEl.querySelector("form[data-code]");
-    if(fc) fc.addEventListener("submit", function(e){
-      e.preventDefault();
-      var b = fc.querySelector("button"), c = normCode(fc.code.value); letzterCode = fc.code.value.trim();
-      if(!c){ codeMeldung = tx("codeFalsch"); zeichne(); return; }
-      b.disabled = true;
-      client().then(function(cl){ return cl.rpc("math_code_days", { p_code: c }); })
-        .then(function(r){
-          b.disabled = false;
-          if(r.error){ codeMeldung = tx("fehlerNetz"); zeichne(); return; }
-          if(!r.data){ codeMeldung = tx("codeFalsch"); zeichne(); return; }
-          codeMeldung = ""; letzterCode = ""; ls(CODE, c); ls("msMathDogTag", ""); stand = r.data; if(stand.today) ls("msMathDogTag", heute()); zeichne();
-        })
-        .catch(function(){ b.disabled = false; codeMeldung = tx("fehlerNetz"); zeichne(); });
-    });
+    bindeSchritte(boxEl, function(f, w){ codeMeldung = f; letzterCode = w; zeichne(); }, function(){ codeMeldung = ""; letzterCode = ""; zeichne(); gemeldet(); });
     boxEl.querySelectorAll("[data-oauth]").forEach(function(b){
       b.addEventListener("click", function(){
         var p = b.getAttribute("data-oauth"); if(oAn().indexOf(p) < 0 || IST_APP) return;
@@ -242,7 +282,7 @@
       });
     });
     var ent = boxEl.querySelector("[data-entk]");
-    if(ent) ent.addEventListener("click", function(){ codeWeg(); stand = null; zeichne(); });
+    if(ent) ent.addEventListener("click", function(){ codeWeg(); stand = null; zeichne(); hwAlle(); });
     var f = boxEl.querySelector("form[data-mail]");
     if(f) f.addEventListener("submit", function(e){
       e.preventDefault();
@@ -285,7 +325,7 @@
     try { var u = new URL(location.href); u.searchParams.delete("vb"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch(e){}
     if(!c || c === meinCode()) return;
     ls(CODE, c); ls("msMathDogTag", "");
-    var zeig = function(){ toast(tx("toastGekoppelt")); if(boxEl){ stand = null; laden(); } };
+    var zeig = function(){ toast(tx("toastGekoppelt")); if(boxEl){ stand = null; laden(); } gemeldet(); };
     if(document.body) setTimeout(zeig, 300); else document.addEventListener("DOMContentLoaded", function(){ setTimeout(zeig, 300); });
   })();
   // 17.12.2026 (Wunsch Markus): aus VocabBoss gleich angemeldet – #vblogin=SCHLÜSSEL (Einmal-Schlüssel, 2 Minuten gültig).
@@ -301,7 +341,7 @@
       .then(function(d){ if(!d || !d.token_hash) throw new Error(d && d.code || "fehler");
         return client().then(function(c){ return c.auth.verifyOtp({ type: "magiclink", token_hash: d.token_hash }); }); })
       .then(function(r){ if(!r || r.error || !(r.data && r.data.session)) throw (r && r.error) || new Error("keine Sitzung");
-        ls("msMathDogTag", ""); toast(tx("vbAn")); if(boxEl){ stand = null; laden(); }
+        ls("msMathDogTag", ""); toast(tx("vbAn")); if(boxEl){ stand = null; laden(); } hwAlle();
         try { window.dispatchEvent(new CustomEvent("ms-konto-login")); } catch(e){} })
       .catch(function(){ toast(tx("vbAnFehl")); });
   })();
@@ -326,7 +366,12 @@
     client: client,
     // Verbindung für den Fortschritts-Abgleich: { sitzung: true } bzw. { code } oder null
     verbindung: function(){ if(hatSitzung()) return { sitzung: true }; var c = meinCode(); return c ? { code: c } : null; },
-    box: function(el){ var neu = el !== boxEl; boxEl = el; if(neu) laden(); else zeichne(); },
+    box: function(el){ var neu = el !== boxEl; boxEl = el; if(el && el.classList) el.classList.add("msk-box"); if(neu) laden(); else zeichne(); },   // 19.12.2026: als Kasten
+    // 19.12.2026: Hinweis „So kommst du in die Bestenliste“ (leer, wenn verbunden); Ereignis „ms-konto-verbunden“ nach dem Koppeln
+    hinweis: hinweis,
+    verbunden: verbunden,
+    holUrl: holUrl,
+    nichtInListe: function(){ if(!verbunden()) toast(nx("dipNicht"), nx("dipLink"), esc(holUrl()), "hinweis"); },
     richtig: richtig
   };
 })();

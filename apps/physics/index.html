@@ -155,6 +155,7 @@
   <div id="lehrplan"></div>
   <p class="muted"><a href="https://math.mistudia.com/" id="zurMathe"></a></p>
   </div>
+  <div id="konto" style="margin-top:16px"></div>
   <a id="vbPromo" class="vb-promo" href="https://vocabboss.com/" target="_blank" rel="noopener"><span class="vb-promo-ico" aria-hidden="true">🐘</span><span><b id="vbPromoT"></b><small id="vbPromoS"></small></span></a>
   <div class="footer"><a id="privacy" href="/privacy.html">Datenschutz</a> · <a id="imprint" href="https://mistudia.com/impressum" target="_blank" rel="noopener">Impressum</a> · © 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
@@ -218,6 +219,8 @@
   var NAME = {"de": "miStudia Physik", "en": "miStudia Physics", "es": "miStudia Física", "zh": "miStudia 物理", "fr": "miStudia Physique", "ru": "miStudia Физика", "ar": "miStudia فيزياء", "ja": "miStudia 物理", "pt": "miStudia Física", "it": "miStudia Fisica"};
   function alles(){
     var T = TX[lang] || TX.de;
+    // 19.12.2026 (Wunsch Markus): Physik-App mit VocabBoss koppeln (eigene Domain → eigener Speicher; konto.js)
+    if(window.MS_KONTO) MS_KONTO.box($("konto"));
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("titel").textContent = NAME[lang] || NAME.de; document.title = NAME[lang] || NAME.de;
     document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.l === lang)); });
@@ -354,9 +357,11 @@
     .then(function(x){ BY = x[0]; x[1].themen.forEach(function(t){ TH[t.id] = t; }); alles(); }).catch(function(){});
 })();
 </script>
+<script src="/konto.js?v=20261219a"></script>
+<script>if(window.MS_KONTO) MS_KONTO.box(document.getElementById("konto"));</script>
 <script src="/learning/task.js?v=20261217c"></script>
 <script src="/learning/meister.js?v=20261215b"></script>
-<script src="/home-button.js?v=20261219a"></script>
+<script src="/home-button.js?v=20261219b"></script>
 <script src="/seitenzoom.js" defer></script>
 <script src="/vorschlag.js?v=20261209h" defer></script>
 </body>

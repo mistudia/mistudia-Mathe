@@ -264,16 +264,46 @@
   // ---------- Reiter Üben ----------
   var auf = null, punkte = 0, anzahl = 0, beantwortet = false, zweiterV = false, letzte = null;
   // ---------- Aufgaben-Engine (15.12.2026): Stufe 1 Flächeninhalt, 2 Umfang, 3 rückwärts, 4 zusammengesetzte Figur ----------
-  var ARTEN = ["A", "u", "rueck", "L"];
+  // 19.12.2026 (serlo-Lücke): Stufe 5 Kreisteile – Kreisausschnitt (Fläche), Kreisbogen, Kreisring
+  var ARTEN = ["A", "u", "rueck", "L", "K"];
+  function einhVon(A){ return A.art === "A" || (A.art === "L" && A.frage === "A") || (A.art === "K" && A.k !== "bogen") ? "cm²" : "cm"; }
+  // Kreisausschnitt bzw. Kreisring zeichnen (ins Übungs-SVG 400 × 300)
+  function kreisteil(sv, A){
+    leer(sv);
+    var cx = 200, cy = 155, gross = A.k === "ring" ? A.R : A.r, k = 118 / gross;
+    if(A.k === "ring"){
+      var R = A.R * k, r = A.r * k;
+      sv.appendChild(el("path", { d: "M" + (cx - R) + " " + cy + "a" + R + " " + R + " 0 1 0 " + 2 * R + " 0a" + R + " " + R + " 0 1 0 " + (-2 * R) + " 0Z" +
+        "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " + (-2 * r) + " 0Z", "class": "form", "fill-rule": "evenodd" }));
+      sv.appendChild(el("line", { x1: cx, y1: cy, x2: cx + R, y2: cy, "class": "hoehe", style: "stroke:#1d4ed8;stroke-dasharray:none" }));
+      sv.appendChild(el("line", { x1: cx, y1: cy, x2: cx, y2: cy - r, "class": "hoehe" }));   // kleiner Radius nach oben, Beschriftung darüber
+      sv.appendChild(el("circle", { cx: cx, cy: cy, r: 3, fill: "#1d4ed8" }));
+      sv.appendChild(el("text", { x: cx + R * 0.62, y: cy - 8, "class": "lab" }, "R = " + A.R + " cm"));
+      sv.appendChild(el("text", { x: cx, y: cy - r - 9, "class": "lab h" }, "r = " + A.r + " cm"));
+      return;
+    }
+    var rr = A.r * k, a0 = 0, a1 = A.alpha * Math.PI / 180;
+    function P(w, rad){ return [cx + rad * Math.cos(w), cy - rad * Math.sin(w)]; }
+    var p0 = P(a0, rr), p1 = P(a1, rr), gb = A.alpha > 180 ? 1 : 0;
+    sv.appendChild(el("circle", { cx: cx, cy: cy, r: rr, fill: "none", stroke: "#94a3b8", "stroke-width": 1.5, "stroke-dasharray": "5 5" }));
+    sv.appendChild(el("path", { d: "M" + cx + " " + cy + "L" + p0[0] + " " + p0[1] + "A" + rr + " " + rr + " 0 " + gb + " 0 " + p1[0] + " " + p1[1] + "Z", "class": A.k === "bogen" ? "teil2" : "form" }));
+    if(A.k === "bogen") sv.appendChild(el("path", { d: "M" + p0[0] + " " + p0[1] + "A" + rr + " " + rr + " 0 " + gb + " 0 " + p1[0] + " " + p1[1], fill: "none", stroke: "#dc2626", "stroke-width": 5, "stroke-linecap": "round" }));
+    var q0 = P(a0, 26), q1 = P(a1, 26);
+    sv.appendChild(el("path", { d: "M" + q0[0] + " " + q0[1] + "A26 26 0 " + gb + " 0 " + q1[0] + " " + q1[1], "class": "rw" }));
+    var wm = a1 / 2, qa = P(wm, 48), qr = P(a0, rr / 2), qb = P(wm, rr + 18);
+    sv.appendChild(el("text", { x: qa[0], y: qa[1] + 5, "class": "lab h" }, A.alpha + "°"));
+    sv.appendChild(el("text", { x: qr[0], y: qr[1] + 22, "class": "lab" }, "r = " + A.r + " cm"));
+    if(A.k === "bogen") sv.appendChild(el("text", { x: qb[0], y: qb[1] + 6, "class": "lab h" }, "b"));
+  }
   function checkA(A, e){ var v = lies(e == null ? "" : e); if(!isFinite(v)) return { ok: false, ungueltig: "leer" }; return { ok: Math.abs(v - A.l) <= Math.max(0.011, Math.abs(A.l) * 0.006) }; }
-  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.flaechen", topics: ["flaechen"], levels: [1, 2, 3, 4], hinweisAnker: "#weiter",
+  var TASK = window.MS_TASK ? MS_TASK.register({ id: "math.flaechen", topics: ["flaechen"], levels: [1, 2, 3, 4, 5], hinweisAnker: "#weiter",
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level); }); },
     check: checkA, answer: function(A){ return String(Math.round(A.l * 100) / 100); },
-    hints: function(A){ var f = A.art === "A" ? A.R.fA : A.art === "u" ? A.R.fu : null; return ['<bdi dir="ltr">' + (f ? f[0] + " = " + f[1] : A.art === "rueck" ? (A.w === "R" ? "A = a · b → b = A : a" : A.w === "Q" ? "A = a · a → a = √A" : "u = 2 · π · r → r = u : (2 · π)") : (A.frage === "A" ? "A = a · b − c · d" : "u = 2 · (a + b)")) + "</bdi>"]; }
+    hints: function(A){ if(A.art === "K") return [t("h_K"), '<bdi dir="ltr">' + (A.k === "ring" ? "A = π · R² − π · r²" : A.k === "bogen" ? "b = α/360° · 2 · π · r" : "A = α/360° · π · r²") + "</bdi>"]; var f = A.art === "A" ? A.R.fA : A.art === "u" ? A.R.fu : null; return ['<bdi dir="ltr">' + (f ? f[0] + " = " + f[1] : A.art === "rueck" ? (A.w === "R" ? "A = a · b → b = A : a" : A.w === "Q" ? "A = a · a → a = √A" : "u = 2 · π · r → r = u : (2 · π)") : (A.frage === "A" ? "A = a · b − c · d" : "u = 2 · (a + b)")) + "</bdi>"]; }
   }) : null;
   function neueAufgabe(){
     beantwortet = false; zweiterV = false; letzte = null;
-    var lv = ARTEN.indexOf(wahl(["A", "A", "A", "u", "u", "rueck", "L"])) + 1;
+    var lv = ARTEN.indexOf(wahl(["A", "A", "A", "u", "u", "rueck", "L", "K", "K"])) + 1;
     auf = TASK ? MS_TASK.erzeuge(TASK.id, { level: lv }) : erzeugeA(lv); zeige();
   }
   function erzeugeA(lv){
@@ -294,6 +324,11 @@
       if(w === "R"){ A.a = zuf(3, 12); A.b = zuf(2, 12); A.A = A.a * A.b; A.l = A.b; }
       else if(w === "Q"){ A.a = zuf(2, 15); A.A = A.a * A.a; A.l = A.a; }
       else { A.r = zuf(2, 12); A.u = 2 * Math.PI * A.r; A.l = A.r; }
+    } else if(art === "K"){
+      A.k = wahl(["sektor", "sektor", "bogen", "ring"]);
+      if(A.k === "ring"){ A.R = zuf(4, 12); A.r = zuf(1, A.R - 2); A.l = Math.PI * (A.R * A.R - A.r * A.r); }
+      else { A.r = zuf(2, 12); A.alpha = wahl([30, 45, 60, 72, 90, 120, 135, 150, 180, 210, 240, 270]);
+        A.l = A.k === "bogen" ? A.alpha / 360 * 2 * Math.PI * A.r : A.alpha / 360 * Math.PI * A.r * A.r; }
     } else { A.P = { a: zuf(6, 12), b: zuf(5, 10) }; A.P.c = zuf(2, A.P.a - 2); A.P.d = zuf(2, A.P.b - 2); A.frage = wahl(["A", "u"]); A.l = A.frage === "A" ? A.P.a * A.P.b - A.P.c * A.P.d : 2 * (A.P.a + A.P.b); }
     return A;
   }
@@ -305,6 +340,9 @@
       var w = {}; for(var k in A.P) w[k] = zahl(A.P[k]) + " cm";
       $("auftrag").innerHTML = t(A.art === "A" ? "u_A" : "u_u", { f: t("f_" + A.ty) }) + (A.ty === "kreis" ? " " + t("u_pi") : "");
       zeichnen(sv, A.ty, A.P, { werte: w, warumAn: false });
+    } else if(A.art === "K"){
+      $("auftrag").innerHTML = (A.k === "ring" ? t("u_KR", { R: bdi(A.R + " cm"), r: bdi(A.r + " cm") }) : t(A.k === "bogen" ? "u_Kb" : "u_KA", { r: bdi(A.r + " cm"), a: bdi(A.alpha + "°") })) + " " + t("u_pi");
+      kreisteil(sv, A);
     } else if(A.art === "rueck"){
       $("auftrag").innerHTML = A.w === "R" ? t("u_rueckR", { A: bdi(A.A + " cm²"), a: bdi(A.a + " cm") }) : A.w === "Q" ? t("u_rueckQ", { A: bdi(A.A + " cm²") }) : t("u_rueckK", { u: bdi(zahl(A.u) + " cm") });
     } else {
@@ -314,7 +352,7 @@
     $("meldung").textContent = ""; $("meldung").className = "meldung"; sicht($("uLauf"), false); Z.innerHTML = "";
     var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "uAntwort"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("autocomplete", "off"); inp.style.width = "130px";
     inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(inp.value); });
-    var ein = document.createElement("span"); ein.className = "einh"; ein.textContent = (A.art === "A" || (A.art === "L" && A.frage === "A")) ? "cm²" : "cm";
+    var ein = document.createElement("span"); ein.className = "einh"; ein.textContent = einhVon(A);
     var pb = document.createElement("button"); pb.type = "button"; pb.className = "knopf"; pb.id = "pruefen"; pb.textContent = t("pruefen"); pb.addEventListener("click", function(){ pruefe(inp.value); });
     Z.appendChild(inp); Z.appendChild(ein); Z.appendChild(pb);
     $("weiter").textContent = t("weiterA"); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
@@ -324,9 +362,12 @@
     var v = lies(e); if(!isFinite(v)) return;
     var A = auf, tol = Math.max(0.011, Math.abs(A.l) * 0.006), ok = Math.abs(v - A.l) <= tol;
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
-    var einh = (A.art === "A" || (A.art === "L" && A.frage === "A")) ? " cm²" : " cm", lt = zg(A.l) + einh, L = [];
+    var einh = " " + einhVon(A), lt = zg(A.l) + einh, L = [];
     if(A.art === "A") L.push(bdi(A.R.fA[0] + " = " + A.R.fA[1] + (A.R.zA || []).map(function(x){ return " = " + x; }).join("") + " " + (genau(A.l) ? "=" : "≈") + " " + zahl(A.l) + einh));
     else if(A.art === "u") L.push(bdi(A.R.fu[0] + " = " + A.R.fu[1] + (A.R.zu || []).map(function(x){ return " = " + x; }).join("") + " " + (genau(A.l) ? "=" : "≈") + " " + zahl(A.l) + einh));
+    else if(A.art === "K") L.push(bdi(A.k === "ring" ? "A = π · (R² − r²) = π · (" + A.R + "² − " + A.r + "²) = π · " + (A.R * A.R - A.r * A.r) + " ≈ " + zahl(A.l) + einh
+        : A.k === "bogen" ? "b = α/360° · 2 · π · r = " + A.alpha + "/360 · 2 · π · " + A.r + " ≈ " + zahl(A.l) + einh
+        : "A = α/360° · π · r² = " + A.alpha + "/360 · π · " + A.r + "² ≈ " + zahl(A.l) + einh));
     else if(A.art === "rueck") L.push(bdi(A.w === "R" ? "b = A : a = " + A.A + " : " + A.a + " = " + A.b + " cm" : A.w === "Q" ? "a = √A = √" + A.A + " = " + A.a + " cm" : "r = u : (2 · π) = " + zahl(A.u) + " : (2 · π) ≈ " + A.r + " cm"));
     else L.push(bdi(A.frage === "A" ? "A = a · b − c · d = " + A.P.a + " · " + A.P.b + " − " + A.P.c + " · " + A.P.d + " = " + A.l + " cm²" : "u = 2 · (a + b) = 2 · (" + A.P.a + " + " + A.P.b + ") = " + A.l + " cm"));
     var m = $("meldung"); m.className = "meldung " + (ok ? "gut" : "schlecht"); m.innerHTML = ok ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) });

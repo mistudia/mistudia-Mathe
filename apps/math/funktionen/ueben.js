@@ -125,9 +125,52 @@ var FU = (function(){
       { art: "poly", q: "qFx", h: "hQR3", praefix: "f(x) =", soll: p3, weg: function(){ return zeilen(["f(x) = (x" + plusT(-d3) + ")²" + plusT(e3) + " = " + FK.ptxt(p3)]); } },
       { art: "zahlen", q: "qNst", h: "hNstQ", soll: N, weg: function(){ return lw(p3, "f(x)"); } } ] };
   }
+  // ---------- 19.12.2026 (serlo-Lücke, Wunsch Markus): Stufe 4 = lineare Funktionen im Sachzusammenhang ----------
+  // Tarif (Grundgebühr + Preis pro Einheit), Abnahme bis leer (Tank, Kerze → Nullstelle), Formel aus zwei Messwerten (Becken, Akku).
+  // Texte über Schlüssel + Werte (a.tk / st.qk), damit sie beim Sprachwechsel neu übersetzt werden.
+  function geld(c){ var s = (Math.abs(c) / 100).toFixed(2); return (c < 0 ? M : "") + (FK.kommaSprache() ? s.replace(".", ",") : s); }
+  function zB(c){ return B(c, 100); }   // Cent bzw. Hundertstel → Bruch
+  function LIN4(){
+    var art = wahl(["taxi", "strom", "tank", "kerze", "becken", "akku"]);
+    if(art === "taxi" || art === "strom"){
+      var taxi = art === "taxi";
+      var g = taxi ? wahl([300, 350, 400, 450]) : wahl([900, 1000, 1200, 1500]), pp = taxi ? wahl([180, 200, 220, 240, 250]) : wahl([30, 32, 35, 40]);
+      var x1 = taxi ? zuf(5, 15) : wahl([100, 150, 200, 250, 300]), x2 = taxi ? zuf(6, 20) : wahl([120, 160, 180, 220, 240, 260, 280, 320, 350, 400]);
+      while(x2 === x1) x2 += taxi ? 1 : 20;
+      var k = g + pp * x2, w1 = g + pp * x1, P = FK.trim([zB(g), zB(pp)]), E2 = taxi ? "km" : "kWh";
+      return { tk: taxi ? "aSTaxi" : "aSStrom", tv: { g: geld(g), p: geld(pp) }, eingabe: eingabeTxt(P), schritte: [
+        { art: "poly", q: "qSF", h: "hSF", praefix: "f(x) =", soll: P, weg: function(){ return zeilen(["f(x) = m · x + t", "m = " + bt(zB(pp)) + ",  t = " + bt(zB(g)), "f(x) = " + FK.ptxt(P)]); } },
+        { art: "zahl", q: taxi ? "qTaxi2" : "qStrom2", qv: { x: x1 }, h: "hSW", einheit: "€", soll: zB(w1), weg: function(){ return zeilen(["f(" + x1 + ") = " + bt(zB(pp)) + " · " + x1 + " + " + bt(zB(g)) + " = " + geld(w1) + " €"]); } },
+        { art: "zahl", q: taxi ? "qTaxi3" : "qStrom3", qv: { k: geld(k) }, h: "hSX", einheit: E2, soll: B(x2), weg: function(){ return zeilen([FK.ptxt(P) + " = " + bt(zB(k)), bt(zB(pp)) + "x = " + bt(zB(k)) + " " + M + " " + bt(zB(g)) + " = " + bt(zB(k - g)), "x = " + bt(zB(k - g)) + " : " + bt(zB(pp)) + " = " + x2 + " " + E2]); } } ] };
+    }
+    if(art === "tank" || art === "kerze"){
+      var tank = art === "tank", paar;
+      if(tank) paar = wahl([[40, 5], [45, 5], [50, 5], [60, 5], [48, 6], [54, 6], [60, 6], [40, 8], [48, 8]]);   // Liter, Liter pro 100 km
+      else paar = wahl([[12, 150], [15, 150], [18, 150], [12, 200], [16, 200], [20, 200], [15, 250], [20, 250], [18, 300], [24, 300]]);   // cm, Hundertstel-cm pro Stunde
+      var v0 = paar[0], m = tank ? B(-paar[1], 100) : zB(-paar[1]), P2 = FK.trim([B(v0), m]);
+      var leer = Bz.div(B(v0), Bz.neg(m)), L = Bz.num(leer), xa = tank ? wahl([100, 150, 200, 250, 300].filter(function(x){ return x < L; })) : zuf(2, Math.max(2, Math.floor(L) - 1));
+      var wa = Bz.add(B(v0), Bz.mul(m, B(xa))), E3 = tank ? "l" : "cm", Ex = tank ? "km" : "h";
+      return { tk: tank ? "aSTank" : "aSKerze", tv: tank ? { v0: v0, v: paar[1] } : { h: v0, v: bt(zB(paar[1])) }, eingabe: eingabeTxt(P2), schritte: [
+        { art: "poly", q: "qSF", h: tank ? "hSFTank" : "hSF", praefix: "f(x) =", soll: P2, weg: function(){ return zeilen(tank ? ["m = " + M + paar[1] + " : 100 = " + bt(m) + ",  t = " + v0, "f(x) = " + FK.ptxt(P2)] : ["m = " + bt(m) + ",  t = " + v0, "f(x) = " + FK.ptxt(P2)]); } },
+        { art: "zahl", q: tank ? "qTank2" : "qKerze2", qv: { x: xa }, h: "hSW", einheit: E3, soll: wa, weg: function(){ return zeilen(["f(" + xa + ") = " + bt(m) + " · " + xa + " + " + v0 + " = " + bt(wa) + " " + E3]); } },
+        { art: "zahl", q: tank ? "qTank3" : "qKerze3", h: "hSNull", einheit: Ex, soll: leer, weg: function(){ return zeilen([FK.ptxt(P2) + " = 0", bt(Bz.neg(m)) + "x = " + v0, "x = " + v0 + " : " + bt(Bz.neg(m)) + " = " + bt(leer) + " " + Ex]); } } ] };
+    }
+    // zwei Messwerte
+    var akku = art === "akku", mm, tt, x1b, x2b;
+    if(akku){ mm = wahl([150, 200, 250, 300]); tt = wahl([5, 10, 15, 20, 25]); while((10000 - tt * 100) % mm) tt += 5; x1b = wahl([4, 5, 6, 8]); x2b = x1b + wahl([6, 8, 10, 12]); if(tt + mm * x2b / 100 >= 100) x2b = x1b + 4; }
+    else { mm = 100 * zuf(5, 25); tt = wahl([0, 20, 30, 40, 50, 60, 80, 100, 120]); x1b = zuf(2, 5); x2b = x1b + zuf(2, 8); }
+    var mB = zB(mm), tB = B(tt), y1 = Bz.add(Bz.mul(mB, B(x1b)), tB), y2 = Bz.add(Bz.mul(mB, B(x2b)), tB), P3 = FK.trim([tB, mB]);
+    var S = [
+      { art: "zahl", q: "qSM", h: "hSM", praefix: "m =", soll: mB, weg: function(){ return zeilen(["m = (" + bt(y2) + " " + M + " " + bt(y1) + ") : (" + x2b + " " + M + " " + x1b + ") = " + bt(Bz.sub(y2, y1)) + " : " + (x2b - x1b) + " = " + bt(mB)]); } },
+      { art: "zahl", q: "qBb", h: "hST", praefix: "t =", soll: tB, weg: function(){ return zeilen([bt(y1) + " = " + bt(mB) + " · " + x1b + " + t", "t = " + bt(y1) + " " + M + " " + bt(Bz.mul(mB, B(x1b))) + " = " + tt]); } },
+      { art: "poly", q: "qSF", h: "hSF", praefix: "f(x) =", soll: P3, weg: function(){ return zeilen(["f(x) = " + FK.ptxt(P3)]); } } ];
+    if(akku){ var voll = Bz.div(B(100 - tt), mB);
+      S.push({ art: "zahl", q: "qAkku4", h: "hSX", einheit: "min", soll: voll, weg: function(){ return zeilen([FK.ptxt(P3) + " = 100", bt(mB) + "x = " + (100 - tt), "x = " + (100 - tt) + " : " + bt(mB) + " = " + bt(voll) + " min"]); } }); }
+    return { tk: akku ? "aSAkku" : "aSBecken", tv: { x1: x1b, y1: bt(y1), x2: x2b, y2: bt(y2) }, eingabe: eingabeTxt(P3), schritte: S };
+  }
   // ---------- Aufgaben ----------
   var GEN = {
-    linear: function(level){ return level === 2 ? LIN2() : level === 3 ? LIN3() : LIN1(); },
+    linear: function(level){ return level === 4 ? LIN4() : level === 2 ? LIN2() : level === 3 ? LIN3() : LIN1(); },
     quadratisch: function(level){ return level === 2 ? QUA2() : level === 3 ? QUA3() : QUA1(); },
     linear1: function(){
       if(Math.random() < 0.6){
@@ -251,7 +294,7 @@ var FU = (function(){
   }
   function loesungTxt(st){
     if(st.art === "wahl") return t(st.soll);
-    if(st.art === "zahl") return FK.btxt(st.soll);
+    if(st.art === "zahl") return FK.btxt(st.soll) + (st.einheit ? " " + st.einheit : "");
     if(st.art === "zahlen") return st.soll.length ? "x = " + st.soll.slice().sort(function(a, b){ return Bz.num(a) - Bz.num(b); }).map(FK.btxt).join("; ") : t("keine");
     if(st.art === "punkt") return FK.punkt("", FK.btxt(st.soll[0]), FK.btxt(st.soll[1]));
     return (st.praefix ? st.praefix + " " : "") + FK.ptxt(st.soll);
@@ -268,10 +311,10 @@ var FU = (function(){
     if(st.art === "zahl") return FK.btxt(st.soll);
     return FK.ptxt(st.soll);
   }
-  var TASKS = {}, STUFEN = { linear: true, quadratisch: true };
+  var TASKS = {}, STUFEN = { linear: [1, 2, 3, 4], quadratisch: [1, 2, 3] };   // 19.12.2026: linear Stufe 4 (Sachzusammenhang)
   function registriere(typ){   // nur der Typ der eigenen Seite (rational braucht /funktionen/rational.js)
     if(!window.MS_TASK || !THEMA[typ] || TASKS[typ]) return;
-    TASKS[typ] = MS_TASK.register({ id: "math.funktion." + typ, topics: [THEMA[typ]], levels: STUFEN[typ] ? [1, 2, 3] : [1],
+    TASKS[typ] = MS_TASK.register({ id: "math.funktion." + typ, topics: [THEMA[typ]], levels: STUFEN[typ] || [1],
       generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return GEN[typ](level || 1); }); },
       check: function(A, ans){
         if(!Array.isArray(ans) || ans.length !== A.schritte.length) return { ok: false, ungueltig: "leer" };
@@ -289,7 +332,7 @@ var FU = (function(){
     this.neu();
   }
   Uebung.prototype.neu = function(){
-    var lv = STUFEN[this.typ] ? this.stufe : 1;
+    var lv = STUFEN[this.typ] && STUFEN[this.typ].indexOf(this.stufe) >= 0 ? this.stufe : 1;
     this.aufg = TASKS[this.typ] ? MS_TASK.erzeuge(TASKS[this.typ].id, { anzeige: false, level: lv }) : GEN[this.typ](lv);
     if(this.aufg.__t && this.aufg.__t.level && STUFEN[this.typ]) this.stufe = this.aufg.__t.level;
     this.zust = this.aufg.schritte.map(function(){ return { w: {}, versuche: 0, fertig: false, ok: false, meldung: null, tipp: false, gezeigt: false }; });
@@ -299,20 +342,20 @@ var FU = (function(){
   Uebung.prototype.render = function(){
     var self = this, a = this.aufg, ak = this.aktuell(), h = "";
     h += '<div class="u-kopf"><span>' + t("uPunkte") + ": <b>" + this.richtig + " / " + this.gesamt + '</b></span><button type="button" class="knopf hell" data-u="neu">' + t("uNeu") + "</button></div>";
-    if(STUFEN[this.typ]) h += '<div class="u-stufen" role="group" aria-label="' + esc(t("uStufe")) + '"><span>' + t("uStufe") + ":</span>" + [1, 2, 3].map(function(n){ return '<button type="button" class="knopf hell' + (self.stufe === n ? " u-gewaehlt" : "") + '" data-stufe="' + n + '" aria-pressed="' + (self.stufe === n) + '">' + n + " · " + t("uS" + n) + "</button>"; }).join("") + "</div>";
-    h += '<div class="u-aufgabe">' + f(a.text) + "</div>";
+    if(STUFEN[this.typ]) h += '<div class="u-stufen" role="group" aria-label="' + esc(t("uStufe")) + '"><span>' + t("uStufe") + ":</span>" + STUFEN[this.typ].map(function(n){ return '<button type="button" class="knopf hell' + (self.stufe === n ? " u-gewaehlt" : "") + '" data-stufe="' + n + '" aria-pressed="' + (self.stufe === n) + '">' + n + " · " + t("uS" + n) + "</button>"; }).join("") + "</div>";
+    h += '<div class="u-aufgabe">' + f(a.tk ? t(a.tk, a.tv) : a.text) + "</div>";
     h += '<div class="u-hilfe">' + t("uHilfe") + "</div>";
     a.schritte.forEach(function(st, i){
       if(i > ak) return;
       var z = self.zust[i], dis = z.fertig ? " disabled" : "";
-      h += '<section class="karte u-schritt' + (z.fertig ? (z.ok ? " u-ok" : " u-gez") : "") + '" data-i="' + i + '"><h2>' + (i + 1) + ". " + t(st.q) + "</h2>";
+      h += '<section class="karte u-schritt' + (z.fertig ? (z.ok ? " u-ok" : " u-gez") : "") + '" data-i="' + i + '"><h2>' + (i + 1) + ". " + t(st.q, st.qv) + "</h2>";
       if(st.art === "wahl"){
         h += '<div class="u-wahl">' + st.optionen.map(function(o){ return '<button type="button" class="knopf hell' + (z.w.wahl === o ? " u-gewaehlt" : "") + '" data-wahl="' + o + '"' + dis + ">" + t(o) + "</button>"; }).join("") + "</div>";
       } else if(st.art === "punkt"){
         h += '<div class="u-zeile" dir="ltr"><label>x = <input data-f="x" data-bruch value="' + esc(z.w.x) + '"' + dis + '></label><label>y = <input data-f="y" data-bruch value="' + esc(z.w.y) + '"' + dis + "></label></div>";
       } else {
         var pre = st.art === "poly" ? (st.praefix || (st.q === "qA1" ? "f′(x) =" : st.q === "qA2" ? "f″(x) =" : "")) : (st.art === "zahlen" ? "x =" : (st.praefix || ""));
-        h += '<div class="u-zeile" dir="ltr"><label>' + pre + ' <input data-f="a"' + (st.art === "zahl" ? " data-bruch" : "") + ' value="' + esc(z.w.a) + '"' + dis + (st.art === "poly" ? ' class="u-breit"' : "") + "></label>" +   // 09.12.2026: Zahl-Antworten auch als Bruch (bruchfeld.js)
+        h += '<div class="u-zeile" dir="ltr"><label>' + pre + ' <input data-f="a"' + (st.art === "zahl" ? " data-bruch" : "") + ' value="' + esc(z.w.a) + '"' + dis + (st.art === "poly" ? ' class="u-breit"' : "") + ">" + (st.einheit ? ' <span class="u-einh">' + esc(st.einheit) + "</span>" : "") + "</label>" +   // 09.12.2026: Zahl-Antworten auch als Bruch (bruchfeld.js)
              (st.art === "zahlen" && !z.fertig ? '<button type="button" class="knopf hell" data-u="keine">' + t("keine") + "</button>" : "") + "</div>";
       }
       if(!z.fertig) h += '<div class="u-knoepfe"><button type="button" class="knopf" data-u="pruefen">' + t("uPruefen") + '</button><button type="button" class="knopf hell" data-u="tipp">' + t("uTipp") + '</button><button type="button" class="knopf hell" data-u="zeigen">' + t("uZeigen") + "</button></div>";
