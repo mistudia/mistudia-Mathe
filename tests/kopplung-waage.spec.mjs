@@ -112,7 +112,7 @@ test("Flächen Stufe 5 (Kreisteile) und Potenzen „Nenner rational machen“", 
     expect(r.ok).toBe(true);
   }
   await page.goto("/potenzen/");
-  const tab = page.locator('[data-tab="ueben"]'); if (await tab.count()) await tab.first().click();
+  const tab = page.locator('[data-zr="ueben"]:visible, [data-tab="ueben"]:visible'); if (await tab.count()) await tab.first().click();   // 19.12.2026: zwei Reiter (/zwei-reiter.js)
   await page.locator('[data-typ="nenner"]').click();
   for (const st of [1, 2, 3]) {
     await page.locator(`[data-st="${st}"]`).click();
