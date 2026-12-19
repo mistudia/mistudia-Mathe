@@ -489,8 +489,12 @@
   function neueVier(){
     var pr = wahl(["med", "regen", "sport"]), n = wahl([100, 200, 400]), nA = zuf(Math.round(n * 0.2), Math.round(n * 0.7)), nnA = n - nA;
     var a = zuf(Math.max(1, Math.round(nA * 0.1)), nA - 1), c = zuf(Math.max(1, Math.round(nnA * 0.1)), nnA - 1);
-    var M = [[a, nA - a, nA], [c, nnA - c, nnA], [a + c, n - a - c, n]], typ = wahl(["luecke", "bed", "bed"]);
+    var M = [[a, nA - a, nA], [c, nnA - c, nnA], [a + c, n - a - c, n]], typ = wahl(["luecke", "bed", "bed", "proz"]);
+    // 19.12.2026 (serlo-Lücke): Angaben in Prozent (P(A), P(B|A), P(B|Ā)) → gesucht P(A|B) („umgekehrt“); mit 2000 Fällen ganzzahlig
+    if(typ === "proz"){ var pa = wahl([10, 20, 25, 30, 40, 50]), p1 = wahl([60, 70, 80, 90]), p2 = wahl([5, 10, 20, 30]); n = 2000; nA = n * pa / 100; nnA = n - nA; a = nA * p1 / 100; c = nnA * p2 / 100;
+      M = [[a, nA - a, nA], [c, nnA - c, nnA], [a + c, n - a - c, n]]; }
     auf = { typ: "vier", art: typ, pr: pr, M: M, n: n };
+    if(typ === "proz"){ auf.pa = pa; auf.p1 = p1; auf.p2 = p2; auf.q = "A|B"; auf.zc = zelle("A", "B"); auf.nc = randZelle("B"); auf.l = F(a, a + c); zeige(); return; }
     if(typ === "luecke"){
       var Z = [[0, 0], [0, 1], [1, 0], [1, 1], [0, 2], [1, 2], [2, 0], [2, 1]], z = wahl(Z);
       // zwei Felder verdecken wäre zu schwer: nur eines, Rest bekannt
@@ -503,6 +507,7 @@
     zeige();
   }
   function vierAuftrag(){
+    if(auf.art === "proz") return t("aufVierProz", { pa: auf.pa, p1: auf.p1, p2: auf.p2, A: vName("A", auf.pr), nA: vName("nA", auf.pr), B: vName("B", auf.pr), q: bdi(frageSym(auf.q) + " = " + frageName(auf.q, auf.pr)) });
     return t("uKtx_" + auf.pr, { n: auf.n }) + " " + (auf.art === "luecke" ? t("aufVierLuecke") : t("aufVierBed", { q: bdi(frageSym(auf.q) + " = " + frageName(auf.q, auf.pr)) }));
   }
   // ---------- Aufgaben-Engine (15.12.2026) ----------
@@ -546,7 +551,7 @@
     var vt = auf.typ === "vier", lp = auf.typ === "lap";
     $("auftrag").innerHTML = lp ? t("gt_" + auf.ex) + " " + t("aufLap", { e: t("ge_" + auf.ex + "_" + auf.ev) }) : vt ? vierAuftrag() : expText(auf.X) + " " + auf.txt;
     $("meldung").textContent = ""; $("meldung").className = "meldung"; sicht($("uLauf"), false);
-    var sv = $("uBaum"); sicht(sv, auf.typ === "pfad"); sicht($("uTafel"), vt);
+    var sv = $("uBaum"); sicht(sv, auf.typ === "pfad"); sicht($("uTafel"), vt && auf.art !== "proz");
     if(vt) $("uTafel").innerHTML = '<table class="vt">' + tafelHTML(auf.M, { pr: auf.pr, wert: zahlW, luecke: auf.luecke }) + "</table>";
     if(auf.typ === "pfad") zeichneBaum(sv, auf.B, { stufen: auf.X.stufen, auswahl: auf.aus, verdeckt: true, nurZiel: true });
     var z = $("antwortzeile"); z.innerHTML = "";
@@ -572,6 +577,7 @@
       $("uTafel").innerHTML = '<table class="vt">' + tafelHTML(M, { pr: auf.pr, wert: zahlW, zaehler: auf.luecke }) + "</table>";
     } else {
       var qq = auf.q.split("|"), z = M[auf.zc[0]][auf.zc[1]], nn = M[auf.nc[0]][auf.nc[1]];
+      if(auf.art === "proz"){ L.push(t("prozTafel", { n: auf.n }) + " " + bdi(auf.n + " · " + auf.pa + " % = " + M[0][2] + ";  " + M[0][2] + " · " + auf.p1 + " % = " + M[0][0] + ";  " + M[1][2] + " · " + auf.p2 + " % = " + M[1][0])); sicht($("uTafel"), true); }
       L.push(t("bedRech", { y: vName(qq[1], auf.pr) }) + " " + bdi(frageSym(auf.q) + ' = <span class="zT">' + z + '</span> : <span class="nT">' + nn + "</span> = " + fmt(auf.l, "bruch") + " ≈ " + zahl(num(auf.l) * 100, 2) + " %"));
       $("uTafel").innerHTML = '<table class="vt">' + tafelHTML(M, { pr: auf.pr, wert: zahlW, zaehler: auf.zc, nenner: auf.nc }) + "</table>";
     }

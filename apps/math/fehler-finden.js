@@ -233,15 +233,17 @@
 
   // ---------- Binome ----------
   function px(p){ return (p === 1 ? "" : p) + "x"; }
+  // 19.12.2026 (Rückmeldung Markus): (x)² ohne Klammer schreiben – nur (2x)² braucht sie
+  function qx(p){ return p === 1 ? "x²" : "(" + p + "x)²"; }
   function genBin(){
     var art = R(1, 3), p = R(1, 4), q = R(1, 6), Z;
-    var A = "(" + px(p) + ")²", P2 = p * p;
+    var A = qx(p), P2 = p * p;
     if(art === 1){ // (px + q)²
       var pos = W(["mitte", "klq", "zwei"]);
       if(pos === "mitte"){ Z = ["(" + px(p) + " + " + q + ")²", A + " + " + q + "²", sum([[P2, "x²"], [q * q, ""]])];
         return { aufg: "a_bin", zeilen: Z.map(h1), falsch: 1, richtig: A + " + 2 · " + px(p) + " · " + q + " + " + q + "²", grund: "g_binom" }; }
       if(pos === "klq" && p === 1) p = R(2, 4);
-      A = "(" + px(p) + ")²"; P2 = p * p;
+      A = qx(p); P2 = p * p;
       var a2 = pos === "klq" ? p : P2, m2 = pos === "zwei" ? p * q : 2 * p * q;
       Z = ["(" + px(p) + " + " + q + ")²", A + " + 2 · " + px(p) + " · " + q + " + " + q + "²", sum([[a2, "x²"], [m2, "x"], [q * q, ""]])];
       return { aufg: "a_bin", zeilen: Z.map(h1), falsch: 2, richtig: sum([[P2, "x²"], [2 * p * q, "x"], [q * q, ""]]), grund: pos === "klq" ? "g_klq" : "g_2ab" };
@@ -256,7 +258,8 @@
     Z = ["(" + px(p) + " + " + q + ")(" + px(p) + " − " + q + ")"];
     if(pos3 === "plus"){ Z.push(A + " + " + q + "²"); Z.push(sum([[P2, "x²"], [q * q, ""]])); }
     else { Z.push(A + " + 2 · " + px(p) + " · " + q + " − " + q + "²"); Z.push(sum([[P2, "x²"], [2 * p * q, "x"], [-q * q, ""]])); }
-    return { aufg: "a_bin", zeilen: Z.map(h1), falsch: 1, richtig: A + " − " + q + "²", grund: "g_bin3" };
+    // richtig: b · (−b) ausgeschrieben (die gemischten Glieder heben sich weg) – „− 3²“ war für viele verwirrend
+    return { aufg: "a_bin", zeilen: Z.map(h1), falsch: 1, richtig: A + " + " + q + " · (−" + q + ")", grund: "g_bin3" };
   }
 
   // ---------- Ableitungen ----------

@@ -175,12 +175,17 @@
     zeige();
   }
   function erzeuge2(){
-    var typ = wahl(["pp", "pr", "kette", "kp", "ur", "mehrj"]), A = { typ: typ };
+    var typ = wahl(["pp", "pr", "kette", "kp", "ur", "mehrj", "laufz", "laufz2"]), A = { typ: typ };
     if(typ === "pp"){ A.a = zuf(5, 45); A.b = A.a + zuf(2, 18); A.l = A.b - A.a; }
     else if(typ === "pr"){ do { A.a = wahl([4, 5, 8, 10, 12, 15, 16, 20, 24, 25, 30, 40]); A.r = wahl([10, 20, 25, 50, 75, 100, -10, -20, -25, -50]); A.b = A.a * (1 + A.r / 100); } while(A.b !== Math.round(A.b) || A.b >= 100); A.l = A.r; }
     else if(typ === "kette" || typ === "kp"){ A.p1 = wahl([10, 20, 25, 50]); A.p2 = wahl([10, 20, 25, 40]); A.q = (1 + A.p1 / 100) * (1 - A.p2 / 100);
       if(typ === "kette"){ A.G = zuf(8, 120) * 5 * gf(); A.l = A.G * A.q; A.geld = true; } else A.l = Math.round((A.q - 1) * 10000) / 100; }
     else if(typ === "ur"){ A.p = wahl([10, 15, 20, 25, 30, 40, 50]); A.G = zuf(4, 60) * 5 * gf(); A.W = A.G * (1 - A.p / 100); A.l = A.G; A.geld = true; }
+    else if(typ === "laufz" || typ === "laufz2"){   // 19.12.2026: Laufzeit gesucht – kleinste ganze Zahl n mit K₀ · qⁿ ≥ Ziel
+      A.K = zuf(5, 40) * 100 * gf(); A.p = wahl([2, 2.5, 3, 4, 5, 6, 8]); var q = 1 + A.p / 100;
+      if(typ === "laufz2") A.Z = 2 * A.K; else { var f = wahl([1.2, 1.25, 1.3, 1.4, 1.5]); A.Z = Math.round(A.K * f / (10 * gf())) * 10 * gf(); }
+      A.n = 0; var w = A.K; while(w < A.Z - 1e-9 && A.n < 200){ w *= q; A.n++; } A.l = A.n;
+    }
     else { A.p = wahl([2, 3, 4, 5, 10, 20]); A.n = zuf(2, 5); A.l = Math.round(100 * Math.pow(1 - A.p / 100, A.n) * 100) / 100; }
     if(A.geld) A.l = Math.round(A.l * (gf() === 1 ? 100 : 1)) / (gf() === 1 ? 100 : 1);
     return A;
@@ -208,17 +213,17 @@
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(level || 1); }); },
     check: checkA,
     answer: function(A){ return typeof A.l === "boolean" ? A.l : String(Math.round(A.l * 10000) / 10000); },
-    hints: function(A){ return ({ pp: ["b − a"], pr: ["(b − a) : a · 100"], kette: ["G · (1 + p₁ : 100) · (1 − p₂ : 100)"], kp: ["(1 + p₁ : 100) · (1 − p₂ : 100) − 1"], ur: ["G = W : (1 − p : 100)"], mehrj: ["100 % · (1 − p : 100)ⁿ"], W: ["W = G · p : 100"], G: ["G = W · 100 : p"], P: ["p = W : G · 100"], E: ["q = 1 + p : 100", "G · q"], S: ["q = 1 − p : 100", "G · q"], zJ: ["Z = K · p : 100"], zM: ["Z = K · p : 100 · m : 12"], zT: ["Z = K · p : 100 · t : 360"], zz: ["Kₙ = K₀ · qⁿ", "q = 1 + p : 100"] }[A.typ] || []).map(function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; }); }
+    hints: function(A){ return ({ pp: ["b − a"], pr: ["(b − a) : a · 100"], kette: ["G · (1 + p₁ : 100) · (1 − p₂ : 100)"], kp: ["(1 + p₁ : 100) · (1 − p₂ : 100) − 1"], ur: ["G = W : (1 − p : 100)"], mehrj: ["100 % · (1 − p : 100)ⁿ"], W: ["W = G · p : 100"], G: ["G = W · 100 : p"], P: ["p = W : G · 100"], E: ["q = 1 + p : 100", "G · q"], S: ["q = 1 − p : 100", "G · q"], zJ: ["Z = K · p : 100"], zM: ["Z = K · p : 100 · m : 12"], zT: ["Z = K · p : 100 · t : 360"], zz: ["Kₙ = K₀ · qⁿ", "q = 1 + p : 100"], laufz: ["K₀ · qⁿ ≥ Kₙ", "n ≥ log(Kₙ : K₀) : log(q)"], laufz2: ["K₀ · qⁿ ≥ 2 · K₀  ⇔  qⁿ ≥ 2", "n ≥ log(2) : log(q)"] }[A.typ] || []).map(function(x){ return '<bdi dir="ltr">' + x + "</bdi>"; }); }
   }) : null;
   function zeige(){
     var A = auf, Z = $("antwortzeile"), g = function(v){ return A.typ === "W" || A.typ === "G" || A.typ === "P" ? zahl(v, 2) : geld(v); };
     if(A.typ === "kette" || A.typ === "ur") g = geld;
-    var v = { G: bdi(g(A.G)), p: bdi(zahl(A.p, 2)), W: bdi(g(A.W)), K: bdi(geld(A.K || 0)), n: A.n, a: bdi(zahl(A.a || 0)), b: bdi(zahl(A.b || 0)), p1: bdi(zahl(A.p1 || 0)), p2: bdi(zahl(A.p2 || 0)) };
+    var v = { G: bdi(g(A.G)), p: bdi(zahl(A.p, 2)), W: bdi(g(A.W)), K: bdi(geld(A.K || 0)), n: A.n, a: bdi(zahl(A.a || 0)), b: bdi(zahl(A.b || 0)), p1: bdi(zahl(A.p1 || 0)), p2: bdi(zahl(A.p2 || 0)), Z: bdi(geld(A.Z || 0)) };
     $("auftrag").innerHTML = t("u_" + A.typ, v);
     $("meldung").textContent = ""; $("meldung").className = "meldung"; sicht($("uLauf"), false); Z.innerHTML = "";
     var inp = document.createElement("input"); inp.className = "zahl"; inp.id = "uAntwort"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("autocomplete", "off"); inp.style.width = "150px";
     inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pruefe(inp.value); });
-    var ein = document.createElement("span"); ein.className = "einh"; ein.textContent = A.typ === "P" || A.typ === "pr" || A.typ === "kp" || A.typ === "mehrj" ? "%" : A.typ === "pp" ? t("einhPP") : A.geld ? waehrung() : "";
+    var ein = document.createElement("span"); ein.className = "einh"; ein.textContent = A.typ === "P" || A.typ === "pr" || A.typ === "kp" || A.typ === "mehrj" ? "%" : A.typ === "pp" ? t("einhPP") : A.typ === "laufz" || A.typ === "laufz2" ? t("einhJ") : A.geld ? waehrung() : "";
     var pb = document.createElement("button"); pb.type = "button"; pb.className = "knopf"; pb.id = "pruefen"; pb.textContent = t("pruefen"); pb.addEventListener("click", function(){ pruefe(inp.value); });
     Z.appendChild(inp); Z.appendChild(ein); Z.appendChild(pb);
     if(A.typ === "zz" || A.typ === "zM" || A.typ === "zT"){ var h = document.createElement("span"); h.className = "muted"; h.textContent = t(gf() === 1 ? "rundenC" : "rundenG"); Z.appendChild(h); }
@@ -230,7 +235,7 @@
     var A = auf, tol = A.geld ? (gf() === 1 ? 0.011 : 1.01) : Math.max(0.011, Math.abs(A.l) * 0.001);
     var ok = Math.abs(v - A.l) <= tol;
     if(!ok && !zweiterV && msTippbar(e)){ zweiterV = true; msNochmal($("meldung")); return; } letzte = e; beantwortet = true; anzahl++; if(ok) punkte++; if(TASK && auf.__t) MS_TASK.melde(auf, ok, { tries: zweiterV ? 2 : 1 });
-    var g = function(x){ return A.geld ? geld(x) : zahl(x, 2); }, lt = A.typ === "P" || A.typ === "pr" || A.typ === "kp" || A.typ === "mehrj" ? zahl(A.l, 2) + " %" : A.typ === "pp" ? zahl(A.l) + " " + t("einhPP") : g(A.l), L = [];
+    var g = function(x){ return A.geld ? geld(x) : zahl(x, 2); }, lt = A.typ === "P" || A.typ === "pr" || A.typ === "kp" || A.typ === "mehrj" ? zahl(A.l, 2) + " %" : A.typ === "pp" ? zahl(A.l) + " " + t("einhPP") : A.typ === "laufz" || A.typ === "laufz2" ? A.l + " " + t("einhJ") : g(A.l), L = [];
     var vz = function(x){ return x < 0 ? "−" + zahl(-x, 4) : zahl(x, 4); };
     if(A.typ === "pp"){ L.push(t("l_pp") + " " + bdi(zahl(A.b) + " % − " + zahl(A.a) + " % = " + zahl(A.l) + " " + t("einhPP"))); L.push(t("l_ppHin", { d: zahl(A.l) }) + " " + bdi("(" + zahl(A.b - A.a) + " : " + zahl(A.a) + " · 100 ≈ " + zahl((A.b - A.a) / A.a * 100, 1) + " %)")); }
     else if(A.typ === "pr"){ L.push(t("l_pr") + " " + bdi("(" + zahl(A.b) + " − " + zahl(A.a) + ") : " + zahl(A.a) + " · 100 = " + vz(A.b - A.a) + " : " + zahl(A.a) + " · 100 = " + vz(A.l) + " %")); L.push(t("l_ppHin", { d: zahl(Math.abs(A.b - A.a)) })); }
@@ -238,6 +243,11 @@
       L.push(t("l_kette") + " " + bdi("q₁ = " + zahl(q1) + ",  q₂ = " + zahl(q2) + ",  q₁ · q₂ = " + zahl(A.q, 4)));
       if(A.typ === "kette") L.push(bdi(geld(A.G) + " · " + zahl(A.q, 4) + " = " + geld(A.l))); else L.push(bdi(zahl(A.q, 4) + " − 1 = " + vz(A.q - 1) + "  →  " + vz(A.l) + " %")); }
     else if(A.typ === "ur"){ var q3 = 1 - A.p / 100; L.push(t("l_ur", { q: zahl(100 - A.p) }) + " " + bdi("G · " + zahl(q3) + " = " + geld(A.W))); L.push(bdi("G = " + geld(A.W) + " : " + zahl(q3) + " = " + geld(A.l))); }
+    else if(A.typ === "laufz" || A.typ === "laufz2"){ var ql = 1 + A.p / 100, nl = Math.log(A.Z / A.K) / Math.log(ql);
+      L.push(t("l_laufz") + " " + bdi(geld(A.K) + " · " + zahl(ql, 4) + "<sup>n</sup> ≥ " + geld(A.Z) + "  ⇔  " + zahl(ql, 4) + "<sup>n</sup> ≥ " + zahl(A.Z / A.K, 4)));
+      L.push(bdi("n ≥ log(" + zahl(A.Z / A.K, 4) + ") : log(" + zahl(ql, 4) + ") ≈ " + zahl(nl, 2) + "  →  n = " + A.l));
+      L.push(t("l_laufzP") + " " + bdi(geld(A.K) + " · " + zahl(ql, 4) + hoch(A.l - 1) + " ≈ " + geld(A.K * Math.pow(ql, A.l - 1)) + " < " + geld(A.Z) + ",  " + geld(A.K) + " · " + zahl(ql, 4) + hoch(A.l) + " ≈ " + geld(A.K * Math.pow(ql, A.l)) + " ≥ " + geld(A.Z)));
+      L.push(t("l_laufzN", { n: A.l })); }
     else if(A.typ === "mehrj"){ var q4 = 1 - A.p / 100; L.push(t("l_mehrj", { q: zahl(q4) }) + " " + bdi("100 % · " + zahl(q4) + hoch(A.n) + " = 100 % · " + zahl(Math.pow(q4, A.n), 6) + " ≈ " + zahl(A.l) + " %")); }
     else if(A.typ === "W") L.push(bdi("W = G · p : 100 = " + zahl(A.G) + " · " + zahl(A.p) + " : 100 = " + zahl(A.G * A.p) + " : 100 = " + zahl(A.l)));
     else if(A.typ === "G") L.push(bdi("G = W · 100 : p = " + zahl(A.W) + " · 100 : " + zahl(A.p) + " = " + zahl(A.W * 100) + " : " + zahl(A.p) + " = " + zahl(A.l)));

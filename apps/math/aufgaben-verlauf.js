@@ -54,7 +54,8 @@
 
   var box, taskEl, meldEl, leiste, blickHost = null, blickRoot = null;
   var hist = [], basis = 0, blick = -1, pending = null, letzter = null, sig = "", spr = "", banner = null;
-  var WEITER = "#weiter,#uWeiter,#neuAuf", WEG = ["weiter", "uWeiter", "neuAuf", "pruefen", "uPruefen"];
+  // 19.12.2026 (Wunsch Markus: „Vorherige Aufgabe“ fehlte in vielen Kacheln): auch #weiterBtn, #neuA (Dreieck), #btnNeu (Binome)
+  var WEITER = "#weiter,#uWeiter,#neuAuf,#weiterBtn,#neuA,#btnNeu", WEG = ["weiter", "uWeiter", "neuAuf", "weiterBtn", "neuA", "btnNeu", "pruefen", "uPruefen", "btnPruefen", "btnLoesung"];
 
   function sigJetzt(){ return (taskEl.textContent || "").replace(/\s+/g, " ").trim(); }
   function nochmalText(s){ var N = window.MS_NOCH || {}; for(var k in N) if(N[k] === s) return true; return false; }
@@ -171,13 +172,13 @@
     w.click(); if(aus) w.disabled = true;
   }
   function start(){
-    taskEl = document.querySelector("#auftrag,#uAuftrag,#frage");
+    taskEl = document.querySelector("#auftrag,#uAuftrag,#frage") || (K === "dreieck" && document.querySelector("#aufgabe")) || (K === "binome" && document.querySelector("#term"));
     var w = document.querySelector(WEITER);
     if(!taskEl || !w) return;
     box = K === "beruehmt" ? document.getElementById("kAuf") : document.getElementById("s_ueben");
     if(!box || !box.contains(taskEl) || !box.contains(w)){ box = taskEl.parentElement; while(box && !box.contains(w)) box = box.parentElement; }
     if(!box || box === document.body) return;
-    meldEl = box.querySelector("#uMeld,#meldung,.meldung");
+    meldEl = box.querySelector("#uMeld,#meldung,.meldung") || (K === "binome" ? box.querySelector("#status") : null);
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
     document.body.classList.add("mav-aus");
     leiste = document.createElement("div"); leiste.className = "mav-leiste"; leiste.setAttribute("role", "group");

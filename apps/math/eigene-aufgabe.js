@@ -284,11 +284,12 @@
     var L = mHier(Z); if(!L.length) return klListeHtml(Z);
     return '<details class="ms-eig-meine"' + (Z.listeOffen ? " open" : "") + "><summary>" + esc(t("m_meine", { n: L.length })) + '</summary><ul>' + L.slice().reverse().map(function(e, k){
       return '<li><span class="ms-eig-mt" dir="auto">' + esc(e.a) + '</span><small>' + esc(e.r === 1 ? "✓ " + t("m_rOk") : e.r === 0 ? "✗ " + t("m_rNein") : t("m_rNie")) + '</small><span class="ms-eig-mk"><button type="button" class="hell" data-mu="' + esc(JSON.stringify(e.w)) + '">' + esc(t("m_ueben")) + '</button><button type="button" class="hell" data-mx="' + esc(JSON.stringify(e.w)) + '" aria-label="' + esc(t("m_weg")) + '">✕</button></span></li>';
-    }).join("") + "</ul></details>" + klListeHtml(Z);
+    }).join("") + '</ul><div class="ms-eig-koppel"></div></details>' + klListeHtml(Z);   // 19.12.2026: Hinweis zur Kopplung (nur ohne Verbindung)
   }
   function mBinden(Z){
     var w = Z.wrap, b;
     var d = w.querySelector(".ms-eig-meine"); if(d) d.addEventListener("toggle", function(){ Z.listeOffen = d.open; });
+    var kp = w.querySelector(".ms-eig-koppel"); if(kp && window.MS_KONTO && MS_KONTO.hinweis) MS_KONTO.hinweis(kp, "aufgaben");
     w.querySelectorAll("[data-mu]").forEach(function(x){ x.onclick = function(){ var ww = JSON.parse(x.dataset.mu); Z.werte = {}; Object.keys(ww).forEach(function(k){ Z.werte[k] = ww[k]; }); zeichne(Z, true); uebernehmen(Z); }; });
     w.querySelectorAll("[data-mx]").forEach(function(x){ x.onclick = function(){ var ww = JSON.parse(x.dataset.mx), p = location.pathname, id = w.id; mSpeichern(mLaden().filter(function(e){ return !(e.p === p && e.i === id && mGleich(e.w, ww)); })); zeichne(Z, true); }; });
     if((b = w.querySelector('[data-act="merk"]'))) b.onclick = function(){ mMerken(Z); };

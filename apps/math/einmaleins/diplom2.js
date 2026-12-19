@@ -41,7 +41,9 @@
     ".d2-ros .sc::after{content:'';position:absolute;inset:7px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.75)}" +
     ".d2-ros small{font:800 8px system-ui,sans-serif;letter-spacing:1px}.d2-ros b{font:900 24px 'Playfair Display',Georgia,serif;line-height:1.05}.d2-ros i{font-style:normal;font-size:9px;letter-spacing:2px}" +
     ".d2-karte #diplomLogo{top:22px!important;right:28px!important;max-width:150px!important}" +
-    ".d2-karte #elefantZertifikat{left:26px!important;top:46%!important;bottom:auto!important;width:110px!important}" +
+    ".d2-karte #elefantZertifikat{left:26px!important;top:46%!important;bottom:auto!important;width:110px!important;transform:scaleX(-1)}" +   // 19.12.2026: schaut zur Mitte
+    "html[dir=rtl] .d2-karte #elefantZertifikat{transform:none}" +
+    ".d2-karte #diplomLogoVB{position:absolute;top:106px;right:43px;max-width:120px;width:26%;height:auto;z-index:3}" +   // 19.12.2026: VocabBoss-Logo
     ".d2-karte .diplomSterneZeile .stern{color:#e9a92a!important}" +
     ".d2-karte #diplomTitel{font-size:clamp(24px,4vw,42px)!important;letter-spacing:1px!important;color:#0f172a!important;line-height:1.1;margin:4px 150px 8px!important}" +
     ".d2-karte #diplomText1{color:#334155!important}" +
@@ -65,7 +67,7 @@
     ".d2-bar input{flex:1 1 220px;min-width:0;font:700 20px system-ui,sans-serif;padding:8px 12px;border:2px solid #b0b0b8;border-radius:10px;color:#1a2233;background:#fff}" +
     ".d2-bar.fehlt{border-color:#dc2626;background:#fef2f2}.d2-bar .d2-msg{flex-basis:100%;text-align:center;font-size:14px;color:#b91c1c}.d2-bar .d2-msg:empty{display:none}" +
     "body.nacht .d2-bar{background:#1c2a48;border-color:#5b9bf0;color:#e6e9f0}body.nacht .d2-bar input{background:#141821;color:#fff;border-color:#4a5262}body.nacht .d2-bar.fehlt{background:#3b1d1d}body.nacht .d2-bar .d2-msg{color:#fca5a5}" +
-    "@media (max-width:640px){.d2-karte{padding:18px 12px 16px}.d2-ros{transform:scale(.62);transform-origin:top left;left:14px;top:12px}.d2-karte #diplomLogo{max-width:96px!important;right:16px!important}" +
+    "@media (max-width:640px){.d2-karte{padding:18px 12px 16px}.d2-ros{transform:scale(.62);transform-origin:top left;left:14px;top:12px}.d2-karte #diplomLogo{max-width:96px!important;right:16px!important}.d2-karte #diplomLogoVB{top:70px;right:24px;max-width:78px}" +
     ".d2-karte #diplomTitel{margin:58px 4px 6px!important}.d2-karte #elefantZertifikat{display:none!important}.d2-karte #diplomNameInput{font-size:30px!important}.d2-hex{padding:5px 28px}" +
     ".d2-karte .diplomBadges{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}.d2-karte .diplomBadge{min-width:0!important}" +
     ".d2-karte .diplomFuss{flex-direction:column;align-items:center!important;text-align:center}.d2-karte .diplomFussRechts{text-align:center!important}}" +

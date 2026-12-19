@@ -28,6 +28,8 @@
   function fmt(s){ s = Math.round(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
   function K(){ var k = window.MS_KONTO; try { if(!k && window.parent !== window) k = window.parent.MS_KONTO; } catch(e){} return k || null; }
   function angemeldet(){ try { var v = K() && K().verbindung(); return !!(v && v.sitzung); } catch(e){ return false; } }
+  // 19.12.2026 (Wunsch Markus): Diplom-Nummer + QR auch nur gekoppelt (Code aus VocabBoss) – SQL sql/math_certificates_code.sql
+  function koppelCode(){ try { var v = K() && K().verbindung(); return (v && !v.sitzung && v.code) || ""; } catch(e){ return ""; } }
   function skript(src){ return new Promise(function(res, rej){ var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function doppelt(){ try { return typeof window.MS_EE_DOPPELT === "function" && window.MS_EE_DOPPELT(); } catch(e){ return false; } }
 
@@ -58,8 +60,10 @@
       sv.querySelector('[data-a="png"]').addEventListener("click", function(){ speichern("png"); });
       sv.querySelector('[data-a="pdf"]').addEventListener("click", function(){ speichern("pdf"); }); }
     var ni = $("diplomNameInput"), bi = $("d2Name"), tmr = 0;
-    var umbenennen = function(){ clearTimeout(tmr); tmr = setTimeout(function(){ if(!st.id || !angemeldet()) return;
-      K().client().then(function(cl){ return cl.rpc("rename_math_certificate", { p_id: st.id, p_name: (ni.value || "").trim() }); }).catch(function(){}); }, 1200); };
+    var umbenennen = function(){ clearTimeout(tmr); tmr = setTimeout(function(){ if(!st.id || (!angemeldet() && !koppelCode())) return;
+      var kc = angemeldet() ? "" : koppelCode();
+      K().client().then(function(cl){ return kc ? cl.rpc("rename_math_certificate_code", { p_code: kc, p_id: st.id, p_name: (ni.value || "").trim() })
+        : cl.rpc("rename_math_certificate", { p_id: st.id, p_name: (ni.value || "").trim() }); }).catch(function(){}); }, 1200); };
     if(ni) ni.addEventListener("input", umbenennen); if(bi) bi.addEventListener("input", umbenennen);
     texte();
     return true;
@@ -91,7 +95,7 @@
     st.id = null; st.qr = null; st.platz = 0;
     st.neu = !vorher || sek < vorher; st.best = st.neu ? sek : vorher;
     texte();
-    if(angemeldet()) nachAnmeldung(sek);
+    if(angemeldet() || koppelCode()) nachAnmeldung(sek);
     return r;
   };
   function nachAnmeldung(sek){
@@ -100,15 +104,17 @@
     k.client().then(function(cl){
       var lvl = (typeof aktuellesLevel !== "undefined" && aktuellesLevel) || "bronze";
       var pts = parseInt(($("badgePunkte") || {}).textContent, 10) || 0, n = (typeof aufgaben !== "undefined" && aufgaben.length) || 45;
-      cl.rpc("issue_math_certificate", { p_app: APP, p_mode: aktivModus, p_name: (ni && ni.value || "").trim(), p_secs: Math.round(sek), p_points: pts, p_level: lvl, p_tasks: n })
+      var kc = angemeldet() ? "" : koppelCode(), A = { p_app: APP, p_mode: aktivModus, p_name: (ni && ni.value || "").trim(), p_secs: Math.round(sek), p_points: pts, p_level: lvl, p_tasks: n };
+      if(kc) A.p_code = kc;
+      cl.rpc(kc ? "issue_math_certificate_code" : "issue_math_certificate", A)
         .then(function(res){ if(res && !res.error && res.data){ st.id = String(res.data);
-          var nm = ($("diplomNameInput") || {}).value || ""; if(nm.trim()) cl.rpc("rename_math_certificate", { p_id: st.id, p_name: nm.trim() }).then(function(){}, function(){});
+          var nm = ($("diplomNameInput") || {}).value || ""; if(nm.trim()) (kc ? cl.rpc("rename_math_certificate_code", { p_code: kc, p_id: st.id, p_name: nm.trim() }) : cl.rpc("rename_math_certificate", { p_id: st.id, p_name: nm.trim() })).then(function(){}, function(){});
           return qr(VERIFY + encodeURIComponent(st.id)).then(function(u){ st.qr = u; texte(); }); } })
         .catch(function(){});
       // Platz: Bestenliste kurz nach dem Eintragen (start.js schickt die Zeit selbst)
-      setTimeout(function(){ cl.rpc("get_math_diploma_top", { p_app: APP, p_mode: aktivModus }).then(function(res){
+      setTimeout(function(){ (kc ? cl.rpc("get_math_diploma_top_code", { p_code: kc, p_app: APP, p_mode: aktivModus }) : cl.rpc("get_math_diploma_top", { p_app: APP, p_mode: aktivModus })).then(function(res){
         var me = (res && res.data || []).filter(function(x){ return x.is_me; })[0]; if(me){ st.platz = me.rank; texte(); } }, function(){}); }, 1800);
-      trompito(cl);
+      if(!kc) trompito(cl);
     }).catch(function(){});
   }
   function qr(text){
@@ -150,10 +156,10 @@
     var star = function(x, y, r, fill, stroke){ c.beginPath(); for(var i = 0; i < 10; i++){ var a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; c.lineTo(x + q * Math.cos(a), y + q * Math.sin(a)); } c.closePath(); if(fill){ c.fillStyle = fill; c.fill(); } if(stroke){ c.strokeStyle = stroke; c.lineWidth = 1.5; c.stroke(); } };
     var fit = function(t, w, size, fam, max, min){ var s = size; c.font = w + " " + s + "px " + fam; while(c.measureText(t).width > max && s > min){ s -= 1; c.font = w + " " + s + "px " + fam; } };
     var rtl = L() === "ar";
-    return Promise.all([bild("/img/mistudia-logo-learnbygame.png"), bild(($("elefantZertifikat") || {}).src), bild(st.qr),
+    return Promise.all([bild("/img/mistudia-logo-learnbygame.png"), bild(($("elefantZertifikat") || {}).src), bild(st.qr), bild("/img/logo-vocabboss.png"),
       (document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load("900 40px 'Playfair Display'"), document.fonts.load("italic 700 40px 'Playfair Display'")]), new Promise(function(r){ setTimeout(r, 1500); })]) : Promise.resolve())
     ]).then(function(I){
-      var logo = I[0], el = I[1], qrI = I[2];
+      var logo = I[0], el = I[1], qrI = I[2], vbLogo = I[3];
       c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
       c.fillStyle = "#2B4C9B"; c.beginPath(); c.moveTo(0, 0); c.lineTo(300, 0); c.lineTo(0, 210); c.closePath(); c.fill();
       c.beginPath(); c.moveTo(W, H); c.lineTo(W - 300, H); c.lineTo(W, H - 210); c.closePath(); c.fill();
@@ -169,39 +175,43 @@
       c.save(); c.setLineDash([2, 3]); c.globalAlpha = .8; c.lineWidth = 1; c.beginPath(); c.arc(sx, sy, R * .64, 0, Math.PI * 2); c.stroke(); c.restore();
       c.fillStyle = "#fff"; c.textAlign = "center"; c.direction = "ltr"; c.font = "800 8px " + SANS; c.fillText("miStudia", sx, sy - 16);
       fit(txt("d2Sym") || "1×1", 900, 26, SERIF, 64, 12); c.fillText(txt("d2Sym") || "1×1", sx, sy + 10); c.font = "400 9px " + SANS; c.fillText("★ ★ ★", sx, sy + 26);
-      if(logo){ var lw = 190, lh = lw * logo.height / logo.width; c.drawImage(logo, W - 58 - lw, 46, lw, lh); }
+      // 19.12.2026 (Wunsch Markus): VocabBoss-Logo unter dem miStudia-Logo
+      var lh = 0; if(logo){ var lw = 190; lh = lw * logo.height / logo.width; c.drawImage(logo, W - 58 - lw, 46, lw, lh); }
+      if(vbLogo){ var vw = 150, vh = vw * vbLogo.height / vbLogo.width; c.drawImage(vbLogo, W - 58 - 190 + (190 - vw) / 2, 46 + lh + 8, vw, vh); }
       // Kopf
       c.direction = rtl ? "rtl" : "ltr"; c.textAlign = "center";
-      star(CX - 34, 70, 10, "#F5B301"); star(CX, 64, 15, "#F5B301"); star(CX + 34, 70, 10, "#F5B301");
-      c.strokeStyle = "#E0A526"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(CX - 200, 68); c.lineTo(CX - 54, 68); c.moveTo(CX + 54, 68); c.lineTo(CX + 200, 68); c.stroke();
-      var ti = txt("diplomTitel"); c.fillStyle = "#0F172A"; fit(ti, 900, 52, SERIF, 560, 24); c.fillText(ti, CX, 134);
-      c.fillStyle = "#334155"; c.font = "400 17px " + SANS; c.fillText(txt("diplomText1"), CX, 168);
-      var nm = txt("diplomNameInput") || "—"; c.fillStyle = "#1D4ED8"; fit(nm, "italic 700", 54, SERIF, 560, 24); c.fillText(nm, CX, 226);
-      c.strokeStyle = "#E0A526"; c.beginPath(); c.moveTo(CX - 260, 246); c.lineTo(CX - 8, 246); c.moveTo(CX + 8, 246); c.lineTo(CX + 260, 246); c.stroke();
-      c.fillStyle = "#E0A526"; c.beginPath(); c.arc(CX, 246, 4, 0, Math.PI * 2); c.fill();
+      star(CX - 34, 84, 10, "#F5B301"); star(CX, 78, 15, "#F5B301"); star(CX + 34, 84, 10, "#F5B301");
+      c.strokeStyle = "#E0A526"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(CX - 200, 82); c.lineTo(CX - 54, 82); c.moveTo(CX + 54, 82); c.lineTo(CX + 200, 82); c.stroke();
+      var ti = txt("diplomTitel"); c.fillStyle = "#0F172A"; fit(ti, 900, 52, SERIF, 560, 24); c.fillText(ti, CX, 156);
+      c.fillStyle = "#334155"; c.font = "400 17px " + SANS; c.fillText(txt("diplomText1"), CX, 198);
+      var nm = txt("diplomNameInput") || "—"; c.fillStyle = "#1D4ED8"; fit(nm, "italic 700", 54, SERIF, 560, 24); c.fillText(nm, CX, 262);
+      c.strokeStyle = "#E0A526"; c.beginPath(); c.moveTo(CX - 260, 284); c.lineTo(CX - 8, 284); c.moveTo(CX + 8, 284); c.lineTo(CX + 260, 284); c.stroke();
+      c.fillStyle = "#E0A526"; c.beginPath(); c.arc(CX, 284, 4, 0, Math.PI * 2); c.fill();
       var t2 = ($("diplomText2") || {}).innerText || ""; t2 = t2.replace(/\s*\n\s*/g, " ").trim();
-      c.fillStyle = "#334155"; fit(t2, 400, 16, SANS, 640, 11); c.fillText(t2, CX, 280);
-      var fa = txt("d2Fach"); c.fillStyle = "#B7791F"; fit(fa, 700, 34, SERIF, 560, 18); c.fillText(fa, CX, 326);
-      if(el){ var es = 200; c.drawImage(el, rtl ? W - 60 - es : 60, 330, es, es * el.height / el.width); }
+      c.fillStyle = "#334155"; fit(t2, 400, 16, SANS, 640, 11); c.fillText(t2, CX, 324);
+      var fa = txt("d2Fach"); c.fillStyle = "#B7791F"; fit(fa, 700, 34, SERIF, 560, 18); c.fillText(fa, CX, 376);
       // Kacheln
       var tiles = [];
       document.querySelectorAll(".diplomBadge").forEach(function(b){ if(getComputedStyle(b).display === "none") return;
         tiles.push({ ic: (b.querySelector(".icon") || {}).textContent || "", w: (b.querySelector(".wert") || {}).textContent || "", l: (b.querySelector(".label") || {}).textContent || "", col: getComputedStyle(b).borderTopColor }); });
-      var tW = 110, tG = 12, tTop = 352, tH = 112, all = tiles.length * tW + (tiles.length - 1) * tG, x0 = CX - all / 2;
+      var tW = 110, tG = 12, tTop = 410, tH = 112, all = tiles.length * tW + (tiles.length - 1) * tG, x0 = CX - all / 2;
       tiles.forEach(function(t, i){ var k = rtl ? tiles.length - 1 - i : i, x = x0 + k * (tW + tG), mx = x + tW / 2;
         rr(x, tTop, tW, tH, 12); c.fillStyle = "#fff"; c.fill(); c.strokeStyle = t.col; c.lineWidth = 2; c.stroke();
         c.textAlign = "center"; c.direction = "ltr"; c.font = "26px " + SANS; c.fillText(t.ic, mx, tTop + 36);
         c.fillStyle = "#0F172A"; fit(t.w, 800, 22, SANS, tW - 10, 12); c.fillText(t.w, mx, tTop + 70);
         c.fillStyle = "#475569"; fit(t.l, 500, 12, SANS, tW - 10, 8); c.fillText(t.l, mx, tTop + 94); });
+      // Elefant: neben den Kacheln und zur Bildmitte schauend (19.12.2026, Wunsch Markus – Figuren schauen immer zur Mitte)
+      if(el){ var es = 190, eh = es * el.height / el.width, ex = rtl ? x0 + all + 24 : x0 - 24 - es, ey = tTop + tH / 2 - eh / 2 + 10;
+        c.save(); if(!rtl){ c.translate(ex + es, ey); c.scale(-1, 1); c.drawImage(el, 0, 0, es, eh); } else c.drawImage(el, ex, ey, es, eh); c.restore(); }
       // Level-Band
-      var by = tTop + tH + 18, bW = 330, bx = CX - bW / 2, lv = (typeof aktuellesLevel !== "undefined" && aktuellesLevel) || "gold";
+      var by = tTop + tH + 24, bW = 330, bx = CX - bW / 2, lv = (typeof aktuellesLevel !== "undefined" && aktuellesLevel) || "gold";
       var lc = lv === "silber" ? "#D7DCE4" : lv === "bronze" ? "#D99A5B" : "#F5C542";
       c.fillStyle = NAVY; c.beginPath(); c.moveTo(bx + 24, by); c.lineTo(bx + bW - 24, by); c.lineTo(bx + bW, by + 30); c.lineTo(bx + bW - 24, by + 60); c.lineTo(bx + 24, by + 60); c.lineTo(bx, by + 30); c.closePath(); c.fill();
       c.strokeStyle = lc; c.lineWidth = 2; c.stroke();
       c.textAlign = "center"; c.direction = rtl ? "rtl" : "ltr"; c.fillStyle = "#CBD5E1"; c.font = "600 11px " + SANS; c.fillText(txt("levelLabel"), CX, by + 19);
       var lw2 = txt("levelWert").replace(/★/g, "").trim(); c.fillStyle = lc; c.font = "800 28px " + SANS; c.fillText(lw2, CX, by + 50);
       star(bx + 48, by + 38, 8, lc); star(bx + bW - 48, by + 38, 8, lc);
-      var rk = rek ? rek.textContent : ""; if(rk){ c.fillStyle = "#7C5A00"; fit(rk, 600, 13, SANS, 560, 9); c.fillText(rk, CX, by + 84); }
+      var rk = rek ? rek.textContent : ""; if(rk){ c.fillStyle = "#7C5A00"; fit(rk, 600, 13, SANS, 560, 9); c.fillText(rk, CX, by + 88); }
       // Fuß: QR + Nummer links, Datum Mitte, Unterschrift rechts
       var BOT = H - 52;
       c.direction = rtl ? "rtl" : "ltr";

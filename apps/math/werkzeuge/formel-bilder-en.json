@@ -656,5 +656,11 @@
 "mit dem Anstellwinkel α (gewölbter Flügel: grob 0,1 je Grad).": "grows with the angle of attack α (cambered wing: roughly 0.1 per degree).",
 "Darüber löst sich die Strömung oben ab: Der Auftrieb bricht ein, der Widerstand steigt.": "Beyond that the flow separates on top: lift collapses and drag rises.",
 "Doppelte Geschwindigkeit → vierfacher Auftrieb.": "Double the speed → four times the lift.",
-"Irrtum: Die Luft oben muss nicht „in gleicher Zeit“ hinten ankommen – sie ist sogar noch schneller. Wasser ist rund 830-mal dichter als Luft, darum reicht beim Foil ein kleiner Flügel.": "Misconception: the air on top does not have to arrive at the back “in the same time” – it is even faster. Water is about 830 times denser than air, so a small wing is enough for a foil."
+"Irrtum: Die Luft oben muss nicht „in gleicher Zeit“ hinten ankommen – sie ist sogar noch schneller. Wasser ist rund 830-mal dichter als Luft, darum reicht beim Foil ein kleiner Flügel.": "Misconception: the air on top does not have to arrive at the back “in the same time” – it is even faster. Water is about 830 times denser than air, so a small wing is enough for a foil.",
+"Binomische Formeln – Ausmultiplizieren mit Pfeilen": "Binomial formulas – expanding brackets with arrows",
+"Jedes Glied der ersten Klammer wird mit jedem Glied der zweiten Klammer malgenommen: 4 Pfeile = 4 Produkte": "Each term of the first bracket is multiplied by each term of the second bracket: 4 arrows = 4 products",
+"Das Vorzeichen gehört zur Zahl dahinter: Aus „− 5“ wird beim Malnehmen (−5). Minus mal Minus ergibt Plus, darum (−5) · (−5) = +25. Bei der 3. Formel heben sich die mittleren Glieder weg.": "The sign belongs to the number after it: “− 5” becomes (−5) when multiplying. Minus times minus is plus, so (−5) · (−5) = +25. In the 3rd formula the middle terms cancel out.",
+"1. Binomische Formel: (a + b)": "1st binomial formula: (a + b)",
+"2. Binomische Formel: (a − b)": "2nd binomial formula: (a − b)",
+"3. Binomische Formel: (a + b)(a − b) = a": "3rd binomial formula: (a + b)(a − b) = a"
 }

@@ -388,6 +388,8 @@ var FU = (function(){
         else if(u === "keine"){ self.zust[i].w.a = "∅"; self.render(); }
       });
     });
+    // 19.12.2026 (Wunsch Markus): Hilfe zum Eingeben von Hochzahlen (x²) bei offenen Funktions-Eingaben (/hoch-tipp.js)
+    if(window.MS_HOCH) this.box.querySelectorAll(".u-schritt:not(.u-ok):not(.u-gez) input.u-breit").forEach(function(inp){ var z = inp.closest(".u-zeile"); if(z) MS_HOCH.leiste(z, inp.closest(".u-schritt")); });
     var offen = this.box.querySelector(".u-schritt:not(.u-ok):not(.u-gez) input");
     if(offen && this.fokus) offen.focus();
   };

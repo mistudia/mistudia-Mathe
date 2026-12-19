@@ -82,13 +82,16 @@
   var A = null, richtig = 0, anzahl = 0, fertig = false;
   var DREI = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [4, 5, 7], [2, 3, 4]];
   function erzeugeA(){
-    var typ = wahl(["s1", "s2", "s2r", "aehn", "fl", "baum"]), k = wahl([1.5, 2, 2.5, 3]);
+    var typ = wahl(["s1", "s2", "s2r", "aehn", "fl", "baum", "mk", "mm", "mf"]), k = wahl([1.5, 2, 2.5, 3]);   // 19.12.2026: mk/mm/mf = Maßstab
     var A = { typ: typ, e: "cm" };
     if(typ === "s1"){ A.a = 2 * zuf(1, 3); A.a2 = A.a * k; A.b = zuf(2, 7); A.l = A.b * k; }
     else if(typ === "s2"){ A.a = 2 * zuf(1, 3); A.a2 = A.a * k; A.c = zuf(2, 6); A.l = A.c * k; }
     else if(typ === "s2r"){ A.a = zuf(2, 6); A.a2 = A.a * k; A.c = 2 * zuf(1, 3); A.c2 = A.c * k; A.l = A.a; }
     else if(typ === "aehn"){ var d = wahl(DREI); k = wahl([2, 3, 1.5]); A.s1 = d[0]; A.s2 = d[1]; A.s3 = d[2]; A.t1 = d[0] * k; A.k = k; A.l = d[2] * k; }
     else if(typ === "fl"){ A.f = wahl([6, 8, 10, 12, 15, 20]); A.k = wahl([2, 3, 1.5]); A.l = A.f * A.k * A.k; A.e = "cm²"; }
+    else if(typ === "mk"){ A.M = wahl([25000, 50000, 100000]); A.c = wahl(A.M === 25000 ? [2, 3, 4, 5, 6, 8] : [2, 3, 4, 5, 6, 8, 2.5, 3.5]); A.cm = A.c * A.M; A.l = A.cm / 100000; A.e = "km"; }
+    else if(typ === "mm"){ A.M = wahl([87, 160, 50, 100]); var mc = wahl([8, 10, 12, 15, 20, 24, 25]); A.Lcm = mc * A.M; A.L = A.Lcm / 100; A.l = mc; A.e = "cm"; }
+    else if(typ === "mf"){ var P = wahl([[100, [6, 8, 12, 15, 20, 24]], [50, [20, 40, 60, 80]], [200, [3, 4, 5, 6]]]); A.M = P[0]; A.F = wahl(P[1]); A.MM = A.M * A.M; A.cm2 = A.F * A.MM; A.l = A.cm2 / 10000; A.e = "m²"; }
     else { A.h = wahl([1, 1.5, 2]); A.s = wahl([1, 1.5, 2, 2.5]); var m = wahl([4, 5, 6, 8]); A.s2 = A.s * m; A.l = A.h * m; A.e = "m"; }
     return A;
   }
@@ -98,7 +101,7 @@
   var TASK = window.MS_TASK ? MS_TASK.register({
     id: "math.strahlensatz", topics: ["aehnlichkeit"], levels: [1],
     generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ return erzeugeA(); }); },
-    hints: function(X){ var alt = A; A = X; try { return (function(A){ return [t(A.typ === "aehn" || A.typ === "fl" ? "m_aehn" : "m_strahl"), MS_TASK.ohneErgebnis(t("l_" + A.typ, werte()))]; })(X); } finally { A = alt; } },   // loesText()/werte() lesen das äußere A
+    hints: function(X){ var alt = A; A = X; try { return (function(A){ return [t(A.typ === "aehn" || A.typ === "fl" || A.typ === "mk" || A.typ === "mm" || A.typ === "mf" ? "m_aehn" : "m_strahl"), MS_TASK.ohneErgebnis(t("l_" + A.typ, werte()))]; })(X); } finally { A = alt; } },   // loesText()/werte() lesen das äußere A
     check: function(A, ans){ return checkA(A, ans); },
     answer: function(A){ return String(A.l); }
   }) : null;
@@ -108,7 +111,7 @@
     return { ok: Math.abs(v - A.l) < 0.011 };
   }
 
-  function werte(){ var v = {}; ["a", "a2", "b", "c", "c2", "s1", "s2", "s3", "t1", "k", "f", "h", "s", "l"].forEach(function(n){ if(A[n] != null) v[n] = z(A[n]); }); return v; }
+  function werte(){ var v = {}; ["a", "a2", "b", "c", "c2", "s1", "s2", "s3", "t1", "k", "f", "h", "s", "l", "M", "cm", "L", "Lcm", "F", "MM", "cm2"].forEach(function(n){ if(A[n] != null) v[n] = z(A[n]); }); return v; }
   function zeigeAufgabe(){
     if(!A) return;
     $("auftrag").textContent = t("a_" + A.typ, werte());

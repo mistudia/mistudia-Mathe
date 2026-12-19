@@ -19,6 +19,13 @@
   function kachel(typ){ var a = APPS[slug(typ)]; return a ? { n: a.n[lang] || a.n.de, c: a.c || "#1565c0", b: a.b || "" } : { n: slug(typ), c: "#1565c0", b: "" }; }
   function params(){ try { return new URLSearchParams(location.search); } catch(e){ return { get: function(){ return null; } }; } }
 
+  // 19.12.2026 (Wunsch Markus): ohne Verbindung gleich hier zeigen, wie man mit VocabBoss koppelt (/konto.js, auch Physik)
+  function koppelHinweis(){
+    var el = $("whKoppel"); if(!el) return;
+    if(!window.MS_KONTO || !MS_KONTO.hinweis){ if((koppelHinweis.n = (koppelHinweis.n || 0) + 1) <= 12) setTimeout(koppelHinweis, 500); return; }
+    MS_KONTO.hinweis(el, "fortschritt");
+  }
+  window.addEventListener("ms-konto-verbunden", function(){ try { if(window.MS_LERN && MS_LERN.senden) MS_LERN.senden(); } catch(e){} setTimeout(function(){ try { standBox(); } catch(e){} }, 1500); });
   function standBox(){
     var S = window.MS_LERN ? MS_LERN.stand(FACH) : { xp: 0, level: 1, abLevel: 0, naechstes: 100, heuteXp: 0, serie: 0 };
     var span = Math.max(S.naechstes - S.abLevel, 1), p = Math.max(0, Math.min(100, Math.round((S.xp - S.abLevel) / span * 100)));
@@ -27,8 +34,9 @@
       + '<p class="whKlein">' + esc(t("bis", { n: zahl(S.naechstes - S.xp), l: zahl(S.level + 1) })) + "</p>"
       + '<p class="whZeile">' + esc(t("heute", { x: zahl(S.heuteXp) })) + (S.serie ? " · " + esc(S.serie === 1 ? t("serie1") : t("serie", { n: zahl(S.serie) })) : "") + "</p>";
     if(S.verbunden && !S.sqlFehlt) h += '<p class="whKlein whOk">' + esc(t("verb")) + (S.offen ? " " + esc(t("offen", { n: zahl(S.offen) })) : "") + "</p>";
-    else h += '<p class="whKlein">' + esc(t("lokal")) + ' <a href="' + (PHYS ? "https://math.mistudia.com/fortschritt/" : "/fortschritt/") + '">' + esc(t("zumFs")) + "</a></p>";
+    else h += '<p class="whKlein">' + esc(t("lokal")) + "</p>" + '<div id="whKoppel"></div>';
     $("standBox").innerHTML = h;
+    koppelHinweis();
   }
   function whBox(){
     var F = MS_TASK.faellig().filter(function(f){ return MS_TASK.seite(f.type) && mathe(f.type); }), alle = MS_TASK.fehler().filter(function(f){ return mathe(f.type); }), heute = MS_TASK.tag();

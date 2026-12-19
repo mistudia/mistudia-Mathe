@@ -54,7 +54,7 @@
   };
 
   // VocabBoss-Konto: richtige Aufgaben → Dogdex-Karte (konto.js)
-  var kj = document.createElement("script"); kj.src = "/konto.js?v=20261219a"; kj.defer = true; document.head.appendChild(kj);
+  var kj = document.createElement("script"); kj.src = "/konto.js?v=20261219b"; kj.defer = true; document.head.appendChild(kj);
   // 🆕 09.12.2026: Bruch-Eingabe (Zähler über Nenner) für Felder mit data-bruch
   if(!window.msBruch){ var bj = document.createElement("script"); bj.src = "/bruchfeld.js?v=20261218a"; document.head.appendChild(bj); }
   // Übungs-Statistik (richtig/falsch je Kachel, Serien, Bestzeiten)
@@ -114,8 +114,8 @@
 
 // ---------- Übungsaufgaben: „Aufgabe 4 von 10“, Zurück zu früheren Aufgaben (/aufgaben-verlauf.js) ----------
 (function(){
-  if(window.MS_EMBED || window.MS_AV || location.pathname === "/" || document.querySelector('script[src="/aufgaben-verlauf.js"]')) return;
-  var s = document.createElement("script"); s.src = "/aufgaben-verlauf.js"; s.defer = true; document.head.appendChild(s);
+  if(window.MS_EMBED || window.MS_AV || location.pathname === "/" || document.querySelector('script[src^="/aufgaben-verlauf.js"]')) return;
+  var s = document.createElement("script"); s.src = "/aufgaben-verlauf.js?v=20261219a"; s.defer = true; document.head.appendChild(s);
 })();
 
 // ---------- Lupen-Knopf: Seite vergrößern/verkleinern (/seitenzoom.js) ----------

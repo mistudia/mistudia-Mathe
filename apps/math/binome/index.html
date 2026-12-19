@@ -103,6 +103,8 @@ sup{font-size:.68em}
 @keyframes winken{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-10px)}}
 .konfetti{position:fixed;top:-30px;z-index:998;animation:fallen linear forwards}
 @keyframes fallen{0%{opacity:1}to{transform:translateY(110vh) rotate(900deg);opacity:0}}
+#status.wackeln{animation:stWackeln .45s ease-in-out}@keyframes stWackeln{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@media (prefers-reduced-motion: reduce){#status.wackeln{animation:none}}
 </style>
 
 <link rel="manifest" href="/manifest.webmanifest">
@@ -157,6 +159,7 @@ sup{font-size:.68em}
   </div>
 </div>
 
+<div id="hochHier"></div>
 <div class="toolbar">
   <button class="btn-loesung" id="btnLoesung" onclick="loesung()">💡 Lösung</button>
   <button class="btn-pruefen" id="btnPruefen" onclick="pruefen()">✓ Prüfen</button>
@@ -510,6 +513,8 @@ function setzeCursorPosition(el,pos){
 function machEditierbar(el,beiEnter){
   passeEingabeGroesseAn(el);
   el.addEventListener("input",()=>{
+    // 19.12.2026 (Rückmeldung Markus): nach dem Ändern die alte Rückmeldung wegnehmen – sonst sah ein erneutes „Prüfen“ gleich aus
+    if(el.classList.contains("ok")||el.classList.contains("falsch")){ el.classList.remove("ok","falsch"); const st=document.getElementById("status"); if(st){ st.textContent=""; st.classList.remove("wackeln","gut","schlecht"); } }
     const pos=holeCursorPosition(el);
     const roh=el.textContent;
     const formatiert=mathHTML(roh);
@@ -624,8 +629,13 @@ function pruefen(){
   e.className="math-eingabe ergebnis-eingabe "+(ok2?"ok":"falsch");
   if(!ok2)alles=false;
   const st=document.getElementById("status");
-  st.textContent=alles?T().statusRichtig:T().statusFalsch;
+  // 19.12.2026: jeder Prüf-Versuch sichtbar – Versuch-Nummer und kurzes Wackeln
+  A.__vers=(A.__vers||0)+1;
+  const VERS={de:"Versuch {n}",en:"attempt {n}",es:"intento {n}",zh:"第 {n} 次",fr:"essai {n}",ru:"попытка {n}",ar:"المحاولة {n}",ja:"{n} 回目",pt:"tentativa {n}",it:"tentativo {n}"};
+  st.textContent=alles?T().statusRichtig:T().statusFalsch+(A.__vers>1?" ("+(VERS[lang]||VERS.de).replace("{n}",A.__vers)+")":"");
   st.style.color=alles?"#1ea64b":"#e53935";
+  st.classList.remove("gut","schlecht"); st.classList.add(alles?"gut":"schlecht");   // für die Aufgaben-Leiste (/aufgaben-verlauf.js)
+  st.classList.remove("wackeln"); void st.offsetWidth; if(!alles) st.classList.add("wackeln");
   if(A.__t && e.textContent.trim()) MS_TASK.melde(A, alles);
   if(alles)feiern();
 }
@@ -679,8 +689,11 @@ neueAufgabe();
 <script src="flaeche.js"></script>
 <script src="/alltag.js"></script>
 <script src="alltag-daten.js"></script>
-<script src="/home-button.js?v=20261219b"></script>
+<script src="/hoch-tipp.js?v=20261219a"></script>
+<script>(function(){ var h = document.getElementById("hochHier"); if(window.MS_HOCH && h) MS_HOCH.leiste(h, document.querySelector("main") || document.body);
+  var o = window.setLang; if(typeof o === "function") window.setLang = function(l){ o(l); if(window.MS_HOCH) MS_HOCH.texte(); }; })();</script>
+<script src="/home-button.js?v=20261219d"></script>
 <script src="/reiter.js?v=20261218a"></script>
-<script src="/fehler-finden.js?v=20261217e"></script>
+<script src="/fehler-finden.js?v=20261219a"></script>
 </body>
 </html>
