@@ -120,6 +120,9 @@
   .eigZeile { display: flex; justify-content: center; margin: 6px 0 2px; }
   #eigIn { width: min(420px, 92%); font-size: 20px; padding: 9px 12px; border: 2px solid #b0b0b8; border-radius: 12px; text-align: center; color: #1e293b; background: #fff; }
   body.night #eigIn { background: #1e293b; color: #f1f5f9; border-color: #6b7080; }
+  #unglIn { width: min(300px, 90%); font-size: 21px; padding: 9px 12px; border: 2px solid #b0b0b8; border-radius: 12px; text-align: center; color: #1e293b; background: #fff; }
+  body.night #unglIn { background: #1e293b; color: #f1f5f9; border-color: #6b7080; }
+  table.weg td.g.u { white-space: nowrap; }
   #glIn.gut { border-color: #15803d; background: #ecfdf3; } #glIn.schlecht { border-color: #b45309; background: #fff7ed; }
   body.night #glIn { background: #1e293b; color: #f1f5f9; border-color: #6b7080; } body.night #glIn.gut { border-color: #86efac; background: #12301f; } body.night #glIn.schlecht { border-color: #fcd34d; background: #2a1f0a; }
 </style>
@@ -161,6 +164,8 @@
       <!-- 10.12.2026: Stufe 6 – Schritt 1 Gleichung aus dem Text aufstellen -->
       <div id="aufst" hidden><div class="aufstZ" dir="ltr"><input id="glIn" autocomplete="off" spellcheck="false"><button type="button" class="knopf" id="glPruef"></button><button type="button" class="knopf hell" id="glZeig" hidden></button></div><p class="meldung" id="glMeld"></p></div>
       <div class="antwortzeile" dir="ltr"><span id="xLbl">x =</span><input class="zahl" id="antwort" inputmode="text" autocomplete="off" spellcheck="false" data-bruch><span id="x2Lbl" hidden>x₂ =</span><input class="zahl" id="antwort2" inputmode="text" autocomplete="off" spellcheck="false" data-bruch hidden><button type="button" class="knopf" id="pruefen"></button><button type="button" class="knopf hell" id="keineBtn" hidden></button></div>
+      <!-- 19.12.2026: Stufe 9 – Ungleichungen (Antwort als x < 3 oder Intervall) -->
+      <div id="unglZ" class="aufstZ" dir="ltr" hidden><input id="unglIn" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" class="knopf" id="unglPr"></button></div>
       <p class="meldung" id="meldung"></p>
       <p class="zeile" style="text-align:center"><a id="textLinkU" href="/terme/?tab=gleich" hidden></a></p>
       <div id="loesung" hidden>
@@ -179,10 +184,10 @@
 </div>
 <script src="/learning/task.js?v=20261217c"></script>
 <script src="/funktionen/kern.js"></script>
-<script src="gen.js?v=20261218e"></script>
-<script src="texte.js?v=20261218e"></script>
+<script src="gen.js?v=20261219a"></script>
+<script src="texte.js?v=20261219a"></script>
 <script src="/stufen-aufstieg.js?v=20261219a"></script>
-<script src="app.js?v=20261219a"></script>
+<script src="app.js?v=20261219b"></script>
 <script src="/jubel.js"></script>
 <script src="/home-button.js?v=20261219a"></script>
 <script src="/fehler-finden.js?v=20261217e"></script>

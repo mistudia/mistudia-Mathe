@@ -23,6 +23,19 @@
     pt: { s8: "8 · Equações do 2.º grau", pq: "fórmula p-q", aus: "pôr x em evidência", nul: "um fator é 0", wz: "tirar a raiz", keine: "sem solução", nf: "forma normal", s7: "7 · Decimais e frações", zf: "juntar os termos semelhantes", s6: "6 · Problemas", ta: "trocar os lados", s0: "Misturado", s1: "1 · Um passo", s2: "2 · Dois passos", s3: "3 · x dos dois lados", s4: "4 · Parênteses", s5: "5 · Frações", kl: "eliminar os parênteses" },
     it: { s8: "8 · Equazioni di secondo grado", pq: "formula p-q", aus: "raccogliere x", nul: "un fattore è 0", wz: "estrarre la radice", keine: "nessuna soluzione", nf: "forma normale", s7: "7 · Decimali e frazioni", zf: "sommare i termini simili", s6: "6 · Problemi", ta: "scambiare i lati", s0: "Misto", s1: "1 · Un passaggio", s2: "2 · Due passaggi", s3: "3 · x da entrambi i lati", s4: "4 · Parentesi", s5: "5 · Frazioni", kl: "togliere le parentesi" }
   };
+  // 19.12.2026 (serlo-Vergleich): Stufe 9 – lineare Ungleichungen
+  (function(){ var U = {
+    de: { s9: "9 · Ungleichungen", umd: "Zeichen umdrehen!", kl9: "Klammer auflösen", ueb: "auf allen drei Seiten" },
+    en: { s9: "9 · Inequalities", umd: "flip the sign!", kl9: "expand the brackets", ueb: "on all three parts" },
+    es: { s9: "9 · Inecuaciones", umd: "¡invierte el signo!", kl9: "quitar paréntesis", ueb: "en las tres partes" },
+    zh: { s9: "9 · 不等式", umd: "不等号要变向！", kl9: "去括号", ueb: "三部分同时" },
+    fr: { s9: "9 · Inéquations", umd: "inverser le signe !", kl9: "développer", ueb: "dans les trois parties" },
+    ru: { s9: "9 · Неравенства", umd: "знак меняется!", kl9: "раскрыть скобки", ueb: "во всех трёх частях" },
+    ar: { s9: "9 · المتباينات", umd: "اقلب الإشارة!", kl9: "فكّ الأقواس", ueb: "في الأجزاء الثلاثة" },
+    ja: { s9: "9 · 不等式", umd: "不等号の向きが変わる！", kl9: "かっこをはずす", ueb: "3つの部分すべてで" },
+    pt: { s9: "9 · Inequações", umd: "inverta o sinal!", kl9: "eliminar os parênteses", ueb: "nas três partes" },
+    it: { s9: "9 · Disequazioni", umd: "inverti il segno!", kl9: "togliere le parentesi", ueb: "in tutte e tre le parti" }
+  }; for(var l in U) if(T[l]) for(var k in U[l]) T[l][k] = U[l][k]; })();
   function lang(){ return window.MS_MATH_LANG && T[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de"; }
   function t(k){ return T[lang()][k] || T.de[k] || k; }
   function zuf(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -276,9 +289,47 @@
     Z.push(z(qs(1, p, q), "0")); L = pqWeg(Z, p, q);
     return { x: L, loes: L, quad: true, Z: Z, wl: qw(1, p, q), wr: "0" };
   }
-  var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5, null, stufe7, stufe8];
+  // ---------- Stufe 9: lineare Ungleichungen (19.12.2026) ----------
+  // Zeilen wie sonst { L, R, op }, dazu rel ("<" "≤" ">" "≥"; HTML-sicher: "&lt;" … beim Anzeigen); Doppel-Ungleichung: L enthält „c₁ rel₁ Term“.
+  // Ergebnis: ungl: { lo, hi, loC, hiC } (Grenzen ganzzahlig; ±Infinity offen), menge: Intervall-Text, rel/grenze für „x < 3“.
+  var DREH = { "<": ">", ">": "<", "≤": "≥", "≥": "≤" };
+  function ivTxt(U){ return (U.loC ? "[" : "]") + (U.lo === -Infinity ? M + "∞" : n(U.lo)) + "; " + (U.hi === Infinity ? "∞" : n(U.hi)) + (U.hiC ? "]" : "["); }
+  function relU(rel, k){ return rel === "<" ? { lo: -Infinity, hi: k, loC: false, hiC: false } : rel === "≤" ? { lo: -Infinity, hi: k, loC: false, hiC: true } : rel === ">" ? { lo: k, hi: Infinity, loC: false, hiC: false } : { lo: k, hi: Infinity, loC: true, hiC: false }; }
+  function zr(L, rel, R, op){ return { L: L, R: R, op: op || "", rel: rel }; }
+  function teilenU(Z, a, rhs, rel){   // a·x rel rhs → x rel' rhs/a
+    if(a === 1) return rel;
+    var neu = a < 0 ? DREH[rel] : rel;
+    Z[Z.length - 1].op = "| : " + np(a) + (a < 0 ? "  " + t("umd") : "");
+    Z.push(zr("x", neu, n(rhs / a))); return neu;
+  }
+  function stufe9(){
+    var typ = wahl(["ein", "neg", "beide", "beide", "klammer", "doppel"]), Z = [], k = zuf(-9, 9), rel = wahl(["<", "≤", ">", "≥"]), A;
+    if(typ === "doppel"){
+      var a = zuf(2, 5), b = ohne0(-12, 12), k2 = k + zuf(1, 8), r1 = wahl(["<", "≤"]), r2 = wahl(["<", "≤"]), c1 = a * k + b, c2 = a * k2 + b;
+      Z.push(zr(n(c1) + " " + r1 + " " + lin(a, b), r2, n(c2), (b > 0 ? "| " + M + " " + b : "| + " + (-b)) + "  (" + t("ueb") + ")"));
+      Z.push(zr(n(c1 - b) + " " + r1 + " " + lin(a, 0), r2, n(c2 - b), "| : " + a + "  (" + t("ueb") + ")"));
+      Z.push(zr(n(k) + " " + r1 + " x", r2, n(k2)));
+      A = { lo: k, hi: k2, loC: r1 === "≤", hiC: r2 === "≤" };
+      return { ungl: A, doppel: true, rel: [r1, r2], f: { a: a, b: b, c1: c1, c2: c2 }, Z: Z, x: null };
+    }
+    var a1, b1, c1, d1;   // a1·x + b1 rel c1·x + d1
+    if(typ === "ein"){ a1 = zuf(2, 9); b1 = ohne0(-15, 15); c1 = 0; d1 = a1 * k + b1; }
+    else if(typ === "neg"){ a1 = -zuf(2, 9); b1 = ohne0(-15, 15); c1 = 0; d1 = a1 * k + b1; }
+    else if(typ === "beide"){ do { a1 = ohne0(-6, 8); c1 = ohne0(-6, 8); } while(a1 === c1); b1 = ohne0(-12, 12); d1 = (a1 - c1) * k + b1; }
+    else { var m = wahl([2, 3, 4, 5, -2, -3]), p0 = ohne0(-6, 6); a1 = m; b1 = m * p0; c1 = 0; d1 = a1 * k + b1;
+      Z.push(zr(n(m) + "(" + lin(1, p0) + ")", rel, n(d1), "#kl")); }
+    var f0 = { a: a1, b: b1, c: c1, d: d1, rel: rel };
+    Z.push(zr(lin(a1, b1), rel, c1 ? lin(c1, d1) : n(d1)));
+    var r = rel, A1 = a1 - c1;
+    if(c1){ Z[Z.length - 1].op = c1 > 0 ? "| " + M + " " + (c1 === 1 ? "" : c1) + "x" : "| + " + (c1 === -1 ? "" : -c1) + "x"; Z.push(zr(lin(A1, b1), r, n(d1))); }
+    if(b1){ Z[Z.length - 1].op = plusOp(b1); Z.push(zr(lin(A1, 0), r, n(d1 - b1))); }
+    r = teilenU(Z, A1, d1 - b1, r);
+    A = relU(r, k);
+    return { ungl: A, rel: r, grenze: k, f: f0, Z: Z, x: null };
+  }
+  var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5, null, stufe7, stufe8, stufe9];
   function neu(s, typ){
-    s = +s || 0; var st = (s >= 1 && s <= 5) || s === 7 || s === 8 ? s : zuf(1, 5);
+    s = +s || 0; var st = (s >= 1 && s <= 5) || s === 7 || s === 8 || s === 9 ? s : zuf(1, 5);
     var r = st === 8 && typ ? stufe8(typ) : F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
     return r;
   }
@@ -370,7 +421,7 @@
     return { eigen: true, stufe: 8, quad: true, x: L, loes: L, Z: Z, wl: qw(a2, a, b), wr: qw(c2, c, d) };
   }
   window.MS_GL = {
-    neu: neu, t: t,
+    neu: neu, t: t, ivTxt: ivTxt, relU: relU,
     eigen: function(txt){ var r = eigen(txt); r.zeilen = r.Z; delete r.Z; return r; },
     op: function(o){ return o === "#kl" ? t("kl") : o === "#zf" ? t("zf") : o === "#tausch" ? "⇄ " + t("ta") : o === "#pq" ? t("pq") : o === "#aus" ? t("aus") : o === "#nul" ? t("nul") : o === "#wz" ? t("wz") : o; },
     // Bausteine für Textaufgaben (gleichungen/app.js, Stufe 6)

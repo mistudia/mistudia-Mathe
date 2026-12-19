@@ -21,6 +21,58 @@
   function mengeTxt(A){ return "L = { " + A.loes.map(zh).join("; ") + " }"; }
   function loesTxt(A){ if(A.quad) return mengeTxt(A); var Z = A.zeilen, r = Z[Z.length - 1].R; if(A.bruch){ for(var i = Z.length - 1; i >= 0; i--) if(/gl-fr/.test(Z[i].R)){ r = Z[i].R; break; } } return r; }
 
+  // ---------- 19.12.2026: Stufe 9 – Ungleichungen ----------
+  var REL_H = { "<": "&lt;", ">": "&gt;", "≤": "≤", "≥": "≥" };
+  function eh(s){ return String(s).replace(/ < /g, " &lt; ").replace(/ > /g, " &gt; "); }   // Relationszeichen in Text (Tags bleiben)
+  // Antwort lesen: „x < 3“, „3 > x“, „x <= 3“, „−1 < x ≤ 4“, „]−∞; 3[“, „(−inf, 3)“, „[2; 5)“ → { lo, hi, loC, hiC } oder null
+  function lesUngl(s){
+    s = String(s == null ? "" : s).replace(/[−–]/g, "-").replace(/≤|=</g, "<=").replace(/≥|=>/g, ">=").replace(/∞|unendlich|infinity|inf/gi, "I").replace(/\s+/g, "").replace(/^L=/i, "");
+    if(!s) return null;
+    var Z = "(-?\\d+(?:[.,]\\d+)?(?:/\\d+)?)", num = function(v){ v = v.replace(",", "."); var m = /^(-?\d+(?:\.\d+)?)\/(\d+)$/.exec(v); return m ? Number(m[1]) / Number(m[2]) : Number(v); };
+    var R = "(<=|<|>=|>)", m, U = null;
+    var vonRel = function(r, k){ return r === "<" ? { lo: -Infinity, hi: k, loC: false, hiC: false } : r === "<=" ? { lo: -Infinity, hi: k, loC: false, hiC: true } : r === ">" ? { lo: k, hi: Infinity, loC: false, hiC: false } : { lo: k, hi: Infinity, loC: true, hiC: false }; };
+    var dreh = { "<": ">", "<=": ">=", ">": "<", ">=": "<=" };
+    if((m = new RegExp("^" + Z + R + "x" + R + Z + "$", "i").exec(s))){
+      var a = num(m[1]), b = num(m[4]);
+      if(/</.test(m[2]) && /</.test(m[3])) U = { lo: a, hi: b, loC: m[2] === "<=", hiC: m[3] === "<=" };
+      else if(/>/.test(m[2]) && />/.test(m[3])) U = { lo: b, hi: a, loC: m[3] === ">=", hiC: m[2] === ">=" };
+      else return null;
+    }
+    else if((m = new RegExp("^x" + R + Z + "$", "i").exec(s))) U = vonRel(m[1], num(m[2]));
+    else if((m = new RegExp("^" + Z + R + "x$", "i").exec(s))) U = vonRel(dreh[m[2]], num(m[1]));
+    else if((m = /^([\[\]\(])([^;]+?)(?:;|,(?=[^,]*$))(.+)([\[\]\)])$/.exec(s))){
+      var w = function(v){ if(/^[-+]?I$/i.test(v)) return v.charAt(0) === "-" ? -Infinity : Infinity; var x = num(v); return isFinite(x) ? x : NaN; };
+      var lo = w(m[2]), hi = w(m[3]); if(isNaN(lo) || isNaN(hi)) return null;
+      U = { lo: lo, hi: hi, loC: m[1] === "[" && isFinite(lo), hiC: m[4] === "]" && isFinite(hi) };
+    }
+    if(!U || [U.lo, U.hi].some(function(v){ return isNaN(v); }) || !(U.lo < U.hi)) return null;
+    return U;
+  }
+  function unglGleich(U, T){ var eq = function(a, b){ return a === b || Math.abs(a - b) < 1e-9; };
+    return eq(U.lo, T.lo) && eq(U.hi, T.hi) && (!isFinite(T.lo) || U.loC === T.loC) && (!isFinite(T.hi) || U.hiC === T.hiC); }
+  function unglTxt(A){   // „x < 3“ bzw. „−1 < x ≤ 4“ (HTML-sicher)
+    var U = A.ungl, h = function(r){ return REL_H[r]; };
+    if(isFinite(U.lo) && isFinite(U.hi)) return n(U.lo) + " " + h(U.loC ? "≤" : "<") + " x " + h(U.hiC ? "≤" : "<") + " " + n(U.hi);
+    return isFinite(U.hi) ? "x " + h(U.hiC ? "≤" : "<") + " " + n(U.hi) : "x " + h(U.loC ? "≥" : ">") + " " + n(U.lo);
+  }
+  function unglAscii(A){ return unglTxt(A).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/−/g, "-"); }
+  function unglWegHTML(A){
+    var Z = A.zeilen;
+    return '<table class="weg" dir="ltr">' + Z.map(function(z, i){
+      return '<tr' + (i === Z.length - 1 ? ' class="end"' : "") + '><td class="l">' + bdi(eh(z.L)) + '</td><td class="g u">' + REL_H[z.rel] + '</td><td class="r">' + bdi(z.R) + '</td><td class="o"' + (z.op ? ' style="color:' + opFarbe(z.op) + '"' : "") + ">" + (z.op ? MS_GL.op(z.op) : "") + "</td></tr>";
+    }).join("") + '</table><p class="zeile"><b>' + t("unglL") + "</b> " + bdi("L = " + MS_GL.ivTxt(A.ungl)) + "</p>";
+  }
+  function unglProbe(A){
+    var U = A.ungl, x;
+    if(isFinite(U.lo) && isFinite(U.hi)) x = U.hi - U.lo >= 2 ? Math.floor((U.lo + U.hi) / 2) : (U.lo + U.hi) / 2;
+    else x = isFinite(U.hi) ? U.hi - 2 : U.lo + 2;
+    var F = A.f, h = "<b>" + t("unglProbe", { x: bdi(n(x)) }) + "</b><br>";
+    if(A.doppel){ var mi = F.a * x + F.b;
+      h += t("unglMitte") + " " + bdi(n(F.a) + " · " + np(x) + (F.b < 0 ? " − " + n(-F.b) : " + " + n(F.b)) + " = " + n(mi)) + "<br>" + bdi(n(F.c1) + " " + REL_H[A.rel[0]] + " " + n(mi) + " " + REL_H[A.rel[1]] + " " + n(F.c2)) + " ✓ " + t("stimmt"); return h; }
+    var l = F.a * x + F.b, r = F.c * x + F.d;
+    h += t("unglLinks") + " " + bdi(n(l)) + ", " + t("unglRechts") + " " + bdi(n(r)) + "<br>" + bdi(n(l) + " " + REL_H[F.rel] + " " + n(r)) + " ✓ " + t("stimmt");
+    return h;
+  }
   // Wert einer Seite (HTML aus gen.js) für ein bestimmtes x – für die Probe
   function wert(h, x){
     var s = h.replace(/<span class="gl-fr"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g, "(($1)/($2))").replace(/<[^>]+>/g, "")
@@ -227,10 +279,10 @@
   // ---------- Üben ----------
   var stufe = 1, A = null, punkte = 0, anzahl = 0, serie = 0, beantwortet = false, zweiterV = false;
   // 19.12.2026: nach 5 richtigen in Folge die nächste Stufe anbieten (/stufen-aufstieg.js)
-  var AUF = window.MS_AUFSTIEG ? MS_AUFSTIEG.neu({ nach: "meldung", reihe: [1, 2, 3, 4, 5, 6, 7, 8], stufe: function(){ return stufe; },
+  var AUF = window.MS_AUFSTIEG ? MS_AUFSTIEG.neu({ nach: "meldung", reihe: [1, 2, 3, 4, 5, 6, 7, 8, 9], stufe: function(){ return stufe; },
     name: function(s){ return s <= 5 ? MS_GL.stufen()[s][1] : MS_GL.t("s" + s); }, setze: function(s){ stufe = s; stufenKnoepfe(); neueAufgabe(); } }) : null;
   function stufenKnoepfe(){
-    $("stufen").innerHTML = MS_GL.stufen().slice(1).concat([[6, MS_GL.t("s6")], [7, MS_GL.t("s7")], [8, MS_GL.t("s8")], MS_GL.stufen()[0]]).map(function(s){
+    $("stufen").innerHTML = MS_GL.stufen().slice(1).concat([[6, MS_GL.t("s6")], [7, MS_GL.t("s7")], [8, MS_GL.t("s8")], [9, MS_GL.t("s9")], MS_GL.stufen()[0]]).map(function(s){
       return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (s[0] === stufe ? "true" : "false") + '">' + s[1] + "</button>";
     }).join("");
     $("stufen").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ stufe = +b.dataset.s; if(AUF) AUF.zuruecksetzen(); stufenKnoepfe(); neueAufgabe(); }); });
@@ -261,10 +313,18 @@
     // Hinweise: 1. erste Umformung, 2. Gleichung nach dem ersten Schritt
     hints: function(A){ var Z = A.zeilen || [], L = []; if(Z[0] && Z[0].op) L.push(MS_GL.op(Z[0].op)); if(Z[1]) L.push('<bdi dir="ltr">' + Z[1].L + " = " + Z[1].R + "</bdi>"); return L; }
   }) : null;
+  var TASK_U = window.MS_TASK ? MS_TASK.register({
+    id: "math.gleichung.ungleichung", topics: ["lineare-gleichungen"], levels: [9],
+    generate: function(seed){ return MS_TASK.mitSeed(seed, function(){ return MS_GL.neu(9); }); },
+    check: function(A, ans){ var U = lesUngl(ans); if(!U) return { ok: false, ungueltig: true }; return { ok: unglGleich(U, A.ungl) }; },
+    answer: function(A){ return unglAscii(A); },
+    hints: function(A){ var Z = A.zeilen || [], L = [t("unglMerke")]; if(Z[0] && Z[0].op) L.push(MS_GL.op(Z[0].op)); return L; }
+  }) : null;
   function neueAufgabe(){
     if(AUF) AUF.weg();
     var st = stufe === 0 ? Math.floor(Math.random() * 7) + 1 : stufe;   // „Gemischt“ = Stufen 1–7
-    A = st === 6 ? textAufgabe() : TASK ? MS_TASK.erzeuge(st === 8 ? TASK_Q.id : TASK.id, { level: st }) : MS_GL.neu(st); beantwortet = false; zweiterV = false;
+    A = st === 6 ? textAufgabe() : TASK ? MS_TASK.erzeuge(st === 8 ? TASK_Q.id : st === 9 ? TASK_U.id : TASK.id, { level: st }) : MS_GL.neu(st); beantwortet = false; zweiterV = false;
+    $("unglIn").value = "";
     zeige();
     $("antwort").value = ""; $("antwort2").value = ""; try { (A.stufe === 6 ? $("glIn") : $("antwort")).focus({ preventScroll: true }); } catch(e){}   // Bruch-Eingabe: /bruchfeld.js (data-bruch)
   }
@@ -276,6 +336,10 @@
       var auf6 = A.phase === "auf";
       $("gleichung").hidden = auf6; $("gleichung").innerHTML = auf6 ? "" : bdi(A.wl6 || (z.L + " = " + z.R));
       $("auftrag").innerHTML = '<span class="text6">' + txT(A, 0) + '</span><br><span class="muted">' + (auf6 ? t("glS1", { m: txT(A, 1) }) : (A.glMsg ? A.glMsg + " " : "") + t("glS2") + " " + t("tipp", { m: txT(A, 1) })) + "</span>";
+    } else if(A.ungl){
+      $("gleichung").hidden = false;
+      $("gleichung").innerHTML = bdi(eh(z.L) + " " + REL_H[z.rel] + " " + z.R);
+      $("auftrag").innerHTML = t("unglAuf") + ' <span class="muted">' + t("unglTipp") + "</span>";
     } else {
       $("gleichung").hidden = false;
       $("gleichung").innerHTML = bdi(z.L + " = " + z.R);
@@ -285,7 +349,8 @@
     $("xLbl").textContent = A.quad ? "x₁ =" : "x ="; $("x2Lbl").hidden = !A.quad; $("antwort2").hidden = !A.quad; $("keineBtn").hidden = !A.quad;
     $("textLinkU").hidden = A.stufe !== 6;
     var p6 = A.stufe === 6 && A.phase === "auf";
-    $("aufst").hidden = !p6; document.querySelector(".antwortzeile").style.display = p6 ? "none" : ""; $("waageBtn").style.display = p6 ? "none" : "";
+    $("aufst").hidden = !p6; document.querySelector(".antwortzeile").style.display = p6 || A.ungl ? "none" : ""; $("waageBtn").style.display = p6 || A.ungl ? "none" : "";
+    $("unglZ").hidden = !A.ungl; $("unglIn").disabled = false; $("unglPr").disabled = false;
     if(p6){ $("glIn").value = A.glU || ""; $("glIn").className = A.glOk === false ? "schlecht" : ""; $("glMeld").textContent = A.glM || ""; $("glMeld").className = "meldung" + (A.glM ? " schlecht" : ""); $("glZeig").hidden = !A.glV; }
     $("meldung").textContent = ""; $("meldung").className = "meldung";
     $("loesung").hidden = true;
@@ -293,6 +358,7 @@
     $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
   }
   function loesungZeigen(){
+    if(A.ungl){ $("weg").innerHTML = unglWegHTML(A); $("probe").innerHTML = unglProbe(A); $("loesung").hidden = false; return; }
     $("weg").innerHTML = (A.stufe === 6 ? '<p class="zeile"><b>' + t("glAuf") + "</b> " + bdi(t("xIst", { m: "" })) + txT(A, 1) + "</p>" : "") + wegHTML(A.zeilen)
       + (A.stufe === 6 ? '<p class="zeile antwort6"><b>' + t("antw") + "</b> " + txT(A, 2) + "</p>" : "");
     $("probe").innerHTML = probeHTML(A);
@@ -301,8 +367,27 @@
   function lies(s){ s = String(s).replace(/\s/g, "").replace(/^x=/i, "").replace(/[−–]/g, "-").replace(",", ".").replace(/[÷:]/g, "/");
     var m = /^(-?)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/.exec(s); if(m) return (m[1] ? -1 : 1) * Number(m[2]) / Number(m[3]);   // Bruch 3/4
     return s === "" ? NaN : Number(s); }
+  // Stufe 9: Ungleichung – Antwort als x < 3 oder Intervall
+  function pruefeU(){
+    if(beantwortet || !A.ungl) return;
+    var e = $("unglIn").value, U = lesUngl(e), m = $("meldung");
+    if(!U){ if(String(e).trim()){ m.className = "meldung schlecht"; m.textContent = t("unglFehl"); } return; }
+    var ok = unglGleich(U, A.ungl);
+    if(!ok && !zweiterV){ zweiterV = true; msNochmal(m); return; }
+    beantwortet = true; anzahl++; if(TASK_U && A.__t) MS_TASK.melde(A, ok, { tries: zweiterV ? 2 : 1 });
+    if(ok){ punkte++; serie++; m.className = "meldung gut"; m.innerHTML = t("richtig") + " " + bdi(unglTxt(A)) + (serie >= 5 && serie % 5 === 0 ? " " + t("serie", { n: serie }) : "");
+      if(serie >= 5 && serie % 5 === 0 && window.vbJubel) window.vbJubel(); if(AUF) AUF.melde(true); }
+    else { serie = 0; if(AUF) AUF.melde(false); m.className = "meldung schlecht"; m.innerHTML = t("falsch", { l: bdi(unglTxt(A)) }); }
+    $("unglIn").disabled = true; $("unglPr").disabled = true;
+    loesungZeigen();
+    $("punkte").textContent = t("punkte", { p: punkte, n: anzahl });
+    $("weiter").focus();
+  }
+  $("unglPr").addEventListener("click", pruefeU);
+  $("unglIn").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefeU(); } });
   function pruefe(){
     if(beantwortet) return;
+    if(A.ungl) return pruefeU();
     if(A.quad) return pruefeQ(false);
     var e = $("antwort").value, v = lies(e);
     if(!isFinite(v)) return;
@@ -344,7 +429,7 @@
   $("glIn").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); glPruefen(); } });
   $("antwort").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); pruefe(); } });   // preventDefault: sonst löst dasselbe Enter gleich „Weiter“ aus
   $("loesBtn").addEventListener("click", function(){
-    if(!beantwortet){ beantwortet = true; anzahl++; serie = 0; if(AUF) AUF.melde(false); if(TASK && A.__t) MS_TASK.melde(A, false, { shown: true }); $("meldung").className = "meldung schlecht"; $("meldung").innerHTML = t("falsch", { l: bdi("x = " + loesTxt(A)) }); $("punkte").textContent = t("punkte", { p: punkte, n: anzahl }); }
+    if(!beantwortet){ beantwortet = true; anzahl++; serie = 0; if(AUF) AUF.melde(false); if(TASK && A.__t) MS_TASK.melde(A, false, { shown: true }); $("meldung").className = "meldung schlecht"; $("meldung").innerHTML = t("falsch", { l: bdi(A.ungl ? unglTxt(A) : "x = " + loesTxt(A)) }); if(A.ungl){ $("unglIn").disabled = true; $("unglPr").disabled = true; } $("punkte").textContent = t("punkte", { p: punkte, n: anzahl }); }
     loesungZeigen();
   });
   $("weiter").addEventListener("click", neueAufgabe);
@@ -386,6 +471,7 @@
     $("bspH").textContent = t("bspH"); $("neuBsp").textContent = t("neuBsp");
     $("waageLink").textContent = "⚖ " + t("waageLink"); $("termeLink").textContent = t("termeLink");
     $("tStufe").textContent = t("stufe");
+    $("unglPr").textContent = t("pruefen"); $("unglIn").placeholder = t("unglPh");
     $("pruefen").textContent = t("pruefen"); $("weiter").textContent = t("weiter"); $("loesBtn").textContent = t("loes");
     $("waageBtn").textContent = t("waageLoes"); $("wegH").textContent = t("weg");
     $("antwort").placeholder = t("zahl"); $("antwort2").placeholder = t("zahl"); $("keineBtn").textContent = t("keineL");
@@ -393,17 +479,17 @@
     $("textLinkU").textContent = t("textLink"); $("glPruef").textContent = t("glPr"); $("glZeig").textContent = t("glZg"); $("glIn").placeholder = t("glPh");
     if(!BSP.length) neueBeispiele(); else beispiele();
     stufenKnoepfe();
-    if(A){ var war = beantwortet, msg = $("meldung").className; zeige(); if(war){ beantwortet = true; loesungZeigen(); $("meldung").className = msg; $("meldung").innerHTML = msg.indexOf("gut") >= 0 ? t("richtig") + " " + bdi("x = " + loesTxt(A)) : t("falsch", { l: bdi("x = " + loesTxt(A)) }); } }
+    if(A){ var war = beantwortet, msg = $("meldung").className; zeige(); if(war){ beantwortet = true; loesungZeigen(); $("meldung").className = msg; var lt = A.ungl ? unglTxt(A) : "x = " + loesTxt(A); $("meldung").innerHTML = msg.indexOf("gut") >= 0 ? t("richtig") + " " + bdi(lt) : t("falsch", { l: bdi(lt) }); if(A.ungl){ $("unglIn").disabled = true; $("unglPr").disabled = true; } } }
   }
   // Start: ?stufe=N → gleich „Üben“ mit dieser Stufe
   (function(){
     var m = /[?&]stufe=(\d)/.exec(location.search);
     var v = window.MS_TASK && MS_TASK.vorgabe();      // Runde/Wiederholen: ?aufgabe=math.gleichung.…:<stufe>:<startwert>
     if(v && /^math\.gleichung\./.test(v.type)){ stufe = v.level; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
-    else if(m && +m[1] >= 0 && +m[1] <= 8){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
+    else if(m && +m[1] >= 0 && +m[1] <= 9){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
     else if(location.hash === "#ueben") setTimeout(function(){ zeigeTab("ueben"); }, 0);
   })();
-  window.MS_GL_TEST = { textAufgabe: textAufgabe, wert: wert };   // für automatische Prüfungen
+  window.MS_GL_TEST = { textAufgabe: textAufgabe, wert: wert, lesUngl: lesUngl, unglGleich: unglGleich };   // für automatische Prüfungen
   window.MS_LANG = { apply: function(l){ if(GLT[l]){ lang = l; alles(); } } };
   lang = window.MS_MATH_LANG && GLT[window.MS_MATH_LANG] ? window.MS_MATH_LANG : "de";
   alles();
