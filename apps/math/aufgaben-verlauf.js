@@ -14,7 +14,14 @@
   if(window.MS_AV || window.MS_EMBED) return; window.MS_AV = true;
   var K = location.pathname.split("/").filter(Boolean)[0] || "";
   // eigene Abläufe (Zeitrennen, Graph-Spiele, Bereichs-Aufgaben) → keine Leiste
-  if(!K || /^(fortschritt|geschichte|einmaleins|graphen|linear|berufe|werkzeuge)$/.test(K)) return;
+  if(!K || /^(fortschritt|geschichte|einmaleins|graphen|berufe|werkzeuge)$/.test(K)) return;
+  // 19.12.2026 (Wunsch Markus): auch Funktions-Kacheln und Dreieck. Dort baut die Kachel ihren Übungsbereich bei jeder Eingabe neu auf –
+  // darum liegt die Leiste VOR dem Bereich, und Aufgabe/Meldung werden jedes Mal neu gesucht.
+  var CFG = /^(linear|quadratisch|polynom|rational)$/.test(K) ? { box: "ueben", task: ".u-aufgabe", weiter: '[data-u="neu"]', erg: function(){
+      var e = box.querySelector(".u-ende"); if(!e) return "offen";
+      var S = box.querySelectorAll(".u-schritt"), ok = box.querySelectorAll(".u-schritt.u-ok:not(.u-gez)");
+      return S.length && ok.length === S.length && !box.querySelector(".u-gez") ? "ok" : "nein"; } }
+    : K === "dreieck" ? { box: "aufgabe", task: ".auftrag", weiter: "#neuA", meld: ".meldung" } : null;
   var RUNDE = 10, MAX = 60;
   var TX = {
     de: { skip: "Weiter zur nächsten Aufgabe", nr: "Aufgabe {i} von {n}", runde: "Runde {r}", zur: "Vorherige Aufgabe", vor: "Nächste Aufgabe", jetzt: "Zur aktuellen Aufgabe", blick: "Rückblick", fertig: "Runde {r} geschafft: {k} von {n} richtig", ok: "richtig", nein: "falsch", offen: "ohne Antwort", liste: "Aufgaben dieser Runde" },
@@ -57,9 +64,13 @@
   // 19.12.2026 (Wunsch Markus: „Vorherige Aufgabe“ fehlte in vielen Kacheln): auch #weiterBtn, #neuA (Dreieck), #btnNeu (Binome)
   var WEITER = "#weiter,#uWeiter,#neuAuf,#weiterBtn,#neuA,#btnNeu", WEG = ["weiter", "uWeiter", "neuAuf", "weiterBtn", "neuA", "btnNeu", "pruefen", "uPruefen", "btnPruefen", "btnLoesung"];
 
-  function sigJetzt(){ return (taskEl.textContent || "").replace(/\s+/g, " ").trim(); }
+  function aufgEl(){ return CFG ? box.querySelector(CFG.task) : taskEl; }
+  function meldung(){ return CFG ? (CFG.meld ? box.querySelector(CFG.meld) : null) : meldEl; }
+  function sigJetzt(){ var e = aufgEl(); return ((e && e.textContent) || "").replace(/\s+/g, " ").trim(); }
   function nochmalText(s){ var N = window.MS_NOCH || {}; for(var k in N) if(N[k] === s) return true; return false; }
   function ergebnis(){
+    if(CFG && CFG.erg) return CFG.erg();
+    var meldEl = meldung();
     if(!meldEl) return "offen";
     var c = " " + meldEl.className + " ", t = (meldEl.textContent || "").trim();
     if(!t) return "offen";
@@ -171,7 +182,21 @@
     var aus = w.disabled; if(aus) w.disabled = false;
     w.click(); if(aus) w.disabled = true;
   }
+  function startAussen(){   // Funktions-Kacheln, Dreieck
+    box = document.getElementById(CFG.box); if(!box) return;
+    if(!box.querySelector(CFG.task)){   // Übung entsteht erst beim Öffnen des Reiters
+      var mo = new MutationObserver(function(){ if(box.querySelector(CFG.task)){ mo.disconnect(); startAussen(); } }); mo.observe(box, { childList: true, subtree: true }); return; }
+    WEITER += "," + CFG.weiter;
+    var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
+    document.body.classList.add("mav-aus");
+    leiste = document.createElement("div"); leiste.className = "mav-leiste"; leiste.setAttribute("role", "group");
+    box.parentNode.insertBefore(leiste, box);
+    var sync = function(){ leiste.hidden = box.hidden; if(blickHost && box.hidden) blickHost.hidden = true; }; sync();
+    new MutationObserver(sync).observe(box, { attributes: true, attributeFilter: ["hidden"] });
+    gemeinsam();
+  }
   function start(){
+    if(CFG) return startAussen();
     taskEl = document.querySelector("#auftrag,#uAuftrag,#frage") || (K === "dreieck" && document.querySelector("#aufgabe")) || (K === "binome" && document.querySelector("#term"));
     var w = document.querySelector(WEITER);
     if(!taskEl || !w) return;
@@ -183,6 +208,9 @@
     document.body.classList.add("mav-aus");
     leiste = document.createElement("div"); leiste.className = "mav-leiste"; leiste.setAttribute("role", "group");
     box.insertBefore(leiste, box.firstChild);
+    gemeinsam();
+  }
+  function gemeinsam(){
     sig = sigJetzt(); spr = sprache();
     leiste.addEventListener("click", function(e){
       var b = e.target.closest("button"); if(!b || b.disabled) return;
@@ -196,8 +224,8 @@
     document.addEventListener("keydown", function(e){
       if(e.key !== "Enter" || blick >= 0 || pending || !box.offsetParent || ergebnis() === "offen") return;
       var t = e.target; if(t && t.closest && t.closest(".mav-leiste")) return;
-      var vorher = schnapp(), s0 = sigJetzt(), m0 = meldEl ? meldEl.textContent : "";
-      setTimeout(function(){ if(pending) return; if(sigJetzt() !== s0 || (meldEl && meldEl.textContent !== m0 && ergebnis() === "offen")){ if(sig === sigJetzt() && sigJetzt() !== s0) return; letzter = null; sig = sigJetzt(); spr = sprache(); nehmen(vorher); } }, 0);
+      var vorher = schnapp(), s0 = sigJetzt(), me = meldung(), m0 = me ? me.textContent : "";
+      setTimeout(function(){ if(pending) return; var me2 = meldung(); if(sigJetzt() !== s0 || (me2 && me2.textContent !== m0 && ergebnis() === "offen")){ if(sig === sigJetzt() && sigJetzt() !== s0) return; letzter = null; sig = sigJetzt(); spr = sprache(); nehmen(vorher); } }, 0);
     }, true);
     new MutationObserver(function(rec){
       for(var i = 0; i < rec.length; i++){ var n = rec[i].target; if(leiste.contains(n) || (blickHost && blickHost.contains(n))) continue; beobachte(); return; }

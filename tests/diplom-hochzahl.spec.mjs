@@ -66,3 +66,28 @@ test("Neue Aufgaben: Maßstab, Laufzeit, Prozent-Vierfeldertafel – eigene Lös
   expect(lz).toBe(true);
   expect(f).toEqual([]);
 });
+
+test("Aufgaben-Leiste auch in Funktions-Kacheln (nur im Üben) und beim Dreieck (nur Aufgaben)", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "einmal reicht");
+  const f = await vorbereiten(page);
+  for (const s of ["linear", "rational"]) {
+    await page.goto("/" + s + "/");
+    await expect(page.locator(".mav-leiste:visible")).toHaveCount(0);
+    await page.click("#modUeb");
+    await expect(page.locator(".mav-leiste:visible")).toHaveCount(1);
+    for (let i = 0; i < 6; i++) { const z = page.locator('.u-schritt:not(.u-ok):not(.u-gez) [data-u="zeigen"]').first(); if (!(await z.count())) break; await z.click(); }
+    await page.locator('.u-ende [data-u="neu"]').click();
+    await expect(page.locator(".mav-punkte button.nein")).toHaveCount(1);
+    await page.locator('.mav-pf[data-a="zur"]').click();
+    await expect(page.locator(".mav-blick:visible")).toHaveCount(1);
+    await page.click("#modErk");
+    await expect(page.locator(".mav-leiste:visible")).toHaveCount(0);
+  }
+  await page.goto("/dreieck/"); await page.click("#tabAufg");
+  await expect(page.locator(".mav-leiste:visible")).toHaveCount(1);
+  await page.click("#neuA");
+  await expect(page.locator(".mav-punkte button.offen")).toHaveCount(1);
+  await page.click("#tabFrei");
+  await expect(page.locator(".mav-leiste:visible")).toHaveCount(0);
+  expect(f).toEqual([]);
+});

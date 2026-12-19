@@ -32,6 +32,7 @@
     var h = '<div class="whLevel"><span class="whPill">' + esc(t("level", { l: zahl(S.level) })) + '</span><b class="whXp">' + zahl(S.xp) + ' XP</b></div>'
       + '<div class="whBalken" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + p + '"><span style="width:' + p + '%"></span></div>'
       + '<p class="whKlein">' + esc(t("bis", { n: zahl(S.naechstes - S.xp), l: zahl(S.level + 1) })) + "</p>"
+      + '<p class="whKlein">' + esc(t("lvBel")) + "</p>"
       + '<p class="whZeile">' + esc(t("heute", { x: zahl(S.heuteXp) })) + (S.serie ? " · " + esc(S.serie === 1 ? t("serie1") : t("serie", { n: zahl(S.serie) })) : "") + "</p>";
     if(S.verbunden && !S.sqlFehlt) h += '<p class="whKlein whOk">' + esc(t("verb")) + (S.offen ? " " + esc(t("offen", { n: zahl(S.offen) })) : "") + "</p>";
     else h += '<p class="whKlein">' + esc(t("lokal")) + "</p>" + '<div id="whKoppel"></div>';
