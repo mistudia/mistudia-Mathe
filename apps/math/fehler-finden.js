@@ -438,7 +438,7 @@
   sec.addEventListener("input", function(e){ if(e.target.matches && e.target.matches("input[data-k]")) S.ein[+e.target.dataset.k] = e.target.value; });
   sec.addEventListener("keydown", function(e){ if(e.key === "Enter" && e.target.matches && e.target.matches("input[data-k]")){ e.preventDefault(); pruefen(+e.target.dataset.k); } });
   function einbauen(){
-    var host = weg === "brueche" || weg === "binome" ? document.querySelector("main") : document.getElementById("s_ueben");
+    var host = weg === "brueche" ? (document.getElementById("bruKarte") || document.querySelector("main")) : weg === "binome" ? document.querySelector("main") : document.getElementById("s_ueben");   // 19.12.2026: Brüche – neuer Übungsteil
     if(!host){ return; }
     host.appendChild(sec); neu();
   }

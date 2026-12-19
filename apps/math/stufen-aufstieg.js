@@ -73,6 +73,7 @@
     waage: { typ: "math.waage", reihe: [1, 2, 3, 4, 5, 6, 7, 8], knopf: function(){ return "select#glStufe"; }, danach: "#glNeu", nach: function(){ var s = document.getElementById("glStufe"); return s && s.parentNode; } },
     linear: { typ: "math.funktion.linear", reihe: [1, 2, 3, 4], knopf: function(n){ return 'button[data-stufe="' + n + '"]'; }, nach: ".u-stufen" },
     quadratisch: { typ: "math.funktion.quadratisch", reihe: [1, 2, 3], knopf: function(n){ return 'button[data-stufe="' + n + '"]'; }, nach: ".u-stufen" },
+    brueche: { typ: "math.brueche", reihe: [1, 2, 3, 4], knopf: function(n){ return '#bruStufen button[data-s="' + n + '"]'; }, nach: "bruMeldung", gemischt: '#bruStufen button[data-s="0"][aria-pressed="true"]' },
     zinsen: { typ: "math.zinsen", reihe: [1, 2], knopf: function(n){ return '#uStufe button[data-k="' + n + '"]'; }, nach: "meldung", gemischt: '#uStufe button[data-k="0"][aria-pressed="true"]' }
   };
   function auto(c){

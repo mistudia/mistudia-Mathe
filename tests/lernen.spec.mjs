@@ -164,12 +164,13 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
       [["prozent", "p"], ["bruch", "b"], ["dezimal", "d"]].forEach(([id, k], j) => { if (a.vorgabe !== j) document.getElementById(id + "-" + i).value = A[i][k]; }); }); });
     await page.click(".buttons .pruefen");
     expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "math.prozent", level: 3, seed: 77, ok: true, topic: "dezimal-prozent", xp: 30 });
-    await page.goto("/brueche/?aufgabe=math.brueche:6:5");
+    // 19.12.2026: neuer Übungsteil (brueche/ueben.js) – Stufe aus der Vorgabe ist markiert, „Lösungsweg zeigen“ meldet shown
+    await page.goto("/brueche/?tab=ueben&aufgabe=math.brueche:3:5");
     await ereignisse(page);
-    await expect(page.locator("#btnMittel")).toHaveClass(/active/);
-    await expect(page.locator("#btnDrei")).toHaveClass(/active/);
-    await page.click("#loesung");
-    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "math.brueche", level: 6, seed: 5, ok: false, shown: true, topic: "brueche" });
+    await expect(page.locator('#bruStufen button[data-s="3"]')).toHaveAttribute("aria-pressed", "true");
+    await page.click("#bruLoes");
+    await expect(page.locator("#bruWeg")).toBeVisible();
+    expect((await page.evaluate(() => window.__ev))[0]).toMatchObject({ type: "math.brueche", level: 3, seed: 5, ok: false, shown: true, topic: "brueche" });
     expect(f).toEqual([]);
   });
 

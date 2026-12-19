@@ -10,7 +10,7 @@
   var LANGS = ["de", "en", "es", "zh", "fr", "ru", "ar", "ja", "pt", "it"];
   var ordner = (location.pathname.split("/").filter(Boolean)[0] || "").toLowerCase();
   var KON = {
-    brueche: { nach: "#titel", ueben: "header > .toolbar, #eigenePanel, main", vor: "main", dazu: ".br-karte" },
+    brueche: { nach: "#titel", ueben: "header > .toolbar, #eigenePanel, #brUeben, main", vor: "#brUeben", dazu: ".br-karte" },   // 19.12.2026: neuer Übungsteil #brUeben
     prozent: { nach: ".sprache-box", ueben: ".app > .info, .level-box, .kopf, #aufgaben, .buttons, #ergebnis, #prEigen", vor: ".level-box", dazu: ".pr-karte" },
     binome: { nach: "header .sprachleiste", ueben: "header > .toolbar, main", vor: "main", dazu: "#fmKarte" },
     graphen: { nach: "#titel", ueben: "#intro, #gTabs, #s_ablesen, #s_zeichnen", vor: "#gTabs", dazu: ".karte.so" },

@@ -604,6 +604,7 @@ main.drei .op{margin:0 2px;}
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
 <link rel="stylesheet" href="/home-button.css?v=20261214f">
+<link rel="stylesheet" href="ueben.css?v=20261219a">
 </head>
 <body>
 <header>
@@ -670,6 +671,23 @@ main.drei .op{margin:0 2px;}
 </div>
 
 </header>
+
+<section id="brUeben" class="bru" data-nobr data-nofz>
+  <div id="bruKarte" class="bru-karte">
+    <div class="bru-reihe"><span id="bruStufenL" class="bru-l"></span><div id="bruStufen" class="bru-seg" role="group"></div></div>
+    <div class="bru-reihe"><span id="bruArtenL" class="bru-l"></span><div id="bruArten" class="bru-chips" role="group"></div></div>
+    <div class="bru-trenn"></div>
+    <div class="bru-kopf"><p id="bruFrage" class="bru-frage"></p><span id="bruStand" class="bru-stand"></span></div>
+    <div id="bruAufgabe" class="bru-aufgabe"></div>
+    <div id="bruEinZeile" class="bru-ein"><input id="bruEin" type="text" data-bruch autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <div id="bruVgl" class="bru-vgl" hidden><button type="button" data-v="&lt;" aria-label="&lt;">&lt;</button><button type="button" data-v="=" aria-label="=">=</button><button type="button" data-v="&gt;" aria-label="&gt;">&gt;</button></div>
+    <p id="bruTipp" class="bru-tipp"></p>
+    <div class="bru-knoepfe"><button type="button" id="bruPruef" class="bru-k primaer"></button><button type="button" id="bruLoes" class="bru-k"></button><button type="button" id="bruWeiter" class="bru-k"></button><button type="button" id="bruEigen" class="bru-k eigen"></button></div>
+    <p id="bruMeldung" class="bru-meldung" role="status" aria-live="polite"></p>
+    <div id="bruWeg" class="bru-weg" hidden></div>
+  </div>
+  <p class="bru-zurueck-z"><button type="button" id="bruZurueck" class="bru-k"></button></p>
+</section>
 
 <main>
 
@@ -1348,7 +1366,8 @@ function ergebnisseVon(A) {
     return {plus:p, minus:m, mal:ml, geteilt:d};
 }
 function bruchText(b){ return b.n===1 ? String(b.z) : b.z+"/"+b.n; }
-const TASKB = window.MS_TASK ? MS_TASK.register({ id: "math.brueche", topics: ["brueche"], levels: [1, 2, 3, 4, 5, 6, 7, 8], hinweisAnker: "#loesung",
+// 19.12.2026: math.brueche kommt jetzt aus ueben.js (neuer Übungsteil); der alte Rechner bleibt nur für „Eigene Aufgabe“ und meldet nichts.
+const TASKB = null && window.MS_TASK ? MS_TASK.register({ id: "math.brueche", topics: ["brueche"], levels: [1, 2, 3, 4, 5, 6, 7, 8], hinweisAnker: "#loesung",
     generate: (seed, level) => MS_TASK.mitSeed(seed, () => paarErzeugen(BR_NAME[(level - 1) % 4 + 1], level > 4)),
     check: (A, ans) => {
         if (!ans || ["plus","minus","mal","geteilt"].every(k => !String(ans[k] || "").trim())) return { ok: false, ungueltig: "leer" };
@@ -2471,12 +2490,15 @@ document.addEventListener("keydown",function(e){
 
 
 <script src="msm-i18n.js"></script>
+<script src="ueben-texte.js?v=20261219a"></script>
+<script src="ueben.js?v=20261219a"></script>
+<script src="/stufen-aufstieg.js?v=20261219c"></script>
 <script src="regler.js"></script>
 <script src="warum.js?v=20261217d"></script>
 <script src="/alltag.js"></script>
 <script src="alltag-daten.js"></script>
 <script src="/home-button.js?v=20261219e"></script>
-<script src="/reiter.js?v=20261218a"></script>
-<script src="/fehler-finden.js?v=20261219a"></script>
+<script src="/reiter.js?v=20261219b"></script>
+<script src="/fehler-finden.js?v=20261219b"></script>
 </body>
 </html>

@@ -36,7 +36,7 @@ test("Terme und Gleichungen haben Stufenwahl und den Aufstiegs-Baustein", async 
 });
 
 // 19.12.2026: Kacheln ohne eigenen Einbau – MS_AUFSTIEG.auto (Tabelle K in /stufen-aufstieg.js) hört auf „task:result“
-const AUTO = ["prozent", "groessen", "matrizen", "potenzen", "sachaufgaben", "binome", "schriftlich", "waage", "linear", "quadratisch", "zinsen"];
+const AUTO = ["brueche", "prozent", "groessen", "matrizen", "potenzen", "sachaufgaben", "binome", "schriftlich", "waage", "linear", "quadratisch", "zinsen"];
 for (const k of AUTO) {
   test(`${k}: 5 richtig in Folge → nächste Stufe angeboten, Ja holt eine Aufgabe der nächsten Stufe`, async ({ page }, info) => {
     test.skip(info.project.name !== "desktop", "Logik – einmal genügt");
