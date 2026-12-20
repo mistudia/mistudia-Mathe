@@ -337,5 +337,5 @@
   window.MS_LANG = { apply: function(l){ if(VK[l]){ lang = l; alles(); } } };
   alles();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?tab=ueben&aufgabe=math.vektoren:1:<startwert>
-    if((v && v.type === "math.vektoren") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && v.type.indexOf("math.vektoren") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

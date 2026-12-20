@@ -11,6 +11,10 @@ const SEITEN = [
   { url: "/teilbarkeit/", id: "tbK", typ: "math.teilbarkeit.mix", alt: "math.teilbarkeit", altSel: "#auftrag" },
   { url: "/graphen/", id: "grK", typ: "math.graphen.mix", alt: "math.graphen", altSel: "#s_ablesen" },
   { url: "/rechengesetze/", id: "rgK", typ: "math.rechengesetze.mix", alt: "math.rechengesetze", altSel: "#auftrag" },
+  // vorher nur eine Stufe – jetzt echte Stufen 1–3
+  { url: "/pythagoras/", id: "pyK", typ: "math.pythagoras.mix", alt: "math.pythagoras", altSel: "#auftrag" },
+  { url: "/vektoren/", id: "veK", typ: "math.vektoren.mix", alt: "math.vektoren", altSel: "#auftrag" },
+  { url: "/trigonometrie/", id: "trK", typ: "math.trigonometrie.mix", alt: "math.trigonometrie", altSel: "#auftrag" },
 ];
 
 for (const S of SEITEN) {
@@ -70,5 +74,8 @@ test("Antworten in freier Form: Gleichung, Primfaktoren, Teilerliste", async ({ 
   const t = await page.evaluate(() => { const P = MS_TB_GEN.pruefe, A = { art: "pf", ein: "text", n: 12 }, B = { art: "teiler", ein: "text", n: 12 };
     return [P(A, "2*2*3").ok, P(A, "2^2·3").ok, !!P(A, "4·3").fast, P(B, "1, 2, 3, 4, 6, 12").ok, !!P(B, "1,2,3").fast, P(B, "1,2,5").ok]; });
   expect(t).toEqual([true, true, true, true, true, false]);
+  await page.goto("/vektoren/?tab=ueben");
+  const v = await page.evaluate(() => { const L = MS_VE_GEN.liesVek; return [L("(1 | −2 | 3)", 3), L("1, -2, 3", 3), L("1 -2 3", 3), L("0,5|1", 2), L("1,2", 3)]; });
+  expect(v).toEqual([[1, -2, 3], [1, -2, 3], [1, -2, 3], [0.5, 1], null]);
   expect(f).toEqual([]);
 });

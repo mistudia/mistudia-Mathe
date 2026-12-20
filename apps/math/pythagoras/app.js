@@ -256,5 +256,5 @@
   window.MS_LANG = { apply: function(l){ if(PY[l]){ lang = l; alles(); } } };
   alles();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?tab=ueben&aufgabe=math.pythagoras:1:<startwert>
-    if((v && v.type === "math.pythagoras") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && v.type.indexOf("math.pythagoras") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

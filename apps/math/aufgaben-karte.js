@@ -143,7 +143,7 @@
       else if(S.versuche < 2){ melde(T("nochmal"), "nein"); b.disabled = true; }
       else { var g = $("Wahl").querySelector('[data-v="' + S.A.lsg + '"]'); if(g) g.className = "gut"; melde(T("falsch") + " " + richtigText(), "nein"); wegZeigen(); abschluss(false); }
     }
-    function extra(an){ S.extra = an; wrap.classList.toggle("mk-extra-an", an); if(an) K.extra.an(); else K.extra.aus(); }
+    function extra(an){ S.extra = an; wrap.classList.toggle("mk-extra-an", an); if(an) K.extra.an(); else { K.extra.aus(); if(!S.A) neueAufgabe(); } }
     $("Ein").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); if(S.fertig) neueAufgabe(); else pruefen($("Ein").value); } });
     $("Pr").addEventListener("click", function(){ pruefen($("Ein").value); });
     $("Loes").addEventListener("click", function(){ if(S.fertig) return; wegZeigen(); melde("", ""); abschluss(false, true); });
@@ -153,6 +153,8 @@
     var v = MS_TASK.vorgabe && MS_TASK.vorgabe();
     leisten(); knoepfe();
     if(v && !v.benutzt && v.type === K.typ){ S.A = MS_TASK.erzeuge(K.typ); S.stufe = S.A.__t.level; leisten(); S.versuche = 0; S.fertig = false; zeige(); }
+    // Vorgabe einer anderen Übung der Seite (z. B. der Klassischen): erst nach dem Laden entscheiden, damit der Hinweis-Knopf dort bleibt
+    else if(v && v.type !== K.typ) setTimeout(function(){ if(!S.extra && !S.A) neueAufgabe(); }, 0);
     else neueAufgabe();
     // Sprache
     var altL = window.MS_LANG && window.MS_LANG.apply;
