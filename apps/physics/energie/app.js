@@ -125,8 +125,9 @@
     $("eBahn").innerHTML = bahnSvg(); $("eBalken").innerHTML = balken();
     var h = B.lauf ? hx(B.x) : B.h0, v = Math.sqrt(Math.max(0, 2 * GG * (B.hmax - h)));
     $("eWerte").innerHTML = '<p><bdi dir="ltr">' + esc(t("hoehe") + ": h = " + G(h, "m", 2) + " · " + t("tempo") + ": v = " + G(v, "m/s", 1) + " · " + t("vmaxW") + ": v_max = √(2 · g · h) = " + G(Math.sqrt(2 * GG * B.hmax), "m/s", 1)) + '</bdi></p><p class="muted hinw">' + esc(t("b_umkehr")) + "</p>";
-    $("eLos").textContent = B.lauf ? t("halt") : t("los");
-    $("ePause").hidden = !B.lauf; $("ePause").textContent = t(B.pause ? "weiterB" : "pauseB"); $("ePause").setAttribute("aria-pressed", String(B.pause));
+    // 20.12.2026 (Hinweis Markus: „Pause“ sprang zurück an den Start): Hauptknopf = Los / Pause / Weiter, daneben „Zurück zum Start“
+    $("eLos").textContent = !B.lauf ? t("los") : t(B.pause ? "weiterB" : "pauseB"); $("eLos").setAttribute("aria-pressed", String(B.lauf && B.pause));
+    $("ePause").hidden = !B.lauf; $("ePause").textContent = t("zumStartB");
     var svg = $("svgE");
     svg.addEventListener("pointerdown", function(e){ if(B.lauf) return; e.preventDefault(); ZIEH = true; try { svg.setPointerCapture(e.pointerId); } catch(x){} setzeAus(e); });
   }
@@ -148,9 +149,10 @@
     if(B.hmax < 0.01){ B.lauf = false; B.x = 0; B.hmax = 0; }
     bahnZeigen(); if(B.lauf) requestAnimationFrame(schritt);
   }
+  function zumStart(){ B.pause = false; B.lauf = false; B.x = B.x0; B.h0 = B.hmax = hx(B.x0); B.dir = B.x0 < 0 ? 1 : -1; bahnZeigen(); }
   function losHalt(){
+    if(B.lauf){ B.pause = !B.pause; B.letzt = 0; bahnZeigen(); if(!B.pause) requestAnimationFrame(schritt); return; }
     B.pause = false;
-    if(B.lauf){ B.lauf = false; B.x = B.x0; B.h0 = B.hmax = hx(B.x0); B.dir = B.x0 < 0 ? 1 : -1; bahnZeigen(); return; }
     B.x = B.x0; B.h0 = B.hmax = hx(B.x0); B.dir = B.x0 < 0 ? 1 : -1; B.lauf = true; B.letzt = 0; bahnZeigen(); requestAnimationFrame(schritt);
   }
 
@@ -210,7 +212,7 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia Physik – " + t("titel");
     ["titel", "vorschau", "b_h", "b_intro", "ziehen", "a_h", "a_intro", "f1", "f2", "f3", "f4", "f5", "zeichen", "lehrplan"].forEach(function(k){ $(k).textContent = t(k); });
-    $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zurueck");
+    $("merkeH").textContent = t("merke_h"); $("zurueck").textContent = "‹ " + t("zumStartB");
     document.querySelector('[data-tab="erkl"]').textContent = t("t_erkl"); document.querySelector('[data-tab="ueben"]').textContent = t("t_ueben");
     $("tBM").textContent = t("masse"); $("tReib").textContent = t("reibung"); $("tKM").textContent = t("masse"); $("tKH").textContent = t("hoehe"); $("tKT").textContent = t("zeit"); $("tKEta").textContent = t("wirkung");
     $("vBM").textContent = G(B.m, "kg", 1);
@@ -223,7 +225,7 @@
   }
   document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   $("eLos").addEventListener("click", losHalt);
-  $("ePause").addEventListener("click", function(){ if(!B.lauf) return; B.pause = !B.pause; B.letzt = 0; bahnZeigen(); if(!B.pause) requestAnimationFrame(schritt); });
+  $("ePause").addEventListener("click", zumStart);
   $("eReib").addEventListener("change", function(){ B.reib = $("eReib").checked; });
   $("bM").addEventListener("input", function(){ B.m = +$("bM").value; $("vBM").textContent = G(B.m, "kg", 1); bahnZeigen(); });
   ["kM", "kH", "kT", "kEta"].forEach(function(id){ $(id).addEventListener("input", kran); });

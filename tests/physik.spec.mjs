@@ -216,7 +216,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     await page.check("#eReib"); await page.click("#eLos"); await page.waitForTimeout(2500);
     const q = await page.evaluate(() => document.getElementById("eBalken").textContent);
     expect(q).toMatch(/Wärme[1-9]/);
-    await page.click("#eLos");
+    await page.click("#ePause");
     for (const l of SPRACHEN) {
       await page.evaluate((l) => window.MS_LANG.apply(l), l);
       const ctx = (await page.locator("#b_intro").textContent()) + (await page.locator("#kRech").textContent());
@@ -783,17 +783,22 @@ test.describe("Physik-Vorschau und Größen", () => {
     expect(f).toEqual([]);
   });
 
-  test("Energie: Pause-Knopf hält die Kugel in der Halfpipe an und lässt sie weiterlaufen", async ({ page }) => {
+  test("Energie: Pause hält die Kugel an Ort und Stelle an, Weiter läuft weiter, „Zurück zum Start“ setzt zurück", async ({ page }) => {
+    // 20.12.2026: Hauptknopf Los / Pause / Weiter, zweiter Knopf „Zurück zum Start“
     const f = await vorbereiten(page);
     await page.goto("/physik/energie/");
     await expect(page.locator("#ePause")).toBeHidden();
+    const start = await page.locator("#eBahn").innerHTML();
     await page.click("#eLos"); await page.waitForTimeout(300);
-    await page.click("#ePause");
-    await expect(page.locator("#ePause")).toContainText("Weiter");
+    await page.click("#eLos");
+    await expect(page.locator("#eLos")).toContainText("Weiter");
     const a = await page.locator("#eBahn").innerHTML(); await page.waitForTimeout(400);
     expect(await page.locator("#eBahn").innerHTML()).toBe(a);
-    await page.click("#ePause"); await page.waitForTimeout(400);
+    expect(a).not.toBe(start);
+    await page.click("#eLos"); await page.waitForTimeout(400);
     expect(await page.locator("#eBahn").innerHTML()).not.toBe(a);
+    await page.click("#ePause"); await expect(page.locator("#ePause")).toBeHidden();
+    expect(await page.locator("#eBahn").innerHTML()).toBe(start);
     expect(f).toEqual([]);
   });
 
