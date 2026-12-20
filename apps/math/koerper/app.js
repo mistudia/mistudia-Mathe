@@ -489,5 +489,5 @@
   window.MS_LANG = { apply: function(l){ if(KO[l]){ lang = l; alles(); } } };
   alles();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
-    if((v && v.type === "math.koerper") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && v.type.indexOf("math.koerper") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

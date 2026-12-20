@@ -411,5 +411,5 @@
   window.MS_LANG = { apply: function(l){ if(FL[l]){ lang = l; alles(); if(window.MS_FL_ZUS2) MS_FL_ZUS2.sprache(l); } } };
   alles();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
-    if((v && v.type === "math.flaechen") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && v.type.indexOf("math.flaechen") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();
