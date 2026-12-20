@@ -7,14 +7,14 @@
 import { test, expect } from "@playwright/test";
 import { vorbereiten } from "./helpers.mjs";
 
-const KACHELN = { gleichungen: 3, stellenwert: 2, bruchterme: 1, wurzelfunktion: 2, signifikanz: 2, raum: 2, sachaufgaben: 1, abbildungen: 2, strahlensatz: 2, daten: 2, terme: 1, linear: 1, quadratisch: 1, polynom: 1, rational: 1, prozent: 2, brueche: 1,
+const KACHELN = { gleichungen: 4, stellenwert: 2, bruchterme: 1, wurzelfunktion: 2, signifikanz: 2, raum: 2, sachaufgaben: 1, abbildungen: 2, strahlensatz: 2, daten: 2, terme: 1, linear: 1, quadratisch: 1, polynom: 1, rational: 1, prozent: 2, brueche: 1,
   dreisatz: 1, integral: 2, pythagoras: 2, vektoren: 2, beruehmt: 0, "physik/bewegung": 2,
   zinsen: 1, exponential: 2, logarithmus: 2, binomial: 2, normalverteilung: 2, "physik/strom": 2, "physik/dichte": 2, "physik/druck": 1, "physik/optik": 1, "physik/energie": 1, "physik/waerme": 1, "physik/magnet": 1, "physik/schall": 1, "physik/hebel": 1, "physik/haushalt": 1, "physik/atom": 1, "physik/wellen": 1, "physik/impuls": 1, "physik/felder": 1, "physik/stromkreis": 1, "physik/induktion": 1, "physik/kernenergie": 1, "physik/teilchen": 1, "physik/schwingung": 1, "physik/astronomie": 1, "physik/quanten": 1, "physik/relativ": 1,
   potenzen: 1, wahrscheinlichkeit: 2, trigonometrie: 2, kombinatorik: 1, matrizen: 1,
   "grosses-einmaleins": 1, teilbarkeit: 2, negativ: 2, flaechen: 2, koerper: 2,
-  symmetrie: 2, winkel: 2, gleichungssysteme: 1, schnittpunkte: 2, graphen: 2,
+  symmetrie: 2, winkel: 2, gleichungssysteme: 2, schnittpunkte: 2, graphen: 2,
   dreieck: 2, binome: 2, differential: 2, sinus: 1, groessen: 1,
-  einmaleins: 1, schriftlich: 2, rechengesetze: 2, waage: 1, geschichte: 3, berufe: 1, griechisch: 1 };   // 0 = mindestens einer (je berühmte Aufgabe ein Typ)
+  einmaleins: 1, schriftlich: 2, rechengesetze: 2, waage: 1, geschichte: 3, berufe: 1, griechisch: 2 };   // 0 = mindestens einer (je berühmte Aufgabe ein Typ)
 const N = 300;
 
 test.describe("Aufgaben-Engine", () => {
