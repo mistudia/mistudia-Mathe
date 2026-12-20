@@ -426,6 +426,9 @@
     else { var v = wahl(VORTEIL)(); naechsteId = 1; auf = { typ: typ, term: v.term, weg: v.weg, e: loese(parse(v.term)).e }; }
     return auf;
   }
+  // für die Aufgaben-Karte (karte.js, 20.12.2026)
+  window.MS_RG = { erzeuge: erzeuge, parse: function(x){ naechsteId = 1; return parse(x); }, loese: loese, schritteHtml: schritteHtml, kandidaten: kandidaten, ersteMoeglich: ersteMoeglich,
+    zahlTxt: zahlTxt, GESETZ: GESETZ, VORTEIL: VORTEIL, mitSprache: function(l, f){ var alt = lang; lang = RG[l] ? l : "de"; try { return f(); } finally { lang = alt; } } };
   // Term mit antippbaren Rechenzeichen (für „Was zuerst?“)
   function termKnopfHtml(x, ctx){
     ctx = ctx || { links: true };

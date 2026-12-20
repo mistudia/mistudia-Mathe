@@ -35,7 +35,7 @@
     "math.abbildungen": ["/abbildungen/", [1]], "math.strahlensatz": ["/strahlensatz/", [1]], "math.daten": ["/daten/", [1]],
     "math.terme": ["/terme/", [1, 2, 3]], "math.funktion.linear": ["/linear/", [1, 2, 3, 4]], "math.funktion.quadratisch": ["/quadratisch/", [1, 2, 3]],
     "math.funktion.polynom": ["/polynom/", [1]], "math.funktion.rational": ["/rational/", [1]],
-    "math.prozent": ["/prozent/", [1, 2, 3]], "math.brueche": ["/brueche/", [1, 2, 3, 4]],
+    "math.prozent": ["/prozent/", [1, 2, 3]], "math.prozent.mix": ["/prozent/", [1, 2, 3]], "math.teilbarkeit.mix": ["/teilbarkeit/", [1, 2, 3]], "math.graphen.mix": ["/graphen/", [1, 2, 3]], "math.rechengesetze.mix": ["/rechengesetze/", [1, 2, 3]], "math.brueche": ["/brueche/", [1, 2, 3, 4]],
     "math.dreisatz": ["/dreisatz/", [1, 2]], "math.integral": ["/integral/", [1]], "math.pythagoras": ["/pythagoras/", [1]], "math.vektoren": ["/vektoren/", [1]],
     "math.zinsen": ["/zinsen/", [1, 2]], "math.exponential": ["/exponential/", [1]], "math.logarithmus": ["/logarithmus/", [1]], "math.binomial": ["/binomial/", [1]], "math.normalverteilung": ["/normalverteilung/", [1]],
     "math.potenzen": ["/potenzen/", [1, 2, 3]], "math.wahrscheinlichkeit": ["/wahrscheinlichkeit/", [1]], "math.trigonometrie": ["/trigonometrie/", [1]],

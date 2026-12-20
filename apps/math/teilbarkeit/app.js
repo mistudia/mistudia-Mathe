@@ -297,5 +297,5 @@
   }
   hashTab(); window.addEventListener("hashchange", hashTab);
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
-    if((v && v.type === "math.teilbarkeit") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && /^math\.teilbarkeit/.test(v.type)) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

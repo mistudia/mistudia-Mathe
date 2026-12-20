@@ -1,0 +1,74 @@
+// tests/aufgaben-karte.spec.mjs – 20.12.2026: gemeinsame Aufgaben-Karte (/aufgaben-karte.js) auf
+// Prozent, Teilbarkeit, Graphen und Rechengesetze: je 3 Stufen × 6 Aufgabenarten, Lösung wird angenommen,
+// Lösungsweg/Hinweise ohne Lücken, Klassische Übung hin und zurück, Vorgaben (alt und neu).
+import { test, expect } from "@playwright/test";
+import { vorbereiten } from "./helpers.mjs";
+
+test.beforeEach(({}, info) => { test.skip(info.project.name !== "desktop", "Logik – einmal genügt"); });
+
+const SEITEN = [
+  { url: "/prozent/", id: "prK", typ: "math.prozent.mix", alt: "math.prozent", altSel: "#aufgaben" },
+  { url: "/teilbarkeit/", id: "tbK", typ: "math.teilbarkeit.mix", alt: "math.teilbarkeit", altSel: "#auftrag" },
+  { url: "/graphen/", id: "grK", typ: "math.graphen.mix", alt: "math.graphen", altSel: "#s_ablesen" },
+  { url: "/rechengesetze/", id: "rgK", typ: "math.rechengesetze.mix", alt: "math.rechengesetze", altSel: "#auftrag" },
+];
+
+for (const S of SEITEN) {
+  test(`${S.url}: 3 Stufen × 6 Arten, Lösung richtig, Weg ohne Lücken`, async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto(S.url + "?tab=ueben");
+    await expect(page.locator(`#${S.id}Frage`)).toBeVisible();
+    const r = await page.evaluate((typ) => {
+      const d = MS_TASK.typ(typ), out = [], arten = {};
+      for (const lv of d.levels) for (let s = 1; s <= 240; s++) {
+        const A = MS_TASK.erzeuge(typ, { seed: s, level: lv, anzeige: false });
+        (arten[lv] = arten[lv] || new Set()).add(A.art);
+        if (!MS_TASK.pruefe(A, d.answer(A)).ok) out.push(`S${lv} s${s} ${A.art}: Lösung abgelehnt`);
+        if (MS_TASK.pruefe(A, "").ok) out.push(`S${lv} s${s}: leer angenommen`);
+        for (const l of ["de", "ar"]) if (d.hints(A, l).some((h) => !h || /undefined|NaN/.test(h))) out.push(`S${lv} s${s} ${A.art}: Hinweis ${l}`);
+      }
+      for (const lv of d.levels) if (arten[lv].size !== 6) out.push(`S${lv}: nur ${arten[lv].size} Arten`);
+      return out.slice(0, 10);
+    }, S.typ);
+    expect(r).toEqual([]);
+    // jede Art einmal anzeigen und den Lösungsweg öffnen
+    for (const s of ["1", "2", "3"]) {
+      await page.click(`#${S.id}St button[data-s="${s}"]`);
+      for (const a of await page.$$eval(`#${S.id}Ar button`, (bs) => bs.map((b) => b.dataset.a).filter((x) => x !== "alle"))) {
+        await page.click(`#${S.id}Ar button[data-a="${a}"]`); await page.click(`#${S.id}Loes`);
+        const t = (await page.textContent(`#${S.id}Frage`)) + (await page.textContent(`#${S.id}Weg`));
+        expect(t, `${s}/${a}`).not.toMatch(/undefined|NaN|\{[a-z]\}/);
+      }
+    }
+    expect(f).toEqual([]);
+  });
+
+  test(`${S.url}: Klassische Übung und Vorgaben`, async ({ page }) => {
+    const f = await vorbereiten(page);
+    await page.goto(S.url + "?tab=ueben");
+    await page.click(`#${S.id}Ex`);
+    await expect(page.locator(S.altSel)).toBeVisible();
+    await expect(page.locator(`#${S.id}Frage`)).toBeHidden();
+    await page.click(`#${S.id}Zu`);
+    await expect(page.locator(`#${S.id}Frage`)).toBeVisible();
+    await expect(page.locator(S.altSel)).toBeHidden();
+    await page.goto(`${S.url}?aufgabe=${S.alt}:1:5`);
+    await expect(page.locator(S.altSel)).toBeVisible();
+    await page.goto(`${S.url}?aufgabe=${S.typ}:2:7`);
+    await expect(page.locator(`#${S.id}Frage`)).toBeVisible();
+    expect(f).toEqual([]);
+  });
+}
+
+test("Antworten in freier Form: Gleichung, Primfaktoren, Teilerliste", async ({ page }) => {
+  const f = await vorbereiten(page);
+  await page.goto("/graphen/?tab=ueben");
+  const g = await page.evaluate(() => { const A = { ein: "text", m: { z: 1, n: 2 }, b: { z: -3, n: 1 } }, P = MS_GR_GEN.pruefe;
+    return [P(A, "y = 1/2x - 3").ok, P(A, "f(x)=0,5x−3").ok, P(A, "½x-3").ok, !!P(A, "y = 2x - 3").fast, P(A, "y = 2x - 3").ok]; });
+  expect(g).toEqual([true, true, true, true, false]);
+  await page.goto("/teilbarkeit/?tab=ueben");
+  const t = await page.evaluate(() => { const P = MS_TB_GEN.pruefe, A = { art: "pf", ein: "text", n: 12 }, B = { art: "teiler", ein: "text", n: 12 };
+    return [P(A, "2*2*3").ok, P(A, "2^2·3").ok, !!P(A, "4·3").fast, P(B, "1, 2, 3, 4, 6, 12").ok, !!P(B, "1,2,3").fast, P(B, "1,2,5").ok]; });
+  expect(t).toEqual([true, true, true, true, true, false]);
+  expect(f).toEqual([]);
+});

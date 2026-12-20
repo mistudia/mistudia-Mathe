@@ -10,6 +10,7 @@
 // Ohne eigenen Einbau (19.12.2026): Tabelle K unten nach Ordnername – nur die Script-Zeile in die Kachel setzen, der Rest läuft über „task:result“.
 (function(){
   "use strict";
+  if(window.MS_AUFSTIEG) return;   // 20.12.2026: doppelt geladen (Seite + Aufgaben-Karte) → nur einmal
   var TX = {
     de: { frage: "5 richtig in Folge – stark! Willst du {s} probieren?", ja: "Ja, {s}", nein: "Noch hierbleiben" },
     en: { frage: "5 correct in a row – great! Want to try {s}?", ja: "Yes, {s}", nein: "Stay here for now" },
