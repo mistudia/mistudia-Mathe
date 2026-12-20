@@ -121,7 +121,7 @@
       case "ab": if(st < 3){ A.P = rv(n, -5, 6); A.Q = rv(n, -5, 6); A.lsg = sub(A.Q, A.P); } else { A.A = rv(3, -4, 5); A.B = rv(3, -4, 5); A.C = rv(3, -4, 5); A.lsg = add(A.A, sub(A.C, A.B)); A.d = true; } A.ein = "vek"; return A;
       case "bet": {
         if(st === 1){ var T = wahl([[3, 4], [6, 8], [5, 12], [8, 15], [9, 12], [1, 1]]); A.v = T.map(function(x){ return x * wahl([1, -1]); }); if(Math.random() < 0.5) A.v.reverse(); }
-        else if(st === 2){ var T2 = wahl([[1, 2, 2], [2, 3, 6], [2, 6, 9], [4, 4, 7], [1, 4, 8], [2, 10, 11], [3, 4, 12], [6, 6, 7]]); A.v = T2.map(function(x){ return x * wahl([1, -1]); }).sort(function(){ return Math.random() - 0.5; }); }
+        else if(st === 2){ var T2 = wahl([[1, 2, 2], [2, 3, 6], [2, 6, 9], [4, 4, 7], [1, 4, 8], [2, 10, 11], [3, 4, 12], [6, 6, 7]]); A.v = MS_KARTE.mische(T2.map(function(x){ return x * wahl([1, -1]); })); }
         else { do { A.v = rv(3, -6, 6); } while(nullV(A.v) || Number.isInteger(len(A.v))); A.rund = true; }
         var l = len(A.v); A.wert = l; A.lsg = A.rund ? Math.round(l * 10) / 10 : Math.round(l * 1e6) / 1e6; A.ein = "zahl"; if(A.rund || !Number.isInteger(A.lsg)){ A.tol = 0.051; A.stellen = 1; A.rund = true; A.lsg = Math.round(l * 10) / 10; } return A;
       }

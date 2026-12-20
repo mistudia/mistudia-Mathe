@@ -235,5 +235,5 @@
   $("bsp").innerHTML = '<option value="muenze"></option>'; $("bsp").value = "muenze"; $("n").value = 10; $("p").value = 0.5; pFest = 0.5;
   alles();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen öffnet direkt „Üben“
-    if((v && v.type === "math.binomial") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && v.type.indexOf("math.binomial") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

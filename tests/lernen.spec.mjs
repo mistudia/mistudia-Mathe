@@ -179,7 +179,7 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
     await page.goto("/daten/?tab=ueben");
     await page.waitForFunction(() => window.MS_LERN && window.MS_TASK);
     await ereignisse(page);
-    await page.click("#loesBtn");
+    await page.click("#dtKLoes");   // 20.12.2026: Daten übt in der Aufgaben-Karte
     const r = await page.evaluate(async () => {
       const calls = [];
       window.MS_KONTO = { verbindung: () => ({ code: "TEST" }), client: () => Promise.resolve({ rpc: (n, a) => { calls.push([n, a]); return Promise.resolve({ error: null, data: n === "learning_record_code"

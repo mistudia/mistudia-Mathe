@@ -109,7 +109,7 @@
         var R = [F, f2, f3.length ? f3 : [Br(c[0] || 1, 1)], f1], txts = [], ok = pT(F.slice(1).length ? F : F);
         R.forEach(function(x){ var t = pT(x); if(txts.indexOf(t) < 0) txts.push(t); });
         while(txts.length < 4){ var q = F.map(function(b, i){ return i ? Br(b.z * (txts.length + 1), b.n) : b; }); var t2 = pT(q); if(txts.indexOf(t2) < 0) txts.push(t2); else break; }
-        var opt = txts.slice(0, 4).sort(function(){ return Math.random() - 0.5; }); A.c = c; A.F = F; A.ein = "wahl"; A.opt = opt.map(function(t){ return "F(x) = " + t; }); A.lsg = String(opt.indexOf(pT(F))); return A;
+        var opt = MS_KARTE.mische(txts.slice(0, 4)); A.c = c; A.F = F; A.ein = "wahl"; A.opt = opt.map(function(t){ return "F(x) = " + t; }); A.lsg = String(opt.indexOf(pT(F))); return A;
       }
       case "best": { var c2 = poly(st), a = st === 1 ? 0 : rnd(-2, 1), b = a + rnd(1, 3); A.c = c2; A.a = a; A.b = b; zielZahl(A, integ(c2, a, b)); return A; }
       case "fl": {

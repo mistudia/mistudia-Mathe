@@ -66,7 +66,7 @@
         if(b === "e"){ k = wahl([2, 3, "y"]); }
         var B = b === "e" ? "e" : String(b), y = String(k), X = String(x);
         var opt = [B + h(y) + " = " + X, y + h(B) + " = " + X, X + h(y) + " = " + B, B + h(X === "x" ? "x" : "x") + " = " + y].filter(function(o, i, L){ return L.indexOf(o) === i; });
-        A.L = lg(b) + "(" + X + ") = " + y; A.ein = "wahl"; var richtig = opt[0]; opt.sort(function(){ return Math.random() - 0.5; }); A.opt = opt; A.lsg = String(opt.indexOf(richtig)); return A;
+        A.L = lg(b) + "(" + X + ") = " + y; A.ein = "wahl"; var richtig = opt[0]; MS_KARTE.mische(opt); A.opt = opt; A.lsg = String(opt.indexOf(richtig)); return A;
       }
       case "ges": {
         if(st === 1){ b = 2; var u = Math.pow(2, rnd(1, 4)), v = Math.pow(2, rnd(1, 4)); A.t = lg(b) + "(" + u + ") + " + lg(b) + "(" + v + ")"; A.w = lg(b) + "(" + u + " · " + v + ") = " + lg(b) + "(" + u * v + ")"; A.lsg = Math.log2(u * v); return A; }

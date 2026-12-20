@@ -79,7 +79,7 @@
       default: A.ein = "wahl"; var F = [p, { a: p.a, d: -p.d, e: p.e }, { a: p.a, d: p.e, e: p.d }, { a: -p.a, d: p.d, e: -p.e }];
         if(!p.d && !p.e){ p.d = rnd(1, 4); F = [p, { a: p.a, d: -p.d, e: 0 }, { a: p.a, d: 0, e: p.d }, { a: p.a, d: 0, e: -p.d }]; }
         var S = [], W = []; F.forEach(function(f){ var b = besch(f); if(S.indexOf(b.de) < 0 && b.de){ S.push(b.de); W.push(b); } });
-        var ok = W[0]; W.sort(function(){ return Math.random() - 0.5; }); A.wahl = W; A.lsg = String(W.indexOf(ok)); return A;
+        var ok = W[0]; MS_KARTE.mische(W); A.wahl = W; A.lsg = String(W.indexOf(ok)); return A;
     }
   }
   function gross(s){ return '<p><span class="mk-ausdr" dir="ltr"><span>' + s + "</span></span></p>"; }

@@ -193,5 +193,7 @@
   }
   // Zeile im Lösungsweg
   function zeile(l, r){ return '<div class="mk-wz"><span class="mk-wl">' + esc(l || "") + '</span><span class="mk-wr" dir="ltr">' + r + "</span></div>"; }
-  window.MS_KARTE = { neu: neu, zahl: zahl, lies: lies, sprache: sprache, L: L, esc: esc, einfach: einfach, txt: txt, alle: alleT, zeile: zeile };
+  // Fisher-Yates (ein sort mit Zufallsvergleich ist nicht in allen Browsern reproduzierbar)
+  function mische(L){ for(var i = L.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } return L; }
+  window.MS_KARTE = { mische: mische, neu: neu, zahl: zahl, lies: lies, sprache: sprache, L: L, esc: esc, einfach: einfach, txt: txt, alle: alleT, zeile: zeile };
 })();
