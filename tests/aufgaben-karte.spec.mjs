@@ -15,6 +15,7 @@ const SEITEN = [
   { url: "/pythagoras/", id: "pyK", typ: "math.pythagoras.mix", alt: "math.pythagoras", altSel: "#auftrag" },
   { url: "/vektoren/", id: "veK", typ: "math.vektoren.mix", alt: "math.vektoren", altSel: "#auftrag" },
   { url: "/trigonometrie/", id: "trK", typ: "math.trigonometrie.mix", alt: "math.trigonometrie", altSel: "#auftrag" },
+  { url: "/sinus/", id: "snK", typ: "math.sinus.mix", alt: "math.sinus", altSel: ".haupt" },
   { url: "/linear/", id: "fkK", typ: "math.funktion.linear.mix", alt: "math.funktion.linear", altSel: "#ueben" },
   { url: "/quadratisch/", id: "fkK", typ: "math.funktion.quadratisch.mix", alt: "math.funktion.quadratisch", altSel: "#ueben" },
   { url: "/polynom/", id: "fkK", typ: "math.funktion.polynom.mix", alt: "math.funktion.polynom", altSel: "#ueben" },

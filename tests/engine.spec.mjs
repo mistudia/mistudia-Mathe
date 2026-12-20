@@ -13,7 +13,7 @@ const KACHELN = { gleichungen: 4, stellenwert: 2, bruchterme: 1, wurzelfunktion:
   potenzen: 1, wahrscheinlichkeit: 2, trigonometrie: 2, kombinatorik: 1, matrizen: 1,
   "grosses-einmaleins": 1, teilbarkeit: 2, negativ: 2, flaechen: 2, koerper: 2,
   symmetrie: 2, winkel: 2, gleichungssysteme: 2, schnittpunkte: 2, graphen: 2,
-  dreieck: 2, binome: 2, differential: 2, sinus: 1, groessen: 1,
+  dreieck: 2, binome: 2, differential: 2, sinus: 2, groessen: 1,
   einmaleins: 1, schriftlich: 2, rechengesetze: 2, waage: 1, geschichte: 3, berufe: 1, griechisch: 2 };   // 0 = mindestens einer (je berühmte Aufgabe ein Typ)
 const N = 300;
 
