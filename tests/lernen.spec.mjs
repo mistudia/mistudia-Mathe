@@ -30,7 +30,7 @@ test.describe("Lernen: Engine, Wiederholen, Punkte", () => {
       });
       expect(r.slice(0, 10), k).toEqual([]);
     }
-    await page.goto("/stellenwert/?tab=ueben");
+    await page.goto("/stellenwert/?tab=ueben&aufgabe=math.stellenwert:1:4242");   // 20.12.2026: alte Übung = Klassische Übung (Karte wartet)
     await ereignisse(page);
     const knopf = page.locator("#msHinweis button");
     await expect(knopf).toBeVisible();

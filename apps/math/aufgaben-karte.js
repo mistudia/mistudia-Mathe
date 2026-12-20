@@ -44,6 +44,7 @@
   // Zahl ausgeben (gerundet auf höchstens 4 Nachkommastellen, Komma je Sprache)
   function zahl(x, lang, stellen){ if(typeof x !== "number" || !isFinite(x)) return String(x); var f = Math.pow(10, stellen == null ? 4 : stellen), r = Math.round(x * f) / f, s = String(r); if(/e/.test(s)) s = r.toFixed(stellen == null ? 4 : stellen); s = s.replace("-", "−"); return KOMMA[lang || sprache()] ? s.replace(".", ",") : s; }
   function lies(s){ s = String(s == null ? "" : s).trim().replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/[€%°$]|cm|m²|m/g, ""); var br = /^(-?\d+)\/(\d+)$/.exec(s); if(br) return +br[2] ? +br[1] / +br[2] : NaN; if(KOMMA[sprache()] && /^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");   // 1.500 bzw. 1.500,5 (Tausenderpunkt) nur in Komma-Sprachen
+    else if(!KOMMA[sprache()] && /^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, "");   // 1,500 bzw. 1,500.5 in Punkt-Sprachen
     if(/^-?\d+,\d+$/.test(s)) s = s.replace(",", "."); return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN; }
 
   function css(){
@@ -63,7 +64,7 @@
       var tol = A.tol != null ? A.tol : 1e-6 * Math.max(1, Math.abs(A.lsg));
       return { ok: Math.abs(x - A.lsg) <= tol + 1e-9 };
     }
-    function antwortStd(A){ if(A.ein === "wahl") return String(A.lsg); if(A.ein === "text") return String(A.lsg); return zahl(A.lsg, "de", A.stellen); }
+    function antwortStd(A){ if(A.ein === "wahl") return String(A.lsg); if(A.ein === "text") return String(A.lsg); var t = zahl(A.lsg, "de", A.stellen); return /,\d{3}$/.test(t) ? t + "0" : t; }   // „1,1250“: nie mit einer Tausendergruppe verwechselbar
     var TASK = MS_TASK.register({ id: K.typ, topics: K.topics || [], levels: STUFEN, hinweisAnker: "#" + id + "Loes",
       generate: function(seed, level){ return MS_TASK.mitSeed(seed, function(){ var art = ARTEN[seed % ARTEN.length], st = STUFEN.indexOf(level) >= 0 ? level : 1, A = K.gen(st, art); A.art = art; A.st = st; return A; }); },
       check: function(A, ans){ return (K.pruefe || pruefeStd)(A, ans); },
