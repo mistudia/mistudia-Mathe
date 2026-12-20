@@ -328,9 +328,22 @@
     return { ungl: A, rel: r, grenze: k, f: f0, Z: Z, x: null };
   }
   var F = [null, stufe1, stufe2, stufe3, stufe4, stufe5, null, stufe7, stufe8, stufe9];
+  // 20.12.2026 (Wunsch Markus: „immer eine Zeile“): keine Zwischenzeile mit nur ausgerechneter Zahl („4x = 35 − 3“ vor „4x = 32“,
+  //  „x = 32 : 4“ vor „x = 8“) – die Umformung steht in der Zeile davor, die nächste Zeile zeigt gleich das Ergebnis.
+  var NUM = /^\(?−?\d+(,\d+)?\)?\s[+−·:]\s\(?−?\d+(,\d+)?\)?$/;
+  function kompakt(Z){
+    if(!Z || Z.length < 3) return Z;
+    return Z.filter(function(z, j){
+      if(j === 0 || j === Z.length - 1 || z.op) return true;
+      var nx = Z[j + 1];
+      if(NUM.test(z.R) && z.L === nx.L) return false;
+      if(NUM.test(z.L) && z.R === nx.R) return false;
+      return true;
+    });
+  }
   function neu(s, typ){
     s = +s || 0; var st = (s >= 1 && s <= 5) || s === 7 || s === 8 || s === 9 ? s : zuf(1, 5);
-    var r = st === 8 && typ ? stufe8(typ) : F[st](); r.zeilen = r.Z; delete r.Z; r.stufe = st;
+    var r = st === 8 && typ ? stufe8(typ) : F[st](); r.zeilen = kompakt(r.Z); delete r.Z; r.stufe = st;
     return r;
   }
   // ---------- 18.12.2026 (Wunsch Markus): eigene Gleichung (linear oder quadratisch) → Aufgabe mit Lösungsweg ----------
@@ -422,7 +435,7 @@
   }
   window.MS_GL = {
     neu: neu, t: t, ivTxt: ivTxt, relU: relU,
-    eigen: function(txt){ var r = eigen(txt); r.zeilen = r.Z; delete r.Z; return r; },
+    eigen: function(txt){ var r = eigen(txt); r.zeilen = kompakt(r.Z); delete r.Z; return r; }, kompakt: kompakt,
     op: function(o){ return o === "#kl" ? t("kl") : o === "#zf" ? t("zf") : o === "#tausch" ? "⇄ " + t("ta") : o === "#pq" ? t("pq") : o === "#aus" ? t("aus") : o === "#nul" ? t("nul") : o === "#wz" ? t("wz") : o; },
     // Bausteine für Textaufgaben (gleichungen/app.js, Stufe 6)
     loese: loese, zeile: z, lin: lin, n: n, w: w, bruch: bruch,
@@ -452,7 +465,7 @@
   };
   window.MS_GL.text6 = function(){
     var ids = Object.keys(TXT), id = ids[Math.floor(Math.random() * ids.length)], r = TXT[id]();
-    r.p.x = r.x; return { stufe: 6, id: id, x: r.x, p: r.p, zeilen: r.Z, wl: r.wl, wr: r.wr };
+    r.p.x = r.x; return { stufe: 6, id: id, x: r.x, p: r.p, zeilen: window.MS_GL.kompakt(r.Z), wl: r.wl, wr: r.wr };
   };
 })();
 

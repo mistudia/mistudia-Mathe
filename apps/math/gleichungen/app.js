@@ -156,16 +156,16 @@
       if(!m || ruhig || n === idx.length - 1){ U.warte(ruhig ? 1800 : 2200, U.weiter); return; }
       var sv = U.bild.querySelector("svg"), c = opFarbe(z.op), NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g");
       var plusMinus = m[1] === "+" || m[1] === "−", v = m[2].replace(/<[^>]+>/g, ""), xTerm = /x$/.test(v), k = xTerm ? (parseFloat(v.replace("x", "")) || 1) : parseFloat(v.replace("−", "-"));
-      var neg = m[1] === "−", h = "";
+      var neg = m[1] === "−", h = "";   // 20.12.2026 (Hinweis Markus): fallende Teile landen über den Gewichten/Ballons, nicht darauf
       [48, 152].forEach(function(cx){
         if(plusMinus){
           var anz = Math.min(3, Math.abs(k)), x0 = cx - anz * 7;
           for(var q = 0; q < anz; q++){
             var xx = x0 + q * 14;
-            if(xTerm) h += '<rect x="' + xx + '" y="14" width="12" height="15" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + 6) + '" y="25" font-size="10" text-anchor="middle" fill="#14532d">x</text>';
-            else h += neg ? '<circle cx="' + (xx + 5) + '" cy="12" r="5" fill="#fecaca" stroke="#dc2626"/><line x1="' + (xx + 5) + '" y1="17" x2="' + (xx + 5) + '" y2="30" stroke="#dc2626" stroke-width="0.9"/>' : '<circle cx="' + (xx + 5) + '" cy="24" r="5" fill="#fde68a" stroke="#d97706"/>';
+            if(xTerm) h += '<rect x="' + xx + '" y="3" width="12" height="15" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + 6) + '" y="14" font-size="10" text-anchor="middle" fill="#14532d">x</text>';
+            else h += neg ? '<circle cx="' + (xx + 5) + '" cy="9" r="5" fill="#fecaca" stroke="#dc2626"/><line x1="' + (xx + 5) + '" y1="14" x2="' + (xx + 5) + '" y2="19" stroke="#dc2626" stroke-width="0.9"/>' : '<circle cx="' + (xx + 5) + '" cy="13" r="5" fill="#fde68a" stroke="#d97706"/>';
           }
-          if(Math.abs(k) > 3) h += '<text x="' + (x0 + anz * 14 + 2) + '" y="26" font-size="11" font-weight="700" fill="' + c + '">×' + Math.abs(k) + "</text>";
+          if(Math.abs(k) > 3) h += '<text x="' + (x0 + anz * 14 + 2) + '" y="14" font-size="11" font-weight="700" fill="' + c + '">×' + Math.abs(k) + "</text>";
         } else h += '<text x="' + cx + '" y="26" font-size="16" font-weight="800" text-anchor="middle" fill="' + c + '">' + m[1] + " " + v + "</text>";
       });
       g.innerHTML = h; sv.appendChild(g); g.setAttribute("opacity", "0");
