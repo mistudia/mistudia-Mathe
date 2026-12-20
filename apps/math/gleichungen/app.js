@@ -485,7 +485,7 @@
   (function(){
     var m = /[?&]stufe=(\d)/.exec(location.search);
     var v = window.MS_TASK && MS_TASK.vorgabe();      // Runde/Wiederholen: ?aufgabe=math.gleichung.…:<stufe>:<startwert>
-    if(v && /^math\.gleichung\./.test(v.type)){ stufe = v.level; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
+    if(v && /^math\.gleichung\.(?!mix)/.test(v.type)){ stufe = v.level; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
     else if(m && +m[1] >= 0 && +m[1] <= 9){ stufe = +m[1]; setTimeout(function(){ zeigeTab("ueben"); }, 0); }
     else if(location.hash === "#ueben" || /[?&]tab=ueben/.test(location.search)) setTimeout(function(){ zeigeTab("ueben"); }, 0);   // 20.12.2026: auch ?tab=ueben
   })();

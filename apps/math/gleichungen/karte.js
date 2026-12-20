@@ -112,6 +112,7 @@
     gen: gen, frage: frage, weg: weg, hinweise: hinweise,
     // „Eigene Gleichung“ bleibt bei der Karte sichtbar; die eigene Aufgabe läuft in der klassischen Übung
     fertig: function(Kk){ var h = document.getElementById("s_ueben"), z = document.querySelector(".eigZeile"), b = document.getElementById("eigBox"), ok = document.getElementById("eigOk");
+      if(/[?&]stufe=\d/.test(location.search) && Kk) Kk.extra(true);   // ?stufe=0…9 meint die Stufen der klassischen Übung (Links von Lehrplan- und Klassenseiten)
       if(h && z) h.appendChild(z); if(h && b) h.appendChild(b); if(ok && Kk) ok.addEventListener("click", function(){ Kk.extra(true); }, true); var ei = document.getElementById("eigIn"); if(ei && Kk) ei.addEventListener("keydown", function(e){ if(e.key === "Enter") Kk.extra(true); }, true); },
     antwortText: function(A, l){ var s = br(A.lsg); return s.indexOf("/") >= 0 ? s + " = " + z(A.lsg, l) : z(A.lsg, l); } });
 })();

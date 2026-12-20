@@ -87,6 +87,7 @@ test("Waage abspielen (Gleichungen): gleiche Knöpfe", async ({ page }) => {
 test("Lineare Funktionen Stufe 4: Sachaufgabe lösen, Text wechselt mit der Sprache", async ({ page }) => {
   const f = await vorbereiten(page); await page.goto("/linear/");
   await page.click("#modUeb");
+  await page.click("#fkKEx");   // 20.12.2026: schrittweise Untersuchung = „Klassische Übung“
   await page.locator('[data-stufe="4"]').click();
   await expect(page.locator(".u-aufgabe")).toContainText(/x = /);
   // alle Schritte mit der eigenen Lösung beantworten

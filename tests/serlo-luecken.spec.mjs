@@ -36,6 +36,7 @@ test("Ungleichungen: Stufe 9 üben – Zeichen umdrehen im Lösungsweg, Antwort 
 
 test("Gleichungssysteme: Wie viele Lösungen? und Zinsen Stufe 2", async ({ page }) => {
   const f = await vorbereiten(page); await page.goto("/gleichungssysteme/?tab=ueben");
+  await page.click("#gsKEx");   // 20.12.2026: bisherige Übung = „Klassische Übung“ neben der Aufgaben-Karte
   await page.locator("#uArt button", { hasText: "Wie viele" }).click();
   await expect(page.locator("[data-anz]")).toHaveCount(3);
   await page.locator("[data-anz]").first().click();
