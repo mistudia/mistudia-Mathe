@@ -15,6 +15,10 @@ const SEITEN = [
   { url: "/pythagoras/", id: "pyK", typ: "math.pythagoras.mix", alt: "math.pythagoras", altSel: "#auftrag" },
   { url: "/vektoren/", id: "veK", typ: "math.vektoren.mix", alt: "math.vektoren", altSel: "#auftrag" },
   { url: "/trigonometrie/", id: "trK", typ: "math.trigonometrie.mix", alt: "math.trigonometrie", altSel: "#auftrag" },
+  { url: "/wurzelfunktion/", id: "wuK", typ: "math.wurzelfunktion.mix", alt: "math.wurzelfunktion", altSel: "#wuKAlt" },
+  { url: "/logarithmus/", id: "lgK", typ: "math.logarithmus.mix", alt: "math.logarithmus", altSel: "#lgKAlt" },
+  { url: "/exponential/", id: "exK", typ: "math.exponential.mix", alt: "math.exponential", altSel: "#exKAlt" },
+  { url: "/integral/", id: "inK", typ: "math.integral.mix", alt: "math.integral", altSel: "#inKAlt" },
 ];
 
 for (const S of SEITEN) {
@@ -56,9 +60,9 @@ for (const S of SEITEN) {
     await page.click(`#${S.id}Zu`);
     await expect(page.locator(`#${S.id}Frage`)).toBeVisible();
     await expect(page.locator(S.altSel)).toBeHidden();
-    await page.goto(`${S.url}?aufgabe=${S.alt}:1:5`);
+    await page.goto(`${S.url}?tab=ueben&aufgabe=${S.alt}:1:5`);
     await expect(page.locator(S.altSel)).toBeVisible();
-    await page.goto(`${S.url}?aufgabe=${S.typ}:2:7`);
+    await page.goto(`${S.url}?tab=ueben&aufgabe=${S.typ}:2:7`);
     await expect(page.locator(`#${S.id}Frage`)).toBeVisible();
     expect(f).toEqual([]);
   });

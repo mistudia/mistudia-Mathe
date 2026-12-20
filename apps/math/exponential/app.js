@@ -248,5 +248,5 @@
   window.MS_LANG = { apply: function(l){ if(EX[l]){ lang = l; alles(); } } };
   alles();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen öffnet direkt „Üben“
-    if((v && v.type === "math.exponential") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && v.type.indexOf("math.exponential") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();

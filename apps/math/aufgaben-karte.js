@@ -15,25 +15,25 @@
   "use strict";
   if(window.MS_KARTE) return;
   var TX = {
-    de: { stufe: "Schwierigkeit", art: "Aufgabenart", st: "Stufe", alle: "Alle", gem: "Gemischt", pruefen: "Prüfen", loesung: "Lösungsweg zeigen", weiter: "Nächste Aufgabe ›", zurueck: "‹ Zurück zu den Aufgaben",
+    de: { klass: "Klassische Übung", ja: "Ja", nein: "Nein", runden1: "Runde auf eine Nachkommastelle.", runden2: "Runde auf zwei Nachkommastellen.", stufe: "Schwierigkeit", art: "Aufgabenart", st: "Stufe", alle: "Alle", gem: "Gemischt", pruefen: "Prüfen", loesung: "Lösungsweg zeigen", weiter: "Nächste Aufgabe ›", zurueck: "‹ Zurück zu den Aufgaben",
       richtig: "Richtig!", falsch: "Leider falsch. Richtig ist:", nochmal: "Noch nicht – versuch es noch einmal.", leer: "Bitte gib zuerst eine Antwort ein.", ungueltig: "Bitte gib eine Zahl ein.", stand: "{r} von {n} richtig", eingabe: "Deine Antwort", wegT: "Lösungsweg" },
-    en: { stufe: "Difficulty", art: "Task type", st: "Level", alle: "All", gem: "Mixed", pruefen: "Check", loesung: "Show solution", weiter: "Next task ›", zurueck: "‹ Back to the tasks",
+    en: { klass: "Classic practice", ja: "Yes", nein: "No", runden1: "Round to one decimal place.", runden2: "Round to two decimal places.", stufe: "Difficulty", art: "Task type", st: "Level", alle: "All", gem: "Mixed", pruefen: "Check", loesung: "Show solution", weiter: "Next task ›", zurueck: "‹ Back to the tasks",
       richtig: "Correct!", falsch: "Not quite. The answer is:", nochmal: "Not yet – try again.", leer: "Please enter an answer first.", ungueltig: "Please enter a number.", stand: "{r} of {n} correct", eingabe: "Your answer", wegT: "Solution" },
-    es: { stufe: "Dificultad", art: "Tipo de ejercicio", st: "Nivel", alle: "Todos", gem: "Mezclado", pruefen: "Comprobar", loesung: "Ver solución", weiter: "Siguiente ejercicio ›", zurueck: "‹ Volver a los ejercicios",
+    es: { klass: "Práctica clásica", ja: "Sí", nein: "No", runden1: "Redondea a una cifra decimal.", runden2: "Redondea a dos cifras decimales.", stufe: "Dificultad", art: "Tipo de ejercicio", st: "Nivel", alle: "Todos", gem: "Mezclado", pruefen: "Comprobar", loesung: "Ver solución", weiter: "Siguiente ejercicio ›", zurueck: "‹ Volver a los ejercicios",
       richtig: "¡Correcto!", falsch: "No es correcto. La respuesta es:", nochmal: "Todavía no – inténtalo otra vez.", leer: "Primero escribe una respuesta.", ungueltig: "Escribe un número.", stand: "{r} de {n} correctas", eingabe: "Tu respuesta", wegT: "Solución" },
-    zh: { stufe: "难度", art: "题型", st: "第", alle: "全部", gem: "混合", pruefen: "检查", loesung: "显示解题过程", weiter: "下一题 ›", zurueck: "‹ 回到练习",
+    zh: { klass: "经典练习", ja: "是", nein: "不是", runden1: "保留一位小数。", runden2: "保留两位小数。", stufe: "难度", art: "题型", st: "第", alle: "全部", gem: "混合", pruefen: "检查", loesung: "显示解题过程", weiter: "下一题 ›", zurueck: "‹ 回到练习",
       richtig: "正确！", falsch: "不对。正确答案是：", nochmal: "还不对——再试一次。", leer: "请先输入答案。", ungueltig: "请输入一个数。", stand: "{n} 题中答对 {r} 题", eingabe: "你的答案", wegT: "解题过程" },
-    fr: { stufe: "Difficulté", art: "Type d’exercice", st: "Niveau", alle: "Tous", gem: "Mélangé", pruefen: "Vérifier", loesung: "Voir la solution", weiter: "Exercice suivant ›", zurueck: "‹ Retour aux exercices",
+    fr: { klass: "Exercice classique", ja: "Oui", nein: "Non", runden1: "Arrondis au dixième.", runden2: "Arrondis au centième.", stufe: "Difficulté", art: "Type d’exercice", st: "Niveau", alle: "Tous", gem: "Mélangé", pruefen: "Vérifier", loesung: "Voir la solution", weiter: "Exercice suivant ›", zurueck: "‹ Retour aux exercices",
       richtig: "Juste !", falsch: "Pas tout à fait. La réponse est :", nochmal: "Pas encore – réessaie.", leer: "Écris d’abord une réponse.", ungueltig: "Écris un nombre.", stand: "{r} sur {n} justes", eingabe: "Ta réponse", wegT: "Solution" },
-    ru: { stufe: "Сложность", art: "Тип задания", st: "Уровень", alle: "Все", gem: "Вперемешку", pruefen: "Проверить", loesung: "Показать решение", weiter: "Следующее задание ›", zurueck: "‹ Назад к заданиям",
+    ru: { klass: "Классическое упражнение", ja: "Да", nein: "Нет", runden1: "Округли до десятых.", runden2: "Округли до сотых.", stufe: "Сложность", art: "Тип задания", st: "Уровень", alle: "Все", gem: "Вперемешку", pruefen: "Проверить", loesung: "Показать решение", weiter: "Следующее задание ›", zurueck: "‹ Назад к заданиям",
       richtig: "Верно!", falsch: "Неверно. Правильный ответ:", nochmal: "Пока нет – попробуй ещё раз.", leer: "Сначала введи ответ.", ungueltig: "Введи число.", stand: "Верно {r} из {n}", eingabe: "Твой ответ", wegT: "Решение" },
-    ar: { stufe: "مستوى الصعوبة", art: "نوع التمرين", st: "المستوى", alle: "الكل", gem: "مختلط", pruefen: "تحقق", loesung: "اعرض الحل", weiter: "التمرين التالي ›", zurueck: "‹ عودة إلى التمارين",
+    ar: { klass: "التمرين التقليدي", ja: "نعم", nein: "لا", runden1: "قرّب لمنزلة عشرية واحدة.", runden2: "قرّب لمنزلتين عشريتين.", stufe: "مستوى الصعوبة", art: "نوع التمرين", st: "المستوى", alle: "الكل", gem: "مختلط", pruefen: "تحقق", loesung: "اعرض الحل", weiter: "التمرين التالي ›", zurueck: "‹ عودة إلى التمارين",
       richtig: "صحيح!", falsch: "ليس صحيحًا. الجواب هو:", nochmal: "ليس بعد – حاول مرة أخرى.", leer: "اكتب جوابًا أولًا.", ungueltig: "اكتب عددًا.", stand: "{r} من {n} صحيحة", eingabe: "جوابك", wegT: "الحل" },
-    ja: { stufe: "難しさ", art: "問題の種類", st: "レベル", alle: "すべて", gem: "ミックス", pruefen: "答え合わせ", loesung: "解き方を見る", weiter: "次の問題 ›", zurueck: "‹ 問題にもどる",
+    ja: { klass: "いつもの練習", ja: "はい", nein: "いいえ", runden1: "小数第1位まで求めよう。", runden2: "小数第2位まで求めよう。", stufe: "難しさ", art: "問題の種類", st: "レベル", alle: "すべて", gem: "ミックス", pruefen: "答え合わせ", loesung: "解き方を見る", weiter: "次の問題 ›", zurueck: "‹ 問題にもどる",
       richtig: "正解！", falsch: "ざんねん。正しい答えは：", nochmal: "まだちがうよ。もう一度やってみよう。", leer: "先に答えを入力してね。", ungueltig: "数を入力してね。", stand: "{n}問中{r}問正解", eingabe: "あなたの答え", wegT: "解き方" },
-    pt: { stufe: "Dificuldade", art: "Tipo de exercício", st: "Nível", alle: "Todos", gem: "Misturado", pruefen: "Conferir", loesung: "Ver a solução", weiter: "Próximo exercício ›", zurueck: "‹ Voltar aos exercícios",
+    pt: { klass: "Exercício clássico", ja: "Sim", nein: "Não", runden1: "Arredonde para uma casa decimal.", runden2: "Arredonde para duas casas decimais.", stufe: "Dificuldade", art: "Tipo de exercício", st: "Nível", alle: "Todos", gem: "Misturado", pruefen: "Conferir", loesung: "Ver a solução", weiter: "Próximo exercício ›", zurueck: "‹ Voltar aos exercícios",
       richtig: "Certo!", falsch: "Não está certo. A resposta é:", nochmal: "Ainda não – tente de novo.", leer: "Primeiro digite uma resposta.", ungueltig: "Digite um número.", stand: "{r} de {n} certas", eingabe: "Sua resposta", wegT: "Solução" },
-    it: { stufe: "Difficoltà", art: "Tipo di esercizio", st: "Livello", alle: "Tutti", gem: "Misto", pruefen: "Controlla", loesung: "Mostra la soluzione", weiter: "Esercizio successivo ›", zurueck: "‹ Torna agli esercizi",
+    it: { klass: "Esercizio classico", ja: "Sì", nein: "No", runden1: "Arrotonda a un decimale.", runden2: "Arrotonda a due decimali.", stufe: "Difficoltà", art: "Tipo di esercizio", st: "Livello", alle: "Tutti", gem: "Misto", pruefen: "Controlla", loesung: "Mostra la soluzione", weiter: "Esercizio successivo ›", zurueck: "‹ Torna agli esercizi",
       richtig: "Giusto!", falsch: "Non è giusto. La risposta è:", nochmal: "Non ancora – riprova.", leer: "Prima scrivi una risposta.", ungueltig: "Scrivi un numero.", stand: "{r} su {n} giuste", eingabe: "La tua risposta", wegT: "Soluzione" }
   };
   function sprache(){ var l = String(window.MS_MATH_LANG || (window.MS_CORE && MS_CORE.sprache && MS_CORE.sprache()) || document.documentElement.lang || "de").slice(0, 2); return TX[l] ? l : "de"; }
@@ -43,7 +43,8 @@
   var KOMMA = { de: 1, es: 1, fr: 1, ru: 1, pt: 1, it: 1 };
   // Zahl ausgeben (gerundet auf höchstens 4 Nachkommastellen, Komma je Sprache)
   function zahl(x, lang, stellen){ if(typeof x !== "number" || !isFinite(x)) return String(x); var f = Math.pow(10, stellen == null ? 4 : stellen), r = Math.round(x * f) / f, s = String(r); if(/e/.test(s)) s = r.toFixed(stellen == null ? 4 : stellen); s = s.replace("-", "−"); return KOMMA[lang || sprache()] ? s.replace(".", ",") : s; }
-  function lies(s){ s = String(s == null ? "" : s).trim().replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/[€%°$]|cm|m²|m/g, ""); if(/^-?\d+,\d+$/.test(s)) s = s.replace(",", "."); if(/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN; }
+  function lies(s){ s = String(s == null ? "" : s).trim().replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/[€%°$]|cm|m²|m/g, ""); var br = /^(-?\d+)\/(\d+)$/.exec(s); if(br) return +br[2] ? +br[1] / +br[2] : NaN; if(KOMMA[sprache()] && /^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "");   // 1.500 bzw. 1.500,5 (Tausenderpunkt) nur in Komma-Sprachen
+    if(/^-?\d+,\d+$/.test(s)) s = s.replace(",", "."); return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? parseFloat(s) : NaN; }
 
   function css(){
     if(document.getElementById("mkCss")) return;
@@ -165,5 +166,32 @@
     if(window.MS_AUFSTIEG) aufstieg(); else { var sc = document.createElement("script"); sc.src = "/stufen-aufstieg.js?v=20261220a"; sc.onload = aufstieg; document.head.appendChild(sc); }
     return { typ: TASK, aktuell: function(){ return S.A; }, neu: neueAufgabe, zeige: zeige, extra: extra, element: wrap };
   }
-  window.MS_KARTE = { neu: neu, zahl: zahl, lies: lies, sprache: sprache, L: L, esc: esc };
+  // 20.12.2026: Kurzform für eine Kachel – Texte P[lang] = { st: [3 Stufen], a: [6 Arten], … }, Karte im Reiter #s_ueben,
+  // die bisherige Übung der Seite wandert in <id>Alt und bleibt als „Klassische Übung“; c.alt = alte Engine-Typen (deren Vorgabe öffnet sie).
+  function txt(P, k, v, lang){ lang = lang || sprache(); var X = P[lang] || P.de, s = X[k] != null ? X[k] : P.de[k] != null ? P.de[k] : (TX[lang] || TX.de)[k] != null ? (TX[lang] || TX.de)[k] : TX.de[k]; if(s == null) return k; if(v) for(var x in v) s = String(s).split("{" + x + "}").join(v[x]); return s; }
+  function alleT(P, k){ var o = {}; for(var l in TX) o[l] = txt(P, k, null, l); return o; }
+  function einfach(c){
+    function start(){
+      var host = document.querySelector(c.host || "#s_ueben"); if(!host || !window.MS_TASK || document.getElementById(c.id + "Karte")) return null;
+      var alt = document.createElement("div"); alt.id = c.id + "Alt"; while(host.firstChild) alt.appendChild(host.firstChild); host.appendChild(alt);
+      function obj(k, i){ var o = {}; for(var l in TX){ var X = c.P[l] || c.P.de; o[l] = i == null ? txt(c.P, k, null, l) : (X[k] || c.P.de[k])[i]; } return o; }
+      var K = neu({ host: host, id: c.id, typ: c.typ, topics: c.topics || [],
+        stufen: [0, 1, 2].map(function(i){ return obj("st", i); }),
+        arten: c.arten.map(function(k, i){ return { k: k, n: obj("a", i) }; }),
+        gen: function(st, art){ var A = c.gen(st, art); A.art = art;
+          if(A.ein === "wahl" && !A.wahl) A.wahl = A.optT ? A.optT.map(function(k){ return obj(k); }) : A.opt.map(function(o){ return '<bdi dir="ltr">' + esc(o) + "</bdi>"; });
+          return A; },
+        pruefe: c.pruefe, frage: c.frage, weg: c.weg, hinweise: c.hinweise, antwort: c.antwort, antwortText: c.antwortText,
+        extra: { n: obj("klass"), an: function(){ alt.hidden = false; }, aus: function(){ alt.hidden = true; } } });
+      alt.hidden = true;
+      var v = MS_TASK.vorgabe && MS_TASK.vorgabe(); if(v && K && (c.alt || []).indexOf(v.type) >= 0) K.extra(true);
+      if(c.fertig) c.fertig(K);
+      return K;
+    }
+    if(document.querySelector(c.host || "#s_ueben")) return start();
+    document.addEventListener("DOMContentLoaded", start); return null;
+  }
+  // Zeile im Lösungsweg
+  function zeile(l, r){ return '<div class="mk-wz"><span class="mk-wl">' + esc(l || "") + '</span><span class="mk-wr" dir="ltr">' + r + "</span></div>"; }
+  window.MS_KARTE = { neu: neu, zahl: zahl, lies: lies, sprache: sprache, L: L, esc: esc, einfach: einfach, txt: txt, alle: alleT, zeile: zeile };
 })();

@@ -508,5 +508,5 @@
   window.MS_LANG = { apply: function(l){ if(IT[l]){ lang = l; FK.setLang(l); alles(); } } };
   $("fkt").value = "x2"; alles();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?tab=ueben&aufgabe=math.integral:1:<startwert>
-    if((v && v.type === "math.integral") || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+    if((v && v.type.indexOf("math.integral") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
 })();
