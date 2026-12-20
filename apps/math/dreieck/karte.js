@@ -132,5 +132,18 @@
   function hinweise(A, l){ return [T({ w3: "h_w3", artW: "h_artW", artS: "h_artS", mgl: "h_mgl", kong: "h_kong", aus: "h_aus" }[A.art], null, l)]; }
   // Kongruenzsatz-Namen als eigene Wahl-Texte je Sprache
   for(var l0 in P){ var n0 = KS[l0] || KS.de; P[l0].k0 = n0[0]; P[l0].k1 = n0[1]; P[l0].k2 = n0[2]; P[l0].k3 = n0[3]; }
+  // 20.12.2026 (Wunsch Markus): kleine Skizze zu einigen Aufgaben (aufgaben-karte.js MS_KARTE.skizze)
+  var frage0 = frage;
+  frage = function(A, l){
+    var S = K.skizze, h = frage0(A, l); if(!S) return h;
+    try {
+      if(A.art === "w3" && A.t === "n") h += S.dreieck(A.a, A.b, { A: gr(A.a, l), B: gr(A.b, l), C: "?" });
+      else if(A.art === "w3") h += S.dreieck(A.a, A.a, { A: gr(A.a, l), B: null, C: "?" });
+      else if(A.art === "artW" && A.zwei) h += S.dreieck(A.W[0], A.W[1], { A: gr(A.W[0], l), B: gr(A.W[1], l), C: "?" });
+      else if(A.art === "aus" && A.t === "v") h += S.dreieck(A.a, A.b, { A: gr(A.a, l), B: gr(A.b, l) }, { txt: "?", frage: true });
+      else if(A.art === "aus") h += S.dreieck(A.a, A.c - A.a, { A: gr(A.a, l), B: "?" }, { txt: gr(A.c, l) });
+    } catch(e){}
+    return h;
+  };
   K.einfach({ id: "drK", vor: ".app > .tabs", verstecke: ".app > .tabs, #aufgabe, .werkzeuge, .zeile2, .blattbox, .aktionen, #hinweis", typ: "math.dreieck.mix", alt: ["math.dreieck"], topics: ["dreiecke"], P: P, arten: ["w3", "artW", "artS", "mgl", "kong", "aus"], gen: gen, frage: frage, weg: weg, hinweise: hinweise });
 })();

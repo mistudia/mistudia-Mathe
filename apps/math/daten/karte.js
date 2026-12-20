@@ -112,5 +112,91 @@
   }
   function hinweise(A, l){ return [T({ mit: "h_mit", med: "h_med", mod: "h_mod", sp: "h_sp", kreis: "h_kreis", proz: "h_proz" }[A.art], null, l)]; }
   if(!document.getElementById("wsKcss")){ var st0 = document.createElement("style"); st0.id = "wsKcss"; st0.textContent = ".wsK-t{border-collapse:collapse;margin:4px 0;font-size:15px}.wsK-t th,.wsK-t td{border:1px solid #B0B0B8;padding:5px 10px;text-align:center}.wsK-t th{background:#EEF3FB;color:#0B1E3F;font-weight:600}body.night .wsK-t th{background:#1B2A44;color:#F1F5FB}body.night .wsK-t td{color:#F1F5FB;border-color:#5C6B85}body.night .wsK-t th{border-color:#5C6B85}"; document.head.appendChild(st0); }
+  // ---- 20.12.2026 (Wunsch Markus): mehr Abwechslung – Notenspiegel, Alltags-Datenreihen, fehlender Wert, neuer Mittelwert ----
+  var PX = {
+    de: { noten: "Notenspiegel einer Klassenarbeit (1 = sehr gut … 6 = ungenügend):", note: "Note", anzS: "Anzahl", q_nmit: "Berechne die Durchschnittsnote der Klasse.", q_nsp: "Bestimme die Spannweite der Noten (schlechteste − beste Note).", q_fehlt: "Der Mittelwert von {n} Zahlen ist {m}. Bekannt sind: {L}. Wie heißt die fehlende Zahl?", q_neu: "Der Mittelwert von {n} Werten ist {m}. Der Wert {x} kommt dazu. Wie groß ist der neue Mittelwert?", gesamt: "Summe aller Werte", neuS: "neue Summe",
+      c_gr: "Körpergrößen in einer Gruppe (in cm):", c_tore: "Tore pro Spiel in einer Saison:", c_temp: "Mittagstemperaturen einer Woche (in °C):", c_geld: "Taschengeld pro Woche (in €):", c_schuh: "Schuhgrößen in einer Klasse:", c_pkt: "Punkte in einem Test (höchstens 30):" },
+    en: { noten: "Grade distribution of a class test (1 = very good … 6 = fail):", note: "Grade", anzS: "Number", q_nmit: "Calculate the class's average grade.", q_nsp: "Find the range of the grades (worst − best grade).", q_fehlt: "The mean of {n} numbers is {m}. Known numbers: {L}. What is the missing number?", q_neu: "The mean of {n} values is {m}. The value {x} is added. What is the new mean?", gesamt: "sum of all values", neuS: "new sum",
+      c_gr: "Heights in a group (in cm):", c_tore: "Goals per match in a season:", c_temp: "Midday temperatures for a week (in °C):", c_geld: "Pocket money per week (in €):", c_schuh: "Shoe sizes in a class:", c_pkt: "Points in a test (out of 30):" },
+    es: { noten: "Notas de un examen (1 = sobresaliente … 6 = insuficiente):", note: "Nota", anzS: "Número", q_nmit: "Calcula la nota media de la clase.", q_nsp: "Halla el rango de las notas (peor − mejor nota).", q_fehlt: "La media de {n} números es {m}. Se conocen: {L}. ¿Cuál es el número que falta?", q_neu: "La media de {n} valores es {m}. Se añade el valor {x}. ¿Cuál es la nueva media?", gesamt: "suma de todos los valores", neuS: "nueva suma",
+      c_gr: "Estaturas en un grupo (en cm):", c_tore: "Goles por partido en una temporada:", c_temp: "Temperaturas a mediodía durante una semana (en °C):", c_geld: "Paga semanal (en €):", c_schuh: "Tallas de zapato en una clase:", c_pkt: "Puntos en un examen (máximo 30):" },
+    zh: { noten: "一次测验的成绩分布（1 = 优秀 … 6 = 不及格）：", note: "成绩", anzS: "人数", q_nmit: "求全班的平均成绩。", q_nsp: "求成绩的极差（最差 − 最好）。", q_fehlt: "{n} 个数的平均数是 {m}。已知：{L}。缺少的数是多少？", q_neu: "{n} 个数据的平均数是 {m}。再加入数据 {x}。新的平均数是多少？", gesamt: "所有数据之和", neuS: "新的和",
+      c_gr: "一组同学的身高（厘米）：", c_tore: "一个赛季每场比赛的进球数：", c_temp: "一周中午的气温（°C）：", c_geld: "每周零花钱（欧元）：", c_schuh: "一个班的鞋码：", c_pkt: "测验得分（满分 30）：" },
+    fr: { noten: "Résultats d’un contrôle (1 = très bien … 6 = insuffisant) :", note: "Note", anzS: "Effectif", q_nmit: "Calcule la note moyenne de la classe.", q_nsp: "Calcule l’étendue des notes (moins bonne − meilleure).", q_fehlt: "La moyenne de {n} nombres est {m}. On connaît : {L}. Quel est le nombre manquant ?", q_neu: "La moyenne de {n} valeurs est {m}. On ajoute la valeur {x}. Quelle est la nouvelle moyenne ?", gesamt: "somme de toutes les valeurs", neuS: "nouvelle somme",
+      c_gr: "Tailles dans un groupe (en cm) :", c_tore: "Buts par match sur une saison :", c_temp: "Températures à midi pendant une semaine (en °C) :", c_geld: "Argent de poche par semaine (en €) :", c_schuh: "Pointures dans une classe :", c_pkt: "Points à un test (sur 30) :" },
+    ru: { noten: "Оценки за контрольную (1 = отлично … 6 = неудовлетворительно):", note: "Оценка", anzS: "Количество", q_nmit: "Найди средний балл класса.", q_nsp: "Найди размах оценок (худшая − лучшая).", q_fehlt: "Среднее {n} чисел равно {m}. Известны: {L}. Какое число пропущено?", q_neu: "Среднее {n} значений равно {m}. Добавили значение {x}. Каким стало среднее?", gesamt: "сумма всех значений", neuS: "новая сумма",
+      c_gr: "Рост детей в группе (см):", c_tore: "Голы за матч в сезоне:", c_temp: "Температура в полдень за неделю (°C):", c_geld: "Карманные деньги в неделю (€):", c_schuh: "Размеры обуви в классе:", c_pkt: "Баллы за тест (из 30):" },
+    ar: { noten: "توزيع درجات اختبار (1 = ممتاز … 6 = راسب):", note: "الدرجة", anzS: "العدد", q_nmit: "احسب متوسط درجات الصف.", q_nsp: "أوجد مدى الدرجات (الأسوأ − الأفضل).", q_fehlt: "الوسط الحسابي لـ {n} أعداد هو {m}. المعروف منها: {L}. ما العدد الناقص؟", q_neu: "الوسط الحسابي لـ {n} قيم هو {m}. أضيفت القيمة {x}. ما الوسط الجديد؟", gesamt: "مجموع كل القيم", neuS: "المجموع الجديد",
+      c_gr: "أطوال أفراد مجموعة (سم):", c_tore: "الأهداف في كل مباراة خلال موسم:", c_temp: "درجات الحرارة ظهرًا خلال أسبوع (°C):", c_geld: "المصروف الأسبوعي (€):", c_schuh: "مقاسات الأحذية في صف:", c_pkt: "النقاط في اختبار (من 30):" },
+    ja: { noten: "テストの成績分布（1 = とてもよい … 6 = 不合格）：", note: "成績", anzS: "人数", q_nmit: "クラスの平均の成績を求めよう。", q_nsp: "成績の範囲（いちばん悪い − いちばんよい）を求めよう。", q_fehlt: "{n} 個の数の平均値は {m}。わかっている数：{L}。足りない数は？", q_neu: "{n} 個のデータの平均値は {m}。データ {x} を加えると、新しい平均値は？", gesamt: "すべての値の合計", neuS: "新しい合計",
+      c_gr: "グループの身長（cm）：", c_tore: "シーズンの 1 試合ごとのゴール数：", c_temp: "1 週間の正午の気温（°C）：", c_geld: "1 週間のおこづかい（€）：", c_schuh: "クラスのくつのサイズ：", c_pkt: "テストの得点（30 点満点）：" },
+    pt: { noten: "Notas de uma prova (1 = ótimo … 6 = insuficiente):", note: "Nota", anzS: "Quantidade", q_nmit: "Calcule a nota média da turma.", q_nsp: "Encontre a amplitude das notas (pior − melhor nota).", q_fehlt: "A média de {n} números é {m}. Sabemos: {L}. Qual é o número que falta?", q_neu: "A média de {n} valores é {m}. O valor {x} é acrescentado. Qual é a nova média?", gesamt: "soma de todos os valores", neuS: "nova soma",
+      c_gr: "Alturas em um grupo (em cm):", c_tore: "Gols por jogo em uma temporada:", c_temp: "Temperaturas ao meio-dia em uma semana (em °C):", c_geld: "Mesada por semana (em €):", c_schuh: "Números de sapato em uma turma:", c_pkt: "Pontos em uma prova (máximo 30):" },
+    it: { noten: "Voti di una verifica (1 = ottimo … 6 = insufficiente):", note: "Voto", anzS: "Numero", q_nmit: "Calcola il voto medio della classe.", q_nsp: "Trova il campo di variazione dei voti (peggiore − migliore).", q_fehlt: "La media di {n} numeri è {m}. Si conoscono: {L}. Qual è il numero mancante?", q_neu: "La media di {n} valori è {m}. Si aggiunge il valore {x}. Qual è la nuova media?", gesamt: "somma di tutti i valori", neuS: "nuova somma",
+      c_gr: "Altezze in un gruppo (in cm):", c_tore: "Gol per partita in una stagione:", c_temp: "Temperature a mezzogiorno in una settimana (in °C):", c_geld: "Paghetta settimanale (in €):", c_schuh: "Numeri di scarpe in una classe:", c_pkt: "Punti in una verifica (su 30):" }
+  };
+  for(var lx in PX){ if(P[lx]) for(var kx in PX[lx]) P[lx][kx] = PX[lx][kx]; }
+  var CTX = { gr: function(st){ return rnd(st === 1 ? 140 : 132, st === 1 ? 165 : 182); }, tore: function(){ return rnd(0, 5); }, temp: function(st){ return st === 1 ? rnd(8, 24) : rnd(-4, 26); },
+    geld: function(st){ return st === 1 ? rnd(3, 15) : rnd(6, 30) / 2; }, schuh: function(){ return rnd(34, 43); }, pkt: function(){ return rnd(6, 30); } };
+  function notenspiegel(st){ var H, n; do { H = [rnd(0, 4), rnd(2, 7), rnd(3, 9), rnd(1, 7), rnd(0, 4), st === 1 ? 0 : rnd(0, 2)]; n = H.reduce(function(a, b){ return a + b; }, 0); } while(n < 12); var L = []; H.forEach(function(h, i){ for(var j = 0; j < h; j++) L.push(i + 1); }); return { H: H, L: L }; }
+  function modus(L){ var h = {}; L.forEach(function(v){ h[v] = (h[v] || 0) + 1; }); var ks = Object.keys(h), m = Math.max.apply(null, ks.map(function(k){ return h[k]; })), M = ks.filter(function(k){ return h[k] === m; }); return M.length === 1 && m >= 2 ? +M[0] : null; }
+  var gen0 = gen, frage0 = frage, weg0 = weg;
+  gen = function(st, art){
+    var x = Math.random();
+    if(["mit", "med", "mod", "sp"].indexOf(art) >= 0 && x < 0.4){   // Notenspiegel
+      var N, mo; do { N = notenspiegel(st); mo = modus(N.L); } while(art === "mod" && mo == null);
+      var A = { ein: "zahl", noten: N.H, L: N.L };
+      if(art === "mit"){ A.lsg = r(N.L.reduce(function(a, v){ return a + v; }, 0) / N.L.length, 2); if(!Number.isInteger(A.lsg)){ A.tol = 0.006; A.stellen = 2; A.rund = 2; } }
+      else if(art === "med") A.lsg = median(N.L); else if(art === "mod") A.lsg = mo;
+      else { var s0 = sort(N.L); A.lsg = s0[s0.length - 1] - s0[0]; }
+      return A;
+    }
+    if(art === "mit" && st >= 2 && x < 0.6){   // fehlender Wert oder neuer Mittelwert
+      var n = rnd(4, 6), m = rnd(st === 2 ? 5 : 12, st === 2 ? 20 : 60), Lk = [], sum = n * m;
+      for(var i = 0; i < n - 1; i++) Lk.push(Math.max(0, m + rnd(-6, 6)));
+      var fx = sum - Lk.reduce(function(a, v){ return a + v; }, 0); if(fx < 0) return gen(st, art);
+      if(Math.random() < 0.5) return { ein: "zahl", fehlt: true, n: n, m: m, L: Lk, lsg: fx };
+      var xn = m + rnd(-10, 15), nm = r((sum + xn) / (n + 1), 2), B = { ein: "zahl", neu: true, n: n, m: m, x: xn, sum: sum, L: [], lsg: nm };
+      if(!Number.isInteger(nm)){ B.tol = 0.006; B.stellen = 2; B.rund = 2; } return B;
+    }
+    var A2 = gen0(st, art);
+    if(["mit", "med", "mod", "sp"].indexOf(art) >= 0 && !A2.W && x < 0.75){   // Alltags-Datenreihe statt nackter Zahlen
+      var c = wahl(Object.keys(CTX)), L2 = [], nn = st === 1 ? rnd(5, 7) : rnd(7, 11), tries = 0;
+      do { L2 = []; for(var j = 0; j < nn; j++) L2.push(CTX[c](st)); tries++; } while(art === "mod" && modus(L2) == null && tries < 40);
+      if(art === "mod" && modus(L2) == null) return A2;
+      var A3 = gen0(st, art); delete A3.W; delete A3.H; delete A3.q1; delete A3.q3; A3.L = L2; A3.ctx = c; A3.iqr = false;
+      if(art === "mit"){ A3.lsg = r(L2.reduce(function(a, v){ return a + v; }, 0) / L2.length, 2); delete A3.tol; delete A3.stellen; delete A3.rund; if(!Number.isInteger(A3.lsg)){ A3.tol = 0.006; A3.stellen = 2; A3.rund = 2; } }
+      else if(art === "med") A3.lsg = r(median(L2), 4); else if(art === "mod") A3.lsg = modus(L2);
+      else A3.lsg = r(Math.max.apply(null, L2) - Math.min.apply(null, L2), 4);
+      return A3;
+    }
+    return A2;
+  };
+  function trenn(l){ return l === "de" || l === "fr" || l === "es" || l === "it" || l === "pt" || l === "ru" ? "; " : ", "; }
+  frage = function(A, l){
+    var rd = A.rund ? '<p class="mk-tipp">' + E(T("runden" + A.rund, null, l)) + "</p>" : "";
+    if(A.noten){
+      var tab = "<p>" + E(T("noten", null, l)) + '</p><table class="wsK-t dtK-t" dir="ltr"><tr><th>' + E(T("note", null, l)) + "</th>" + A.noten.map(function(h, i){ return "<th>" + (i + 1) + "</th>"; }).join("") + "</tr><tr><th>" + E(T("anzS", null, l)) + "</th>" + A.noten.map(function(h){ return "<td>" + h + "</td>"; }).join("") + "</tr></table>";
+      return tab + "<p>" + E(T(A.art === "mit" ? "q_nmit" : A.art === "sp" ? "q_nsp" : "q_" + A.art, null, l)) + "</p>" + rd;
+    }
+    if(A.fehlt) return "<p>" + E(T("q_fehlt", { n: A.n, m: z(A.m, l), L: A.L.map(function(v){ return z(v, l); }).join(trenn(l)) }, l)) + "</p>";
+    if(A.neu) return "<p>" + E(T("q_neu", { n: A.n, m: z(A.m, l), x: z(A.x, l) }, l)) + "</p>" + rd;
+    var h = frage0(A, l);
+    if(A.ctx) h = h.replace(/^<p>[^<]*<bdi/, "<p>" + E(T("c_" + A.ctx, null, l)) + " <bdi");
+    return h;
+  };
+  weg = function(A, l){
+    var Z = K.zeile;
+    if(A.noten){
+      var s = sort(A.L), sum = A.L.reduce(function(a, v){ return a + v; }, 0), n = A.L.length;
+      if(A.art === "mit") return Z(T("summe", null, l), A.noten.map(function(h, i){ return h ? (i + 1) + " · " + h : null; }).filter(Boolean).join(" + ") + " = " + sum) + Z(T("summe", null, l) + " : " + T("anzahl", null, l), sum + " : " + n + (A.rund ? " ≈ " : " = ") + "<b>" + z(A.lsg, l) + "</b>");
+      if(A.art === "med") return Z(T("anzahl", null, l), "n = " + n) + Z(T("mitte", null, l), (n % 2 ? (n + 1) / 2 + "." : n / 2 + ". & " + (n / 2 + 1) + ".") + " → <b>" + z(A.lsg, l) + "</b>");
+      if(A.art === "mod") return Z(T("anzS", null, l), A.noten.map(function(h, i){ return (i + 1) + ": " + h; }).join(", ")) + Z("", "<b>" + z(A.lsg, l) + "</b> " + E(T("haeufig", null, l)));
+      return Z("max − min", s[s.length - 1] + " − " + s[0] + " = <b>" + A.lsg + "</b>");
+    }
+    if(A.fehlt){ var kS = A.L.reduce(function(a, v){ return a + v; }, 0); return Z(T("gesamt", null, l), A.n + " · " + z(A.m, l) + " = " + z(A.n * A.m, l)) + Z("", z(A.n * A.m, l) + " − " + z(kS, l) + " = <b>" + z(A.lsg, l) + "</b>"); }
+    if(A.neu) return Z(T("gesamt", null, l), A.n + " · " + z(A.m, l) + " = " + z(A.sum, l)) + Z(T("neuS", null, l), z(A.sum, l) + " + " + (A.x < 0 ? "(" + z(A.x, l) + ")" : z(A.x, l)) + " = " + z(A.sum + A.x, l)) + Z("", z(A.sum + A.x, l) + " : " + (A.n + 1) + (A.rund ? " ≈ " : " = ") + "<b>" + z(A.lsg, l) + "</b>");
+    return weg0(A, l);
+  };
   K.einfach({ id: "dtK", typ: "math.daten.mix", alt: ["math.daten"], topics: ["daten"], P: P, arten: ["mit", "med", "mod", "sp", "kreis", "proz"], gen: gen, frage: frage, weg: weg, hinweise: hinweise });
 })();

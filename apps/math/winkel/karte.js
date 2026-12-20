@@ -134,5 +134,20 @@
     }
   }
   function hinweise(A, l){ return [T({ art: "h_art", neben: "h_neben", par: "h_par", summe: "h_summe", voll: "h_voll", uhr: "h_uhr" }[A.art], null, l)]; }
+  // 20.12.2026 (Wunsch Markus): kleine Skizze zu einigen Aufgaben (aufgaben-karte.js MS_KARTE.skizze)
+  var frage0 = frage;
+  frage = function(A, l){
+    var S = K.skizze, h = frage0(A, l); if(!S) return h;
+    try {
+      if(A.art === "neben" && A.t === "neben") h += S.kreuz(A.a, [{ von: 0, bis: A.a, txt: "α" }, { von: A.a, bis: 180, txt: "β", frage: true }]);
+      else if(A.art === "neben" && A.t === "scheitel") h += S.kreuz(A.a, [{ von: 0, bis: A.a, txt: "α" }, { von: 180, bis: 180 + A.a, txt: "γ", frage: true }]);
+      else if(A.art === "par"){ var q = { stufe: [1, 1], wechsel: [3, 1], nachbar: [3, 2], par3: [3, 4] }[A.t]; h += S.parallelen(A.a, [{ p: 0, q: q[0], txt: "α" }, { p: 1, q: q[1], txt: "?", frage: true }]); }
+      else if(A.art === "summe" && A.t === "drei") h += S.dreieck(A.a, A.b, { A: gr(A.a, l), B: gr(A.b, l), C: "?" });
+      else if(A.art === "summe" && A.t === "gls") h += S.dreieck((180 - A.a) / 2, (180 - A.a) / 2, { A: "?", B: null, C: gr(A.a, l) });
+      else if(A.art === "voll") h += S.voll(A.t === "voll3" ? [{ w: A.ks[0] * A.lsg, txt: A.ks[0] + "x" }, { w: A.ks[1] * A.lsg, txt: A.ks[1] + "x" }, { w: A.lsg, txt: "x", frage: true }] : A.L.map(function(w){ return { w: w, txt: gr(w, l) }; }).concat([{ w: A.lsg, txt: "x", frage: true }]));
+      else if(A.art === "uhr") h += S.uhr(A.wh, A.wm);
+    } catch(e){}
+    return h;
+  };
   K.einfach({ id: "wiK", vor: ".app > .tabs", verstecke: ".app > .tabs, #s_sch, #s_mess, #s_art, #s_par", typ: "math.winkel.mix", alt: ["math.winkel"], topics: ["winkel"], P: P, arten: ["art", "neben", "par", "summe", "voll", "uhr"], gen: gen, frage: frage, weg: weg, hinweise: hinweise });
 })();

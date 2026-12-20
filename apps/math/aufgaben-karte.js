@@ -208,5 +208,49 @@
   function zeile(l, r){ return '<div class="mk-wz"><span class="mk-wl">' + esc(l || "") + '</span><span class="mk-wr" dir="ltr">' + r + "</span></div>"; }
   // Fisher-Yates (ein sort mit Zufallsvergleich ist nicht in allen Browsern reproduzierbar)
   function mische(L){ for(var i = L.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } return L; }
-  window.MS_KARTE = { mische: mische, neu: neu, zahl: zahl, lies: lies, sprache: sprache, L: L, esc: esc, einfach: einfach, txt: txt, alle: alleT, zeile: zeile };
+  // ---- 20.12.2026: kleine Skizzen für Aufgaben (Winkel, Parallelen, Dreiecke, Uhr) – SVG mit currentColor (Tag/Nacht) ----
+  var SK = (function(){
+    var BL = "#1E6FE8", OR = "#E08A00";
+    function f(x){ return Math.round(x * 10) / 10; }
+    function pt(c, r, a){ var t = a * Math.PI / 180; return [c[0] + r * Math.cos(t), c[1] - r * Math.sin(t)]; }   // Winkel mathematisch (gegen den Uhrzeiger, y nach oben)
+    function ang(v, p){ return (Math.atan2(-(p[1] - v[1]), p[0] - v[0]) * 180 / Math.PI + 360) % 360; }
+    function bogen(c, a1, a2, r, txt, frage){ // von a1 gegen den Uhrzeiger bis a2
+      var d = ((a2 - a1) % 360 + 360) % 360, p1 = pt(c, r, a1), p2 = pt(c, r, a2), m = pt(c, r + (d < 40 ? 16 : 12), a1 + d / 2), col = frage ? OR : BL;
+      var s = '<path d="M' + f(c[0]) + " " + f(c[1]) + " L" + f(p1[0]) + " " + f(p1[1]) + " A" + r + " " + r + " 0 " + (d > 180 ? 1 : 0) + " 0 " + f(p2[0]) + " " + f(p2[1]) + ' Z" fill="' + col + '" fill-opacity=".22" stroke="' + col + '" stroke-width="1.6"/>';
+      if(d > 89.5 && d < 90.5 && !frage) s = '<path d="M' + f(c[0]) + " " + f(c[1]) + " L" + f(p1[0]) + " " + f(p1[1]) + " A" + r + " " + r + " 0 0 0 " + f(p2[0]) + " " + f(p2[1]) + ' Z" fill="' + col + '" fill-opacity=".22" stroke="' + col + '" stroke-width="1.6"/><circle cx="' + f(pt(c, r * 0.45, a1 + 45)[0]) + '" cy="' + f(pt(c, r * 0.45, a1 + 45)[1]) + '" r="2" fill="currentColor"/>';   // rechter Winkel: Viertelkreis mit Punkt
+      return s + (txt ? '<text x="' + f(m[0]) + '" y="' + f(m[1] + 4) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + (frage ? OR : "currentColor") + '">' + txt + "</text>" : "");
+    }
+    function linie(p, q, w){ return '<line x1="' + f(p[0]) + '" y1="' + f(p[1]) + '" x2="' + f(q[0]) + '" y2="' + f(q[1]) + '" stroke="currentColor" stroke-width="' + (w || 2) + '" stroke-linecap="round"/>'; }
+    function text(p, t, gr){ return '<text x="' + f(p[0]) + '" y="' + f(p[1]) + '" text-anchor="middle" font-size="' + (gr || 13) + '" font-weight="700" fill="currentColor">' + t + "</text>"; }
+    function svg(w, h, inner){ return '<svg class="mk-skizze" viewBox="0 0 ' + w + " " + h + '" width="' + Math.round(w * 1.3) + '" height="' + Math.round(h * 1.3) + '" dir="ltr" role="img" aria-hidden="true" style="display:block;max-width:100%;height:auto;margin:6px 0;color:inherit">' + inner + "</svg>"; }
+    return {
+      // zwei Geraden durch O: Marken = [{von, bis, txt, frage}]
+      kreuz: function(a, marken){ var c = [130, 75], s = linie(pt(c, 110, 0), pt(c, 110, 180)) + linie(pt(c, 80, a), pt(c, 80, a + 180)); marken.forEach(function(m){ s += bogen(c, m.von, m.bis, 24, m.txt, m.frage); }); return svg(260, 150, s); },
+      // Parallelen y=45 und y=115, Schnittgerade mit Winkel a; marken = [{p: 0|1, q: 1..4, txt, frage}]
+      parallelen: function(a, marken){ var P = [[150, 45], [150 - 70 / Math.tan(a * Math.PI / 180), 115]], s = linie([10, 45], [290, 45]) + linie([10, 115], [290, 115]) + linie(pt(P[0], 45, a), pt(P[1], 45, a + 180));
+        s += '<path d="M268 39 l8 6 -8 6 M268 109 l8 6 -8 6" fill="none" stroke="currentColor" stroke-width="1.6"/>';   // Pfeile = parallel
+        marken.forEach(function(m){ var b = [[0, a], [a, 180], [180, 180 + a], [180 + a, 360]][m.q - 1]; s += bogen(P[m.p], b[0], b[1], 20, m.txt, m.frage); }); return svg(300, 160, s); },
+      // Dreieck aus α, β; lab = {A, B, C}: Text oder null, frage = "A"|"B"|"C"; aus = Außenwinkel bei C {txt, frage}
+      dreieck: function(al, be, lab, aus){ var t = Math.PI / 180, d = Math.sin(be * t) / Math.sin((al + be) * t), C0 = [d * Math.cos(al * t), d * Math.sin(al * t)];
+        var xs = [0, 1, C0[0]], ys = [0, 0, C0[1]], x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y1 = Math.max.apply(null, ys), k = Math.min(210 / (x1 - x0), 150 / (y1 || 1));
+        var M = function(p){ return [40 + (p[0] - x0) * k + (210 - (x1 - x0) * k) / 2, 180 - p[1] * k]; }, A = M([0, 0]), B = M([1, 0]), C = M(C0), s = "";
+        if(aus){ var e = [C[0] + (C[0] - A[0]) * 0.45, C[1] + (C[1] - A[1]) * 0.45]; s += '<line x1="' + f(C[0]) + '" y1="' + f(C[1]) + '" x2="' + f(e[0]) + '" y2="' + f(e[1]) + '" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>'; s += bogen(C, ang(C, B), ang(C, e), 20, aus.txt, aus.frage); }
+        s += '<polygon points="' + [A, B, C].map(function(p){ return f(p[0]) + "," + f(p[1]); }).join(" ") + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+        var w = function(V, P1, P2, L){ if(L == null) return ""; var a1 = ang(V, P1), a2 = ang(V, P2); if(((a2 - a1) + 360) % 360 > 180){ var x = a1; a1 = a2; a2 = x; } return bogen(V, a1, a2, 20, L, L === "?"); };
+        s += w(A, B, C, lab.A) + w(B, C, A, lab.B) + (aus ? "" : w(C, A, B, lab.C));
+        s += text([A[0] - 10, A[1] + 14], "A") + text([B[0] + 10, B[1] + 14], "B") + text([C[0], C[1] - 9], "C");
+        return svg(290, 200, s); },
+      // Uhr mit Stunden- und Minutenzeiger (Winkel vom 12-Uhr-Strich im Uhrzeigersinn)
+      uhr: function(wh, wm){ var c = [80, 80], s = '<circle cx="80" cy="80" r="66" fill="none" stroke="currentColor" stroke-width="2.4"/>';
+        for(var i = 0; i < 12; i++){ var p1 = pt(c, 66, 90 - i * 30), p2 = pt(c, i % 3 ? 58 : 52, 90 - i * 30); s += linie(p1, p2, i % 3 ? 1.5 : 3); }
+        s += linie(c, pt(c, 36, 90 - wh), 5) + linie(c, pt(c, 54, 90 - wm), 3) + '<circle cx="80" cy="80" r="4" fill="currentColor"/>';
+        var d = ((wh - wm) % 360 + 360) % 360, a1 = d <= 180 ? 90 - wh : 90 - wm, dd = d <= 180 ? d : 360 - d; if(dd > 0.5) s += bogen(c, a1, a1 + dd, 22, "?", true);
+        return svg(160, 160, s); },
+      // Winkel rund um einen Punkt: Liste von {w, txt, frage}
+      voll: function(L){ var c = [90, 80], a = 90, s = '<circle cx="90" cy="80" r="3" fill="currentColor"/>';
+        L.forEach(function(x){ s += bogen(c, a, a + x.w, 30 + (x.w < 45 ? 10 : 0), x.txt, x.frage); a += x.w; });
+        a = 90; L.forEach(function(x){ s += linie(c, pt(c, 68, a)); a += x.w; }); return svg(180, 160, s); }
+    };
+  })();
+  window.MS_KARTE = { mische: mische, skizze: SK, neu: neu, zahl: zahl, lies: lies, sprache: sprache, L: L, esc: esc, einfach: einfach, txt: txt, alle: alleT, zeile: zeile };
 })();
