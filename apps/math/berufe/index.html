@@ -144,6 +144,11 @@
   <img id="logoOben" src="/img/mistudia-logo-learnbygame.png" alt="miStudia – Learn by Game">
   <h1 id="titel">Mathe im Beruf</h1>
   <p class="intro" id="intro"></p>
+  <!-- 19.12.2026: zwei Reiter „Erklärung | Üben“; die Berufs-Auswahl steht in beiden -->
+  <div class="tabs" role="tablist" id="bfTabs">
+    <button type="button" role="tab" data-top="erkl" aria-selected="true"></button>
+    <button type="button" role="tab" data-top="ueben" aria-selected="false"></button>
+  </div>
   <div class="karte">
     <h2 id="woH"></h2>
     <p class="zeile" id="woT"></p>
@@ -155,6 +160,9 @@
     <p class="zeile" id="wasT"></p>
     <h3 id="matheH"></h3>
     <div id="links"></div>
+  </div>
+  <div class="karte" id="uebKarte" hidden>
+    <div class="bkopf"><span class="bsym" id="bSym2" dir="ltr"></span><h2 id="bName2"></h2></div>
     <h3 id="aufH"></h3>
     <div id="leg"></div>
     <span class="punkte" id="punkte"></span>
@@ -164,7 +172,7 @@
     <div id="lWeg"></div>
     <p><button type="button" class="knopf hell" id="neuAuf"></button></p>
   </div>
-  <div class="karte">
+  <div class="karte" id="mehrKarte">
     <h2 id="mehrH"></h2>
     <ul class="mehr" id="mehrL"></ul>
     <h2 id="wegH"></h2>
@@ -174,7 +182,7 @@
 </div>
 <script src="/learning/task.js?v=20261219a"></script>
 <script src="texte.js?v=20261217g"></script>
-<script src="app.js?v=20261215b"></script>
+<script src="app.js?v=20261220b"></script>
 <script src="/home-button.js?v=20261219h"></script>
 </body>
 </html>

@@ -191,7 +191,7 @@
     });
     h += "</div></div>";
     h += '<div class="karte"><h2>' + esc(t("quiz_h")) + '</h2><span class="punkte" id="qzP"></span><p class="auftrag" id="qzQ"></p><div class="mc" id="qzMc"></div><p class="meldung" id="qzM"></p><p><button type="button" class="knopf hell" id="qzNeu">' + esc(t("quiz_neu")) + "</button></p></div>";
-    $("begriffeBox").innerHTML = h;
+    $("begriffeBox").innerHTML = h; nachUeben("qzP", "uebBegriffe");
     $("qzNeu").addEventListener("click", function(){ qz = null; quizZeigen(); });
     quizZeigen();
   }
@@ -323,7 +323,7 @@
       ["zm_N", "zm_N0", "zm_Z", "zm_Q", "zm_R"].map(function(k){ return "<li>" + esc(t(k)) + "</li>"; }).join("") + '</ul><p class="merke">' + esc(t("zm_null")) + '</p><p class="zeile muted">' + esc(t("zm_buch")) + "</p></div>";
     h += '<div class="karte"><p class="zeile"><b>' + esc(t("zm_ein")) + '</b></p><div class="reihe"><input class="zahl" id="zmIn" autocomplete="off" aria-label="Zahl" value="' + esc(EIN.zm || "3/4") + '"><span class="muted">' + esc(t("zm_bsp")) + '</span><span class="chips" id="zmChips"></span></div><div id="zmAus"></div></div>';
     h += '<div class="karte"><h2>' + esc(t("auf_h")) + '</h2><span class="punkte" id="zaP"></span><p class="auftrag">' + esc(t("zm_auf")) + '</p><p class="tgross" id="zaQ" dir="ltr"></p><div class="mc" id="zaMc"></div><p class="meldung" id="zaM"></p><div id="zaW"></div><p><button type="button" class="knopf hell" id="zaNeu">' + esc(t("neu")) + "</button></p></div>";
-    $("zahlenBox").innerHTML = h;
+    $("zahlenBox").innerHTML = h; nachUeben("zaP", "uebZahlen");
     var CH = ["7", "0", "−3", "2/5", komma() ? "0,75" : "0.75", "12/4", "√9", "√2", "π"];
     $("zmChips").innerHTML = CH.map(function(c){ return '<button type="button" class="chip" data-z="' + esc(c) + '" dir="ltr">' + esc(c) + "</button>"; }).join("");
     $("zmChips").addEventListener("click", function(e){ var b = e.target.closest("[data-z]"); if(!b) return; $("zmIn").value = b.dataset.z; zmRechnen(); });
@@ -381,7 +381,7 @@
       '<p class="zeile"><b>' + esc(t("zr_uhr_z")) + '</b> <span id="uhrZeit" dir="ltr"></span></p><p class="zeile" id="uhrUm"></p><p class="merke">' + esc(t("zr_uhr_leg")) + "</p></div>";
     h += '<div class="karte" id="q_zanti"><h2>' + esc(t("zr_anti_h")) + '</h2><p class="zeile">' + esc(t("zr_anti_i")) + "</p>" + kette([br(64, 38) + " · " + br(48, 24) + " · " + br(127, 32), br("64 · 48 · 127", "38 · 24 · 32"), br(gz(390144), gz(29184)), br(254, 19), { r: "≈", h: z(13.368, 3) }]) + '<p class="zeile">' + esc(t("zr_anti_m")) + '</p><p class="zeile">' + esc(t("zr_anti_s")) + "</p>" + fotoBox("anti").replace('<figure class="foto"', '<figure class="foto" data-cap="' + esc(t("s_anti_h")) + '"') + "</div>";
     h += '<div class="karte"><h2>' + esc(t("auf_h")) + '</h2><span class="punkte" id="zgP"></span><p class="auftrag" id="zgQ"></p><div class="antwortzeile"><input class="zahl" id="zgIn" inputmode="decimal" autocomplete="off" aria-label="="><button type="button" class="knopf" id="zgPr">' + esc(t("pruefen")) + '</button></div><p class="meldung" id="zgM"></p><div id="zgW"></div><p><button type="button" class="knopf hell" id="zgNeu">' + esc(t("neu")) + "</button></p></div>";
-    $("zahnradBox").innerHTML = h;
+    $("zahnradBox").innerHTML = h; nachUeben("zgP", "uebZahnrad");
     fotosVerdrahten($("zahnradBox"));
     $("zrA").addEventListener("input", function(){ zr.a = +this.value; EIN.za = zr.a; merken(); zrText(); zrZeichnen(); });
     $("zrB").addEventListener("input", function(){ zr.b = +this.value; EIN.zb = zr.b; merken(); zrText(); zrZeichnen(); });
@@ -502,26 +502,39 @@
   }
 
   // ---------- Reiter & Texte ----------
-  var TABS = ["zeit", "quellen", "begriffe", "zahlen", "zahnrad"], tab = "zeit";
+  // 19.12.2026 (Wunsch Markus): zwei Reiter „Erklärung | Üben“. Erklärung = alle fünf Themen untereinander,
+  // Üben = die drei Übungskarten (werden nach jedem Aufbau aus ihrem Thema in #s_ueben umgehängt).
+  var TABS = ["zeit", "quellen", "begriffe", "zahlen", "zahnrad"], tab = "erkl";
+  var ERKL = { de: "Erklärung", en: "Explanation", es: "Explicación", zh: "讲解", fr: "Explication", ru: "Объяснение", ar: "شرح", ja: "説明", pt: "Explicação", it: "Spiegazione" };
+  var UEB = { de: "Üben", en: "Practice", es: "Practicar", zh: "练习", fr: "S’entraîner", ru: "Тренировка", ar: "تمرّن", ja: "練習", pt: "Praticar", it: "Allena" };
+  function nachUeben(punkteId, ziel){ var k = $(punkteId); k = k && k.closest(".karte"); if(!k) return; var z = $(ziel); z.innerHTML = ""; z.appendChild(k); }
   function zeigeTab(k){
-    tab = k;
-    document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
-    TABS.forEach(function(x){ $("s_" + x).hidden = x !== k; });
-    var T = { begriffe: qz, zahlen: za, zahnrad: zg }[k];   // Hinweis-Knopf zur sichtbaren Aufgabe (15.12.2026)
-    if(T && window.MS_TASK && MS_TASK.hinweisAn) MS_TASK.hinweisAn(T);
+    var ueb = k === "ueben"; tab = ueb ? "ueben" : "erkl";
+    document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", (b.dataset.top === "ueben") === ueb ? "true" : "false"); });
+    TABS.forEach(function(x){ $("s_" + x).hidden = ueb; }); $("s_ueben").hidden = !ueb;
+    if(ueb && window.MS_TASK && MS_TASK.hinweisAn && qz) MS_TASK.hinweisAn(qz);   // Hinweis-Knopf zur ersten Aufgabe (15.12.2026)
   }
-  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); history.replaceState(null, "", "#" + b.dataset.tab); window.scrollTo(0, 0); }); });
+  function zuThema(k){ var s = $("s_" + k); if(s) setTimeout(function(){ s.scrollIntoView({ block: "start" }); }, 30); }
+  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.top); history.replaceState(null, "", b.dataset.top === "ueben" ? "#ueben" : location.pathname + location.search); }); });
   function route(){
-    var hz = (location.hash || "").slice(1);
-    if(TABS.indexOf(hz) >= 0){ zeigeTab(hz); return; }
+    var hz = (location.hash || "").slice(1), v0 = window.MS_TASK && MS_TASK.vorgabe && MS_TASK.vorgabe();
+    if(hz === "ueben" || (v0 && /^math\.geschichte\./.test(v0.type))) hz = "";   // Runde/Wiederholen hat Vorrang vor #thema
+    if(TABS.indexOf(hz) >= 0){ zeigeTab("erkl"); zuThema(hz); return; }
     var q = hz && document.getElementById("q_" + hz);
-    if(q){ zeigeTab(q.closest("section").id.slice(2)); q.scrollIntoView(); }
+    if(q){ zeigeTab(q.closest("#s_ueben") ? "ueben" : "erkl"); setTimeout(function(){ q.scrollIntoView(); }, 30); return; }
+    var v = window.MS_TASK && MS_TASK.vorgabe && MS_TASK.vorgabe();   // Runde/Wiederholen: direkt zur passenden Übung
+    if((v && /^math\.geschichte\./.test(v.type)) || /[?&]tab=ueben/.test(location.search) || location.hash === "#ueben"){
+      zeigeTab("ueben");
+      var ziel = v && { "math.geschichte.begriffe": "uebBegriffe", "math.geschichte.zahlen": "uebZahlen", "math.geschichte.zahnrad": "uebZahnrad" }[v.type];
+      if(ziel) setTimeout(function(){ $(ziel).scrollIntoView({ block: "start" }); }, 60);
+    }
   }
   window.addEventListener("hashchange", route);
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia – " + t("titel"); $("titel").textContent = t("titel"); $("intro").textContent = t("intro");
-    document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = t("tab_" + b.dataset.tab); });
+    document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = (b.dataset.top === "ueben" ? UEB : ERKL)[lang] || (b.dataset.top === "ueben" ? UEB : ERKL).de; });
+    document.querySelectorAll(".gh-h").forEach(function(h){ h.textContent = t("tab_" + h.dataset.h); });
     zeitleiste(); quellen(); begriffe(); zahlen(); zahnrad();
   }
   window.MS_LANG = { apply: function(l){ if(GS[l]){ lang = l; alles(); } } };

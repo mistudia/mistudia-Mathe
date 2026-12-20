@@ -1035,7 +1035,7 @@ test.describe("Physik-Vorschau und Größen", () => {
     await ev1("math.waage", 1, 11, { ok: false, shown: true, topic: "lineare-gleichungen" });
     // Geschichte: Zahnräder
     await page.goto("/geschichte/?aufgabe=math.geschichte.zahnrad:1:11#zahnrad"); await ereignisse(page);
-    await expect(page.locator("#s_zahnrad")).toBeVisible();
+    await expect(page.locator("#uebZahnrad #zgIn")).toBeVisible();   // 19.12.2026: Übungen liegen im Reiter „Üben“
     const g = await erz("math.geschichte.zahnrad", 1, 11); await page.fill("#zgIn", g.ans); await page.click("#zgPr");
     await ev1("math.geschichte.zahnrad", 1, 11, { ok: true, topic: null });
     // Berufe: IT (Stufe 3)

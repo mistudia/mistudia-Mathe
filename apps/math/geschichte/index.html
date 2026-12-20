@@ -48,6 +48,8 @@
   .tabs { display: flex; gap: 4px; justify-content: center; margin: 0 auto 14px; background: #e3eefc; border-radius: 999px; padding: 4px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
   .tabs button { font: 700 15px system-ui, sans-serif; padding: 8px 18px; border-radius: 999px; border: 0; background: transparent; color: var(--blue); cursor: pointer; }
   .tabs button[aria-selected="true"] { background: var(--blue); color: #ffffff; }
+  .gh-h { margin: 22px auto 10px; max-width: 900px; font-size: 1.25em; color: #12408A; border-bottom: 2px solid #C9D8F2; padding-bottom: 6px; }
+  body.nacht .gh-h, body.night .gh-h { color: #BFD6FF; border-color: #2C4A7A; }
   .karte { border: 2px solid #c9dcf2; border-radius: 14px; padding: 12px; margin-bottom: 12px; background: #ffffff; }
   .zeile { margin: 6px 0; font-size: 17px; line-height: 1.45; }
   .muted { color: var(--muted); }
@@ -169,22 +171,25 @@
   <h1 id="titel">Geschichte &amp; Begriffe der Mathe</h1>
   <p class="intro" id="intro"></p>
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-tab="zeit" aria-selected="true"></button>
-    <button type="button" role="tab" data-tab="quellen" aria-selected="false"></button>
-    <button type="button" role="tab" data-tab="begriffe" aria-selected="false"></button>
-    <button type="button" role="tab" data-tab="zahlen" aria-selected="false"></button>
-    <button type="button" role="tab" data-tab="zahnrad" aria-selected="false"></button>
+    <button type="button" role="tab" data-top="erkl" aria-selected="true"></button>
+    <button type="button" role="tab" data-top="ueben" aria-selected="false"></button>
   </div>
-  <section id="s_zeit"><div id="zeitBox"></div></section>
-  <section id="s_quellen" hidden><div id="quellenBox"></div></section>
-  <section id="s_begriffe" hidden><div id="begriffeBox"></div></section>
-  <section id="s_zahlen" hidden><div id="zahlenBox"></div></section>
-  <section id="s_zahnrad" hidden><div id="zahnradBox"></div></section>
+  <!-- 19.12.2026: zwei Reiter – Erklärung = alle Themen untereinander, Üben = die drei Übungskarten -->
+  <section id="s_zeit"><h2 class="gh-h" data-h="zeit"></h2><div id="zeitBox"></div></section>
+  <section id="s_quellen"><h2 class="gh-h" data-h="quellen"></h2><div id="quellenBox"></div></section>
+  <section id="s_begriffe"><h2 class="gh-h" data-h="begriffe"></h2><div id="begriffeBox"></div></section>
+  <section id="s_zahlen"><h2 class="gh-h" data-h="zahlen"></h2><div id="zahlenBox"></div></section>
+  <section id="s_zahnrad"><h2 class="gh-h" data-h="zahnrad"></h2><div id="zahnradBox"></div></section>
+  <section id="s_ueben" hidden>
+    <h2 class="gh-h" data-h="begriffe"></h2><div id="uebBegriffe"></div>
+    <h2 class="gh-h" data-h="zahlen"></h2><div id="uebZahlen"></div>
+    <h2 class="gh-h" data-h="zahnrad"></h2><div id="uebZahnrad"></div>
+  </section>
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a></div>
 </div>
 <script src="/learning/task.js?v=20261219a"></script>
 <script src="texte.js?v=20261217g"></script>
-<script src="app.js?v=20261215c"></script>
+<script src="app.js?v=20261220b"></script>
 <script src="/home-button.js?v=20261219h"></script>
 </body>
 </html>

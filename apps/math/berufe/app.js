@@ -113,10 +113,11 @@
   function bereich(){
     var f = akt;
     $("bSym").textContent = f.sym; $("bSym").style.background = f.col;
-    $("bName").textContent = t("f_" + f.k); $("wasH").textContent = t("was"); $("wasT").textContent = t("t_" + f.k);
+    $("bName").textContent = t("f_" + f.k); $("bName2").textContent = t("f_" + f.k); $("wasH").textContent = t("was"); $("wasT").textContent = t("t_" + f.k);
     $("matheH").textContent = t("mathe");
     $("links").innerHTML = f.links.map(function(s){ return '<a class="knopf hell" href="/' + s + '">' + esc(lkName(s)) + (lang === "ar" ? " ←" : " →") + "</a>"; }).join(" ");
     $("aufH").textContent = t("beispiel");
+    $("bSym2").innerHTML = $("bSym").innerHTML; $("bSym2").style.cssText = $("bSym").style.cssText;   // Üben-Karte: gleiches Symbol (19.12.2026)
     $("leg").innerHTML = f.leg && window.MS_ZEICHEN ? '<p class="ms-zeichen">' + MS_ZEICHEN.html(f.leg.split(" ")) + "</p>" : "";
     if(f.leg && !window.MS_ZEICHEN) setTimeout(function(){ if(akt === f) bereich(); }, 200);
   }
@@ -130,7 +131,19 @@
     chips(); bereich();
     if(auf){ var alt = auf; auf = mitT(erzeuge(alt.k, alt.sd), alt); auf.fertig = alt.fertig; auf.ok = alt.ok; auf.v = alt.v; zeigeAufgabe(); } else neueAufgabe();
   }
-  window.MS_LANG = { apply: function(l){ if(BF[l]){ lang = l; alles(); } } };
-  alles();
+  window.MS_LANG = { apply: function(l){ if(BF[l]){ lang = l; alles(); reiterTexte(); } } };
+  // ---------- 19.12.2026: zwei Reiter „Erklärung | Üben“ ----------
+  var RT = { de: ["Erklärung", "Üben"], en: ["Explanation", "Practice"], es: ["Explicación", "Practicar"], zh: ["讲解", "练习"], fr: ["Explication", "S’entraîner"],
+    ru: ["Объяснение", "Тренировка"], ar: ["شرح", "تمرّن"], ja: ["説明", "練習"], pt: ["Explicação", "Praticar"], it: ["Spiegazione", "Allena"] };
+  function reiterTexte(){ var r = RT[lang] || RT.de; document.querySelectorAll("#bfTabs button").forEach(function(b){ b.textContent = r[b.dataset.top === "ueben" ? 1 : 0]; }); }
+  function zeigeTop(k){
+    var ueb = k === "ueben";
+    document.querySelectorAll("#bfTabs button").forEach(function(b){ b.setAttribute("aria-selected", (b.dataset.top === "ueben") === ueb ? "true" : "false"); });
+    $("bereich").hidden = ueb; $("mehrKarte").hidden = ueb; $("uebKarte").hidden = !ueb;
+    if(ueb && auf && window.MS_TASK && MS_TASK.hinweisAn) try { MS_TASK.hinweisAn(auf); } catch(e){}
+  }
+  document.querySelectorAll("#bfTabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTop(b.dataset.top); }); });
+  alles(); reiterTexte();
+  (function(){ var v = window.MS_TASK && MS_TASK.vorgabe && MS_TASK.vorgabe(); if((v && v.type === "math.berufe") || /[?&]tab=ueben/.test(location.search) || location.hash === "#ueben") zeigeTop("ueben"); })();
   window.MS_BF_TEST = { erzeuge: erzeuge, lies: lies };
 })();
