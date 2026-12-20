@@ -76,6 +76,7 @@ test("Aufgaben-Leiste auch in Funktions-Kacheln (nur im Üben) und beim Dreieck 
     await page.goto("/" + s + "/");
     await expect(page.locator(".mav-leiste:visible")).toHaveCount(0);
     await page.click("#modUeb");
+    await page.click("#fkKEx");   // 20.12.2026: schrittweise Untersuchung = „Klassische Übung“ neben der Aufgaben-Karte
     await expect(page.locator(".mav-leiste:visible")).toHaveCount(1);
     for (let i = 0; i < 6; i++) { const z = page.locator('.u-schritt:not(.u-ok):not(.u-gez) [data-u="zeigen"]').first(); if (!(await z.count())) break; await z.click(); }
     await page.locator('.u-ende [data-u="neu"]').click();

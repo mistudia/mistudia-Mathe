@@ -179,6 +179,8 @@
         host = document.createElement("div"); host.id = c.id + "Host"; host.className = "mk-host"; ziel.parentNode.insertBefore(host, ziel);
         var st0 = document.createElement("style"); st0.textContent = c.verstecke.split(",").map(function(x){ return "body:not(." + kl + ") " + x.trim(); }).join(",") + "{display:none!important}"; document.head.appendChild(st0);
         alt = { set hidden(v){ document.body.classList.toggle(kl, !v); } };
+        // 20.12.2026: folge = Element, dessen hidden-Attribut auch die Karte ein-/ausblendet (Funktions-Kacheln: Modus Erklären/Üben)
+        if(c.folge){ var fe = document.querySelector(c.folge); if(fe){ var sync = function(){ host.hidden = fe.hidden; }; new MutationObserver(sync).observe(fe, { attributes: true, attributeFilter: ["hidden"] }); sync(); } }
       } else {
         host = document.querySelector(c.host || "#s_ueben"); if(!host || !window.MS_TASK || document.getElementById(c.id + "Karte")) return null;
         alt = document.createElement("div"); alt.id = c.id + "Alt"; while(host.firstChild) alt.appendChild(host.firstChild); host.appendChild(alt);

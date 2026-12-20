@@ -439,7 +439,7 @@ var FU = (function(){
     texte();
     var start = null; try { start = sessionStorage.getItem("msFuModus"); } catch(e){}
     var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen: ?aufgabe=math.funktion.<typ>:1:<startwert>
-    if(start === "ueb" || (v && v.type === "math.funktion." + typ)) zeige("ueb");
+    if(start === "ueb" || (v && v.type.indexOf("math.funktion." + typ) === 0) || /[?&]tab=ueben/.test(location.search)) zeige("ueb");   // 20.12.2026: auch Karten-Typ …mix und ?tab=ueben
   }
   return { einbauen: einbauen, Uebung: Uebung, GEN: GEN, pruefe: pruefe, loesungTxt: loesungTxt };
 })();
