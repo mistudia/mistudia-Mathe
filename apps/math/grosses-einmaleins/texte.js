@@ -392,3 +392,9 @@ GE["ar"].tabReihe = "جدول ضرب {n}:"; GE["ar"].tabKopf = " اضغط على
 GE["ja"].tabReihe = "{n} の段："; GE["ja"].tabKopf = " 端の青い数字をタップすると、その段全体が見られます。";
 GE["pt"].tabReihe = "A tabuada do {n}:"; GE["pt"].tabKopf = " Toca num número azul na margem para ver a linha toda.";
 GE["it"].tabReihe = "La tabellina del {n}:"; GE["it"].tabKopf = " Tocca un numero blu sul bordo per vedere tutta la riga.";
+
+// 19.12.2026: zwei Reiter „Erklärung | Üben“ – im Üben die Chips „Reihen üben · Diplom & Jagd“
+(function(){ var X = {
+  de: ["Erklärung", "Reihen üben"], en: ["Explanation", "Practise tables"], es: ["Explicación", "Practicar tablas"], zh: ["讲解", "分表练习"], fr: ["Explication", "S’entraîner aux tables"],
+  ru: ["Объяснение", "Тренировка по рядам"], ar: ["شرح", "تمرين الجداول"], ja: ["説明", "段ごとに練習"], pt: ["Explicação", "Praticar tabuadas"], it: ["Spiegazione", "Esercizi sulle tabelline"] };
+  for(var l in X) if(GE[l]){ GE[l].tab_erkl = X[l][0]; GE[l].tab_reihen = X[l][1]; } })();

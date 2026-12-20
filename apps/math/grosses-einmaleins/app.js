@@ -161,18 +161,28 @@
   $("uAntwort").addEventListener("keydown", function(e){ if(e.key !== "Enter") return; e.preventDefault(); if(beantwortet){ aufraeumen(); neueAufgabe(); } else pruefen(); });
 
   // ---------- Reiter & Texte ----------
-  var tab = "diplom", TABS = ["diplom", "tabelle", "tricks", "ueben"];
+  // 19.12.2026: zwei Reiter „Erklärung | Üben“ – Erklärung = Tabelle + Tricks untereinander; Üben = Chips „Reihen üben · Diplom & Jagd“
+  var tab = "diplom", TABS = ["diplom", "tabelle", "tricks", "ueben"], uebSub = "diplom";
   function zeigeTab(k){
-    tab = k;
-    document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
-    TABS.forEach(function(x){ sicht($("s_" + x), x === k); });
+    if(TABS.indexOf(k) < 0) k = "diplom";
+    tab = k; var erkl = k === "tabelle" || k === "tricks";
+    if(!erkl) uebSub = k;
+    document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", (b.dataset.top === "erkl") === erkl ? "true" : "false"); });
+    $("uChips").hidden = erkl;
+    $("uChips").querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.tab === uebSub ? "true" : "false"); });
+    sicht($("s_tabelle"), erkl); sicht($("s_tricks"), erkl);
+    sicht($("s_diplom"), !erkl && uebSub === "diplom"); sicht($("s_ueben"), !erkl && uebSub === "ueben");
     if(k === "ueben" && !auf) neueAufgabe();
+    if(erkl && k === "tricks") setTimeout(function(){ $("s_tricks").scrollIntoView({ block: "start" }); }, 60);
   }
-  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
+  document.querySelectorAll(".tabs button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.top === "erkl" ? "tabelle" : uebSub); }); });
+  $("uChips").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
   function alles(){
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = "miStudia – " + t("titel"); $("titel").textContent = t("titel");
-    document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = t("tab_" + b.dataset.tab); });
+    document.querySelectorAll(".tabs button").forEach(function(b){ b.textContent = t("tab_" + b.dataset.top); });
+    $("uChips").querySelectorAll("button").forEach(function(b){ b.textContent = t(b.dataset.tab === "ueben" ? "tab_reihen" : "tab_diplom"); });
+    $("hTabelle").textContent = t("tab_tabelle"); $("hTricks").textContent = t("tab_tricks");
     $("tabIntro").textContent = t("tabIntro") + t("tabKopf");
     tabelle(); tricks(); einstellungen();
     if(auf){ zeige(); if(beantwortet) $("uWeg").innerHTML = wegHtml(auf.a, auf.b, auf.durch ? { d: auf.a, e: auf.b } : null); }

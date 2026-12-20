@@ -121,6 +121,10 @@
       reihen: "Tabelline", art: "Tipo", art_mal: "Moltiplicare", art_durch: "Dividere", art_mix: "Misto",
       pruefen: "Controlla", weiter: "Avanti", richtig: "Giusto!", falsch: "Non proprio – la risposta è {l}.", punkte: "{r} su {n} giuste", serie: "{s} di fila" }
   };
+  // 19.12.2026: zwei Reiter „Erklärung | Üben“; im Üben Chips „Reihen üben · Diplom & Jagd“
+  (function(){ var X = { de: ["Erklärung", "Reihen üben"], en: ["Explanation", "Practise tables"], es: ["Explicación", "Practicar tablas"], zh: ["讲解", "分表练习"], fr: ["Explication", "S’entraîner aux tables"],
+    ru: ["Объяснение", "Тренировка по рядам"], ar: ["شرح", "تمرين الجداول"], ja: ["説明", "段ごとに練習"], pt: ["Explicação", "Praticar tabuadas"], it: ["Spiegazione", "Esercizi sulle tabelline"] };
+    for(var l in X) if(TX[l]){ TX[l].t_erkl = X[l][0]; TX[l].t_reihen = X[l][1]; } })();
   var lang = "de";
   function cur(){ var l = (typeof aktivSprache !== "undefined" && aktivSprache) || window.MS_MATH_LANG; try { l = localStorage.getItem("msMathLang") || l; } catch(e){} return TX[l] ? l : "de"; }
   function T(k, v){ var s = (TX[lang] || TX.de)[k] || TX.de[k] || k; if(v) for(var x in v) s = s.split("{" + x + "}").join(v[x]); return s; }
@@ -135,6 +139,12 @@
     ".ee-tabs{display:flex;gap:4px;justify-content:center;margin:6px auto 14px;background:#e3eefc;border-radius:999px;padding:4px;width:fit-content;max-width:100%;flex-wrap:wrap}" +
     ".ee-tabs button{font:700 15px system-ui,sans-serif;padding:8px 18px;border-radius:999px;border:0;background:transparent;color:#1565c0;cursor:pointer}" +
     ".ee-tabs button[aria-selected=true]{background:#1565c0;color:#fff}" +
+    ".ee-topchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:-4px auto 14px}.ee-topchips[hidden]{display:none}" +
+    ".ee-topchips button{font:600 14px system-ui,sans-serif;color:#33415C;background:#fff;border:2px solid #B0B0B8;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:40px}" +
+    ".ee-topchips button[aria-pressed=true]{color:#0A6B62;background:#D5F5F1;border-color:#17C3B2;font-weight:700}" +
+    ".ee-h{margin:18px auto 10px;max-width:900px;font-size:1.25em;color:#12408A;border-bottom:2px solid #C9D8F2;padding-bottom:6px}" +
+    "body.nacht .ee-topchips button,body.night .ee-topchips button{color:#DCE6F5;background:#13233F;border-color:#8A97AD}body.nacht .ee-topchips button[aria-pressed=true],body.night .ee-topchips button[aria-pressed=true]{color:#CFFAF4;background:#0D4D47;border-color:#3BEAD6}" +
+    "body.nacht .ee-h,body.night .ee-h{color:#BFD6FF;border-color:#2C4A7A}" +
     "body.ee-notdip main{display:none!important}body.ee-notdip header .toolbar~.toolbar{display:none!important}" +
     ".ee-sec[hidden]{display:none!important}" +
     ".ee-tricks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;max-width:900px;margin:0 auto}" +
@@ -228,31 +238,40 @@
   function aufraeumen(){ var m = $("eeUMsg"); if(!m) return; m.className = "ee-u-msg"; m.textContent = ""; $("eeUWeg").innerHTML = ""; $("eeUEin").classList.remove("richtig", "falsch"); }
 
   // ---------- Reiter ----------
+  // 19.12.2026: oben „Erklärung | Üben“ – Erklärung = Tabelle + Tricks untereinander, Üben = Chips „Reihen üben · Diplom & Jagd“
+  var uebSub = "diplom", chips = null, H = {};
   function zeigeTab(k){
     if(TABS.indexOf(k) < 0) k = "diplom";
     if(k !== "diplom" && tab === "diplom" && !document.body.classList.contains("ee-start-on")){ var bb = $("eeBackBtn"); if(bb) bb.click(); }   // laufender Test → zurück zur Übersicht (Uhr anhalten)
-    tab = k;
-    bar.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
-    document.body.classList.toggle("ee-notdip", k !== "diplom");
-    TABS.forEach(function(x){ if(secs[x]) secs[x].hidden = x !== k; });
+    tab = k; var erkl = k === "tabelle" || k === "tricks"; if(!erkl) uebSub = k;
+    bar.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-selected", (b.dataset.top === "erkl") === erkl ? "true" : "false"); });
+    chips.hidden = erkl; chips.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.tab === uebSub ? "true" : "false"); });
+    document.body.classList.toggle("ee-notdip", erkl || uebSub !== "diplom");
+    secs.tabelle.hidden = !erkl; secs.tricks.hidden = !erkl; secs.ueben.hidden = erkl || uebSub !== "ueben";
     if(k === "ueben" && !auf) neueAufgabe();
   }
   function texte(){
     lang = cur();
-    bar.querySelectorAll("button").forEach(function(b){ b.textContent = T("t_" + b.dataset.tab); });
+    bar.querySelectorAll("button").forEach(function(b){ b.textContent = T("t_" + b.dataset.top); });
+    chips.querySelectorAll("button").forEach(function(b){ b.textContent = T(b.dataset.tab === "ueben" ? "t_reihen" : "t_diplom"); });
+    H.tabelle.textContent = T("t_tabelle"); H.tricks.textContent = T("t_tricks");
     tricks(); einst(); zeigeAuf();
   }
   function bauen(){
     var main = document.querySelector("main"); if(!main) return;
     lang = cur();
     bar = document.createElement("div"); bar.className = "ee-tabs"; bar.setAttribute("role", "tablist");
-    bar.innerHTML = TABS.map(function(k){ return '<button type="button" role="tab" data-tab="' + k + '" aria-selected="' + (k === "diplom") + '"></button>'; }).join("");
+    bar.innerHTML = '<button type="button" role="tab" data-top="erkl" aria-selected="false"></button><button type="button" role="tab" data-top="ueben" aria-selected="true"></button>';
     main.parentNode.insertBefore(bar, main);
+    chips = document.createElement("div"); chips.className = "ee-topchips"; chips.setAttribute("role", "group");
+    chips.innerHTML = '<button type="button" data-tab="ueben" aria-pressed="false"></button><button type="button" data-tab="diplom" aria-pressed="true"></button>';
+    main.parentNode.insertBefore(chips, main);
     var nach = main;
     ["tabelle", "tricks", "ueben"].forEach(function(k){ var s = document.createElement("div"); s.className = "ee-sec"; s.id = "eeS_" + k; s.hidden = true; nach.parentNode.insertBefore(s, nach.nextSibling); nach = s; secs[k] = s; });
     secs.diplom = null;
+    ["tabelle", "tricks"].forEach(function(k){ H[k] = document.createElement("h2"); H[k].className = "ee-h"; secs[k].appendChild(H[k]); });
     var tk = $("tabelle1"); if(tk) secs.tabelle.appendChild(tk);
-    secs.tricks.innerHTML = '<div class="ee-tricks" id="eeTricksGrid"></div>';
+    secs.tricks.insertAdjacentHTML("beforeend", '<div class="ee-tricks" id="eeTricksGrid"></div>');
     var np = $("napier"); if(np) secs.tricks.appendChild(np);
     secs.ueben.innerHTML = '<section class="ee-tab"><div id="eeUEinst"></div></section><section class="ee-tab"><span class="ee-u-pkt" id="eeUPkt"></span><p class="ee-u-auf" id="eeUAuf"></p>' +
       '<div class="ee-u-zeile"><input class="ee-u-ein" id="eeUEin" inputmode="numeric" autocomplete="off" aria-label="="><button type="button" class="ee-knopf" id="eeUPr"></button></div>' +
@@ -260,10 +279,12 @@
     $("eeUPr").addEventListener("click", pruefen);
     $("eeUWe").addEventListener("click", neueAufgabe);
     $("eeUEin").addEventListener("keydown", function(e){ if(e.key !== "Enter") return; e.preventDefault(); if(fertig) neueAufgabe(); else pruefen(); });
-    bar.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
+    bar.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.top === "erkl" ? "tabelle" : uebSub); }); });
+    chips.querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ zeigeTab(b.dataset.tab); }); });
     texte();
     var h = (location.hash || "").slice(1);
     if(h === "napier") { zeigeTab("tricks"); setTimeout(function(){ if(np) np.scrollIntoView({ block: "start" }); }, 250); }
+    else if(h === "tricks") { zeigeTab("tricks"); setTimeout(function(){ secs.tricks.scrollIntoView({ block: "start" }); }, 250); }
     else if(TABS.indexOf(h) >= 0) zeigeTab(h);
   }
   // Sprache: über das Startmenü (MS_LANG.apply) und die Flaggen-Knöpfe der Seite (sprache())
