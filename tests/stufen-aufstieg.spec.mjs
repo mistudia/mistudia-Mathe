@@ -46,6 +46,7 @@ for (const k of AUTO) {
     await page.waitForFunction(() => window.MS_AUFSTIEG && MS_AUFSTIEG.aktiv && window.MS_TASK);
     await page.evaluate(() => { const b = [...document.querySelectorAll("button,[role=tab]")].filter((e) => /^\s*Üben\s*$/.test(e.textContent)); if (b.length) b[b.length - 1].click(); });
     if (k === "waage") await page.click("#glNeu");
+    if (k === "binome" || k === "schriftlich") await page.click(k === "binome" ? "#bnKEx" : "#srKEx");   // klassische Übung neben der Aufgaben-Karte
     const r = await page.evaluate(async () => {
       const c = MS_AUFSTIEG.K[location.pathname.split("/")[1]];
       for (let i = 0; i < 4; i++) MS_TASK.melde(MS_TASK.erzeuge(c.typ, { level: c.reihe[0], anzeige: false }), true);

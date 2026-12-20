@@ -18,6 +18,7 @@ test("1×1-Diplom: Bild wird gezeichnet (mit VocabBoss-Logo), Elefant gespiegelt
 
 test("Binome: Hochzahl-Knopf schreibt ^2, erneutes Prüfen zeigt „Versuch 2“", async ({ page }) => {
   const f = await vorbereiten(page); await page.goto("/binome/");
+  await page.click("#bnKEx");   // 20.12.2026: Ausmultiplizieren mit Pfeilen = „Klassische Übung“ neben der Aufgaben-Karte
   const e = page.locator("#ergebnis");
   await e.click(); await page.keyboard.type("x");
   await page.locator('.ms-hoch .hk[data-s="^2"]').click();
@@ -37,6 +38,7 @@ test("Binome: Hochzahl-Knopf schreibt ^2, erneutes Prüfen zeigt „Versuch 2“
 test("Fehler finden (Binome): nie „(x)²“, drittes Binom richtig als b · (−b)", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "Logik");
   const f = await vorbereiten(page); await page.goto("/binome/");
+  await page.click("#bnKEx");   // 20.12.2026: Ausmultiplizieren mit Pfeilen = „Klassische Übung“ neben der Aufgaben-Karte
   const r = await page.evaluate(() => { const o = []; for (let i = 0; i < 300; i++) { const A = MS_FF.gen.binome(); o.push(A.zeilen.join(" | ") + " → " + A.richtig); } return o; });
   expect(r.filter((s) => s.includes("(x)"))).toEqual([]);
   expect(r.some((s) => /x² \+ \d · \(−\d\)/.test(s))).toBe(true);
@@ -83,7 +85,7 @@ test("Aufgaben-Leiste auch in Funktions-Kacheln (nur im Üben) und beim Dreieck 
     await page.click("#modErk");
     await expect(page.locator(".mav-leiste:visible")).toHaveCount(0);
   }
-  await page.goto("/dreieck/"); await page.click("#tabAufg");
+  await page.goto("/dreieck/"); await page.click("#drKEx"); await page.click("#tabAufg");
   await expect(page.locator(".mav-leiste:visible")).toHaveCount(1);
   await page.click("#neuA");
   await expect(page.locator(".mav-punkte button.offen")).toHaveCount(1);

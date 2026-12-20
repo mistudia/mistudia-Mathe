@@ -1853,6 +1853,6 @@
   setzeModus("frei");
   texte();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Aufgaben“
-    if((v && v.type === "math.dreieck") || /[?&]tab=ueben/.test(location.search)) setzeModus("aufg"); })();
+    if((v && v.type.indexOf("math.dreieck") === 0) || /[?&]tab=ueben/.test(location.search)) setzeModus("aufg"); })();
   setTimeout(function(){ if(hatBlatt) einpassen(); else zeichne(); }, 50);
 })();

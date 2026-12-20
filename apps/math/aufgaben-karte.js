@@ -173,8 +173,16 @@
   function alleT(P, k){ var o = {}; for(var l in TX) o[l] = txt(P, k, null, l); return o; }
   function einfach(c){
     function start(){
-      var host = document.querySelector(c.host || "#s_ueben"); if(!host || !window.MS_TASK || document.getElementById(c.id + "Karte")) return null;
-      var alt = document.createElement("div"); alt.id = c.id + "Alt"; while(host.firstChild) alt.appendChild(host.firstChild); host.appendChild(alt);
+      var host, alt, kl = "mk-kl-" + c.id;
+      if(c.vor){   // 20.12.2026: Karte VOR ein bestehendes Element setzen; die alte Übung bleibt, wo sie ist, und wird nur per Body-Klasse ein-/ausgeblendet
+        var ziel = document.querySelector(c.vor); if(!ziel || !window.MS_TASK || document.getElementById(c.id + "Karte")) return null;
+        host = document.createElement("div"); host.id = c.id + "Host"; host.className = "mk-host"; ziel.parentNode.insertBefore(host, ziel);
+        var st0 = document.createElement("style"); st0.textContent = c.verstecke.split(",").map(function(x){ return "body:not(." + kl + ") " + x.trim(); }).join(",") + "{display:none!important}"; document.head.appendChild(st0);
+        alt = { set hidden(v){ document.body.classList.toggle(kl, !v); } };
+      } else {
+        host = document.querySelector(c.host || "#s_ueben"); if(!host || !window.MS_TASK || document.getElementById(c.id + "Karte")) return null;
+        alt = document.createElement("div"); alt.id = c.id + "Alt"; while(host.firstChild) alt.appendChild(host.firstChild); host.appendChild(alt);
+      }
       function obj(k, i){ var o = {}; for(var l in TX){ var X = c.P[l] || c.P.de; o[l] = i == null ? txt(c.P, k, null, l) : (X[k] || c.P.de[k])[i]; } return o; }
       var K = neu({ host: host, id: c.id, typ: c.typ, topics: c.topics || [],
         stufen: [0, 1, 2].map(function(i){ return obj("st", i); }),
@@ -185,11 +193,15 @@
         pruefe: c.pruefe, frage: c.frage, weg: c.weg, hinweise: c.hinweise, antwort: c.antwort, antwortText: c.antwortText,
         extra: { n: obj("klass"), an: function(){ alt.hidden = false; }, aus: function(){ alt.hidden = true; } } });
       alt.hidden = true;
+      // „Eigene Aufgabe“ (eigene-aufgabe.js) gehört zur Karte, nicht zur Klassischen Übung: aus dem versteckten Teil herausholen (auch wenn es erst später eingebaut wird)
+      var hol = function(){ var B = c.vor ? [].slice.call(document.querySelectorAll(c.verstecke)) : [alt];
+        B.forEach(function(b){ [].forEach.call(b.querySelectorAll(".ms-eig"), function(e){ host.appendChild(e); }); }); };
+      hol(); document.addEventListener("DOMContentLoaded", hol); window.addEventListener("load", hol);
       var v = MS_TASK.vorgabe && MS_TASK.vorgabe(); if(v && K && (c.alt || []).indexOf(v.type) >= 0) K.extra(true);
       if(c.fertig) c.fertig(K);
       return K;
     }
-    if(document.querySelector(c.host || "#s_ueben")) return start();
+    if(document.querySelector(c.vor || c.host || "#s_ueben")) return start();
     document.addEventListener("DOMContentLoaded", start); return null;
   }
   // Zeile im Lösungsweg

@@ -12,11 +12,11 @@
   var KON = {
     brueche: { nach: "#titel", ueben: "header > .toolbar, #eigenePanel, #brUeben, main", vor: "#brUeben", dazu: ".br-karte" },   // 19.12.2026: neuer Übungsteil #brUeben
     prozent: { nach: ".sprache-box", ueben: ".app > .info, #prK, .level-box, .kopf, #aufgaben, .buttons, #ergebnis, #prEigen", vor: "#prK", dazu: ".pr-karte" },   // 20.12.2026: Aufgaben-Karte #prK
-    binome: { nach: "header .sprachleiste", ueben: "header > .toolbar, main", vor: "main", dazu: "#fmKarte" },
+    binome: { nach: "header .sprachleiste", ueben: "header > .toolbar, main, #bnKHost", vor: "#bnKHost", dazu: "#fmKarte" },
     graphen: { nach: "#titel", ueben: "#intro, #grK, #gTabs, #s_ablesen, #s_zeichnen", vor: "#grK", dazu: ".karte.so" },
-    winkel: { nach: "#titel", ueben: ".app > .tabs, #s_sch, #s_mess, #s_art, #s_par", vor: ".app > .tabs" },
-    dreieck: { nach: "#titel", ueben: ".app > .tabs, #aufgabe, .werkzeuge, .zeile2, .blattbox, .aktionen, #hinweis", vor: ".app > .tabs" },
-    schriftlich: { nach: ".lang-box", ueben: "#info, .stufe-box, .art-box, #eigenBox, .aufgaben-box, .merkhilfe", vor: ".stufe-box" }
+    winkel: { nach: "#titel", ueben: "#wiKHost, .app > .tabs, #s_sch, #s_mess, #s_art, #s_par", vor: "#wiKHost" },
+    dreieck: { nach: "#titel", ueben: "#drKHost, .app > .tabs, #aufgabe, .werkzeuge, .zeile2, .blattbox, .aktionen, #hinweis", vor: "#drKHost" },
+    schriftlich: { nach: ".lang-box", ueben: "#info, #srKHost, .stufe-box, .art-box, #eigenBox, .aufgaben-box, .merkhilfe", vor: "#srKHost" }
   };
   var K = KON[ordner]; if(!K) return;
   var UI = {
