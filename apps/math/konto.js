@@ -39,7 +39,7 @@
   // 10.12.2026 (Wunsch Markus): Anmelden mit Google/Apple – dasselbe Konto wie in VocabBoss (gleiches Supabase-Projekt).
   // ERST auf true setzen, wenn der Anbieter in Supabase eingerichtet ist UND https://math.mistudia.com/** in den
   // Supabase-Redirect-URLs steht (Anleitung „Login mit Google/Apple + neue Zahlungsarten“). Nicht in der Android-App (IST_APP).
-  var OAUTH = { google: false, apple: false };
+  var OAUTH = { google: true, apple: false };   // 20.12.2026: Google in Supabase eingerichtet
   var T3 = {
     de: { oG: "Mit Google anmelden", oA: "Mit Apple anmelden", oOder: "oder mit deinem VocabBoss-Konto über Google/Apple:", oFehl: "Die Anmeldung hat nicht geklappt. Bitte versuch es noch einmal." },
     en: { oG: "Sign in with Google", oA: "Sign in with Apple", oOder: "or with your VocabBoss account via Google/Apple:", oFehl: "Signing in didn’t work. Please try again." },
