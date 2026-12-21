@@ -261,8 +261,17 @@
     } else {
       rr(ctx, x - s / 2, y - s / 2, s, s, s * 0.22); ctx.fillStyle = FARBE[it.k][0]; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = FARBE[it.k][1]; ctx.stroke(); ctx.fillStyle = FARBE[it.k][2];
     }
-    ctx.font = "bold " + Math.max(11, Math.round(s * (it.lab.length > 3 ? 0.3 : 0.42))) + "px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(it.lab, x, y + 1);
+    var px = Math.max(11, Math.round(s * (it.lab.length > 3 ? 0.36 : 0.42)));
+    ctx.font = "bold " + px + "px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    // 21.12.2026 (Wunsch Markus): Bruch mit Bruchstrich statt „1/3“
+    var m = /^(−?)(\d+)\/(\d+)(.*)$/.exec(it.lab);
+    if(!m){ ctx.fillText(it.lab, x, y + 1); return; }
+    var fp = Math.max(9, Math.round(px * 0.78)), ws = m[1] ? ctx.measureText(m[1]).width + 1 : 0, wr = m[4] ? ctx.measureText(m[4]).width + 1 : 0;
+    ctx.font = "bold " + fp + "px Arial"; var wf = Math.max(ctx.measureText(m[2]).width, ctx.measureText(m[3]).width) + 2, x0 = x - (ws + wf + wr) / 2;
+    if(m[1]){ ctx.font = "bold " + px + "px Arial"; ctx.fillText(m[1], x0 + ws / 2, y + 1); }
+    ctx.font = "bold " + fp + "px Arial"; ctx.fillText(m[2], x0 + ws + wf / 2, y + 1 - fp * 0.56); ctx.fillText(m[3], x0 + ws + wf / 2, y + 1 + fp * 0.62);
+    ctx.save(); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = Math.max(1.5, px * 0.09); ctx.beginPath(); ctx.moveTo(x0 + ws, y + 1.5); ctx.lineTo(x0 + ws + wf, y + 1.5); ctx.stroke(); ctx.restore();
+    if(m[4]){ ctx.font = "bold " + px + "px Arial"; ctx.fillText(m[4], x0 + ws + wf + wr / 2, y + 1); }
   }
   function zeichne(i){
     var c = CV[i]; if(!c) return; var ctx = c.getContext("2d"), g = E[i];
