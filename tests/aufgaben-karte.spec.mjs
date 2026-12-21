@@ -110,3 +110,12 @@ test("Antworten in freier Form: Gleichung, Primfaktoren, Teilerliste", async ({ 
   expect(v).toEqual([[1, -2, 3], [1, -2, 3], [1, -2, 3], [0.5, 1], null]);
   expect(f).toEqual([]);
 });
+
+test("Wahrscheinlichkeit: Einstellungen und Ereignis-Knöpfe auch unter „Erklärung“ (gestapelt)", async ({ page }) => {
+  await page.goto("/wahrscheinlichkeit/#sach"); await page.waitForTimeout(800);
+  await expect(page.locator("#versuch")).toBeVisible();
+  await page.click('#ereignisse [data-id="genau_kopf"]');
+  await expect(page.locator('#ereignisse [data-id="genau_kopf"]')).toHaveAttribute("aria-pressed", "true");
+  await page.selectOption("#versuch", "urneOhne");
+  await expect(page.locator("#nGelb")).toBeVisible();
+});

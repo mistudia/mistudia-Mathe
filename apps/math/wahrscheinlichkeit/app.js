@@ -185,7 +185,7 @@
   function setzeEreignis(ev, still){
     ereignis = ev; auswahl = {};
     if(ev) B.blaetter.forEach(function(b){ if(ev.test(b)) auswahl[b.key] = 1; });
-    if(!still){ simReset(); if(tab === "baum") baum(); }
+    if(!still){ simReset(); if(zeigt("baum")) baum(); }
   }
   function klick(key){ if(auswahl[key]) delete auswahl[key]; else auswahl[key] = 1; ereignis = null; simReset(); baum(); }
   function gewaehlt(){ return B.blaetter.filter(function(b){ return auswahl[b.key]; }); }
@@ -426,7 +426,7 @@
 
   // ---------- Reiter Simulation ----------
   var sim = { n: 0, k: 0, verlauf: [], letzte: null };
-  function simReset(){ sim = { n: 0, k: 0, verlauf: [], letzte: null }; if(tab === "sim") simZeigen(); }
+  function simReset(){ sim = { n: 0, k: 0, verlauf: [], letzte: null }; if(zeigt("sim")) simZeigen(); }
   function zieh(){
     var pfad = [];
     for(var i = 0; i < E.stufen; i++){
@@ -607,13 +607,22 @@
   $("pTreffer").addEventListener("input", function(){ simReset(); lesen(); alles(true); });
   $("format").querySelectorAll("button").forEach(function(b){ b.addEventListener("click", function(){ format = b.dataset.f; $("format").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); alles(true); }); });
   var tab = "grund";
+  // 21.12.2026 (Markus: Urnen-Auswahl verschwunden, „genau einmal Kopf“ reagiert nicht): Mit „Erklärung | Üben“
+  // (zwei-reiter.js) stehen alle Abschnitte untereinander – dann gelten alle als sichtbar, nicht nur der zuletzt
+  // angeklickte Reiter. Die Einstellungen (Experiment, Stufen, Kugeln) stehen dann oben im Abschnitt Baumdiagramm.
+  function gestapelt(){ return !!(window.MS_ZR && MS_ZR.stapeln && MS_ZR.modus() === "erkl"); }
+  function zeigt(k){ return tab === k || gestapelt(); }
+  function eingabePlatz(){
+    var e = $("eingabe"), sb = $("s_baum"); if(!e || !sb) return;
+    if(gestapelt()){ if(e.parentNode !== sb) sb.insertBefore(e, sb.firstChild); sicht(e, true); }
+  }
   function zeigeTab(k){
     tab = k;
     document.querySelectorAll(".tabs button").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === k ? "true" : "false"); });
     ["grund", "begr", "baum", "vergl", "vier", "sim", "sach", "ueben"].forEach(function(x){ sicht($("s_" + x), x === k); });
     if(k === "vergl" && window.MS_WK_VGL) MS_WK_VGL.zeigen();
     if(k === "sach" && window.MS_WK_SACH) MS_WK_SACH.zeigen();
-    sicht($("eingabe"), k === "baum" || k === "sim");
+    sicht($("eingabe"), k === "baum" || k === "sim"); eingabePlatz();
     if(k === "ueben" && !auf) neueAufgabe();
     alles(true);
   }
@@ -635,7 +644,7 @@
       var altId = ereignis && ereignis.id; lesen(); if(altId){ ereignis = EL.filter(function(x){ return x.id === altId; })[0] || null; if(ereignis) setzeEreignis(ereignis, true); }
     }
     if(!nurRechnen){ vierTexte(); $("gExp").innerHTML = Object.keys(GEXP).map(function(x){ return '<option value="' + x + '">' + t("gx_" + x) + "</option>"; }).join(""); $("gExp").value = gExp; }
-    if(tab === "grund") grund(); else if(tab === "begr") begriffe(); else if(tab === "baum") baum(); else if(tab === "sim") simZeigen(); else if(tab === "vier") vier();
+    if(zeigt("grund")) grund(); if(zeigt("begr")) begriffe(); if(zeigt("baum")) baum(); if(zeigt("sim")) simZeigen(); if(zeigt("vier")) vier();
     if(!nurRechnen && auf){
       var war = beantwortet, eing = $("uAntwort") ? $("uAntwort").value : null, gut = $("meldung").classList.contains("gut");
       if(auf.typ === "vier" || auf.typ === "lap"){ /* Auftrag wird in zeige() neu beschriftet */ }
@@ -653,4 +662,6 @@
   (function(){ var h = (location.hash || "").slice(1); if(/^(grund|begr|baum|vergl|vier|sim|sach|ueben)$/.test(h)) zeigeTab(h); })();
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe();   // Runde/Wiederholen (15.12.2026): direkt „Üben“
     if((v && v.type.indexOf("math.wahrscheinlichkeit") === 0) || /[?&]tab=ueben/.test(location.search)) zeigeTab("ueben"); })();
+  // zwei-reiter.js baut die Leiste erst nach diesem Skript auf → danach einmal alles im gestapelten Zustand zeichnen
+  (function warte(n){ if(window.MS_ZR){ if(gestapelt()){ eingabePlatz(); alles(true); } return; } if(n < 60) setTimeout(function(){ warte(n + 1); }, 100); })(0);
 })();
