@@ -786,12 +786,88 @@ const GLW = (() => {
 <p class="merke">Eine Gleichung ist wie eine Waage im Gleichgewicht: links und rechts ist gleich viel. Jede Umformung machst du auf beiden Seiten gleich, dann stimmt die Gleichung weiter.</p>`, "math.mistudia.com/gleichungen");
 })();
 
-const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["gleichungen-loesen-waage-schritt-fuer-schritt", GLW], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["binomische-formeln-ausmultiplizieren-pfeile", BINP], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["energieumwandlung-energieformen-beispiele", ENU, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"], ["optik-reflexion-brechung-linsengleichung", OPT, "physik"], ["wellen-wellenlaenge-frequenz-spektrum", WEL, "physik"], ["schall-frequenz-lautstaerke-schallgeschwindigkeit", SCH, "physik"], ["druck-auftrieb-formeln-beispiele", DRU, "physik"], ["waerme-waermemenge-schmelzen-verdampfen", WAE, "physik"], ["impuls-kreisbewegung-formeln", IMP, "physik"], ["magnetismus-feldlinien-elektromagnet-transformator", MAG, "physik"], ["strahlensaetze-formeln-beispiel", STR], ["trigonometrie-sin-cos-tan-soh-cah-toa", TRI], ["flaechen-formeln-umfang-flaecheninhalt", FLA], ["koerper-volumen-oberflaeche-formeln", KOE], ["pfadregeln-baumdiagramm-beispiel", PFA], ["atome-radioaktivitaet-zerfall-halbwertszeit", ATO, "physik"], ["astronomie-kepler-lichtjahr-gravitation-hubble", AST, "physik"], ["stromkreis-reihenschaltung-parallelschaltung", STK, "physik"], ["induktion-lorentzkraft-formeln", IND, "physik"], ["elektrische-felder-kondensator-coulomb", FEL, "physik"], ["kernenergie-massendefekt-spaltung-fusion", KER, "physik"], ["schwingungen-fadenpendel-federpendel-resonanz", SWG, "physik"], ["quantenphysik-photoeffekt-de-broglie", QUA, "physik"], ["relativitaetstheorie-zeitdilatation-laengenkontraktion", REL, "physik"], ["teilchenphysik-quarks-leptonen-erhaltung", TEI, "physik"], ["magnetfelder-leiter-spule-lorentzkraft", MFE, "physik"], ["strom-im-haushalt-leistung-energie-kosten", HAU, "physik"], ["fliegen-auftrieb-fluegel-foil", FLG, "physik"]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
+// ==================== 21.12.2026 (Wunsch Markus): Dreisatz, Zinsrechnung, Dreiecksarten + Kongruenzsätze für Google Bilder ====================
+const DRS = (() => {
+  const css = `<style>.ds{display:grid;grid-template-columns:auto auto auto;gap:4px 18px;align-items:center;justify-content:center;font-size:24px;margin:8px 0}.ds .pf{font-size:17px;font-weight:800;text-align:center}.ds .a{color:#1d4ed8}.ds .b{color:#c2410c}
+.ds .r{font-weight:800;background:#fef3c7;border-radius:8px;padding:2px 8px}.aufg{font-size:18px;color:#334155;margin:2px 0 8px}.dsh{font-size:15px;color:#64748b;text-align:center}</style>`;
+  const zeile = (l, r, hl) => `<div class="${hl ? "r" : ""}" style="text-align:right">${l}</div><div>→</div><div class="${hl ? "r" : ""}">${r}</div>`;
+  const pf = (l, r, cl, cr) => `<div class="pf ${cl}">${l}</div><div></div><div class="pf ${cr}">${r}</div>`;
+  return seite("Dreisatz – proportional und antiproportional", "Erst auf 1 rechnen, dann auf die gesuchte Menge. Je nach Art rechnest du rechts gleich oder umgekehrt.", css + `
+<div class="zwei">
+<div class="karte"><h3>Proportional: je mehr, desto mehr</h3><p class="aufg">3 Brötchen kosten 1,50 €. Wie viel kosten 7 Brötchen?</p>
+<div class="ds">${zeile("3 Brötchen", "1,50 €")}${pf(": 3", ": 3", "a", "a")}${zeile("1 Brötchen", "0,50 €")}${pf("· 7", "· 7", "a", "a")}${zeile("7 Brötchen", "3,50 €", true)}</div>
+<p class="dsh">Links und rechts dieselbe Rechenart</p></div>
+<div class="karte"><h3>Antiproportional: je mehr, desto weniger</h3><p class="aufg">4 Maler brauchen 6 Tage. Wie lange brauchen 3 Maler?</p>
+<div class="ds">${zeile("4 Maler", "6 Tage")}${pf(": 4", "· 4", "a", "b")}${zeile("1 Maler", "24 Tage")}${pf("· 3", ": 3", "a", "b")}${zeile("3 Maler", "8 Tage", true)}</div>
+<p class="dsh">Rechts die umgekehrte Rechenart</p></div></div>
+<div class="karte" style="margin-top:14px"><h3>Woran erkenne ich die Art?</h3><table class="eu-t" style="width:100%;font-size:18px;border-collapse:collapse">
+<tr><td style="padding:6px;font-weight:800;color:#1d4ed8">proportional</td><td style="padding:6px">doppelt so viel → doppelt so teuer. Der Quotient bleibt gleich: 1,50 € : 3 = 3,50 € : 7 = 0,50 €</td></tr>
+<tr><td style="padding:6px;font-weight:800;color:#c2410c">antiproportional</td><td style="padding:6px">doppelt so viele Maler → halb so viele Tage. Das Produkt bleibt gleich: 4 · 6 = 3 · 8 = 24</td></tr>
+<tr><td style="padding:6px;font-weight:800;color:#475569">weder noch</td><td style="padding:6px">z. B. Alter und Körpergröße: kein Dreisatz möglich</td></tr></table></div>
+<p class="merke">Dreisatz in drei Schritten: 1. Satz: gegebene Werte. 2. Satz: auf 1 rechnen. 3. Satz: auf die gesuchte Menge rechnen. Bei antiproportional rechnest du rechts immer umgekehrt.</p>`, "math.mistudia.com/dreisatz");
+})();
+const ZIN = (() => {
+  const css = `<style>.zf{font-size:24px;text-align:center;margin:6px 0 4px}.zb{font-size:19px;line-height:1.6;color:#1e293b;text-align:center}.zl{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:17px;color:#334155;margin-top:6px}</style>`;
+  const k = (h, formel, bsp) => `<div class="karte"><h3>${h}</h3><div class="zf">${formel}</div><div class="zb">${bsp}</div></div>`;
+  return seite("Zinsrechnung – Formeln mit Beispielen", "Beispiel überall: Kapital K = 2000 €, Zinssatz p = 3 % pro Jahr", css + `
+<div class="zwei">
+${k("Jahreszinsen", "Z = K · " + f("p", "100"), "Z = 2000 € · " + f("3", "100") + " = <b>60 €</b>")}
+${k("Monatszinsen (m Monate)", "Z = K · " + f("p", "100") + " · " + f("m", "12"), "8 Monate: Z = 2000 € · " + f("3", "100") + " · " + f("8", "12") + " = <b>40 €</b>")}
+${k("Tageszinsen (t Tage, Bankjahr 360 Tage)", "Z = K · " + f("p", "100") + " · " + f("t", "360"), "90 Tage: Z = 2000 € · " + f("3", "100") + " · " + f("90", "360") + " = <b>15 €</b>")}
+${k("Zinseszins (n Jahre)", "K<sub>n</sub> = K<sub>0</sub> · (1 + " + f("p", "100") + ")<sup>n</sup>", "5 Jahre: K<sub>5</sub> = 2000 € · 1,03<sup>5</sup> ≈ <b>2318,55 €</b>")}
+</div>
+<div class="karte" style="margin-top:14px"><h3>Umstellen: gesucht ist K oder p</h3><div class="zwei" style="gap:10px">
+<div class="zf">K = ${f("Z · 100", "p")} <span style="font-size:18px;color:#475569">z. B. ${f("60 · 100", "3")} = 2000 €</span></div>
+<div class="zf">p = ${f("Z · 100", "K")} <span style="font-size:18px;color:#475569">z. B. ${f("60 · 100", "2000")} = 3 (%)</span></div></div>
+<div class="zl"><span><b>K</b> = Kapital (Guthaben)</span><span><b>Z</b> = Zinsen</span><span><b>p</b> = Zinssatz in %</span><span><b>m</b> = Monate</span><span><b>t</b> = Tage</span><span><b>n</b> = Jahre</span></div></div>
+<p class="merke">Zinsen sind Prozentrechnung mit Zeit: Z wie der Prozentwert, K wie der Grundwert, p wie der Prozentsatz. Beim Zinseszins werden die Zinsen jedes Jahr mitverzinst, darum wächst das Kapital immer schneller.</p>`, "math.mistudia.com/zinsen");
+})();
+const DRA = (() => {
+  const L = (a, b, c, w) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c || "#1e293b"}" stroke-width="${w || 2.5}" stroke-linecap="round"/>`;
+  const tick = (a, b, n, c) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l; let o = "";
+    for(let i = 0; i < n; i++){ const o2 = (i - (n - 1) / 2) * 5, cx = mx + ux * o2, cy = my + uy * o2; o += L([cx - uy * 7, cy + ux * 7], [cx + uy * 7, cy - ux * 7], c || "#1e293b", 2); } return o; };
+  const bogen = (v, a, b, r, c, fill) => { const a1 = Math.atan2(a[1] - v[1], a[0] - v[0]), a2 = Math.atan2(b[1] - v[1], b[0] - v[0]);
+    let d = a2 - a1; while(d > Math.PI) d -= 2 * Math.PI; while(d < -Math.PI) d += 2 * Math.PI; const sw = d > 0 ? 1 : 0;
+    const p1 = [v[0] + r * Math.cos(a1), v[1] + r * Math.sin(a1)], p2 = [v[0] + r * Math.cos(a2), v[1] + r * Math.sin(a2)];
+    return `<path d="M${v[0]} ${v[1]} L${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${r} ${r} 0 0 ${sw} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} Z" fill="${fill || "none"}" stroke="${c}" stroke-width="2"/>`; };
+  const recht = (v, a, b, r) => { const am = Math.atan2(a[1] - v[1], a[0] - v[0]), bm = Math.atan2(b[1] - v[1], b[0] - v[0]), mid = Math.atan2(Math.sin(am) + Math.sin(bm), Math.cos(am) + Math.cos(bm));
+    return bogen(v, a, b, r, "#1e293b", "#e0e7ff") + `<circle cx="${(v[0] + r * 0.45 * Math.cos(mid)).toFixed(1)}" cy="${(v[1] + r * 0.45 * Math.sin(mid)).toFixed(1)}" r="2.6" fill="#1e293b"/>`; };
+  const tri = (P, inner) => `<svg viewBox="0 0 200 140" width="200" height="140" style="display:block;margin:0 auto">${inner}${L(P[0], P[1])}${L(P[1], P[2])}${L(P[2], P[0])}</svg>`;
+  const T = (P, e) => tri(P, e || "");
+  const box = (svg, h, t) => `<div class="dk">${svg}<b>${h}</b><span>${t}</span></div>`;
+  const css = `<style>.dg{display:grid;grid-template-columns:repeat(3, 1fr);gap:10px}.dk{border:1px solid #c7d2fe;border-radius:12px;padding:8px;text-align:center;background:#fbfcff;display:flex;flex-direction:column;gap:3px}.dk b{font-size:19px;color:#3730a3}.dk span{font-size:15.5px;color:#334155;line-height:1.35}
+.kg{display:grid;grid-template-columns:repeat(4, 1fr);gap:10px}.kl{display:flex;justify-content:center;gap:16px;font-size:16px;color:#334155;margin-top:8px}.kl i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:5px;border-radius:2px}</style>`;
+  const gs = [[100, 15], [25, 125], [175, 125]], gsch = [[100, 12], [45, 128], [155, 128]], allg = [[70, 18], [15, 125], [190, 110]];
+  const sp = [[85, 15], [20, 125], [180, 125]], re = [[30, 20], [30, 125], [185, 125]], st = [[55, 75], [10, 125], [190, 125]];
+  const B = "#2563eb", O = "#ea580c";
+  const kong = (P, sides, angles) => T(P, sides.map(([i, j]) => L(P[i], P[j], B, 6)).join("") + angles.map((i) => bogen(P[i], P[(i + 1) % 3], P[(i + 2) % 3], 22, O, "#fed7aa")).join(""));
+  const K = [[60, 18], [15, 125], [185, 125]];
+  return seite("Dreiecksarten und Kongruenzsätze", "Dreiecke nach Seiten und nach Winkeln einteilen – und wann zwei Dreiecke deckungsgleich sind. Winkelsumme: α + β + γ = 180°", css + `
+<div class="karte"><h3>Nach den Seiten</h3><div class="dg">
+${box(T(gs, tick(gs[0], gs[1], 1) + tick(gs[1], gs[2], 1) + tick(gs[2], gs[0], 1) + gs.map((v, i) => bogen(v, gs[(i + 1) % 3], gs[(i + 2) % 3], 16, "#7c3aed")).join("")), "gleichseitig", "alle drei Seiten gleich lang, alle Winkel 60°")}
+${box(T(gsch, tick(gsch[0], gsch[1], 2) + tick(gsch[0], gsch[2], 2) + bogen(gsch[1], gsch[2], gsch[0], 18, O, "#fed7aa") + bogen(gsch[2], gsch[0], gsch[1], 18, O, "#fed7aa")), "gleichschenklig", "zwei Schenkel gleich lang, die Basiswinkel sind gleich groß")}
+${box(T(allg), "unregelmäßig", "alle Seiten verschieden lang")}
+</div></div>
+<div class="karte" style="margin-top:14px"><h3>Nach den Winkeln</h3><div class="dg">
+${box(T(sp, sp.map((v, i) => bogen(v, sp[(i + 1) % 3], sp[(i + 2) % 3], 16, "#16a34a")).join("")), "spitzwinklig", "alle Winkel kleiner als 90°")}
+${box(T(re, recht(re[1], re[0], re[2], 20)), "rechtwinklig", "ein Winkel ist 90°, gegenüber liegt die längste Seite (Hypotenuse)")}
+${box(T(st, bogen(st[0], st[1], st[2], 18, "#dc2626", "#fecaca")), "stumpfwinklig", "ein Winkel ist größer als 90°")}
+</div></div>
+<div class="karte" style="margin-top:14px"><h3>Kongruenzsätze: Diese Angaben legen ein Dreieck eindeutig fest</h3><div class="kg">
+${box(kong(K, [[0, 1], [1, 2], [2, 0]], []), "SSS", "drei Seiten")}
+${box(kong(K, [[1, 0], [1, 2]], [1]), "SWS", "zwei Seiten und der Winkel dazwischen")}
+${box(kong(K, [[1, 2]], [1, 2]), "WSW", "eine Seite und die beiden anliegenden Winkel")}
+${box(kong(K, [[1, 2], [2, 0]], [0]), "SsW", "zwei Seiten und der Winkel gegenüber der längeren Seite")}
+</div><div class="kl"><span><i style="background:${B}"></i>gegebene Seite</span><span><i style="background:${O}"></i>gegebener Winkel</span></div></div>
+<p class="merke">Kongruent heißt deckungsgleich: gleiche Form und gleiche Größe. Stimmen zwei Dreiecke in den Angaben eines Kongruenzsatzes überein, sind sie kongruent. Drei gleiche Winkel reichen nicht – die Dreiecke können verschieden groß sein.</p>`, "math.mistudia.com/dreieck");
+})();
+
+const BILDER = [["potenzgesetze-alle-regeln-uebersicht", POT], ["wurzelgesetze-regeln-beispiele-uebersicht", WUR], ["mitternachtsformel-abc-formel-beispiel", ABC], ["pq-formel-beispiel", PQ], ["dreisatz-proportional-antiproportional-beispiele", DRS], ["zinsrechnung-formeln-zinseszins-beispiele", ZIN], ["dreiecksarten-kongruenzsaetze-uebersicht", DRA], ["gleichungen-loesen-waage-schritt-fuer-schritt", GLW], ["zahlenmengen-n-z-q-r-uebersicht", ZM], ["binomische-formeln-beispiele", BIN], ["binomische-formeln-ausmultiplizieren-pfeile", BINP], ["bruchrechnen-regeln-beispiele", BRU], ["satz-des-pythagoras-formel-beispiel", PYT], ["prozentrechnung-formeln-beispiele", PRO], ["ableitungsregeln-alle-regeln-beispiele", ABL], ["logarithmusgesetze-regeln-beispiele", LOG], ["vorzeichenregeln-negative-zahlen", VZR], ["ohmsches-gesetz-formel-dreieck-beispiele", OHM, "physik"], ["bewegung-geschwindigkeit-beschleunigung-formeln", BEW, "physik"], ["energie-arbeit-leistung-formeln", ENE, "physik"], ["energieumwandlung-energieformen-beispiele", ENU, "physik"], ["hebelgesetz-formel-beispiele", HEB, "physik"], ["dichte-gewichtskraft-federkraft-formeln", DIC, "physik"], ["og-physik", OGP, "physik"], ["optik-reflexion-brechung-linsengleichung", OPT, "physik"], ["wellen-wellenlaenge-frequenz-spektrum", WEL, "physik"], ["schall-frequenz-lautstaerke-schallgeschwindigkeit", SCH, "physik"], ["druck-auftrieb-formeln-beispiele", DRU, "physik"], ["waerme-waermemenge-schmelzen-verdampfen", WAE, "physik"], ["impuls-kreisbewegung-formeln", IMP, "physik"], ["magnetismus-feldlinien-elektromagnet-transformator", MAG, "physik"], ["strahlensaetze-formeln-beispiel", STR], ["trigonometrie-sin-cos-tan-soh-cah-toa", TRI], ["flaechen-formeln-umfang-flaecheninhalt", FLA], ["koerper-volumen-oberflaeche-formeln", KOE], ["pfadregeln-baumdiagramm-beispiel", PFA], ["atome-radioaktivitaet-zerfall-halbwertszeit", ATO, "physik"], ["astronomie-kepler-lichtjahr-gravitation-hubble", AST, "physik"], ["stromkreis-reihenschaltung-parallelschaltung", STK, "physik"], ["induktion-lorentzkraft-formeln", IND, "physik"], ["elektrische-felder-kondensator-coulomb", FEL, "physik"], ["kernenergie-massendefekt-spaltung-fusion", KER, "physik"], ["schwingungen-fadenpendel-federpendel-resonanz", SWG, "physik"], ["quantenphysik-photoeffekt-de-broglie", QUA, "physik"], ["relativitaetstheorie-zeitdilatation-laengenkontraktion", REL, "physik"], ["teilchenphysik-quarks-leptonen-erhaltung", TEI, "physik"], ["magnetfelder-leiter-spule-lorentzkraft", MFE, "physik"], ["strom-im-haushalt-leistung-energie-kosten", HAU, "physik"], ["fliegen-auftrieb-fluegel-foil", FLG, "physik"]].filter(b => !process.env.NUR || process.env.NUR.split(",").indexOf(b[0]) >= 0);
 // ==================== 17.12.2026 (Wunsch Markus): englische Fassungen für die englische Google-Bildersuche ====================
 // Jedes Bild bekommt eine zweite Datei mit englischem Namen (EN_NAME). Übersetzt werden die Textstücke zwischen den Tags
 // (werkzeuge/formel-bilder-en.json: Deutsch → Englisch); Dezimalkomma wird zum Punkt. Fehlt eine Übersetzung, meldet das Skript das Stück.
 const EN_NAME = {"potenzgesetze-alle-regeln-uebersicht": "laws-of-exponents-all-rules-examples", "wurzelgesetze-regeln-beispiele-uebersicht": "laws-of-radicals-roots-rules-examples",
-  "mitternachtsformel-abc-formel-beispiel": "quadratic-formula-abc-example", "gleichungen-loesen-waage-schritt-fuer-schritt": "solving-equations-balance-scale-step-by-step", "pq-formel-beispiel": "pq-formula-reduced-quadratic-example", "zahlenmengen-n-z-q-r-uebersicht": "number-sets-n-z-q-r-overview",
+  "mitternachtsformel-abc-formel-beispiel": "quadratic-formula-abc-example", "gleichungen-loesen-waage-schritt-fuer-schritt": "solving-equations-balance-scale-step-by-step", "dreisatz-proportional-antiproportional-beispiele": "rule-of-three-direct-inverse-proportion-examples", "zinsrechnung-formeln-zinseszins-beispiele": "interest-formulas-compound-interest-examples", "dreiecksarten-kongruenzsaetze-uebersicht": "types-of-triangles-congruence-criteria-overview", "pq-formel-beispiel": "pq-formula-reduced-quadratic-example", "zahlenmengen-n-z-q-r-uebersicht": "number-sets-n-z-q-r-overview",
   "binomische-formeln-beispiele": "binomial-formulas-special-products-examples", "binomische-formeln-ausmultiplizieren-pfeile": "binomial-formulas-expanding-brackets-arrows", "bruchrechnen-regeln-beispiele": "fractions-rules-examples", "satz-des-pythagoras-formel-beispiel": "pythagorean-theorem-formula-examples",
   "prozentrechnung-formeln-beispiele": "percentages-formulas-examples", "ableitungsregeln-alle-regeln-beispiele": "derivative-rules-all-rules-examples", "logarithmusgesetze-regeln-beispiele": "laws-of-logarithms-rules-examples",
   "vorzeichenregeln-negative-zahlen": "sign-rules-negative-numbers", "ohmsches-gesetz-formel-dreieck-beispiele": "ohms-law-formula-triangle-examples", "bewegung-geschwindigkeit-beschleunigung-formeln": "motion-speed-acceleration-formulas",
