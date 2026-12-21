@@ -53,3 +53,11 @@ input::placeholder { font-size: var(--msPhFs, inherit); }
 .ms-x, .b-zu, #probeClose, #pizzaSchliessen { position: absolute !important; top: 10px !important; right: 10px !important; left: auto !important; z-index: 5; }
 [dir="rtl"] .ms-x, [dir="rtl"] .b-zu, [dir="rtl"] #probeClose, [dir="rtl"] #pizzaSchliessen { right: auto !important; left: 10px !important; }
 #probeCard, #pizzaFenster { position: relative; }
+/* 21.12.2026 (Wunsch Markus): Brüche im Exponenten nicht mit Schrägstrich – kleiner Bruch mit Bruchstrich */
+.ms-sfr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: 0.35em; font-size: 0.78em; line-height: 1; margin: 0 0.05em; }
+.ms-sfr > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 0.12em 0.05em; }
+.ms-sfr > span:last-child { padding: 0.05em 0.12em 0; }
+/* 21.12.2026: Bruch im Fließtext (Zähler über Nenner) – für Anzeigen, die bisher „3/4“ zeigten */
+.ms-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.1; margin: 0 0.1em; font-size: 0.92em; }
+.ms-fr > span:first-child { border-bottom: 2px solid currentColor; padding: 0 0.15em 0.05em; }
+.ms-fr > span:last-child { padding: 0.05em 0.15em 0; }

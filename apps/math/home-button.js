@@ -151,6 +151,8 @@
   if(window.MS_FZ || document.querySelector('script[src^="/fliesstext-formeln.js"]')) return;
   var s = document.createElement("script"); s.src = "/fliesstext-formeln.js?v=20261219a"; document.head.appendChild(s);
 })();
+// ---------- 21.12.2026: Brüche im Text mit Bruchstrich statt Schrägstrich (/bruch-anzeige.js) ----------
+(function(){ if(window.MS_BRUCHANZ || document.querySelector('script[src^="/bruch-anzeige.js"]')) return; var s = document.createElement("script"); s.src = "/bruch-anzeige.js?v=20261221a"; document.head.appendChild(s); })();
 // ---------- Genau zwei Reiter „Erklärung | Üben“ (/zwei-reiter.js, 19.12.2026) – aktiv nur auf freigeschalteten Kacheln ----------
 (function(){
   if(window.MS_ZR || document.querySelector('script[src^="/zwei-reiter.js"]')) return;

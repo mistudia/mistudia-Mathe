@@ -278,8 +278,8 @@
     EIN.wk = a; merken();
   }
   function wurzelRest(){
-    $("nAll").innerHTML = '<p class="zeile">' + esc(t("w_nAll")) + '</p><p class="regelzeile" dir="ltr" data-nobr><span>ⁿ√a = a<sup class="pe">1/n</sup></span></p><div class="drei">' +
-      kette(["∛8", '8<sup class="pe" data-nobr>1/3</sup>', "2"]) + kette(["⁴√16", '16<sup class="pe" data-nobr>1/4</sup>', "2"]) + kette(["⁵√32", '32<sup class="pe" data-nobr>1/5</sup>', "2"]) + "</div>";
+    $("nAll").innerHTML = '<p class="zeile">' + esc(t("w_nAll")) + '</p><p class="regelzeile" dir="ltr" data-nobr><span>ⁿ√a = a<sup class="pe"><span class="ms-sfr"><span>1</span><span>n</span></span></sup></span></p><div class="drei">' +
+      kette(["∛8", '8<sup class="pe" data-nobr><span class="ms-sfr"><span>1</span><span>3</span></span></sup>', "2"]) + kette(["⁴√16", '16<sup class="pe" data-nobr><span class="ms-sfr"><span>1</span><span>4</span></span></sup>', "2"]) + kette(["⁵√32", '32<sup class="pe" data-nobr><span class="ms-sfr"><span>1</span><span>5</span></span></sup>', "2"]) + "</div>";
     var q = '<div class="zahlen" dir="ltr">'; for(var i = 1; i <= 20; i++) q += "<span>" + i + "<sup>2</sup> = " + i * i + "</span>"; q += "</div>";
     var k = '<div class="zahlen" dir="ltr">'; for(var j = 1; j <= 10; j++) k += "<span>" + j + "<sup>3</sup> = " + gruppe(String(j * j * j)) + "</span>"; k += "</div>";
     $("wTab").innerHTML = "<h2>" + esc(t("w_tab")) + "</h2>" + q + k;
@@ -288,7 +288,7 @@
       reg("w_g1", "√a · √b = √(a · b)", ["√2 · √8", "√(2 · 8)", "√16", "4"]) +
       reg("w_g2", "√a : √b = √(a : b)", ["√50 : √2", "√(50 : 2)", "√25", "5"]) +
       reg("w_g3", "√(a<sup>2</sup>) = |a|", ["√((−3)<sup>2</sup>)", "√9", "3"]) +
-      reg("w_g4", 'ⁿ√a = a<sup class="pe" data-nobr>1/n</sup>', ["√9", '9<sup class="pe" data-nobr>1/2</sup>', "3"]) +
+      reg("w_g4", 'ⁿ√a = a<sup class="pe" data-nobr><span class="ms-sfr"><span>1</span><span>n</span></span></sup>', ["√9", '9<sup class="pe" data-nobr><span class="ms-sfr"><span>1</span><span>2</span></span></sup>', "3"]) +
       reg("w_g5", bruchHtml("a", "√b") + " = " + bruchHtml("a · √b", "b"), [bruchHtml(6, "√3"), bruchHtml("6 · √3", "√3 · √3"), bruchHtml("6 · √3", 3), "2 · √3"]) + "</div>" +
       '<div class="fkarte"><p class="zeile">' + esc(t("w_aT")) + '</p><p class="fz"><span class="fl f">' + esc(t("g_falsch")) + '</span> <bdi dir="ltr" class="durch">√(9 + 16) = √9 + √16</bdi></p><div class="zwei">' +
       kette(["√(9 + 16)", "√25", "<b>5</b>"]) + kette(["√9 + √16", "3 + 4", "<b>7</b>"]) + '</div></div><p class="merke">' + esc(t("w_neg")) + "</p>";

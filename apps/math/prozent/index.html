@@ -331,7 +331,7 @@ input.hinweis{
 
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
-<link rel="stylesheet" href="/home-button.css?v=20261214f">
+<link rel="stylesheet" href="/home-button.css?v=20261221a">
 </head>
 
 <body>
@@ -444,7 +444,7 @@ src="/img/mistudia-logo-learnbygame.png"
 </div>
 
 
-<script src="/learning/task.js?v=20261220j"></script>
+<script src="/learning/task.js?v=20261221a"></script>
 <script>
 
 const texte = {
@@ -572,7 +572,7 @@ function texteAktualisieren() {
   document.getElementById("titel").textContent = t.titel;
   document.getElementById("anleitung").textContent = t.anleitung;
   document.getElementById("blauText").textContent = t.blau;
-  document.getElementById("beispiel").textContent = t.beispiel;
+  document.getElementById("beispiel").innerHTML = msBruchHtml(String(t.beispiel).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]));
 
   document.getElementById("leichtText").textContent = t.leicht;
   document.getElementById("mittelText").textContent = t.mittel;
@@ -659,6 +659,8 @@ function dezimalAnzeigen(prozent) {
 }
 
 
+// 21.12.2026 (Wunsch Markus): Brüche in der Anzeige mit Bruchstrich statt Schrägstrich (Eingaben bleiben „3/4“)
+function msBruchHtml(s) { return String(s).replace(/(\d+)\/(\d+)/g, '<span class="ms-fr"><span>$1</span><span>$2</span></span>'); }
 function bruchAnzeigen(prozent) {
   const bruch = bruchBerechnen(prozent);
 
@@ -824,7 +826,7 @@ placeholder="${t.prozent}"
 
 
     const bruchFeld = aufgabe.vorgabe === 1
-      ? `<div class="vorgegeben">${bruchAnzeigen(aufgabe.prozent)}</div>`
+      ? `<div class="vorgegeben">${msBruchHtml(bruchAnzeigen(aufgabe.prozent))}</div>`
       : `<input id="bruch-${index}" placeholder="${t.bruch}" autocomplete="off">`;
 
     const dezimalFeld = aufgabe.vorgabe === 2
@@ -1138,7 +1140,7 @@ bottom:25px;
 <script src="alltag-daten.js"></script>
 <script src="/aufgaben-karte.js?v=20261220k"></script>
 <script src="karte.js?v=20261220b"></script>
-<script src="/home-button.js?v=20261221a"></script>
+<script src="/home-button.js?v=20261221b"></script>
 <script src="/reiter.js?v=20261220c"></script>
 <script src="/stufen-aufstieg.js?v=20261220a"></script>
 </body>

@@ -129,7 +129,12 @@
     return o;
   }
   function svg(h, inner){ return '<svg viewBox="0 0 640 ' + h + '" role="img">' + inner + "</svg>"; }
-  function txt(x, y, s, c){ return '<text x="' + x + '" y="' + y + '" font-size="16" font-weight="700" fill="' + (c || "#1e3a8a") + '" font-family="Arial,sans-serif">' + s + "</text>"; }
+  function txt(x, y, s, c){
+    // 21.12.2026 (Wunsch Markus): Brüche nicht mit Schrägstrich – Zähler über Nenner mit Bruchstrich
+    var m = /^(\d+)\/(\d+)$/.exec(String(s)), f = (c || "#1e3a8a");
+    if(m){ var w = Math.max(m[1].length, m[2].length) * 9 + 4, cx = x + w / 2;
+      return '<g font-size="13" font-weight="700" fill="' + f + '" font-family="Arial,sans-serif" text-anchor="middle"><text x="' + cx + '" y="' + (y - 7) + '">' + m[1] + '</text><text x="' + cx + '" y="' + (y + 8) + '">' + m[2] + '</text><line x1="' + x + '" y1="' + (y - 3.5) + '" x2="' + (x + w) + '" y2="' + (y - 3.5) + '" stroke="' + f + '" stroke-width="1.6"/></g>'; }
+    return '<text x="' + x + '" y="' + y + '" font-size="16" font-weight="700" fill="' + f + '" font-family="Arial,sans-serif">' + s + "</text>"; }
 
   function addieren(){
     var a = S.a, b = S.b, c = S.c, d = S.d, N = kgV(b, d), A = a * N / b, C = c * N / d, plus = S.op === "+";

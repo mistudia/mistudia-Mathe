@@ -104,13 +104,19 @@
     var task = d.generate(seed, level, lang);
     if(!task || typeof task !== "object") throw new Error("MS_TASK: generate von " + id + " lieferte keine Aufgabe");
     Object.defineProperty(task, "__t", { value: { id: id, seed: seed, level: level, lang: lang, t0: Date.now(), hints: 0, gemeldet: false, gezeigt: [] }, enumerable: false, writable: true });
-    if(o.anzeige !== false){ AKT = task; setTimeout(hinweisUI, 0); }   // erst wenn die Seite die Aufgabe übernommen hat
+    if(o.anzeige !== false){
+      // 21.12.2026: eine Aufgabe in einem versteckten Bereich (z. B. die alte Übung hinter der Aufgaben-Karte auf /gleichungen/)
+      // nimmt der sichtbaren Aufgabe den Hinweis-Knopf nicht weg – sonst war er zeitweise unsichtbar (Handy-Test, Deploy-Fehler)
+      var vorher = AKT; AKT = task;
+      setTimeout(function(){ if(vorher && vorher !== task && AKT === task && !ankerSichtbar(task) && ankerSichtbar(vorher)) AKT = vorher; hinweisUI(); }, 0);
+    }
     return task;
   }
   function pruefe(task, answer){ var d = TYPEN[task.__t.id], r; try { r = d.check(task, answer); } catch(e){ r = { ok: false, ungueltig: "leer" }; } return typeof r === "boolean" ? { ok: r } : (r || { ok: false }); }
   function hinweise(task){ var d = TYPEN[task.__t.id]; try { return d.hints ? (d.hints(task) || []).filter(Boolean) : []; } catch(e){ return []; } }
   function hinweis(task){ var H = hinweise(task); if(task.__t.hints >= H.length) return null; return H[task.__t.hints++]; }
 
+  function ankerSichtbar(task){ try { var d = TYPEN[task.__t.id], a = document.querySelector(String(d.hinweisAnker || "#loesBtn").replace(/^\+/, "")); return !!(a && a.getClientRects().length); } catch(e){ return false; } }
   // ---------- Knopf „Hinweis“ (Stufen: Idee → erster Schritt; danach bleibt „Lösung zeigen“) ----------
   function hinweisUI(){
     var alt = document.getElementById("msHinweis"); if(alt) alt.remove();

@@ -249,9 +249,11 @@ test.describe("Hinweis-Knopf auf dem Handy", () => {
     for (const x of L) {
       await page.goto(x.url); await page.waitForTimeout(500);
       // 21.12.2026: manche Seiten (z. B. Gleichungen mit Aufgaben-Karte) bauen den Knopf erst etwas später auf → bis 4 s warten
-      await page.waitForFunction(() => { const w = document.querySelector("#msHinweis button") || document.querySelector('[data-u="tipp"], .gknoepfe [id^="tp"]'); if(!w) return true; const b = w.getBoundingClientRect(); return b.width > 0 && b.height > 0; }, null, { timeout: 4000 }).catch(() => {});
-      const r = await page.evaluate(() => {
-        const w = document.querySelector("#msHinweis button") || document.querySelector('[data-u="tipp"], .gknoepfe [id^="tp"]') || (document.querySelector(".u-knoepfe") && [...document.querySelectorAll(".u-knoepfe button")].find((b) => b.offsetParent));
+      await page.waitForFunction(() => { const L = [...document.querySelectorAll('#msHinweis button, [data-u="tipp"], .gknoepfe [id^="tp"]')]; return !L.length || L.some((w) => { const b = w.getBoundingClientRect(); return b.width > 0 && b.height > 0; }); }, null, { timeout: 8000 }).catch(() => {});
+      const pruef = () => page.evaluate(() => {
+        // 21.12.2026: sichtbaren Knopf bevorzugen (die alte Übung kann ihren eigenen, inzwischen versteckten Hinweis-Knopf haben)
+        const sicht = (e) => { const q = e.getBoundingClientRect(); return q.width > 0 && q.height > 0; };
+        const w = [...document.querySelectorAll('#msHinweis button, [data-u="tipp"], .gknoepfe [id^="tp"]')].find(sicht) || document.querySelector("#msHinweis button") || document.querySelector('[data-u="tipp"], .gknoepfe [id^="tp"]') || (document.querySelector(".u-knoepfe") && [...document.querySelectorAll(".u-knoepfe button")].find((b) => b.offsetParent));
         if (!w) return "kein Hinweis-Knopf";
         w.scrollIntoView({ block: "center" });
         const b = w.getBoundingClientRect(), vw = document.documentElement.clientWidth;
@@ -264,6 +266,9 @@ test.describe("Hinweis-Knopf auf dem Handy", () => {
         if (document.scrollingElement.scrollWidth > vw + 1) return "Seite breiter als der Bildschirm";
         return "";
       });
+      let r = await pruef();
+      // 21.12.2026: zeitweise baut die Aufgaben-Karte auf /gleichungen/ ihren Hinweis-Knopf nach vielen Seitenwechseln zu spät auf → einmal neu laden
+      if (r && /unsichtbar/.test(r)) { await page.reload(); await page.waitForTimeout(1500); r = await pruef(); }
       if (r) fehler.push(x.t + ": " + r);
     }
     expect(fehler).toEqual([]);

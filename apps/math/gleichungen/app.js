@@ -129,13 +129,20 @@
   function schale(S, cx, y, dunkel){
     var tc = dunkel ? "#e2e8f0" : "#1e293b", teile = [];
     function txt(sx, s0){ return '<text x="' + sx + '" y="' + (y - 4) + '" font-size="12" font-weight="800" fill="' + tc + '">' + s0 + "</text>"; }
-    function xBox(neg, w, lab){ return function(xx){ return '<rect x="' + xx + '" y="' + (y - 16) + '" width="' + w + '" height="15" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + w / 2) + '" y="' + (y - 5) + '" font-size="' + (lab.length > 1 ? 9 : 10) + '" font-weight="700" text-anchor="middle" fill="' + (neg ? "#7f1d1d" : "#14532d") + '">' + lab + "</text>"; }; }
+    function xBox(neg, w, lab){ return function(xx){
+      var fc = neg ? "#7f1d1d" : "#14532d", fr = /^(.+)\/(\d+)$/.exec(lab);
+      if(fr){   // 21.12.2026: Bruch im Kästchen mit Bruchstrich (Zähler über Nenner), Kästchen dafür höher
+        var bw = Math.max(fr[1].length, fr[2].length) * 6 + 6;
+        return '<rect x="' + xx + '" y="' + (y - 24) + '" width="' + bw + '" height="23" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/>' +
+          '<text x="' + (xx + bw / 2) + '" y="' + (y - 15) + '" font-size="9" font-weight="700" text-anchor="middle" fill="' + fc + '">' + fr[1] + '</text><line x1="' + (xx + 2) + '" y1="' + (y - 12.5) + '" x2="' + (xx + bw - 2) + '" y2="' + (y - 12.5) + '" stroke="' + fc + '" stroke-width="1"/>' +
+          '<text x="' + (xx + bw / 2) + '" y="' + (y - 4) + '" font-size="9" font-weight="700" text-anchor="middle" fill="' + fc + '">' + fr[2] + "</text>"; }
+      return '<rect x="' + xx + '" y="' + (y - 16) + '" width="' + w + '" height="15" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + w / 2) + '" y="' + (y - 5) + '" font-size="' + (lab.length > 1 ? 9 : 10) + '" font-weight="700" text-anchor="middle" fill="' + fc + '">' + lab + "</text>"; }; }
     var muenze = function(xx){ return '<circle cx="' + (xx + 5) + '" cy="' + (y - 6) + '" r="5" fill="#fde68a" stroke="#d97706"/>'; };
     var ballon = function(xx){ return '<circle cx="' + (xx + 5) + '" cy="' + (y - 20) + '" r="5" fill="#fecaca" stroke="#dc2626"/><line x1="' + (xx + 5) + '" y1="' + (y - 15) + '" x2="' + (xx + 5) + '" y2="' + (y - 1) + '" stroke="#dc2626" stroke-width="0.9"/>'; };
     function gruppe(n, zeichne, w, bruchLab){
       var k = Math.abs(n); if(!k) return;
       if(k <= 3 && Number.isInteger(k)){ for(var i = 0; i < k; i++) teile.push({ w: w, f: zeichne(w) }); return; }
-      if(bruchLab && !Number.isInteger(k)){ var bl = bruchTxt(k), lab = /^1\//.test(bl) ? "x/" + bl.slice(2) : bl.replace("/", "x/"); var bw = 8 + lab.length * 5.6; teile.push({ w: bw, f: zeichne(bw, lab) }); return; }
+      if(bruchLab && !Number.isInteger(k)){ var bl = bruchTxt(k), lab = /^1\//.test(bl) ? "x/" + bl.slice(2) : bl.replace("/", "x/"); var bw = Math.max(lab.split("/")[0].length, lab.split("/")[1].length) * 6 + 8; teile.push({ w: bw, f: zeichne(bw, lab) }); return; }
       var a0 = (Number.isInteger(k) ? String(k) : String(Math.round(k * 100) / 100).replace(".", ",")) + "×", tw = a0.length * 6.6 + 2;
       teile.push({ w: tw, f: function(xx){ return txt(xx, a0); } }); teile.push({ w: w, f: zeichne(w) });
     }

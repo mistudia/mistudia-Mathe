@@ -831,7 +831,7 @@ h1{
 
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261208">
-<link rel="stylesheet" href="/home-button.css?v=20261214f">
+<link rel="stylesheet" href="/home-button.css?v=20261221a">
 <link rel="stylesheet" href="layout.css?v=20261217a">
 </head>
 
@@ -1348,6 +1348,25 @@ function resetToOriginal(){
 // TEXT
 // ===================================
 
+// 21.12.2026 (Wunsch Markus): Brüche nie mit Schrägstrich anzeigen – „1/5“ → Zähler über Nenner (auch in Verlauf und Gleichung)
+function bruchHtml(s){ return String(s).replace(/(\d+)\s?\/\s?(\d+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>'); }
+// …und auf der Leinwand (Kästchen, Kugeln, Ballons): Zähler über Nenner mit Bruchstrich
+function bruchText(t, x, y, px){
+    t = String(t).replace(/^-/, "−");
+    let m = /^(−?)(\d+)\/(\d+)(.*)$/.exec(t);
+    if(!m){ ctx.fillText(t, x, y); return; }
+    let fp = Math.max(9, Math.round(px * 0.78)), al = ctx.textAlign;
+    ctx.font = "bold " + px + "px Arial"; let ws = m[1] ? ctx.measureText(m[1]).width + 1 : 0, wr = m[4] ? ctx.measureText(m[4]).width + 1 : 0;
+    ctx.font = "bold " + fp + "px Arial"; let wf = Math.max(ctx.measureText(m[2]).width, ctx.measureText(m[3]).width) + 2;
+    let x0 = x - (ws + wf + wr) / 2;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    if(m[1]){ ctx.font = "bold " + px + "px Arial"; ctx.fillText(m[1], x0, y); }
+    ctx.font = "bold " + fp + "px Arial"; ctx.textAlign = "center";
+    ctx.fillText(m[2], x0 + ws + wf / 2, y - fp * 0.56); ctx.fillText(m[3], x0 + ws + wf / 2, y + fp * 0.62);
+    ctx.save(); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = Math.max(1.5, px * 0.09); ctx.beginPath(); ctx.moveTo(x0 + ws, y + 0.5); ctx.lineTo(x0 + ws + wf, y + 0.5); ctx.stroke(); ctx.restore();
+    if(m[4]){ ctx.font = "bold " + px + "px Arial"; ctx.textAlign = "left"; ctx.fillText(m[4], x0 + ws + wf + 1, y); }
+    ctx.textAlign = al;
+}
 function sideToString(side){
 
     let parts = [];
@@ -1443,7 +1462,7 @@ function redraw(){
 document.getElementById("equationView").innerHTML = `
     <div class="equationLine">
         <div class="eqLeft">
-            ${rawDisplay ? rawDisplay.left : sideToString(equation.left)}
+            ${bruchHtml(rawDisplay ? rawDisplay.left : sideToString(equation.left))}
         </div>
 
         <div class="eqEqual">
@@ -1451,7 +1470,7 @@ document.getElementById("equationView").innerHTML = `
         </div>
 
         <div class="eqRight">
-            ${rawDisplay ? rawDisplay.right : sideToString(equation.right)}
+            ${bruchHtml(rawDisplay ? rawDisplay.right : sideToString(equation.right))}
         </div>
     </div>
 `;
@@ -1492,7 +1511,7 @@ function renderHistory(){
 
         return `
             <div class="historyStep">
-                <span class="historyEq">${step}</span>
+                <span class="historyEq">${bruchHtml(step)}</span>
             </div>
         `;
     }).join("");
@@ -1837,7 +1856,7 @@ function drawBalloon(x, y, label, type, size){
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold " + Math.max(11, Math.round(size * 0.4)) + "px Arial";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(label.replace("-", "−"), x, y + 1);
+        bruchText(label, x, y + 1, Math.max(11, Math.round(size * 0.4)));
     }
     ctx.restore();
 }
@@ -1859,7 +1878,7 @@ function drawSquareX(x,y,label,negative,size){
         ctx.fillStyle = negative ? "#ffffff" : "#1f1300";
         ctx.font = "bold " + Math.max(11, Math.round(size*0.42)) + "px Arial";
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(label.replace("-", "−"), x, y+1);
+        bruchText(label, x, y+1, Math.max(11, Math.round(size*0.42)));
     }
     ctx.restore();
 }
@@ -1900,11 +1919,7 @@ if(size >= 15){
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(
-        label,
-        x,
-        y+1
-    );
+    bruchText(label, x, y+1, Math.max(11, Math.round(size*0.46)));
 }
 
     ctx.restore();
@@ -1949,11 +1964,7 @@ if(size >= 13){
 
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(
-        label,
-        x,
-        y+1
-    );
+    bruchText(label, x, y+1, Math.max(11, Math.round(size*0.82)));
 }
 
     ctx.restore();
@@ -2758,7 +2769,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
 <script src="layout.js?v=20261217a"></script>
 <script src="demo.js?v=20261217a"></script>
 <script src="vorschau.js?v=20261217a"></script>
-<script src="/learning/task.js?v=20261220j"></script>
+<script src="/learning/task.js?v=20261221a"></script>
 <script src="/gleichungen/texte.js?v=20261209g"></script>
 <script src="/gleichungen/gen.js?v=20261220a"></script>
 <script src="/jubel.js"></script>
@@ -2854,7 +2865,7 @@ FA.einbauen("waage", document.querySelector(".top"), function(e){
   (function(){ var v = window.MS_TASK && MS_TASK.vorgabe(); if(W_TASK && v && v.type === W_TASK.id){ document.getElementById("glStufe").value = String(v.level); document.getElementById("glNeu").click(); } })();
 })();
 </script>
-<script src="/home-button.js?v=20261221a"></script>
+<script src="/home-button.js?v=20261221b"></script>
 <script src="/arbeitsbereich.js?v=20261212a" data-draw="#canvas" data-start="#equationView" data-end=".controls, .commandBarWrap, .bottomArea"></script>
 <script src="/stufen-aufstieg.js?v=20261220a"></script>
 </body>
