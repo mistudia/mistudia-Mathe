@@ -143,6 +143,13 @@
     back.addEventListener("click", zeige);
     var tb = document.querySelector(".toolbar-aktionen"); if(tb) tb.appendChild(back);
   }
+  // 21.12.2026: Antwortart der Matrix-Jagd (gleiche Wörter wie im Spiel, matrix-hunt.js)
+  var HMT = { de: ["4 Vorschläge", "Selbst tippen", "Antwortart"], en: ["4 choices", "Type it", "Answer type"], es: ["4 opciones", "Escribir", "Tipo de respuesta"],
+    zh: ["四选一", "自己输入", "作答方式"], fr: ["4 propositions", "Écrire soi-même", "Type de réponse"], ru: ["4 варианта", "Ввести самому", "Способ ответа"],
+    ar: ["4 خيارات", "اكتب بنفسك", "طريقة الإجابة"], ja: ["4択", "自分で入力", "答え方"], pt: ["4 opções", "Escrever", "Tipo de resposta"], it: ["4 proposte", "Scrivi tu", "Tipo di risposta"] };
+  function hmL(){ var l = "de"; try { l = String((typeof aktivSprache !== "undefined" && aktivSprache) || localStorage.getItem("msMathLang") || document.documentElement.lang || "de").slice(0, 2); } catch(e){} return HMT[l] || HMT.en; }
+  function HM(m){ return hmL()[m === "type" ? 1 : 0]; }
+  function HM_LBL(){ return hmL()[2]; }
   function render(){
     if(!box) return;
     var H = HW(), hunt = typeof H.malHuntOpen === "function";
@@ -165,9 +172,12 @@
           '<p class="ee-best">' + esc(practice() ? "" : (bz ? T("best", { t: fmt(bz) }) : T("noBest"))) + "</p>" +
           (practice() ? "" : '<div class="ee-top"><b>' + esc(T("dTop")) + '</b><ol id="eeDipTop"><li class="ee-top-x">…</li></ol></div>') +
           '<button type="button" class="ee-go" data-a="test"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> ' + esc(T("dipGo")) + "</button></div>" +
-        (hunt ? '<div class="ee-card ee-hunt"><h3>' + esc(T("hunt")) + "</h3><p>" + esc(T("huntSub")) + '</p><p class="ee-best">' + esc(info.rec ? T("rec", { n: info.rec }) : "") + "</p>" +
+        (hunt ? '<div class="ee-card ee-hunt"><h3>' + esc(T("hunt")) + "</h3><p>" + esc(T("huntSub")) + "</p>" +
+          // 21.12.2026 (Wunsch Markus): Antwortart wählen – Rekord und Bestenliste gelten je Antwortart, das muss sichtbar sein
+          '<div class="ee-hm" role="radiogroup" aria-label="' + esc(HM_LBL()) + '">' + ["choice", "type"].map(function(m){ return '<button type="button" class="ee-hm-b' + (info.mode === m ? " on" : "") + '" data-hm="' + m + '" role="radio" aria-checked="' + (info.mode === m) + '">' + esc(HM(m)) + "</button>"; }).join("") + "</div>" +
+          '<p class="ee-best">' + esc(info.rec ? T("rec", { n: info.rec }) : "") + "</p>" +
           '<button type="button" class="ee-go ee-go-h" data-a="hunt"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg> ' + esc(T("huntGo")) + "</button>" +
-          '<div class="ee-top"><b>' + esc(T("top")) + ' · <span class="ee-top-v">' + esc(info.variant.label) + '</span></b><ol id="eeTop"><li class="ee-top-x">…</li></ol></div></div>' : "") +
+          '<div class="ee-top"><b>' + esc(T("top")) + ' · <span class="ee-top-v">' + esc(info.variant.label) + " · " + esc(HM(info.mode)) + '</span></b><ol id="eeTop"><li class="ee-top-x">…</li></ol></div></div>' : "") +
       "</div>" + (practice() && !hunt ? "" : '<div id="eeKoppel" class="ee-koppel" hidden></div>');
     // Text der Diplom-Karte = aktuelle Anleitung
     var an = document.getElementById("anleitung"), ds = box.querySelector("#eeDipSub"); if(an && ds) ds.textContent = an.textContent;
@@ -175,6 +185,7 @@
     var z2 = document.querySelector(".ee2"), host = box.querySelector("#eeOptHost"); if(z2 && host) host.appendChild(z2);
     box.querySelectorAll("[data-r]").forEach(function(b){ b.addEventListener("click", function(){ wahl(b.dataset.r); }); });
     box.querySelector('[data-a="test"]').addEventListener("click", starteTest);
+    box.querySelectorAll("[data-hm]").forEach(function(b){ b.addEventListener("click", function(){ try { localStorage.setItem("mhMode:mal", b.dataset.hm); } catch(e){} render(); }); });
     var hb = box.querySelector('[data-a="hunt"]'); if(hb) hb.addEventListener("click", function(){ if(doppeltOk()) HW().malHuntOpen(); });
     if(hunt) ladeTop(info);
     if(!practice()) ladeDipTop();
@@ -256,6 +267,8 @@
     ".ee-hunt{border-color:#F5A623;background:#FFF8EA}" +
     ".ee-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;margin-top:auto;padding:0 20px;border-radius:14px;border:0;background:#15803d;color:#fff;font:800 19px system-ui,sans-serif;cursor:pointer}" +
     ".ee-go-h{background:#0B1E3F}.ee-go-h svg{color:#F5A623}" +
+    ".ee-hm{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}.ee-hm-b{min-height:36px;padding:4px 12px;border-radius:999px;border:2px solid #F5A623;background:#fff;color:#7c5a12;font-weight:700;font-size:14px;cursor:pointer}.ee-hm-b.on{background:#F5A623;color:#0B1E3F}" +
+    "body.nacht .ee-hm-b{background:#1e2430;color:#f5c56b;border-color:#f5c56b}body.nacht .ee-hm-b.on{background:#f5c56b;color:#0B1E3F}" +
     ".ee-top{text-align:start;margin-top:6px;font-size:14px}.ee-top b{display:block;margin-bottom:4px}.ee-top-v{font-weight:600;color:#7c5a12}" +
     ".ee-top ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}.ee-top li{display:flex;gap:8px;padding:4px 8px;border-radius:8px;background:#fff}" +
     ".ee-top li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ee-top li.me{background:#dbeafe;font-weight:800}.ee-top li.ee-top-x{background:none;color:#475569}" +
