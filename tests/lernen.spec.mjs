@@ -248,6 +248,8 @@ test.describe("Hinweis-Knopf auf dem Handy", () => {
     const fehler = [];
     for (const x of L) {
       await page.goto(x.url); await page.waitForTimeout(500);
+      // 21.12.2026: manche Seiten (z. B. Gleichungen mit Aufgaben-Karte) bauen den Knopf erst etwas später auf → bis 4 s warten
+      await page.waitForFunction(() => { const w = document.querySelector("#msHinweis button") || document.querySelector('[data-u="tipp"], .gknoepfe [id^="tp"]'); if(!w) return true; const b = w.getBoundingClientRect(); return b.width > 0 && b.height > 0; }, null, { timeout: 4000 }).catch(() => {});
       const r = await page.evaluate(() => {
         const w = document.querySelector("#msHinweis button") || document.querySelector('[data-u="tipp"], .gknoepfe [id^="tp"]') || (document.querySelector(".u-knoepfe") && [...document.querySelectorAll(".u-knoepfe button")].find((b) => b.offsetParent));
         if (!w) return "kein Hinweis-Knopf";
