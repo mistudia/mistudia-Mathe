@@ -121,21 +121,39 @@
   }
   // kleine Waage: Seite als a·x + b (nur wenn linear und endlich), x als grüner Block, Zahlen als Gewichte (+) bzw. Ballons (−)
   function seiteLin(h){ var b = wert(h, 0), a = wert(h, 1) - b, p = wert(h, 2); if(!isFinite(a) || !isFinite(b) || !isFinite(p) || Math.abs(p - (2 * a + b)) > 1e-6) return null; return { a: Math.round(a * 1e6) / 1e6, b: Math.round(b * 1e6) / 1e6 }; }
+  // 21.12.2026 (Rückmeldung Markus, Screenshot): Waage neu gezeichnet – Anzahl VOR dem Teil („5×“ statt „×5“, sonst liest man
+  //  „x×5“ wie x mal 5), Brüche als Bruch („x/3“ statt „x×0,333333“), Inhalt jeder Schale mittig und ohne Überlappen,
+  //  breitere Waage mit Schalen. Legende unter dem Lösungsweg (waageLeg).
+  var WS = { w: 236, L: 62, R: 174, y: 48 };
+  function bruchTxt(k){ for(var q = 2; q <= 12; q++){ var pz = k * q; if(Math.abs(pz - Math.round(pz)) < 1e-4) return Math.round(pz) + "/" + q; } return String(Math.round(k * 100) / 100).replace(".", ","); }
   function schale(S, cx, y, dunkel){
-    var o = "", x = cx - 38, tc = dunkel ? "#e2e8f0" : "#1e293b";
-    function gruppe(n, zeichne, w){ var k = Math.abs(n); if(!k) return; if(k <= 3 && Number.isInteger(k)){ for(var i = 0; i < k; i++){ o += zeichne(x); x += w; } } else { o += zeichne(x); x += w; o += '<text x="' + x + '" y="' + (y - 3) + '" font-size="11" font-weight="700" fill="' + tc + '">×' + String(k).replace(".", ",") + "</text>"; x += 8 + String(k).length * 6; } x += 3; }
-    gruppe(S.a, function(xx){ return '<rect x="' + xx + '" y="' + (y - 16) + '" width="12" height="15" rx="2" fill="' + (S.a < 0 ? "#fecaca" : "#86efac") + '" stroke="' + (S.a < 0 ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + 6) + '" y="' + (y - 5) + '" font-size="10" text-anchor="middle" fill="#14532d">x</text>'; }, 14);
-    gruppe(S.b, function(xx){ return S.b > 0 ? '<circle cx="' + (xx + 5) + '" cy="' + (y - 6) + '" r="5" fill="#fde68a" stroke="#d97706"/>' : '<circle cx="' + (xx + 5) + '" cy="' + (y - 20) + '" r="5" fill="#fecaca" stroke="#dc2626"/><line x1="' + (xx + 5) + '" y1="' + (y - 15) + '" x2="' + (xx + 5) + '" y2="' + (y - 1) + '" stroke="#dc2626" stroke-width="0.9"/>'; }, 12);
+    var tc = dunkel ? "#e2e8f0" : "#1e293b", teile = [];
+    function txt(sx, s0){ return '<text x="' + sx + '" y="' + (y - 4) + '" font-size="12" font-weight="800" fill="' + tc + '">' + s0 + "</text>"; }
+    function xBox(neg, w, lab){ return function(xx){ return '<rect x="' + xx + '" y="' + (y - 16) + '" width="' + w + '" height="15" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + w / 2) + '" y="' + (y - 5) + '" font-size="' + (lab.length > 1 ? 9 : 10) + '" font-weight="700" text-anchor="middle" fill="' + (neg ? "#7f1d1d" : "#14532d") + '">' + lab + "</text>"; }; }
+    var muenze = function(xx){ return '<circle cx="' + (xx + 5) + '" cy="' + (y - 6) + '" r="5" fill="#fde68a" stroke="#d97706"/>'; };
+    var ballon = function(xx){ return '<circle cx="' + (xx + 5) + '" cy="' + (y - 20) + '" r="5" fill="#fecaca" stroke="#dc2626"/><line x1="' + (xx + 5) + '" y1="' + (y - 15) + '" x2="' + (xx + 5) + '" y2="' + (y - 1) + '" stroke="#dc2626" stroke-width="0.9"/>'; };
+    function gruppe(n, zeichne, w, bruchLab){
+      var k = Math.abs(n); if(!k) return;
+      if(k <= 3 && Number.isInteger(k)){ for(var i = 0; i < k; i++) teile.push({ w: w, f: zeichne(w) }); return; }
+      if(bruchLab && !Number.isInteger(k)){ var bl = bruchTxt(k), lab = /^1\//.test(bl) ? "x/" + bl.slice(2) : bl.replace("/", "x/"); var bw = 8 + lab.length * 5.6; teile.push({ w: bw, f: zeichne(bw, lab) }); return; }
+      var a0 = (Number.isInteger(k) ? String(k) : String(Math.round(k * 100) / 100).replace(".", ",")) + "×", tw = a0.length * 6.6 + 2;
+      teile.push({ w: tw, f: function(xx){ return txt(xx, a0); } }); teile.push({ w: w, f: zeichne(w) });
+    }
+    gruppe(S.a, function(w, lab){ return xBox(S.a < 0, w === 14 ? 12 : w - 2, lab || "x"); }, 14, true);
+    if(S.a && S.b) teile.push({ w: 6, f: function(){ return ""; } });
+    gruppe(S.b, function(){ return S.b > 0 ? muenze : ballon; }, 12);
+    var W = teile.reduce(function(a, e){ return a + e.w; }, 0), x = cx - W / 2, o = "";
+    teile.forEach(function(e){ o += e.f(x); x += e.w; });
     return o;
   }
   function waageSvg(z){
     var A = seiteLin(z.L), B = seiteLin(z.R); if(!A || !B) return "";
-    var d = document.body.classList.contains("night"), st = d ? "#cbd5e1" : "#475569", y = 46, m = /^\| ([+−·:]) (.+)$/.exec(z.op || ""), c = opFarbe(z.op || "");
-    var o = '<svg class="gl-ws" viewBox="0 0 210 64" width="210" height="64" aria-hidden="true">';
-    o += '<line x1="105" y1="' + y + '" x2="105" y2="62" stroke="' + st + '" stroke-width="2"/><path d="M95 63h20" stroke="' + st + '" stroke-width="2"/>';
-    o += '<line x1="8" y1="' + y + '" x2="202" y2="' + y + '" stroke="' + st + '" stroke-width="2.5" stroke-linecap="round"/><circle cx="105" cy="' + y + '" r="3" fill="' + st + '"/>';
-    o += schale(A, 48, y - 1, d) + schale(B, 152, y - 1, d);
-    if(m){ var tx2 = (m[1] === "−" ? "−" : m[1]) + m[2].replace(/<[^>]+>/g, ""); o += '<text x="48" y="11" font-size="12" font-weight="800" text-anchor="middle" fill="' + c + '">' + tx2 + '</text><text x="152" y="11" font-size="12" font-weight="800" text-anchor="middle" fill="' + c + '">' + tx2 + "</text>"; }
+    var d = document.body.classList.contains("night"), st = d ? "#cbd5e1" : "#475569", y = WS.y, m = /^\| ([+−·:]) (.+)$/.exec(z.op || ""), c = opFarbe(z.op || ""), M = WS.w / 2;
+    var o = '<svg class="gl-ws" viewBox="0 0 ' + WS.w + ' 66" width="' + WS.w + '" height="66" aria-hidden="true">';
+    o += '<line x1="' + M + '" y1="' + y + '" x2="' + M + '" y2="64" stroke="' + st + '" stroke-width="2"/><path d="M' + (M - 12) + ' 65h24" stroke="' + st + '" stroke-width="2.5" stroke-linecap="round"/>';
+    o += '<line x1="6" y1="' + y + '" x2="' + (WS.w - 6) + '" y2="' + y + '" stroke="' + st + '" stroke-width="2.5" stroke-linecap="round"/><circle cx="' + M + '" cy="' + y + '" r="3" fill="' + st + '"/>';
+    o += schale(A, WS.L, y - 1, d) + schale(B, WS.R, y - 1, d);
+    if(m){ var tx2 = (m[1] === "−" ? "−" : m[1]) + " " + m[2].replace(/<[^>]+>/g, ""); [WS.L, WS.R].forEach(function(cx){ o += '<text x="' + cx + '" y="12" font-size="12.5" font-weight="800" text-anchor="middle" fill="' + c + '">' + tx2 + "</text>"; }); }
     return o + "</svg>";
   }
   // 17.12.2026 (Wunsch Markus): Waage als kurze Animation – Zeile für Zeile; bei einer Umformung fallen auf beide Schalen
@@ -157,15 +175,15 @@
       var sv = U.bild.querySelector("svg"), c = opFarbe(z.op), NS = "http://www.w3.org/2000/svg", g = document.createElementNS(NS, "g");
       var plusMinus = m[1] === "+" || m[1] === "−", v = m[2].replace(/<[^>]+>/g, ""), xTerm = /x$/.test(v), k = xTerm ? (parseFloat(v.replace("x", "")) || 1) : parseFloat(v.replace("−", "-"));
       var neg = m[1] === "−", h = "";   // 20.12.2026 (Hinweis Markus): fallende Teile landen über den Gewichten/Ballons, nicht darauf
-      [48, 152].forEach(function(cx){
+      [WS.L, WS.R].forEach(function(cx){
         if(plusMinus){
-          var anz = Math.min(3, Math.abs(k)), x0 = cx - anz * 7;
+          var anz = Math.abs(k) > 3 || !Number.isInteger(Math.abs(k)) ? 1 : Math.abs(k), pre = anz === 1 && Math.abs(k) !== 1 ? String(Math.abs(k)).replace(".", ",") + "×" : "", pw = pre ? pre.length * 7 + 2 : 0, x0 = cx - (anz * 14 + pw) / 2 + pw;
+          if(pre) h += '<text x="' + (x0 - pw) + '" y="14" font-size="11" font-weight="800" fill="' + c + '">' + pre + "</text>";
           for(var q = 0; q < anz; q++){
             var xx = x0 + q * 14;
             if(xTerm) h += '<rect x="' + xx + '" y="3" width="12" height="15" rx="2" fill="' + (neg ? "#fecaca" : "#86efac") + '" stroke="' + (neg ? "#dc2626" : "#15803d") + '"/><text x="' + (xx + 6) + '" y="14" font-size="10" text-anchor="middle" fill="#14532d">x</text>';
             else h += neg ? '<circle cx="' + (xx + 5) + '" cy="9" r="5" fill="#fecaca" stroke="#dc2626"/><line x1="' + (xx + 5) + '" y1="14" x2="' + (xx + 5) + '" y2="19" stroke="#dc2626" stroke-width="0.9"/>' : '<circle cx="' + (xx + 5) + '" cy="13" r="5" fill="#fde68a" stroke="#d97706"/>';
           }
-          if(Math.abs(k) > 3) h += '<text x="' + (x0 + anz * 14 + 2) + '" y="14" font-size="11" font-weight="700" fill="' + c + '">×' + Math.abs(k) + "</text>";
         } else h += '<text x="' + cx + '" y="26" font-size="16" font-weight="800" text-anchor="middle" fill="' + c + '">' + m[1] + " " + v + "</text>";
       });
       g.innerHTML = h; sv.appendChild(g); g.setAttribute("opacity", "0");
@@ -177,6 +195,7 @@
     } });
   }
   document.addEventListener("click", function(e){ var b = e.target.closest && e.target.closest(".glWaageSpiel"); if(b) animSpielen(b.dataset.weg); });
+  window.MS_GL_WAAGE = { svg: function(z){ return waageSvg(z); }, weg: function(Z){ return wegHTML(Z); } };   // 21.12.2026: für Tests und das Übersichtsbild
   function wegHTML(Z){
     var F = wegFarbig(Z), mitW = Z.some(function(z){ return seiteLin(z.L) && seiteLin(z.R); }), id = String(++WEG_ID); WEGE[id] = Z;
     return '<p class="gl-wschalt"><label><input type="checkbox" class="glWaageAn"' + (WAAGE_AN ? " checked" : "") + "> " + t("waageWeg") + "</label>" +
@@ -184,13 +203,14 @@
       '<table class="weg" dir="ltr" data-weg="' + id + '">' + Z.map(function(z, i){
       return '<tr' + (i === Z.length - 1 ? ' class="end"' : "") + '><td class="l">' + bdi(F[i].L) + '</td><td class="g">=</td><td class="r">' + bdi(F[i].R) + '</td><td class="o"' + (z.op ? ' style="color:' + opFarbe(z.op) + '"' : "") + ">" + (z.op ? bdi(MS_GL.op(z.op)) : "") + "</td>" +
         (mitW ? '<td class="w"' + (WAAGE_AN ? "" : " hidden") + ">" + waageSvg(z) + "</td>" : "") + "</tr>";
-    }).join("") + "</table>";
+    }).join("") + "</table>" + (mitW ? '<p class="gl-wleg" data-nomz data-nofz' + (WAAGE_AN ? "" : " hidden") + ">" + t("waageLeg") + "</p>" : "");
   }
   document.addEventListener("change", function(e){
     if(!e.target.classList || !e.target.classList.contains("glWaageAn")) return;
     WAAGE_AN = e.target.checked; try { localStorage.setItem("msGlWaage", WAAGE_AN ? "1" : "0"); } catch(_){}
     document.querySelectorAll(".glWaageAn").forEach(function(c){ c.checked = WAAGE_AN; });
     document.querySelectorAll("table.weg").forEach(function(tb){ tb.querySelectorAll("td.w").forEach(function(td){ td.hidden = !WAAGE_AN; }); });
+    document.querySelectorAll(".gl-wleg").forEach(function(p){ p.hidden = !WAAGE_AN; });
   });
   function probeHTML(A){
     if(A.quad){
