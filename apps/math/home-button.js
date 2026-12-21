@@ -156,7 +156,7 @@
 // ---------- Genau zwei Reiter „Erklärung | Üben“ (/zwei-reiter.js, 19.12.2026) – aktiv nur auf freigeschalteten Kacheln ----------
 (function(){
   if(window.MS_ZR || document.querySelector('script[src^="/zwei-reiter.js"]')) return;
-  var s = document.createElement("script"); s.src = "/zwei-reiter.js?v=20261219b"; document.head.appendChild(s);
+  var s = document.createElement("script"); s.src = "/zwei-reiter.js?v=20261221a"; document.head.appendChild(s);
 })();
 // ---------- Erklär-Blase für griechische Buchstaben (/griechisch-tipp.js) ----------
 (function(){

@@ -269,6 +269,10 @@
       [["Winkelsumme", "Angle sum", "Suma de los ángulos", "内角和", "Somme des angles", "Сумма углов", "مجموع الزوايا", "角の和", "Soma dos ângulos", "Somma degli angoli"],
        ["In jedem Dreieck ergeben die drei Winkel zusammen 180°.", "In every triangle the three angles add up to 180°.", "En todo triángulo los tres ángulos suman 180°.", "任何三角形的三个内角之和都是 180°。", "Dans tout triangle, les trois angles font ensemble 180°.", "В любом треугольнике сумма трёх углов равна 180°.", "في كل مثلث مجموع الزوايا الثلاث 180°.", "どんな三角形でも、3 つの角をたすと 180° です。", "Em todo triângulo os três ângulos somam 180°.", "In ogni triangolo i tre angoli sommano 180°."],
        ["α + β + γ = 180°", "50° + 60° + γ = 180°", "γ = 70°"]],
+      // 21.12.2026 (Wunsch Markus): Dreiecksarten nach Seiten und Winkeln, Basiswinkelsatz
+      [["Dreiecksarten nach Seiten", "Types of triangles by sides", "Tipos de triángulos según sus lados", "按边分类的三角形", "Types de triangles selon les côtés", "Виды треугольников по сторонам", "أنواع المثلثات حسب الأضلاع", "辺による三角形の種類", "Tipos de triângulos pelos lados", "Tipi di triangoli secondo i lati"], ["Unregelmäßig (allgemein): alle drei Seiten sind verschieden lang.\nGleichschenklig: zwei Seiten sind gleich lang – das sind die Schenkel, die dritte Seite heißt Basis.\nGleichseitig: alle drei Seiten sind gleich lang, und jeder Winkel ist 60°. Jedes gleichseitige Dreieck ist auch gleichschenklig.", "Scalene: all three sides have different lengths.\nIsosceles: two sides are equal – these are the legs, the third side is the base.\nEquilateral: all three sides are equal and every angle is 60°. Every equilateral triangle is also isosceles.", "Escaleno: los tres lados miden distinto.\nIsósceles: dos lados miden lo mismo; el tercer lado se llama base.\nEquilátero: los tres lados miden lo mismo y cada ángulo mide 60°. Todo triángulo equilátero es también isósceles.", "不等边三角形：三条边的长度都不相同。\n等腰三角形：有两条边相等，这两条边叫腰，第三条边叫底边。\n等边三角形：三条边都相等，每个角都是 60°。等边三角形也是等腰三角形。", "Quelconque : les trois côtés ont des longueurs différentes.\nIsocèle : deux côtés ont la même longueur ; le troisième côté s’appelle la base.\nÉquilatéral : les trois côtés sont égaux et chaque angle mesure 60°. Tout triangle équilatéral est aussi isocèle.", "Разносторонний: все три стороны разной длины.\nРавнобедренный: две стороны равны – это боковые стороны, третья сторона называется основанием.\nРавносторонний: все три стороны равны, каждый угол равен 60°. Любой равносторонний треугольник является и равнобедренным.", "مختلف الأضلاع: أطوال الأضلاع الثلاثة مختلفة.\nمتساوي الساقين: ضلعان متساويان هما الساقان، والضلع الثالث يُسمّى القاعدة.\nمتساوي الأضلاع: الأضلاع الثلاثة متساوية وكل زاوية 60°. كل مثلث متساوي الأضلاع هو أيضًا متساوي الساقين.", "不等辺三角形：3 つの辺の長さがすべてちがいます。\n二等辺三角形：2 つの辺の長さが等しく、残りの辺を底辺といいます。\n正三角形：3 つの辺がすべて等しく、どの角も 60° です。正三角形は二等辺三角形でもあります。", "Escaleno: os três lados têm medidas diferentes.\nIsósceles: dois lados são iguais; o terceiro lado se chama base.\nEquilátero: os três lados são iguais e cada ângulo mede 60°. Todo triângulo equilátero também é isósceles.", "Scaleno: i tre lati hanno lunghezze diverse.\nIsoscele: due lati sono uguali (i lati obliqui); il terzo lato si chiama base.\nEquilatero: i tre lati sono uguali e ogni angolo misura 60°. Ogni triangolo equilatero è anche isoscele."], "bild:artenSeiten"],
+      [["Dreiecksarten nach Winkeln", "Types of triangles by angles", "Tipos de triángulos según sus ángulos", "按角分类的三角形", "Types de triangles selon les angles", "Виды треугольников по углам", "أنواع المثلثات حسب الزوايا", "角による三角形の種類", "Tipos de triângulos pelos ângulos", "Tipi di triangoli secondo gli angoli"], ["Spitzwinklig: alle drei Winkel sind kleiner als 90°.\nRechtwinklig: ein Winkel ist genau 90°. Die Seite gegenüber heißt Hypotenuse, die beiden anderen heißen Katheten.\nStumpfwinklig: ein Winkel ist größer als 90°.\nEntscheidend ist der größte Winkel – mehr als einen rechten oder stumpfen Winkel kann ein Dreieck nicht haben.", "Acute: all three angles are less than 90°.\nRight-angled: one angle is exactly 90°. The side opposite it is the hypotenuse, the other two are the legs.\nObtuse: one angle is greater than 90°.\nThe largest angle decides – a triangle can never have more than one right or obtuse angle.", "Acutángulo: los tres ángulos miden menos de 90°.\nRectángulo: un ángulo mide exactamente 90°. El lado opuesto es la hipotenusa y los otros dos son los catetos.\nObtusángulo: un ángulo mide más de 90°.\nDecide el ángulo mayor: un triángulo nunca tiene más de un ángulo recto u obtuso.", "锐角三角形：三个角都小于 90°。\n直角三角形：有一个角正好是 90°。它对面的边叫斜边，另外两条边叫直角边。\n钝角三角形：有一个角大于 90°。\n起决定作用的是最大的角——一个三角形最多只有一个直角或钝角。", "Acutangle : les trois angles mesurent moins de 90°.\nRectangle : un angle mesure exactement 90°. Le côté opposé s’appelle l’hypoténuse.\nObtusangle : un angle mesure plus de 90°.\nC’est le plus grand angle qui décide – un triangle n’a jamais plus d’un angle droit ou obtus.", "Остроугольный: все три угла меньше 90°.\nПрямоугольный: один угол равен 90°. Сторона напротив него – гипотенуза, две другие – катеты.\nТупоугольный: один угол больше 90°.\nРешает самый большой угол – прямой или тупой угол в треугольнике может быть только один.", "حاد الزوايا: الزوايا الثلاث أصغر من 90°.\nقائم الزاوية: إحدى الزوايا تساوي 90° تمامًا، والضلع المقابل لها هو الوتر، والضلعان الآخران هما ضلعا القائمة.\nمنفرج الزاوية: إحدى الزوايا أكبر من 90°.\nالزاوية الكبرى هي التي تحدّد النوع، ولا يمكن أن يحتوي المثلث على أكثر من زاوية قائمة أو منفرجة واحدة.", "鋭角三角形：3 つの角がすべて 90° より小さい。\n直角三角形：1 つの角がちょうど 90°。その向かいの辺を斜辺といいます。\n鈍角三角形：1 つの角が 90° より大きい。\n決め手はいちばん大きい角です。直角や鈍角は 1 つの三角形に 1 つしかありません。", "Acutângulo: os três ângulos são menores que 90°.\nRetângulo: um ângulo mede exatamente 90°. O lado oposto é a hipotenusa e os outros dois são os catetos.\nObtusângulo: um ângulo é maior que 90°.\nQuem decide é o maior ângulo – um triângulo nunca tem mais de um ângulo reto ou obtuso.", "Acutangolo: tutti e tre gli angoli sono minori di 90°.\nRettangolo: un angolo misura esattamente 90°. Il lato opposto è l’ipotenusa, gli altri due sono i cateti.\nOttusangolo: un angolo è maggiore di 90°.\nDecide l’angolo più grande: un triangolo non ha mai più di un angolo retto o ottuso."], "bild:artenWinkel"],
+      [["Basiswinkelsatz", "Base angles theorem", "Teorema de los ángulos de la base", "等腰三角形的底角", "Angles à la base d’un triangle isocèle", "Углы при основании равнобедренного треугольника", "زاويتا القاعدة في المثلث متساوي الساقين", "二等辺三角形の底角", "Teorema dos ângulos da base", "Teorema degli angoli alla base"], ["In jedem gleichschenkligen Dreieck sind die beiden Basiswinkel (die Winkel an der Basis) gleich groß. Umgekehrt: Hat ein Dreieck zwei gleich große Winkel, dann ist es gleichschenklig.", "In every isosceles triangle the two base angles (the angles at the base) are equal. Conversely, if a triangle has two equal angles, it is isosceles.", "En todo triángulo isósceles, los dos ángulos de la base son iguales. Y al revés: si un triángulo tiene dos ángulos iguales, es isósceles.", "在等腰三角形中，两个底角（底边上的两个角）相等。反过来，如果一个三角形有两个角相等，它就是等腰三角形。", "Dans tout triangle isocèle, les deux angles à la base sont égaux. Réciproquement, si un triangle a deux angles égaux, il est isocèle.", "В равнобедренном треугольнике углы при основании равны. И наоборот: если в треугольнике два угла равны, он равнобедренный.", "في كل مثلث متساوي الساقين تتساوى زاويتا القاعدة. وبالعكس: إذا تساوت زاويتان في مثلث فهو متساوي الساقين.", "二等辺三角形では、底辺の両はしの 2 つの角（底角）は等しくなります。逆に、2 つの角が等しい三角形は二等辺三角形です。", "Em todo triângulo isósceles, os dois ângulos da base são iguais. E vice-versa: se um triângulo tem dois ângulos iguais, ele é isósceles.", "In ogni triangolo isoscele i due angoli alla base sono uguali. Viceversa: se un triangolo ha due angoli uguali, è isoscele."], ["bild:basis", "γ = 40°", "α = β = (180° − 40°) : 2", "α = β = 70°"]],
       [["Geht das Dreieck überhaupt?", "Is the triangle possible?", "¿Existe el triángulo?", "这个三角形能画出来吗？", "Le triangle est-il possible ?", "Существует ли такой треугольник?", "هل يمكن رسم المثلث؟", "その三角形はかける？", "O triângulo é possível?", "Il triangolo è possibile?"],
        ["Zwei Seiten zusammen müssen immer länger sein als die dritte (Dreiecksungleichung).",
         "Any two sides together must be longer than the third (triangle inequality).",
@@ -281,17 +285,17 @@
         "Dois lados juntos têm sempre de ser maiores que o terceiro (desigualdade triangular).",
         "Due lati insieme devono sempre essere più lunghi del terzo (disuguaglianza triangolare)."],
        ["3 cm + 4 cm > 5 cm  ✓", "2 cm + 3 cm < 6 cm  ✗"]],
-      [["Wann ist ein Dreieck eindeutig?", "When is a triangle fixed?", "¿Cuándo queda determinado un triángulo?", "什么时候三角形是唯一确定的？", "Quand un triangle est-il unique ?", "Когда треугольник определён однозначно?", "متى يكون المثلث محدّدًا تمامًا؟", "三角形が 1 つに決まるのはいつ？", "Quando um triângulo fica determinado?", "Quando un triangolo è determinato?"],
-       ["Mit drei passenden Angaben: drei Seiten (SSS) · zwei Seiten und der Winkel dazwischen (SWS) · eine Seite und die zwei anliegenden Winkel (WSW) · zwei Seiten und der Winkel gegenüber der längeren (SsW).",
-        "With three suitable pieces of information: three sides (SSS) · two sides and the angle between them (SAS) · one side and the two angles next to it (ASA) · two sides and the angle opposite the longer one (SsA).",
-        "Con tres datos adecuados: tres lados (LLL) · dos lados y el ángulo entre ellos (LAL) · un lado y los dos ángulos contiguos (ALA) · dos lados y el ángulo opuesto al mayor (LLA).",
-        "给出三个合适的条件：三边（SSS）· 两边及其夹角（SAS）· 一边及两个邻角（ASA）· 两边及较长边所对的角（SsA）。",
-        "Avec trois données qui conviennent : trois côtés (CCC) · deux côtés et l’angle entre eux (CAC) · un côté et les deux angles adjacents (ACA) · deux côtés et l’angle opposé au plus long.",
-        "По трём подходящим данным: три стороны · две стороны и угол между ними · сторона и два прилежащих угла · две стороны и угол против большей из них.",
-        "بثلاث معطيات مناسبة: ثلاثة أضلاع · ضلعان والزاوية المحصورة بينهما · ضلع والزاويتان المجاورتان له · ضلعان والزاوية المقابلة للأطول.",
-        "ふさわしい 3 つの条件で決まります：3 辺 · 2 辺とその間の角 · 1 辺とその両はしの角 · 2 辺と長いほうの辺に向かい合う角。",
-        "Com três dados adequados: três lados (LLL) · dois lados e o ângulo entre eles (LAL) · um lado e os dois ângulos adjacentes (ALA) · dois lados e o ângulo oposto ao maior.",
-        "Con tre dati adatti: tre lati (LLL) · due lati e l’angolo compreso (LAL) · un lato e i due angoli adiacenti (ALA) · due lati e l’angolo opposto al maggiore."],
+      [["Wann ist ein Dreieck eindeutig? Kongruenzsätze", "When is a triangle fixed? Congruence criteria", "¿Cuándo queda determinado un triángulo?", "什么时候三角形是唯一确定的？", "Quand un triangle est-il unique ?", "Когда треугольник определён однозначно?", "متى يكون المثلث محدّدًا تمامًا؟", "三角形が 1 つに決まるのはいつ？", "Quando um triângulo fica determinado?", "Quando un triangolo è determinato?"],
+       ["Mit drei passenden Angaben – das sind die Kongruenzsätze: drei Seiten (SSS) · zwei Seiten und der Winkel dazwischen (SWS) · eine Seite und die zwei anliegenden Winkel (WSW) · zwei Seiten und der Winkel gegenüber der längeren (SsW).",
+        "With three suitable pieces of information – the congruence criteria: three sides (SSS) · two sides and the angle between them (SAS) · one side and the two angles next to it (ASA) · two sides and the angle opposite the longer one (SsA).",
+        "Con tres datos adecuados (criterios de congruencia): tres lados (LLL) · dos lados y el ángulo entre ellos (LAL) · un lado y los dos ángulos contiguos (ALA) · dos lados y el ángulo opuesto al mayor (LLA).",
+        "给出三个合适的条件（全等判定）：三边（SSS）· 两边及其夹角（SAS）· 一边及两个邻角（ASA）· 两边及较长边所对的角（SsA）。",
+        "Avec trois données qui conviennent (cas d’égalité / de congruence) : trois côtés (CCC) · deux côtés et l’angle entre eux (CAC) · un côté et les deux angles adjacents (ACA) · deux côtés et l’angle opposé au plus long.",
+        "По трём подходящим данным (признаки равенства треугольников): три стороны · две стороны и угол между ними · сторона и два прилежащих угла · две стороны и угол против большей из них.",
+        "بثلاث معطيات مناسبة (حالات تطابق المثلثات): ثلاثة أضلاع · ضلعان والزاوية المحصورة بينهما · ضلع والزاويتان المجاورتان له · ضلعان والزاوية المقابلة للأطول.",
+        "ふさわしい 3 つの条件で決まります（合同条件）：3 辺 · 2 辺とその間の角 · 1 辺とその両はしの角 · 2 辺と長いほうの辺に向かい合う角。",
+        "Com três dados adequados (casos de congruência): três lados (LLL) · dois lados e o ângulo entre eles (LAL) · um lado e os dois ângulos adjacentes (ALA) · dois lados e o ângulo oposto ao maior.",
+        "Con tre dati adatti (criteri di congruenza): tre lati (LLL) · due lati e l’angolo compreso (LAL) · un lato e i due angoli adiacenti (ALA) · due lati e l’angolo opposto al maggiore."],
        null]
     ],
     schriftlich: [
@@ -376,6 +380,13 @@
     return s + '<text x="22" y="84" text-anchor="middle" font-size="22" fill="#1f2937">+</text><line x1="14" y1="94" x2="194" y2="94" stroke="#1f2937" stroke-width="2.5"/><text x="64" y="116" text-anchor="middle" font-size="22" font-weight="bold" fill="#7c2d12">6</text><text x="116" y="116" text-anchor="middle" font-size="22" font-weight="bold" fill="#7c2d12">3</text><text x="168" y="116" text-anchor="middle" font-size="22" font-weight="bold" fill="#7c2d12">2</text></svg>';
   }
   // weitere Bilder: Koordinatensystem, Winkelarten (rechter Winkel als Viertelkreis mit Punkt), Dreieck ABC
+  // Namen unter den Dreiecksarten-Bildern
+  var ART_N = { de: ["unregelmäßig", "gleichschenklig", "gleichseitig"], en: ["scalene", "isosceles", "equilateral"], es: ["escaleno", "isósceles", "equilátero"], zh: ["不等边三角形", "等腰三角形", "等边三角形"], fr: ["quelconque", "isocèle", "équilatéral"], ru: ["разносторонний", "равнобедренный", "равносторонний"], ar: ["مختلف الأضلاع", "متساوي الساقين", "متساوي الأضلاع"], ja: ["不等辺三角形", "二等辺三角形", "正三角形"], pt: ["escaleno", "isósceles", "equilátero"], it: ["scaleno", "isoscele", "equilatero"] };
+  var ART_W = { de: ["spitzwinklig", "rechtwinklig", "stumpfwinklig"], en: ["acute", "right-angled", "obtuse"], es: ["acutángulo", "rectángulo", "obtusángulo"], zh: ["锐角三角形", "直角三角形", "钝角三角形"], fr: ["acutangle", "rectangle", "obtusangle"], ru: ["остроугольный", "прямоугольный", "тупоугольный"], ar: ["حاد الزوايا", "قائم الزاوية", "منفرج الزاوية"], ja: ["鋭角三角形", "直角三角形", "鈍角三角形"], pt: ["acutângulo", "retângulo", "obtusângulo"], it: ["acutangolo", "rettangolo", "ottusangolo"] };
+  var ART_B = { de: "Basis", en: "base", es: "base", zh: "底边", fr: "base", ru: "основание", ar: "القاعدة", ja: "底辺", pt: "base", it: "base" };
+  // kleiner Querstrich in der Mitte einer Seite (Kennzeichen für gleich lange Seiten)
+  function strich(p, q){ var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], l = Math.sqrt(dx * dx + dy * dy), nx = -dy / l * 7, ny = dx / l * 7;
+    return '<path d="M' + (mx - nx).toFixed(1) + " " + (my - ny).toFixed(1) + "L" + (mx + nx).toFixed(1) + " " + (my + ny).toFixed(1) + '" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>'; }
   var BILD = {
     koord: function(){
       var s = '<svg viewBox="0 0 220 170" class="msr-bild" aria-hidden="true" dir="ltr" font-family="Arial,sans-serif"><rect width="220" height="170" rx="12" fill="#fffdf7"/>';
@@ -403,6 +414,40 @@
         '<text x="28" y="146" font-size="15" font-weight="bold">A</text><text x="204" y="146" font-size="15" font-weight="bold">B</text><text x="136" y="22" font-size="15" font-weight="bold">C</text>' +
         '<text x="118" y="148" font-size="15" font-style="italic" fill="#7c2d12">c</text><text x="176" y="80" font-size="15" font-style="italic" fill="#7c2d12">a</text><text x="78" y="76" font-size="15" font-style="italic" fill="#7c2d12">b</text>' +
         '<text x="64" y="124" font-size="13">α</text><text x="168" y="124" font-size="13">β</text><text x="135" y="58" font-size="13">γ</text></svg>';
+    },
+    // 21.12.2026: Dreiecksarten (Striche = gleich lange Seiten, rechter Winkel als Viertelkreis mit Punkt) und Basiswinkelsatz
+    artenSeiten: function(){
+      var N = ART_N[lang] || ART_N.de, s = '<svg viewBox="0 0 540 150" class="msr-bild breit" aria-hidden="true" dir="ltr" font-family="Arial,sans-serif"><rect width="540" height="150" rx="12" fill="#fffdf7"/>';
+      var D = [[[25, 112], [160, 112], [118, 30], [0, 0, 0]], [[205, 112], [335, 112], [270, 22], [0, 1, 1]], [[392, 112], [508, 112], [450, 0], [1, 1, 1]]];
+      D[2][2][1] = +(112 - 116 * Math.sqrt(3) / 2).toFixed(1);
+      D.forEach(function(d, k){
+        var P = [d[0], d[1], d[2]];
+        s += '<path d="M' + P.map(function(q){ return q.join(" "); }).join("L") + 'Z" fill="' + ["#fef3c7", "#e0f2fe", "#ede9fe"][k] + '" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>';
+        [[0, 1], [1, 2], [2, 0]].forEach(function(e, j){ if(d[3][j]) s += strich(P[e[0]], P[e[1]]); });
+        if(k === 1) s += '<path d="M205 112H335" stroke="#c2410c" stroke-width="4"/>';
+        s += '<text x="' + [92, 270, 450][k] + '" y="138" font-size="14" font-weight="bold" text-anchor="middle" fill="#7c2d12">' + esc(N[k]) + "</text>";
+      });
+      return s + "</svg>";
+    },
+    artenWinkel: function(){
+      var N = ART_W[lang] || ART_W.de, s = '<svg viewBox="0 0 540 150" class="msr-bild breit" aria-hidden="true" dir="ltr" font-family="Arial,sans-serif"><rect width="540" height="150" rx="12" fill="#fffdf7"/>';
+      s += '<path d="M25 112H160L100 30Z" fill="#fef3c7" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>';
+      s += '<path d="M220 112H340L220 32Z" fill="#e0f2fe" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/><path d="M220 112h20a20 20 0 0 0 -20 -20z" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.5"/><circle cx="227" cy="105" r="2.6" fill="#7c2d12"/>';
+      s += '<path d="M420 112H520L380 58Z" fill="#ede9fe" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/>';
+      var a = Math.atan2(54, -40), r = 20; s += '<path d="M420 112h' + r + 'A' + r + " " + r + " 0 0 0 " + (420 + r * Math.cos(a)).toFixed(1) + " " + (112 - r * Math.sin(a)).toFixed(1) + 'z" fill="#e9d5ff" stroke="#7c2d12" stroke-width="1.5"/>';
+      [92, 280, 450].forEach(function(x, k){ s += '<text x="' + x + '" y="138" font-size="14" font-weight="bold" text-anchor="middle" fill="#7c2d12">' + esc(N[k]) + "</text>"; });
+      return s + "</svg>";
+    },
+    basis: function(){
+      var B = ART_B[lang] || ART_B.de;
+      var s = '<svg viewBox="0 0 240 170" class="msr-bild" aria-hidden="true" dir="ltr" font-family="Arial,sans-serif"><rect width="240" height="170" rx="12" fill="#fffdf7"/>' +
+        '<path d="M40 130H200L120 24Z" fill="#e0f2fe" stroke="#1f2937" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 130H200" stroke="#c2410c" stroke-width="4"/>';
+      var a = Math.atan2(106, 80), r = 24;
+      s += '<path d="M40 130h' + r + 'A' + r + " " + r + " 0 0 0 " + (40 + r * Math.cos(a)).toFixed(1) + " " + (130 - r * Math.sin(a)).toFixed(1) + 'z" fill="#fde68a" stroke="#7c2d12" stroke-width="1.5"/>';
+      s += '<path d="M200 130h-' + r + 'A' + r + " " + r + " 0 0 1 " + (200 - r * Math.cos(a)).toFixed(1) + " " + (130 - r * Math.sin(a)).toFixed(1) + 'z" fill="#fde68a" stroke="#7c2d12" stroke-width="1.5"/>';
+      s += strich([40, 130], [120, 24]) + strich([200, 130], [120, 24]);
+      return s + '<text x="68" y="124" font-size="14">α</text><text x="164" y="124" font-size="14">β</text><text x="114" y="56" font-size="14">γ</text>' +
+        '<text x="120" y="154" font-size="14" font-weight="bold" text-anchor="middle" fill="#c2410c">' + esc(B) + "</text></svg>";
     }
   };
   var css = ".msr-tabs{display:flex;gap:4px;justify-content:center;margin:10px auto 14px;background:#e3eefc;border-radius:999px;padding:4px;width:fit-content;max-width:100%;flex-wrap:wrap}" +
@@ -425,8 +470,8 @@
     box.dir = lang === "ar" ? "rtl" : "ltr";
     var h = T.map(function(a){
       var b = a[2];
-      return '<section class="msr-karte"><h2>' + esc(a[0][i]) + "</h2><p>" + esc(a[1][i]) + "</p>" +
-        (typeof b === "string" ? (BILD[b.slice(5)] ? BILD[b.slice(5)]() : "") : b ? '<div class="msr-bsp' + (ordner === "schriftlich" || ordner === "graphen" ? " mono" : "") + '">' + b.map(zeile).join("\n") + "</div>" : ordner === "schriftlich" ? stellenBild() : "") + "</section>";
+      return '<section class="msr-karte"><h2>' + esc(a[0][i]) + "</h2><p>" + esc(a[1][i]).replace(/\n/g, "<br>") + "</p>" +
+        (Array.isArray(b) && /^bild:/.test(b[0]) ? (BILD[b[0].slice(5)] ? BILD[b[0].slice(5)]() : "") + '<div class="msr-bsp">' + b.slice(1).map(zeile).join("\n") + "</div>" : typeof b === "string" ? (BILD[b.slice(5)] ? BILD[b.slice(5)]() : "") : b ? '<div class="msr-bsp' + (ordner === "schriftlich" || ordner === "graphen" ? " mono" : "") + '">' + b.map(zeile).join("\n") + "</div>" : ordner === "schriftlich" ? stellenBild() : "") + "</section>";
     }).join("");
     var inh = box.querySelector(".msr-inhalt"); inh.innerHTML = h;
     box.querySelector(".msr-los").textContent = UI.los[i];
