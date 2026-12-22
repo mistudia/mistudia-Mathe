@@ -28,6 +28,8 @@
   if(!window.MS_EMBED) document.body.appendChild(a);
   // 12.12.2026 (Wunsch Markus): „💬 Vorschlag“ unten links wie in vocabBoss (vorschlag.js)
   if(!window.MS_EMBED){ var fbS = document.createElement("script"); fbS.src = "/vorschlag.js?v=20261212a"; fbS.defer = true; document.head.appendChild(fbS); }
+  // 22.12.2026 (Wunsch Markus): Pfad-Leiste „‹ · Mathe › Klasse 7 › Brüche › Üben“ – eine Ebene zurück (pfad.js)
+  if(!window.MS_EMBED){ var pfS = document.createElement("script"); pfS.src = "/pfad.js?v=20261222a"; pfS.defer = true; document.head.appendChild(pfS); }
 
   // Üben: zweiter Versuch nach einer falschen getippten Antwort (alle Kacheln).
   // msTippbar(e): true, wenn die Antwort aus einem Eingabefeld kommt (Text oder

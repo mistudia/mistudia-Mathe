@@ -55,7 +55,7 @@ ${alt}
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/ui/tokens.css?v=20261214b">
 <link rel="stylesheet" href="/ui/basis.css?v=20261214b">
-<link rel="stylesheet" href="/home-button.css?v=20261214f">
+<link rel="stylesheet" href="/home-button.css?v=20261222a">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--ms-bg); color: var(--ms-ink); font-family: var(--ms-font-body); padding: 12px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
@@ -120,7 +120,7 @@ ${alt}
 ${inhalt}
   <div class="footer">© 2026 miStudia – <a href="https://mistudia.com" target="_blank" rel="noopener">mistudia.com</a> · <a href="/privacy.html">${esc(T.datenschutz)}</a></div>
 </div>
-<script src="/home-button.js?v=20261219a"></script>
+<script src="/home-button.js?v=20261222a"></script>
 ${klasse ? '<script src="/klasse-fortschritt.js?v=20261214c"></script>\n' : ""}<script src="/learning/meister.js?v=20261215a" defer></script>
 </body>
 </html>
